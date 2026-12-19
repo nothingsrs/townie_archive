@@ -31,4 +31,22 @@ class GameSavesControllerTest < ActionDispatch::IntegrationTest
     patch switch_game_save_url(game_saves(:two))
     assert_response :not_found
   end
+
+  test "shows the form in a pop-up" do
+    get new_game_save_url, headers: { "Turbo-Frame" => "modal" }
+    assert_response :success
+    assert_select "turbo-frame#modal dialog"
+  end
+
+  test "keeps the pop-up open when the name is missing" do
+    post game_saves_url, params: { game_save: { name: "" } }, headers: { "Turbo-Frame" => "modal" }
+    assert_response :unprocessable_content
+    assert_select "dialog .form-errors"
+  end
+
+  test "moves the whole page after saving from a pop-up" do
+    post game_saves_url, params: { game_save: { name: "Pop-up save" } }, as: :turbo_stream
+    assert_response :success
+    assert_select "turbo-stream[action=redirect][target='#{root_path}']"
+  end
 end

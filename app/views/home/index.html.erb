@@ -1,4 +1,6 @@
-<%= tag.p notice if notice %>
-<p>Logged in as <%= Current.user.email_address %></p>
-<p>Current save: <%= Current.user.open_save&.name %> · <%= link_to "Your saves", game_saves_path %></p>
-<%= button_to "Log out", session_path, method: :delete %>
+<% content_for :title, "Dashboard" %>
+
+<section class="card">
+  <h2>Welcome, <%= Current.user.name %></h2>
+  <p class="text-muted">Your stats will appear here once you can add Sims and households.</p>
+</section>

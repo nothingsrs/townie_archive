@@ -1,0 +1,38 @@
+<div id="save-menu" class="save-menu" popover>
+  <p class="sidebar-heading">Your saves</p>
+
+  <% Current.user.game_saves.order(:created_at).each do |game_save| %>
+    <% if game_save == Current.user.open_save %>
+      <div class="menu-item menu-item-current">
+        <span class="save-icon" style="background: var(--accent-green)"></span>
+        <span class="menu-text">
+          <strong><%= game_save.name %></strong>
+          <small><%= "Started in #{season_name(game_save.starting_season)}" if game_save.starting_season.present? %></small>
+        </span>
+        <span class="chip">Current</span>
+      </div>
+    <% else %>
+      <%= button_to switch_game_save_path(game_save), method: :patch, class: "menu-item" do %>
+        <span class="save-icon" style="background: var(--accent-teal)"></span>
+        <span class="menu-text">
+          <strong><%= game_save.name %></strong>
+          <small><%= "Started in #{season_name(game_save.starting_season)}" if game_save.starting_season.present? %></small>
+        </span>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <hr>
+  <p class="sidebar-heading">Create new</p>
+
+  <%= link_to new_game_save_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="plus-icon" aria-hidden="true">+</span>
+    <span class="menu-text">
+      <strong>New blank save</strong>
+      <small>Start with nothing</small>
+    </span>
+  <% end %>
+
+  <hr>
+  <%= link_to "Manage saves", game_saves_path, class: "menu-manage" %>
+</div>

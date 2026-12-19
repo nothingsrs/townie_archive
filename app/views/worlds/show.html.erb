@@ -1,0 +1,54 @@
+<% content_for :title, @world.name %>
+<% content_for :own_heading, "yes" %>
+
+<div>
+  <%= link_to "← Worlds & Lots", worlds_path, class: "jump-link" %>
+</div>
+
+<header class="hero">
+  <span class="pack-badge <%= "pack-badge-base" if @world.base_game? %>"><%= @world.pack %></span>
+  <h1><%= @world.name %></h1>
+  <p><%= @world.description %></p>
+</header>
+
+<%= render "worlds/stats", world: @world, save_lots: @save_lots %>
+
+<section class="section">
+  <div>
+    <h2>Lots by neighborhood</h2>
+    <p class="text-muted">Change a build status right from the list.</p>
+  </div>
+
+  <% sections = lots_by_neighborhood(@world, @save_lots) %>
+
+  <nav class="jump-links" aria-label="Neighborhoods">
+    <% sections.each do |name, _lots| %>
+      <a href="#<%= name.parameterize %>" class="jump-link"><%= name %></a>
+    <% end %>
+  </nav>
+
+  <p id="lot-message" class="sr-only" role="status"></p>
+
+  <% sections.each do |name, lots| %>
+    <section id="<%= name.parameterize %>" class="lot-group">
+      <header>
+        <h3><%= name %></h3>
+        <span class="lot-count"><%= pluralize(lots.size, "lot") %></span>
+      </header>
+
+      <table class="lot-table">
+        <thead>
+          <tr>
+            <th scope="col">Lot</th>
+            <th scope="col">Lot type</th>
+            <th scope="col">Size</th>
+            <th scope="col">Build status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render partial: "worlds/lot_row", collection: lots, as: :save_lot %>
+        </tbody>
+      </table>
+    </section>
+  <% end %>
+</section>

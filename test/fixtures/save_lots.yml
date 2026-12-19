@@ -1,0 +1,10 @@
+crick_cabana:
+  game_save: one
+  lot: crick_cabana
+  lot_type: residential
+  name: Crick Cabana
+
+studio:
+  game_save: one
+  lot: studio
+  name: Studio

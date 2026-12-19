@@ -1,0 +1,13 @@
+crick_cabana:
+  world: willow_creek
+  neighbourhood: foundry_cove
+  lot_type: residential
+  name: Crick Cabana
+  size: 20×15
+
+studio:
+  world: del_sol_valley
+  name: Studio
+  size: 50×50
+  hidden: true
+  editable: false

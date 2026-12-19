@@ -1,0 +1,9 @@
+willow_creek:
+  name: Willow Creek
+  pack: Base Game
+  pack_type: base_game
+
+del_sol_valley:
+  name: Del Sol Valley
+  pack: Get Famous
+  pack_type: expansion

@@ -1,0 +1,206 @@
+/* Worlds & Lots pages */
+
+.section { display: grid; gap: 14px; }
+.section h2 { font-size: var(--size-heading); font-weight: var(--weight-medium); }
+#world-stats { gap: var(--space-6); }
+.section[id], .lot-group { scroll-margin-top: var(--space-4); }
+
+.section-heading { display: flex; align-items: center; gap: var(--space-3); }
+.section-heading::after { content: ""; order: 1; flex: 1; height: 1px; background: var(--border-default); }
+.section-heading span { order: 2; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-bold); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jump-links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.jump-link {
+  display: inline-block;
+  padding: 8px 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  color: var(--text-heading);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.jump-link:hover { border-color: var(--border-strong); }
+
+.pack-badge {
+  justify-self: start;
+  padding: 3px 8px;
+  background: var(--accent-teal-bg);
+  border-radius: 6px;
+  color: var(--text-heading);
+  font-size: var(--size-caption);
+  font-weight: var(--weight-bold);
+}
+
+.pack-badge-base { background: var(--accent-green-bg); }
+
+/* World cards */
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: var(--space-4);
+}
+
+.world-card {
+  position: relative;
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: var(--space-2);
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 18px;
+}
+
+.world-card:hover { border-color: var(--border-strong); }
+.world-card h3 { font-size: var(--size-heading); font-weight: var(--weight-medium); }
+
+.world-stats {
+  margin: 4px 0 0;
+  padding-top: 11px;
+  display: flex;
+  gap: var(--space-8);
+  border-top: 1px solid var(--border-default);
+}
+
+.world-stats div { display: flex; flex-direction: column-reverse; }
+.world-stats dt { color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); }
+.world-stats dd { margin: 0; font-family: var(--font-heading); font-size: 1.1875rem; font-weight: var(--weight-semibold); }
+
+.world-link {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-heading);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.world-link::before { content: ""; position: absolute; inset: 0; border-radius: 18px; } /* makes the whole card clickable */
+.world-link::after { content: "→"; content: "→" / ""; }
+.world-link:focus-visible { outline: none; }
+.world-link:focus-visible::before { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
+
+/* One world */
+.hero {
+  padding: 20px 22px;
+  display: grid;
+  gap: 6px;
+  background: var(--surface-hero);
+  border-radius: 18px;
+  color: var(--text-heading);
+  font-size: var(--size-label-large);
+}
+
+.hero h1 { color: var(--text-primary); font-size: var(--size-display); }
+
+.stat-grid { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+.stat {
+  padding: var(--space-4);
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.stat dt { display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-semibold); }
+.stat dt i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.stat dd { margin: 4px 0 0; font-family: var(--font-heading); font-size: var(--size-stat); font-weight: var(--weight-semibold); line-height: 1.25; }
+
+.progress-label { margin-bottom: var(--space-2); display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--size-small); }
+.progress-label span { color: var(--text-muted); font-size: var(--size-caption); }
+.progress-bar { display: flex; gap: 2px; }
+.progress-bar i { flex: 1; height: 8px; border-radius: 3px; background: var(--surface-track); }
+.progress-bar .progress-in-progress { background: var(--accent-yellow); }
+.progress-bar .progress-completed { background: var(--accent-green); }
+
+/* Lot lists */
+.lot-group {
+  padding: 16px 20px 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 16px;
+}
+
+.lot-group header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lot-group h3 { font-size: 1.3125rem; font-weight: var(--weight-medium); }
+
+.lot-count {
+  padding: 4px 9px;
+  background: var(--surface-track);
+  border-radius: 9px;
+  color: var(--text-heading);
+  font-size: var(--size-small);
+  font-weight: var(--weight-bold);
+}
+
+.lot-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.lot-table thead th { padding: 14px 16px 10px 0; color: var(--text-muted); font-size: var(--size-caption); }
+.lot-table tbody tr { border-top: 1px solid var(--border-default); }
+.lot-table tbody :is(th, td) { padding: 14px 16px 14px 0; overflow-wrap: anywhere; }
+.lot-table :is(th, td):first-child { width: 34%; }
+.lot-table :is(th, td):nth-child(3) { width: 16%; }
+.lot-table :is(th, td):nth-child(4) { width: 22%; }
+.lot-type, .lot-size { color: var(--text-muted); }
+
+.status-select {
+  min-height: 32px;
+  max-width: 100%;
+  padding: 4px 8px;
+  background: var(--surface-track);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-heading);
+  font-size: var(--size-small);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.status-select:hover { border-color: var(--border-strong); }
+.status-select:has(option[value="in_progress"]:checked) { background: var(--accent-yellow-bg); color: var(--accent-yellow-text); }
+.status-select:has(option[value="completed"]:checked) { background: var(--accent-green-bg); color: var(--accent-green-text); }
+.status-select option { background: var(--surface-card); color: var(--text-primary); }
+
+@media (max-width: 899px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 599px) {
+  .hero h1 { font-size: var(--size-page-title); }
+  .stat-grid { gap: var(--space-3); }
+  .stat-grid-3 .stat { padding: var(--space-3); }
+  .stat-grid-3 .stat dt { font-size: var(--size-caption); }
+  .stat-grid-3 .stat dt i { display: none; }
+
+  /* Each lot becomes two lines: name and status, then type and size */
+  .lot-group { padding-inline: var(--space-4); }
+  .lot-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lot-table, .lot-table tbody { display: block; }
+
+  .lot-table tbody tr {
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    align-items: center;
+  }
+
+  .lot-table tbody tr > :is(th, td):nth-child(n) { width: auto; padding: 0; }
+  .lot-table tbody tr > :nth-child(4) { grid-column: 2; grid-row: 1 / span 3; }
+  .lot-type, .lot-size { font-size: var(--size-small); }
+}

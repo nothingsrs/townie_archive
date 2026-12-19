@@ -1,0 +1,14 @@
+<%= turbo_frame_tag "modal" do %>
+  <dialog class="dialog" aria-labelledby="dialog-title"
+          data-controller="dialog" data-action="close->dialog#clear" data-turbo-temporary>
+    <header class="dialog-header">
+      <div>
+        <h2 id="dialog-title"><%= title %></h2>
+        <p class="text-muted text-small"><%= subtitle %></p>
+      </div>
+      <button type="button" class="button button-secondary" data-action="dialog#close">Close</button>
+    </header>
+
+    <%= yield %>
+  </dialog>
+<% end %>

@@ -1,0 +1,31 @@
+<% content_for :body do %>
+  <div class="app-shell">
+    <%= render "shared/sidebar" %>
+
+    <main class="app-main">
+      <header class="page-header<%= " page-header-bare" if content_for?(:own_heading) %>">
+        <button type="button" class="menu-button" popovertarget="sidebar" aria-label="Open menu">☰</button>
+        <% unless content_for?(:own_heading) %>
+          <h1><%= yield :title %></h1>
+        <% end %>
+      </header>
+
+      <div class="save-bar">
+        <%= render "shared/save_name" %>
+        <button type="button" class="text-button" popovertarget="save-menu">Switch or create save</button>
+      </div>
+
+      <%= tag.p alert, role: "alert", class: "form-errors" if alert %>
+      <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+
+      <%= yield %>
+
+      <%= render "shared/footer" %>
+    </main>
+  </div>
+
+  <%= render "shared/save_menu" %>
+  <%= turbo_frame_tag "modal" %>
+<% end %>
+
+<%= render template: "layouts/application" %>

@@ -1,0 +1,43 @@
+<% content_for :title, "Worlds & Lots" %>
+
+<% worlds = @worlds_by_pack.values.flatten %>
+<p class="text-muted">
+  Browse the <%= worlds.count { |world| !world.destination? } %> residential and
+  <%= pluralize(worlds.count(&:destination?), "vacation world") %> in The Sims 4.
+</p>
+
+<nav class="jump-links" aria-label="World groups">
+  <% WorldsHelper::PACK_GROUPS.each do |type, label| %>
+    <% if @worlds_by_pack[type] %>
+      <a href="#<%= type.dasherize %>" class="jump-link"><%= label %> · <%= @worlds_by_pack[type].size %></a>
+    <% end %>
+  <% end %>
+</nav>
+
+<% WorldsHelper::PACK_GROUPS.each do |type, label| %>
+  <% next unless @worlds_by_pack[type] %>
+
+  <section id="<%= type.dasherize %>" class="section">
+    <header class="section-heading">
+      <h2><%= label %></h2>
+      <span><%= pluralize(@worlds_by_pack[type].size, "world") %></span>
+    </header>
+
+    <div class="world-grid">
+      <% @worlds_by_pack[type].each do |world| %>
+        <article class="world-card">
+          <span class="pack-badge <%= "pack-badge-base" if world.base_game? %>"><%= world.pack %></span>
+          <h3><%= world.name %></h3>
+          <p class="text-muted"><%= world.description %></p>
+
+          <dl class="world-stats">
+            <div><dt>Neighborhoods</dt><dd><%= @neighbourhood_counts.fetch(world.id, 0) %></dd></div>
+            <div><dt>Lots</dt><dd><%= @lot_counts.fetch(world.id, 0) %></dd></div>
+          </dl>
+
+          <%= link_to "View world", world, class: "world-link", aria: { label: "View #{world.name}" } %>
+        </article>
+      <% end %>
+    </div>
+  </section>
+<% end %>

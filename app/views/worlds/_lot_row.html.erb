@@ -1,0 +1,17 @@
+<tr>
+  <th scope="row"><%= save_lot.name %></th>
+  <td class="lot-type"><%= save_lot.lot_type&.name || "—" %></td>
+  <td class="lot-size"><%= save_lot.size || "—" %></td>
+  <td>
+    <% if save_lot.editable? %>
+      <%= form_with model: save_lot, data: { controller: "autosubmit" } do |form| %>
+        <%= form.select :build_status, build_status_options, {},
+              id: dom_id(save_lot, :build_status), class: "status-select",
+              aria: { label: "Build status for #{save_lot.name}" },
+              data: { action: "autosubmit#submit" } %>
+      <% end %>
+    <% else %>
+      <span class="text-muted">Can't be edited</span>
+    <% end %>
+  </td>
+</tr>

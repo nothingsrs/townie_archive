@@ -1,0 +1,8 @@
+residential:
+  name: Residential
+  category: Housing
+  residential: true
+
+gym:
+  name: Gym
+  category: Food, shops and services

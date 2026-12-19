@@ -1,0 +1,1905 @@
+# Worlds, neighbourhoods and lots, from the "Plumbob Archive: static data" sheet.
+# After a change, run: bin/rails db:seed
+- name: Willow Creek
+  pack: Base Game
+  pack_type: base_game
+  destination: false
+  description: Leafy riverside streets, historic homes, and a park at the heart of town.
+  neighbourhoods:
+  - Foundry Cove
+  - Courtyard Lane
+  - Pendula View
+  - Sage Estates
+  - Crawdad Quarter
+  - Magnolia Blossom Park
+  lots:
+  - name: Bargain Bend
+    neighbourhood: Foundry Cove
+    size: 30×20
+    lot_type: Residential
+  - name: Crick Cabana
+    neighbourhood: Foundry Cove
+    size: 20×15
+    lot_type: Residential
+  - name: Daisy Hovel
+    neighbourhood: Foundry Cove
+    size: 30×20
+    lot_type: Residential
+  - name: Garden Essence
+    neighbourhood: Foundry Cove
+    size: 40×30
+    lot_type: Residential
+  - name: Streamlet Single
+    neighbourhood: Foundry Cove
+    size: 20×15
+    lot_type: Residential
+  - name: Brook Bungalow
+    neighbourhood: Courtyard Lane
+    size: 40×30
+    lot_type: Residential
+  - name: Pique Hearth
+    neighbourhood: Courtyard Lane
+    size: 30×20
+    lot_type: Residential
+  - name: Potters Splay
+    neighbourhood: Courtyard Lane
+    size: 30×20
+    lot_type: Residential
+  - name: Rindle Rose
+    neighbourhood: Courtyard Lane
+    size: 20×15
+    lot_type: Residential
+  - name: Riverside Roost
+    neighbourhood: Courtyard Lane
+    size: 30×20
+    lot_type: Residential
+  - name: Hallow Slough
+    neighbourhood: Pendula View
+    size: 30×20
+    lot_type: Residential
+  - name: Ophelia Villa
+    neighbourhood: Pendula View
+    size: 30×20
+    lot_type: Residential
+  - name: Parkshore
+    neighbourhood: Pendula View
+    size: 40×30
+    lot_type: Residential
+  - name: Umbrage Manor
+    neighbourhood: Pendula View
+    size: 40×30
+    lot_type: Residential
+  - name: Cypress Terrace
+    neighbourhood: Sage Estates
+    size: 40×30
+    lot_type: Residential
+  - name: Oakenstead
+    neighbourhood: Sage Estates
+    size: 50×50
+    lot_type: Residential
+  - name: Movers & Shakers
+    neighbourhood: Crawdad Quarter
+    size: 30×20
+    lot_type: Gym
+  - name: Municipal Muses
+    neighbourhood: Crawdad Quarter
+    size: 40×30
+    lot_type: Museum
+  - name: The Blue Velvet
+    neighbourhood: Crawdad Quarter
+    size: 30×20
+    lot_type: Nightclub
+  - name: Willow Creek Archive
+    neighbourhood: Crawdad Quarter
+    size: 30×20
+    lot_type: Library
+  - name: Magnolia Blossom
+    neighbourhood: Magnolia Blossom Park
+    size: 50×50
+    lot_type: Park
+  - name: Sylvan Glade
+    size: 15×10
+    hidden: true
+- name: Oasis Springs
+  pack: Base Game
+  pack_type: base_game
+  destination: false
+  description: A sunbaked desert town with mid-century homes, rocky trails, and palms.
+  neighbourhoods:
+  - Bedrock Strait
+  - Parched Prospect
+  - Skyward Palms
+  - Mirage Canyon
+  - Acquisition Butte
+  - Desert Bloom Park
+  lots:
+  - name: Agave Abode
+    neighbourhood: Bedrock Strait
+    size: 20×15
+    lot_type: Residential
+  - name: Nookstone
+    neighbourhood: Bedrock Strait
+    size: 20×15
+    lot_type: Residential
+  - name: Pebble Burrow
+    neighbourhood: Bedrock Strait
+    size: 30×20
+    lot_type: Residential
+  - name: Sandtrap Flat
+    neighbourhood: Bedrock Strait
+    size: 30×20
+    lot_type: Residential
+  - name: Slipshod Mesquite
+    neighbourhood: Bedrock Strait
+    size: 40×30
+    lot_type: Residential
+  - name: Cacti Casa
+    neighbourhood: Parched Prospect
+    size: 40×30
+    lot_type: Residential
+  - name: Dusty Turf
+    neighbourhood: Parched Prospect
+    size: 30×20
+    lot_type: Residential
+  - name: Raffia Quinta
+    neighbourhood: Parched Prospect
+    size: 20×15
+    lot_type: Residential
+  - name: Springscape
+    neighbourhood: Parched Prospect
+    size: 30×20
+    lot_type: Residential
+  - name: Vista Quarry
+    neighbourhood: Parched Prospect
+    size: 30×20
+    lot_type: Residential
+  - name: Arid Ridge
+    neighbourhood: Skyward Palms
+    size: 40×30
+    lot_type: Residential
+  - name: Granada Place
+    neighbourhood: Skyward Palms
+    size: 30×20
+    lot_type: Residential
+  - name: Rio Verde
+    neighbourhood: Skyward Palms
+    size: 40×30
+    lot_type: Residential
+  - name: Sultry Springside
+    neighbourhood: Skyward Palms
+    size: 30×20
+    lot_type: Residential
+  - name: Burners & Builders
+    neighbourhood: Mirage Canyon
+    size: 40×30
+    lot_type: Gym
+  - name: Rattlesnake Juice
+    neighbourhood: Mirage Canyon
+    size: 30×20
+    lot_type: Bar
+  - name: The Futures Past
+    neighbourhood: Mirage Canyon
+    size: 30×20
+    lot_type: Museum
+  - name: The Solar Flare
+    neighbourhood: Mirage Canyon
+    size: 30×20
+    lot_type: Lounge
+  - name: Affluista Mansion
+    neighbourhood: Acquisition Butte
+    size: 50×50
+    lot_type: Residential
+  - name: Yuma Heights
+    neighbourhood: Acquisition Butte
+    size: 40×30
+    lot_type: Residential
+  - name: Desert Bloom Park
+    neighbourhood: Desert Bloom Park
+    size: 50×50
+    lot_type: Park
+  - name: Forgotten Grotto
+    size: 15×10
+    hidden: true
+- name: Newcrest
+  pack: Base Game
+  pack_type: base_game
+  destination: false
+  description: A blank suburban canvas with three neighborhoods ready for your builds.
+  neighbourhoods:
+  - Bridgeview
+  - Llama Lagoon
+  - Ridgeline Drive
+  lots:
+  - name: Beech Byway
+    neighbourhood: Bridgeview
+    size: 30×20
+    lot_type: Residential
+  - name: Comfy Cubby
+    neighbourhood: Bridgeview
+    size: 20×15
+    lot_type: Residential
+  - name: Fern Park
+    neighbourhood: Bridgeview
+    size: 30×20
+    lot_type: Residential
+  - name: Midtown Meadows
+    neighbourhood: Bridgeview
+    size: 40×30
+    lot_type: Residential
+  - name: Oak Alcove
+    neighbourhood: Bridgeview
+    size: 20×15
+    lot_type: Residential
+  - name: Asphalt Abodes
+    neighbourhood: Llama Lagoon
+    size: 30×20
+    lot_type: Residential
+  - name: Avarice Acres
+    neighbourhood: Llama Lagoon
+    size: 40×30
+    lot_type: Residential
+  - name: Rippling Flats
+    neighbourhood: Llama Lagoon
+    size: 40×30
+    lot_type: Residential
+  - name: Tranquil Crescent
+    neighbourhood: Llama Lagoon
+    size: 30×30
+    lot_type: Residential
+  - name: Twin Oracle Point
+    neighbourhood: Llama Lagoon
+    size: 50×40
+    lot_type: Residential
+  - name: Civic Cliffs
+    neighbourhood: Ridgeline Drive
+    size: 30×20
+    lot_type: Residential
+  - name: Cookout Lookout
+    neighbourhood: Ridgeline Drive
+    size: 30×20
+    lot_type: Residential
+  - name: Hillside Highlands
+    neighbourhood: Ridgeline Drive
+    size: 30×20
+    lot_type: Residential
+  - name: Optimist's Outlook
+    neighbourhood: Ridgeline Drive
+    size: 40×30
+    lot_type: Residential
+  - name: Sandy Run
+    neighbourhood: Ridgeline Drive
+    size: 40×20
+    lot_type: Residential
+- name: Magnolia Promenade
+  pack: Get to Work
+  pack_type: expansion
+  destination: false
+  description: A small riverside shopping district with storefronts and room for a new business.
+  neighbourhoods:
+  - Magnolia Promenade
+  lots:
+  - name: JF&S Clothiers
+    neighbourhood: Magnolia Promenade
+    size: 20×20
+    lot_type: Retail
+  - name: Paddywack's Emporium
+    neighbourhood: Magnolia Promenade
+    size: 20×20
+    lot_type: Retail
+  - name: Preeminent Domain
+    neighbourhood: Magnolia Promenade
+    size: 30×20
+    lot_type: Residential
+  - name: The Roadstead
+    neighbourhood: Magnolia Promenade
+    size: 40×30
+    lot_type: Retail
+  - name: FutureSim Labs
+    size: 50×50
+    hidden: true
+  - name: Police Station
+    size: 40×30
+    hidden: true
+  - name: Sixam
+    size: 20×20
+    hidden: true
+  - name: Willow Creek Hospital
+    size: 50×50
+    hidden: true
+- name: Windenburg
+  pack: Get Together
+  pack_type: expansion
+  destination: false
+  description: An old European-style town with half-timbered streets, ruins, and a windswept island.
+  neighbourhoods:
+  - Windslar
+  - Olde Platz
+  - The Crumbling Isle
+  - Lykke Centre
+  - Ancient Ruins of Windenburg
+  - The Bluffs of Windenburg
+  - Von Haunt Estate
+  lots:
+  - name: Coorinberg Cottage
+    neighbourhood: Windslar
+    size: 40×30
+    lot_type: Residential
+  - name: Cottage Am See
+    neighbourhood: Windslar
+    size: 20×20
+    lot_type: Residential
+  - name: Dresden House
+    neighbourhood: Windslar
+    size: 64×64
+    lot_type: Residential
+  - name: Rustic Residence
+    neighbourhood: Windslar
+    size: 30×20
+    lot_type: Residential
+  - name: The Shrieking Llama
+    neighbourhood: Windslar
+    size: 20×20
+    lot_type: Bar
+  - name: The Summer Home
+    neighbourhood: Windslar
+    size: 40×30
+    lot_type: Residential
+  - name: Factory One
+    neighbourhood: Olde Platz
+    size: 30×20
+    lot_type: Residential
+  - name: Havisham House
+    neighbourhood: Olde Platz
+    size: 20×20
+    lot_type: Residential
+  - name: Old Quarter Inn
+    neighbourhood: Olde Platz
+    size: 20×20
+    lot_type: Bar
+  - name: Proprietor's Square
+    neighbourhood: Olde Platz
+    size: 30×20
+    lot_type: Residential
+  - name: Quad Manor
+    neighbourhood: Olde Platz
+    size: 30×20
+    lot_type: Library
+  - name: South Square Coffee
+    neighbourhood: Olde Platz
+    size: 30×20
+    lot_type: Café
+  - name: The Narwhal Arms
+    neighbourhood: Olde Platz
+    size: 30×20
+    lot_type: Nightclub
+  - name: Waterlock Redoubt
+    neighbourhood: Olde Platz
+    size: 30×20
+    lot_type: Residential
+  - name: Dock Den
+    neighbourhood: The Crumbling Isle
+    size: 30×20
+    lot_type: Residential
+  - name: Mid-Nowhere
+    neighbourhood: The Crumbling Isle
+    size: 20×20
+    lot_type: Residential
+  - name: Pier Palace
+    neighbourhood: The Crumbling Isle
+    size: 30×20
+    lot_type: Residential
+  - name: The Lighthouse
+    neighbourhood: The Crumbling Isle
+    size: 40×30
+    lot_type: Residential
+  - name: Von Windenburg Estate
+    neighbourhood: The Crumbling Isle
+    size: 64×64
+    lot_type: Residential
+  - name: Bathe de Rill
+    neighbourhood: Lykke Centre
+    size: 40×30
+    lot_type: Pool
+  - name: Discoteque Pan Europa
+    neighbourhood: Lykke Centre
+    size: 30×20
+    lot_type: Nightclub
+  - name: Harbor Quarter Gym
+    neighbourhood: Lykke Centre
+    size: 30×30
+    lot_type: Gym
+  - name: Hare and Hedgehog
+    neighbourhood: Lykke Centre
+    size: 30×20
+    lot_type: Café
+  - name: Hare Square
+    neighbourhood: Lykke Centre
+    size: 30×20
+    lot_type: Park
+  - name: Ancient Ruins
+    neighbourhood: Ancient Ruins of Windenburg
+    size: 20×15
+    lot_type: Ancient Ruins
+  - name: The Bluffs
+    neighbourhood: The Bluffs of Windenburg
+    size: 30×30
+    lot_type: Island Bluff
+  - name: Von Haunt Estate
+    neighbourhood: Von Haunt Estate
+    size: 40×30
+    lot_type: Chalet Gardens
+- name: San Myshuno
+  pack: City Living
+  pack_type: expansion
+  destination: false
+  description: A high-rise city of apartments, street festivals, food stalls, and lively arts districts.
+  neighbourhoods:
+  - Fashion District
+  - Arts Quarter
+  - Spice Market
+  - Uptown
+  - Myshuno Meadows
+  lots:
+  - name: 1310 21 Chic Street
+    neighbourhood: Fashion District
+    lot_type: Apartment
+    building: 21 Chic Street
+  - name: 1312 21 Chic Street
+    neighbourhood: Fashion District
+    lot_type: Apartment
+    building: 21 Chic Street
+  - name: 1313 21 Chic Street
+    neighbourhood: Fashion District
+    lot_type: Apartment
+    building: 21 Chic Street
+  - name: 701 ZenView
+    neighbourhood: Fashion District
+    size: 2 floors
+    lot_type: Apartment
+    building: ZenView
+  - name: 702 ZenView
+    neighbourhood: Fashion District
+    size: 2 floors
+    lot_type: Apartment
+    building: ZenView
+  - name: Planet Honey Pop!
+    neighbourhood: Fashion District
+    size: 30×20
+    lot_type: Karaoke Bar
+  - name: Skye Fitness
+    neighbourhood: Fashion District
+    size: 30×20
+    lot_type: Gym
+  - name: Stargazer Lounge
+    neighbourhood: Fashion District
+    size: 40×30
+    lot_type: Lounge
+  - name: Torendi Tower Penthouse
+    neighbourhood: Fashion District
+    size: 40×30
+    lot_type: Residential
+  - name: 121 Hakim House
+    neighbourhood: Arts Quarter
+    lot_type: Apartment
+    building: Hakim House
+  - name: 122 Hakim House
+    neighbourhood: Arts Quarter
+    lot_type: Apartment
+    building: Hakim House
+  - name: 910 Medina Studios
+    neighbourhood: Arts Quarter
+    lot_type: Apartment
+    building: Medina Studios
+  - name: 920 Medina Studios
+    neighbourhood: Arts Quarter
+    lot_type: Apartment
+    building: Medina Studios
+  - name: 930 Medina Studios
+    neighbourhood: Arts Quarter
+    lot_type: Apartment
+    building: Medina Studios
+  - name: Casbah Gallery
+    neighbourhood: Arts Quarter
+    size: 40×30
+    lot_type: Arts Center
+  - name: Fountainview Penthouse
+    neighbourhood: Arts Quarter
+    size: 30×20
+    lot_type: Residential
+  - name: 17 Culpepper House
+    neighbourhood: Spice Market
+    lot_type: Apartment
+    building: Culpepper House
+  - name: 18 Culpepper House
+    neighbourhood: Spice Market
+    lot_type: Apartment
+    building: Culpepper House
+  - name: 19 Culpepper House
+    neighbourhood: Spice Market
+    lot_type: Apartment
+    building: Culpepper House
+  - name: 20 Culpepper House
+    neighbourhood: Spice Market
+    lot_type: Apartment
+    building: Culpepper House
+  - name: 2A Jasmine Suites
+    neighbourhood: Spice Market
+    lot_type: Apartment
+    building: Jasmine Suites
+  - name: 2B Jasmine Suites
+    neighbourhood: Spice Market
+    lot_type: Apartment
+    building: Jasmine Suites
+  - name: The Old Salt House
+    neighbourhood: Spice Market
+    size: 30×30
+    lot_type: Residential
+  - name: Waterside Warble
+    neighbourhood: Spice Market
+    size: 30×30
+    lot_type: Karaoke Bar
+  - name: 1010 Alto Apartments
+    neighbourhood: Uptown
+    size: 37×18
+    lot_type: Apartment
+    building: Alto Apartments
+  - name: 1020 Alto Apartments
+    neighbourhood: Uptown
+    size: 36×18
+    lot_type: Apartment
+    building: Alto Apartments
+  - name: 888 Spire Apartments
+    neighbourhood: Uptown
+    size: 3 floors
+    lot_type: Apartment
+    building: Spire Apartments
+  - name: IX Landgraab
+    neighbourhood: Uptown
+    size: 2 floors
+    lot_type: Apartment
+    building: Landgraab
+  - name: VIII Landgraab
+    neighbourhood: Uptown
+    size: 2 floors
+    lot_type: Apartment
+    building: Landgraab
+  - name: Myshuno Meadows
+    neighbourhood: Myshuno Meadows
+    size: 64×64
+    lot_type: Central Park
+- name: Brindleton Bay
+  pack: Cats & Dogs
+  pack_type: expansion
+  destination: false
+  description: A pet-friendly New England-style harbor with a lighthouse, beaches, and coastal trails.
+  neighbourhoods:
+  - Whiskerman's Wharf
+  - Cavalier Cove
+  - Sable Square
+  - Deadgrass Isle
+  lots:
+  - name: Catscratch Cottage
+    neighbourhood: Whiskerman's Wharf
+    size: 20×15
+    lot_type: Residential
+  - name: Club Calico
+    neighbourhood: Whiskerman's Wharf
+    size: 40×30
+    lot_type: Lounge
+  - name: Ragdoll Refurb
+    neighbourhood: Whiskerman's Wharf
+    size: 20×20
+    lot_type: Residential
+  - name: Salty Paws Saloon
+    neighbourhood: Whiskerman's Wharf
+    size: 20×15
+    lot_type: Bar
+  - name: Tail's End
+    neighbourhood: Whiskerman's Wharf
+    size: 40×30
+    lot_type: Residential
+  - name: Bedlington Boathouse
+    neighbourhood: Cavalier Cove
+    size: 20×20
+    lot_type: Residential
+  - name: Chateau Frise
+    neighbourhood: Cavalier Cove
+    size: 40×40
+    lot_type: Residential
+  - name: Dachshund's Creek
+    neighbourhood: Cavalier Cove
+    size: 30×20
+    lot_type: Residential
+  - name: Hindquarter Hideaway
+    neighbourhood: Cavalier Cove
+    size: 30×20
+    lot_type: Residential
+  - name: Hound's Head
+    neighbourhood: Cavalier Cove
+    size: 64×64
+    lot_type: Residential
+  - name: Brindleton Pawspital
+    neighbourhood: Sable Square
+    size: 40×30
+    lot_type: Vet Clinic
+  - name: Domus Familiaris
+    neighbourhood: Sable Square
+    size: 30×30
+    lot_type: Residential
+  - name: It's A Good House
+    neighbourhood: Sable Square
+    size: 40×40
+    lot_type: Residential
+  - name: Pupperstone Park
+    neighbourhood: Sable Square
+    size: 40×30
+    lot_type: Park
+  - name: Sporting Space
+    neighbourhood: Sable Square
+    size: 20×20
+    lot_type: Residential
+  - name: Deadgrass Discoveries
+    neighbourhood: Deadgrass Isle
+    size: 30×30
+    lot_type: Museum
+- name: Del Sol Valley
+  pack: Get Famous
+  pack_type: expansion
+  destination: false
+  description: A show-business suburb with hillside mansions and a busy entertainment strip.
+  neighbourhoods:
+  - Starlight Boulevard
+  - Mirage Park
+  - The Pinnacles
+  lots:
+  - name: Orchid A Go Go
+    neighbourhood: Starlight Boulevard
+    size: 30×30
+    lot_type: Lounge
+  - name: Pectoral Fitness
+    neighbourhood: Starlight Boulevard
+    size: 30×30
+    lot_type: Gym
+  - name: Plumbob Pictures Museum
+    neighbourhood: Starlight Boulevard
+    size: 40×30
+    lot_type: Museum
+  - name: Studio PBP
+    neighbourhood: Starlight Boulevard
+    size: 40×30
+    lot_type: Lounge
+  - name: Ward Park
+    neighbourhood: Starlight Boulevard
+    size: 20×20
+    lot_type: National Park
+  - name: Inner Circle
+    neighbourhood: Mirage Park
+    size: 40×30
+    lot_type: Residential
+  - name: Upland Place
+    neighbourhood: Mirage Park
+    size: 40×30
+    lot_type: Residential
+  - name: Vacuous Green
+    neighbourhood: Mirage Park
+    size: 50×40
+    lot_type: Residential
+  - name: Bailey-Moon Manor
+    neighbourhood: The Pinnacles
+    size: 50×40
+    lot_type: Residential
+  - name: Chateau Peak
+    neighbourhood: The Pinnacles
+    size: 64×64
+    lot_type: Residential
+  - name: The Ward Den
+    neighbourhood: The Pinnacles
+    size: 50×40
+    lot_type: Residential
+  - name: Studio
+    size: 50×50
+    hidden: true
+    editable: false
+- name: Sulani
+  pack: Island Living
+  pack_type: expansion
+  destination: false
+  description: A tropical archipelago with reef waters, beaches, and an active volcano.
+  neighbourhoods:
+  - Ohan'ali Town
+  - Mua Pel'am
+  - Lani St. Taz
+  lots:
+  - name: Chieftain's Villa
+    neighbourhood: Ohan'ali Town
+    size: 40×30
+    lot_type: Residential
+  - name: Kin-Ship
+    neighbourhood: Ohan'ali Town
+    size: 30×30
+    lot_type: Residential
+  - name: Lagoon Look
+    neighbourhood: Ohan'ali Town
+    size: 30×20
+    lot_type: Residential
+  - name: Ohan'ali Beach
+    neighbourhood: Ohan'ali Town
+    size: 30×30
+    lot_type: Beach
+  - name: Tangled Flat
+    neighbourhood: Ohan'ali Town
+    size: 20×20
+    lot_type: Residential
+  - name: The Sand Bar
+    neighbourhood: Ohan'ali Town
+    size: 30×20
+    lot_type: Bar
+  - name: Admiral's Wreckage
+    neighbourhood: Mua Pel'am
+    size: 50×50
+    lot_type: Residential
+  - name: Caldera Camp
+    neighbourhood: Mua Pel'am
+    size: 30×20
+    lot_type: Residential
+  - name: Key Point
+    neighbourhood: Mua Pel'am
+    size: 40×30
+    lot_type: Residential
+  - name: Journey's End
+    neighbourhood: Lani St. Taz
+    size: 40×30
+    lot_type: Residential
+  - name: Pier Perfection
+    neighbourhood: Lani St. Taz
+    size: 30×20
+    lot_type: Residential
+  - name: Reef Finery
+    neighbourhood: Lani St. Taz
+    size: 40×30
+    lot_type: Residential
+  - name: Sand Simoleon Beach
+    neighbourhood: Lani St. Taz
+    size: 40×30
+    lot_type: Beach
+  - name: Sapphire Shores
+    neighbourhood: Lani St. Taz
+    size: 50×50
+    lot_type: Residential
+- name: Britechester
+  pack: Discover University
+  pack_type: expansion
+  destination: false
+  description: A university town shaped by two rival campuses and the old streets between them.
+  neighbourhoods:
+  - Gibbs Hill
+  - Foxbury Institute
+  - University of Britechester
+  lots:
+  - name: Honeydew Fields
+    neighbourhood: Gibbs Hill
+    size: 20×15
+    lot_type: Residential
+  - name: Laurel Library
+    neighbourhood: Gibbs Hill
+    size: 50×40
+    lot_type: Library
+  - name: Mossy Lane
+    neighbourhood: Gibbs Hill
+    size: 20×15
+    lot_type: Residential
+  - name: Pepper's Pub
+    neighbourhood: Gibbs Hill
+    size: 20×20
+    lot_type: Bar
+  - name: Spring Steppes
+    neighbourhood: Gibbs Hill
+    size: 20×15
+    lot_type: Residential
+  - name: Briny Tower
+    neighbourhood: Foxbury Institute
+    size: 30×20
+    lot_type: University Housing
+  - name: Larry's Lagoon
+    neighbourhood: Foxbury Institute
+    size: 40×30
+    lot_type: University Commons
+  - name: Maritime Manor
+    neighbourhood: Foxbury Institute
+    size: 30×20
+    lot_type: University Housing
+  - name: Tidal Tower
+    neighbourhood: Foxbury Institute
+    size: 30×20
+    lot_type: University Housing
+  - name: Darby's Den
+    neighbourhood: University of Britechester
+    size: 30×20
+    lot_type: University Commons
+  - name: Darkwing House
+    neighbourhood: University of Britechester
+    size: 30×20
+    lot_type: University Housing
+  - name: Drake Hall
+    neighbourhood: University of Britechester
+    size: 30×20
+    lot_type: University Housing
+  - name: Wyvern Hall
+    neighbourhood: University of Britechester
+    size: 30×20
+    lot_type: University Housing
+- name: Evergreen Harbor
+  pack: Eco Lifestyle
+  pack_type: expansion
+  destination: false
+  description: A working harbor where each neighborhood can become greener or more industrial.
+  neighbourhoods:
+  - Conifer Station
+  - Grims Quarry
+  - Port Promise
+  lots:
+  - name: Canal Corner
+    neighbourhood: Conifer Station
+    size: 20×15
+    lot_type: Residential
+  - name: Pigulock Manor
+    neighbourhood: Conifer Station
+    size: 30×20
+    lot_type: Residential
+  - name: 'Pinecrest Apartments #402'
+    neighbourhood: Conifer Station
+    lot_type: Apartment
+    building: Pinecrest Apartments
+  - name: 'Pinecrest Apartments #404'
+    neighbourhood: Conifer Station
+    lot_type: Apartment
+    building: Pinecrest Apartments
+  - name: Sprucewood Square
+    neighbourhood: Conifer Station
+    size: 40×30
+    lot_type: Community Space
+  - name: Miner Mansion
+    neighbourhood: Grims Quarry
+    size: 30×20
+    lot_type: Residential
+  - name: Rockridge Springs
+    neighbourhood: Grims Quarry
+    size: 30×20
+    lot_type: Residential
+  - name: 'Stonestreet Apartments #3'
+    neighbourhood: Grims Quarry
+    lot_type: Apartment
+    building: Stonestreet Apartments
+  - name: 'Stonestreet Apartments #4'
+    neighbourhood: Grims Quarry
+    lot_type: Apartment
+    building: Stonestreet Apartments
+  - name: The Quarry Building
+    neighbourhood: Grims Quarry
+    size: 40×30
+    lot_type: Community Space
+  - name: The Caboose
+    neighbourhood: Port Promise
+    size: 30×20
+    lot_type: Bar
+  - name: The Old Mill
+    neighbourhood: Port Promise
+    size: 30×20
+    lot_type: Residential
+  - name: The Portsmouth Promenade
+    neighbourhood: Port Promise
+    size: 30×20
+    lot_type: Residential
+  - name: The Shipping Views
+    neighbourhood: Port Promise
+    size: 30×20
+    lot_type: Residential
+  - name: The Waterfront
+    neighbourhood: Port Promise
+    size: 40×30
+    lot_type: Community Space
+- name: Mt. Komorebi
+  pack: Snowy Escape
+  pack_type: expansion
+  destination: false
+  description: A Japanese-inspired mountain region with ski slopes, hot springs, and quiet villages.
+  neighbourhoods:
+  - Wakaba
+  - Senbamachi
+  - Yukimatsu
+  lots:
+  - name: 2-4-1 Wakabamori
+    neighbourhood: Wakaba
+    size: 20×15
+    lot_type: Residential
+  - name: 2-4-2 Wakabamori
+    neighbourhood: Wakaba
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: 2-4-3 Wakabamori
+    neighbourhood: Wakaba
+    size: 20×15
+    lot_type: Residential
+  - name: 2-5-1 Wakabamori
+    neighbourhood: Wakaba
+    size: 50×50
+    lot_type: Residential
+  - name: Hazakura Lounge
+    neighbourhood: Wakaba
+    size: 30×20
+    lot_type: Lounge
+  - name: 5-3-1 Shinrinyoku
+    neighbourhood: Senbamachi
+    size: 30×20
+    lot_type: Residential
+  - name: 5-6-1 Shinrinyoku
+    neighbourhood: Senbamachi
+    size: 20×15
+    lot_type: Residential
+  - name: 6-4-1 Hanamigawa
+    neighbourhood: Senbamachi
+    size: 20×15
+    lot_type: Residential
+  - name: Hanamigawa Koen
+    neighbourhood: Senbamachi
+    size: 30×20
+    lot_type: Park
+  - name: Izakaya Ippai
+    neighbourhood: Senbamachi
+    size: 30×20
+    lot_type: Bar
+  - name: 5-1-1 Kiyomatsu
+    neighbourhood: Yukimatsu
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: 5-1-2 Kiyomatsu
+    neighbourhood: Yukimatsu
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: Kiyomatsu Point
+    neighbourhood: Yukimatsu
+    size: 50×50
+    lot_type: Residential
+  - name: Sutefani Onsen Bathhouse
+    neighbourhood: Yukimatsu
+    size: 30×20
+    lot_type: Onsen Bathhouse
+  - name: Mt. Komorebi Peak
+    size: 20×20
+    hidden: true
+- name: Henford-on-Bagley
+  pack: Cottage Living
+  pack_type: expansion
+  destination: false
+  description: An English-inspired countryside of farmsteads, woodland paths, and a village square.
+  neighbourhoods:
+  - Finchwick
+  - Old New Henford
+  - The Bramblewood
+  lots:
+  - name: 1 Cobblebottom Street
+    neighbourhood: Finchwick
+    size: 20×15
+    lot_type: Residential
+  - name: 3 Cobblebottom Street
+    neighbourhood: Finchwick
+    size: 20×20
+    lot_type: Residential
+  - name: 5 Cobblebottom Street
+    neighbourhood: Finchwick
+    size: 30×20
+    lot_type: Residential
+  - name: The Gnome's Arms
+    neighbourhood: Finchwick
+    size: 20×15
+    lot_type: Bar
+  - name: 2 Olde Mill Lane
+    neighbourhood: Old New Henford
+    size: 50×40
+    lot_type: Residential
+  - name: 3 Olde Mill Lane
+    neighbourhood: Old New Henford
+    size: 50×40
+    lot_type: Residential
+  - name: 4 Olde Mill Lane
+    neighbourhood: Old New Henford
+    size: 30×20
+    lot_type: Residential
+  - name: Olde Mill Hill
+    neighbourhood: Old New Henford
+    size: 64×64
+    lot_type: Residential
+  - name: 13 Nettle Lane
+    neighbourhood: The Bramblewood
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: 14 Nettle Lane
+    neighbourhood: The Bramblewood
+    size: 40×30
+    lot_type: Residential
+  - name: Cordelia's Secret Cottage
+    neighbourhood: The Bramblewood
+    size: 30×20
+    lot_type: Residential
+  - name: Isle of Volpe Park
+    neighbourhood: The Bramblewood
+    size: 50×40
+    lot_type: National Park
+- name: Copperdale
+  pack: High School Years
+  pack_type: expansion
+  destination: false
+  description: A lakeside town with a high school, a boardwalk, and familiar teen hangouts.
+  neighbourhoods:
+  - Plumbite Cove
+  - Prescott Square
+  - Rockridge Heights
+  lots:
+  - name: BridgeCreek Drive
+    neighbourhood: Plumbite Cove
+    size: 30×30
+    lot_type: Residential
+  - name: Hillside Haven
+    neighbourhood: Plumbite Cove
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: LaSuli Point
+    neighbourhood: Plumbite Cove
+    size: 20×15
+    lot_type: Residential
+  - name: Little Falls Nook
+    neighbourhood: Plumbite Cove
+    size: 20×20
+    lot_type: Residential
+  - name: Totter Park
+    neighbourhood: Plumbite Cove
+    size: 50×40
+    lot_type: Park
+  - name: Golden Peak
+    neighbourhood: Prescott Square
+    size: 30×30
+    lot_type: Residential
+  - name: Lakeview Library
+    neighbourhood: Prescott Square
+    size: 20×20
+    lot_type: Library
+  - name: ThriftTea
+    neighbourhood: Prescott Square
+    size: 20×15
+    lot_type: Thrift and Bubble Tea Store
+  - name: Town Square Terrace
+    neighbourhood: Prescott Square
+    size: 20×15
+    lot_type: Residential
+  - name: Water Tower Way
+    neighbourhood: Prescott Square
+    size: 20×15
+    lot_type: Residential
+  - name: Auditorium
+    neighbourhood: Rockridge Heights
+    size: 30×20
+    lot_type: Auditorium
+  - name: Copperdale High School
+    neighbourhood: Rockridge Heights
+    size: 64×64
+    lot_type: High School
+- name: San Sequoia
+  pack: Growing Together
+  pack_type: expansion
+  destination: false
+  description: A bayfront community with leafy family neighborhoods and a lively recreation center.
+  neighbourhoods:
+  - Hopewell Hills
+  - Anchorpoint Wharf
+  - Gilbert Gardens
+  lots:
+  - name: 23 Eucalyptus Lane
+    neighbourhood: Hopewell Hills
+    size: 30×20
+    lot_type: Residential
+  - name: 36 Bayani Place
+    neighbourhood: Hopewell Hills
+    size: 30×20
+    lot_type: Residential
+  - name: 7 Eucalyptus Lane
+    neighbourhood: Hopewell Hills
+    size: 50×40
+    lot_type: Residential
+  - name: Sequoia Cottage
+    neighbourhood: Hopewell Hills
+    size: 30×20
+    lot_type: Residential
+  - name: Anchorpoint Abode
+    neighbourhood: Anchorpoint Wharf
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: Anchorpoint Library
+    neighbourhood: Anchorpoint Wharf
+    size: 30×20
+    lot_type: Library
+  - name: Manzanita Terrace
+    neighbourhood: Anchorpoint Wharf
+    size: 30×20
+    lot_type: Residential
+  - name: Robles Point
+    neighbourhood: Anchorpoint Wharf
+    size: 50×40
+    lot_type: Residential
+  - name: 13 Acacia Avenue
+    neighbourhood: Gilbert Gardens
+    size: 40×30
+    lot_type: Residential
+  - name: 18 Celebration Way
+    neighbourhood: Gilbert Gardens
+    size: 40×20
+    lot_type: Residential
+  - name: Celebration Center
+    neighbourhood: Gilbert Gardens
+    size: 64×64
+    lot_type: Recreation Center
+  - name: Parkside Place
+    neighbourhood: Gilbert Gardens
+    size: 30×20
+    lot_type: Residential
+- name: Chestnut Ridge
+  pack: Horse Ranch
+  pack_type: expansion
+  destination: false
+  description: A Western ranching country with red-rock trails, stables, and open pastures.
+  neighbourhoods:
+  - Galloping Gulch
+  - New Appaloosa
+  - Rider's Glen
+  lots:
+  - name: Big Sky Reach
+    neighbourhood: Galloping Gulch
+    size: 20×15
+    lot_type: Vacation Rental
+  - name: Canyon Crossing
+    neighbourhood: Galloping Gulch
+    size: 20×20
+    lot_type: Residential
+  - name: Palomino Junction
+    neighbourhood: Galloping Gulch
+    size: 50×50
+    lot_type: Residential
+  - name: Champion's Groove
+    neighbourhood: New Appaloosa
+    size: 30×20
+    lot_type: Residential
+  - name: Duke's Hall
+    neighbourhood: New Appaloosa
+    size: 40×30
+    lot_type: Park
+  - name: The Cozy Corner House
+    neighbourhood: New Appaloosa
+    size: 30×20
+    lot_type: Residential
+  - name: The Oak Barrel
+    neighbourhood: New Appaloosa
+    size: 30×20
+    lot_type: Bar
+  - name: The Rusty Horseshoe
+    neighbourhood: New Appaloosa
+    size: 30×20
+    lot_type: Nightclub
+  - name: Biscuit's Bastion
+    neighbourhood: Rider's Glen
+    size: 40×30
+    lot_type: Residential
+  - name: Center Cottage
+    neighbourhood: Rider's Glen
+    size: 30×30
+    lot_type: Residential
+  - name: Grapevine Terrace
+    neighbourhood: Rider's Glen
+    size: 30×20
+    lot_type: Residential
+  - name: Red Roan Field
+    neighbourhood: Rider's Glen
+    size: 64×64
+    lot_type: Residential
+  - name: Sweet Nectar Glade
+    neighbourhood: Rider's Glen
+    size: 30×20
+    lot_type: Residential
+- name: Tomarang
+  pack: For Rent
+  pack_type: expansion
+  destination: false
+  description: A Southeast Asian-inspired world of dense rentals, a night market, and lush shores.
+  neighbourhoods:
+  - Koh Sahpa
+  - Morensong
+  lots:
+  - name: Hothotok Shore
+    neighbourhood: Koh Sahpa
+    size: 20×15
+    lot_type: Residential
+  - name: Isda Riverfront
+    neighbourhood: Koh Sahpa
+    size: 20×20
+    lot_type: Residential
+  - name: Sungai Point
+    neighbourhood: Koh Sahpa
+    size: 30×20
+    lot_type: Residential Rental
+  - name: Tam Nang Sans
+    neighbourhood: Koh Sahpa
+    size: 30×20
+    lot_type: Residential
+  - name: The Screaming Gecko
+    neighbourhood: Koh Sahpa
+    size: 20×20
+    lot_type: Lounge
+  - name: Chee-wít Chee-waa Kanto
+    neighbourhood: Morensong
+    size: 20×15
+    lot_type: Residential
+  - name: Ro Kaya Rockside
+    neighbourhood: Morensong
+    size: 40×30
+    lot_type: Residential
+  - name: Taka Soi 15
+    neighbourhood: Morensong
+    size: 20×20
+    lot_type: Residential Rental
+  - name: ZoSul Taman Botani
+    neighbourhood: Morensong
+    size: 30×30
+    lot_type: National Park
+- name: Ciudad Enamorada
+  pack: Lovestruck
+  pack_type: expansion
+  destination: false
+  description: A Mexican-inspired city where colorful plazas and rooftop venues set the scene for dates.
+  neighbourhoods:
+  - Nuevo Corazón
+  - Vista Hermosa
+  - Plaza Mariposa
+  lots:
+  - name: La Suite del Flechazo
+    neighbourhood: Nuevo Corazón
+    size: 40×20
+    lot_type: Residential
+  - name: Mirador del Amor
+    neighbourhood: Nuevo Corazón
+    size: 30×20
+    lot_type: Nightclub
+  - name: SUDOR
+    neighbourhood: Nuevo Corazón
+    size: 30×20
+    lot_type: Gym
+  - name: Torres Amanecer
+    neighbourhood: Nuevo Corazón
+    size: 20×20
+    lot_type: Residential
+  - name: Calle de la Promesa
+    neighbourhood: Vista Hermosa
+    size: 30×30
+    lot_type: Residential
+  - name: Caminito del Deseo
+    neighbourhood: Vista Hermosa
+    size: 50×40
+    lot_type: Residential
+  - name: Casita del Amor
+    neighbourhood: Vista Hermosa
+    size: 30×20
+    lot_type: Residential
+  - name: Laguna del Abrazo
+    neighbourhood: Vista Hermosa
+    size: 30×20
+    lot_type: Lounge
+  - name: Mansión de la Pasión
+    neighbourhood: Vista Hermosa
+    size: 30×20
+    lot_type: Residential
+  - name: Avenida de la Eternidad
+    neighbourhood: Plaza Mariposa
+    size: 30×30
+    lot_type: Residential
+  - name: Calle del Ensueño
+    neighbourhood: Plaza Mariposa
+    size: 50×40
+    lot_type: Residential
+  - name: Media Naranja
+    neighbourhood: Plaza Mariposa
+    size: 30×30
+    lot_type: Park
+  - name: Villa Cálida
+    neighbourhood: Plaza Mariposa
+    size: 30×30
+    lot_type: Vacation Rental
+- name: Ravenwood
+  pack: Life & Death
+  pack_type: expansion
+  destination: false
+  description: A gothic world of cemeteries, countryside hamlets, and a ghostly neighborhood.
+  neighbourhoods:
+  - Crow's Crossing
+  - Whispering Glen
+  - Mourningvale
+  lots:
+  - name: Crow's Perch
+    neighbourhood: Crow's Crossing
+    size: 30×30
+    lot_type: Residential
+  - name: Eternal Hollow
+    neighbourhood: Crow's Crossing
+    size: 64×64
+    lot_type: Cemetery
+  - name: Moppy Manor
+    neighbourhood: Crow's Crossing
+    size: 30×20
+    lot_type: Residential
+  - name: Old Ravenwood Estate
+    neighbourhood: Crow's Crossing
+    size: 50×50
+    lot_type: Residential
+  - name: Specter Family Manor
+    neighbourhood: Crow's Crossing
+    size: 30×20
+    lot_type: Residential
+  - name: Hay Hill Landing
+    neighbourhood: Whispering Glen
+    size: 64×64
+    lot_type: Residential
+  - name: Teardrop Cottage
+    neighbourhood: Whispering Glen
+    size: 30×30
+    lot_type: Residential
+  - name: The Final Draught
+    neighbourhood: Whispering Glen
+    size: 30×30
+    lot_type: Bar
+  - name: The Marigold Chateau
+    neighbourhood: Whispering Glen
+    size: 50×50
+    lot_type: Residential
+  - name: Club Eternity
+    neighbourhood: Mourningvale
+    size: 30×20
+    lot_type: Nightclub
+  - name: Mourning Mist Manor
+    neighbourhood: Mourningvale
+    size: 30×20
+    lot_type: Residential
+  - name: Mystic Crossroads
+    neighbourhood: Mourningvale
+    size: 30×30
+    lot_type: Residential
+  - name: The Cozy Casket House
+    neighbourhood: Mourningvale
+    size: 30×20
+    lot_type: Residential
+  - name: Netherworld Department
+    size: 20×20
+    hidden: true
+- name: Nordhaven
+  pack: Businesses & Hobbies
+  pack_type: expansion
+  destination: false
+  description: A Nordic-inspired harbor with converted workshops, old streets, and local makers.
+  neighbourhoods:
+  - Iverstad
+  - Gammelvik
+  lots:
+  - name: Inked Inlet
+    neighbourhood: Iverstad
+    size: 20×20
+    lot_type: Residential
+  - name: Lighthouse Lookout
+    neighbourhood: Iverstad
+    size: 50×40
+    lot_type: Residential
+  - name: New Harbor Park
+    neighbourhood: Iverstad
+    size: 50×40
+    lot_type: Small Business Venue
+  - name: Spilled Neon
+    neighbourhood: Iverstad
+    size: 20×20
+    lot_type: Small Business Residential
+  - name: Terra-Potta
+    neighbourhood: Iverstad
+    size: 30×20
+    lot_type: Small Business Residential
+  - name: The Old Foundry
+    neighbourhood: Iverstad
+    size: 20×15
+    lot_type: Residential
+  - name: Comfortably Canalside
+    neighbourhood: Gammelvik
+    size: 20×20
+    lot_type: Residential
+  - name: Fisher's Horizon
+    neighbourhood: Gammelvik
+    size: 30×20
+    lot_type: Residential
+  - name: Koffieboon
+    neighbourhood: Gammelvik
+    size: 20×20
+    lot_type: Small Business Residential
+  - name: Konst Modern
+    neighbourhood: Gammelvik
+    size: 50×40
+    lot_type: Museum
+  - name: Old Torget House
+    neighbourhood: Gammelvik
+    size: 20×15
+    lot_type: Residential
+  - name: The Rouge Note
+    neighbourhood: Gammelvik
+    size: 20×20
+    lot_type: Lounge
+- name: Innisgreen
+  pack: Enchanted by Nature
+  pack_type: expansion
+  destination: false
+  description: A folklore-rich coast and countryside where gnomes, gardens, and fairies share the map.
+  neighbourhoods:
+  - Coast of Adhmor
+  - Sprucederry Grove
+  - Everdew
+  lots:
+  - name: 1 Mari Shores Road
+    neighbourhood: Coast of Adhmor
+    size: 30×20
+    lot_type: Residential
+  - name: 42 Normfair Drive
+    neighbourhood: Coast of Adhmor
+    size: 40×30
+    lot_type: Residential
+  - name: 8 Gnome Coast Street
+    neighbourhood: Coast of Adhmor
+    size: 30×20
+    lot_type: Residential
+  - name: The GNOM Exhibit
+    neighbourhood: Coast of Adhmor
+    size: 40×30
+    lot_type: Museum
+  - name: Fern & Frond Wading Pond
+    neighbourhood: Sprucederry Grove
+    size: 64×64
+    lot_type: Residential
+  - name: Gimmley Gardensbrook
+    neighbourhood: Sprucederry Grove
+    size: 30×30
+    lot_type: Residential
+  - name: Greenwood Hamlet Residence
+    neighbourhood: Sprucederry Grove
+    size: 30×20
+    lot_type: Residential
+  - name: Gringle's
+    neighbourhood: Sprucederry Grove
+    size: 30×30
+    lot_type: Bar
+  - name: Whistling Thistle Gardens
+    neighbourhood: Sprucederry Grove
+    size: 40×30
+    lot_type: Park
+  - name: Bard Boulevard
+    neighbourhood: Everdew
+    size: 30×20
+    lot_type: Residential
+  - name: Crannamor Residential
+    neighbourhood: Everdew
+    size: 20×20
+    lot_type: Residential
+  - name: Puckitt Hall
+    neighbourhood: Everdew
+    size: 50×50
+    lot_type: Residential
+  - name: Starsong Lounge
+    neighbourhood: Everdew
+    size: 30×30
+    lot_type: Lounge
+  - name: The Watering Hole
+    neighbourhood: Everdew
+    size: 40×30
+    lot_type: Residential
+- name: Gibbi Point
+  pack: Adventure Awaits
+  pack_type: expansion
+  destination: false
+  description: An outdoor getaway with camp venues, a geyser, crystal caves, and a glowing bay.
+  neighbourhoods:
+  - Wanderwood Wilds
+  - Jellyfish Junction
+  - Crystal Valley
+  lots:
+  - name: Camp Gibbi Gibbi
+    neighbourhood: Wanderwood Wilds
+    size: 50×50
+    lot_type: Custom Venue
+  - name: Hothead Rock Hideaway
+    neighbourhood: Wanderwood Wilds
+    size: 64×64
+    lot_type: Residential
+  - name: Plumbird Park
+    neighbourhood: Wanderwood Wilds
+    size: 40×40
+    lot_type: Playground
+  - name: Wanderwood Wonder
+    neighbourhood: Wanderwood Wilds
+    size: 30×20
+    lot_type: Residential
+  - name: Fletcher's Cottage
+    neighbourhood: Jellyfish Junction
+    size: 30×20
+    lot_type: Residential
+  - name: Jellyfish Jubilee
+    neighbourhood: Jellyfish Junction
+    size: 40×30
+    lot_type: Vacation Rental
+  - name: Revive and Thrive Retreat
+    neighbourhood: Jellyfish Junction
+    size: 64×64
+    lot_type: Custom Venue
+  - name: Seabreeze Scenic
+    neighbourhood: Jellyfish Junction
+    size: 40×30
+    lot_type: Residential
+  - name: Crystal Cottage
+    neighbourhood: Crystal Valley
+    size: 30×20
+    lot_type: Residential
+  - name: Fearful Fish Lounge
+    neighbourhood: Crystal Valley
+    size: 20×20
+    lot_type: Lounge
+  - name: Love Highland
+    neighbourhood: Crystal Valley
+    size: 50×50
+    lot_type: Residential
+  - name: Miner's Manse
+    neighbourhood: Crystal Valley
+    size: 30×20
+    lot_type: Residential
+  - name: Prospector's Paradise
+    neighbourhood: Crystal Valley
+    size: 40×30
+    lot_type: Residential
+- name: Ondarion
+  pack: Royalty & Legacy
+  pack_type: expansion
+  destination: false
+  description: A coastal kingdom of three distinct regions, each home to dynasties vying for the crown.
+  neighbourhoods:
+  - Bellacorde
+  - Dambele
+  - Verdemar
+  lots:
+  - name: 12 Lakeview Apartments
+    neighbourhood: Bellacorde
+    lot_type: Apartment
+    building: Lakeview Apartments
+  - name: 13 Lakeview Apartments
+    neighbourhood: Bellacorde
+    lot_type: Apartment
+    building: Lakeview Apartments
+  - name: Bellacorde Palace
+    neighbourhood: Bellacorde
+    size: 50×50
+    lot_type: Residential
+  - name: Giardino Del Grandioso
+    neighbourhood: Bellacorde
+    size: 64×64
+    lot_type: Residential
+  - name: La Vivace
+    neighbourhood: Bellacorde
+    size: 40×30
+    lot_type: Lounge
+  - name: Renaissance Road
+    neighbourhood: Bellacorde
+    size: 20×15
+    lot_type: Residential
+  - name: 17 Bright Cliff Apartments
+    neighbourhood: Dambele
+    lot_type: Apartment
+    building: Bright Cliff Apartments
+  - name: 18 Bright Cliff Apartments
+    neighbourhood: Dambele
+    lot_type: Apartment
+    building: Bright Cliff Apartments
+  - name: Dambele Palace
+    neighbourhood: Dambele
+    size: 50×50
+    lot_type: Residential
+  - name: Hardcover
+    neighbourhood: Dambele
+    size: 20×20
+    lot_type: Backroom
+  - name: Sankofa Residence
+    neighbourhood: Dambele
+    size: 30×20
+    lot_type: Residential
+  - name: Zanbira Market
+    neighbourhood: Dambele
+    size: 30×20
+    lot_type: Community Market
+  - name: Abrantes Estate
+    neighbourhood: Verdemar
+    size: 30×30
+    lot_type: Residential
+  - name: Casa Do Corsário
+    neighbourhood: Verdemar
+    size: 20×15
+    lot_type: Residential
+  - name: Fisherman's Hut
+    neighbourhood: Verdemar
+    size: 20×20
+    lot_type: Residential
+  - name: The Lair in the Open-Air
+    neighbourhood: Verdemar
+    size: 30×20
+    lot_type: Residential
+  - name: Verdemar Palace
+    neighbourhood: Verdemar
+    size: 50×50
+    lot_type: Residential
+  - name: Ye Olde Voyager
+    neighbourhood: Verdemar
+    size: 30×20
+    lot_type: Bar
+- name: Forgotten Hollow
+  pack: Vampires
+  pack_type: game_pack
+  destination: false
+  description: A misty village of gothic homes clustered around an old stone plaza.
+  neighbourhoods:
+  - Forgotten Hollow
+  lots:
+  - name: Fledermaus Bend
+    neighbourhood: Forgotten Hollow
+    size: 30×30
+    lot_type: Residential
+  - name: Garliclauter Place
+    neighbourhood: Forgotten Hollow
+    size: 30×20
+    lot_type: Residential
+  - name: Straud Mansion
+    neighbourhood: Forgotten Hollow
+    size: 40×30
+    lot_type: Residential
+  - name: Widowshild Townhome
+    neighbourhood: Forgotten Hollow
+    size: 30×20
+    lot_type: Residential
+  - name: Wolfsbane Manor
+    neighbourhood: Forgotten Hollow
+    size: 30×30
+    lot_type: Residential
+- name: StrangerVille
+  pack: StrangerVille
+  pack_type: game_pack
+  destination: false
+  description: A remote desert town where red cliffs and a secret lab hide an unsettling mystery.
+  neighbourhoods:
+  - StrangerVille Plaza
+  - Shady Acres
+  lots:
+  - name: 8 Bells
+    neighbourhood: StrangerVille Plaza
+    size: 20×20
+    lot_type: Bar
+  - name: Carpophagous Corner
+    neighbourhood: StrangerVille Plaza
+    size: 30×20
+    lot_type: Residential
+  - name: Old Penelope
+    neighbourhood: StrangerVille Plaza
+    size: 50×40
+    lot_type: Residential
+  - name: Riverside Groove
+    neighbourhood: StrangerVille Plaza
+    size: 30×20
+    lot_type: Residential
+  - name: Slip 42
+    neighbourhood: StrangerVille Plaza
+    size: 20×15
+    lot_type: Residential
+  - name: StrangerVille Information Center
+    neighbourhood: StrangerVille Plaza
+    size: 20×20
+    lot_type: Library
+  - name: Cliff Side Crest
+    neighbourhood: Shady Acres
+    size: 30×20
+    lot_type: Residential
+  - name: Creek Corner Cove
+    neighbourhood: Shady Acres
+    size: 30×20
+    lot_type: Residential
+  - name: Dream Weavers Way
+    neighbourhood: Shady Acres
+    size: 30×20
+    lot_type: Residential
+  - name: Plateau Palace
+    neighbourhood: Shady Acres
+    size: 40×30
+    lot_type: Residential
+  - name: StrangerVille Overlook
+    neighbourhood: Shady Acres
+    size: 40×30
+    lot_type: Residential
+  - name: The Lab
+    size: 64×64
+    hidden: true
+- name: Glimmerbrook
+  pack: Realm of Magic
+  pack_type: game_pack
+  destination: false
+  description: A wooded creekside hamlet with a portal to the Magic Realm.
+  neighbourhoods:
+  - Glimmerbrook
+  lots:
+  - name: Brooks Bridge Borough
+    neighbourhood: Glimmerbrook
+    size: 30×20
+    lot_type: Residential
+  - name: Creek Side Corner
+    neighbourhood: Glimmerbrook
+    size: 30×20
+    lot_type: Residential
+  - name: Elixirs and Brews
+    neighbourhood: Glimmerbrook
+    size: 30×20
+    lot_type: Bar
+  - name: Glimmerbrook Watch
+    neighbourhood: Glimmerbrook
+    size: 30×20
+    lot_type: Residential
+  - name: Rock Ridge Canyon
+    neighbourhood: Glimmerbrook
+    size: 40×30
+    lot_type: Residential
+  - name: The Magic Realm
+    size: 50×40
+    hidden: true
+- name: Tartosa
+  pack: My Wedding Stories
+  pack_type: game_pack
+  destination: false
+  description: A Mediterranean-inspired coast with wedding venues, beaches, and village squares.
+  neighbourhoods:
+  - Porto Luminoso
+  - Terra Amorosa
+  lots:
+  - name: Baia Dell'Amore
+    neighbourhood: Porto Luminoso
+    size: 40×20
+    lot_type: Residential
+  - name: Celebrazioni d'Amore
+    neighbourhood: Porto Luminoso
+    size: 50×40
+    lot_type: Lounge
+  - name: Piccola Luce
+    neighbourhood: Porto Luminoso
+    size: 20×20
+    lot_type: Residential
+  - name: Thebe Estate
+    neighbourhood: Porto Luminoso
+    size: 50×50
+    lot_type: Residential
+  - name: Villa Vigna
+    neighbourhood: Porto Luminoso
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: La Coppia Serena
+    neighbourhood: Terra Amorosa
+    size: 50×40
+    lot_type: Wedding Venue
+  - name: Rifugio dei Pirati
+    neighbourhood: Terra Amorosa
+    size: 30×20
+    lot_type: Residential
+  - name: The Old Wood Nectary
+    neighbourhood: Terra Amorosa
+    size: 40×30
+    lot_type: Residential
+  - name: Via Romanza
+    neighbourhood: Terra Amorosa
+    size: 40×30
+    lot_type: Residential
+- name: Moonwood Mill
+  pack: Werewolves
+  pack_type: game_pack
+  destination: false
+  description: A former lumber town where rival werewolf packs roam the woods and tunnels.
+  neighbourhoods:
+  - Moonwood Mill
+  lots:
+  - name: New Moon Shack
+    neighbourhood: Moonwood Mill
+    size: 20×15
+    lot_type: Residential
+  - name: Prowler's Patch
+    neighbourhood: Moonwood Mill
+    size: 30×30
+    lot_type: Residential
+  - name: The Collective Cabin
+    neighbourhood: Moonwood Mill
+    size: 40×30
+    lot_type: Residential
+  - name: The Grimtooth Bar & Bunker
+    neighbourhood: Moonwood Mill
+    size: 50×40
+    lot_type: Bar
+  - name: The Moonwood Mill Library
+    neighbourhood: Moonwood Mill
+    size: 40×30
+    lot_type: Library
+- name: Granite Falls
+  pack: Outdoor Retreat
+  pack_type: game_pack
+  destination: true
+  description: A forested national park with campsites, quiet trails, and a hidden glade.
+  neighbourhoods:
+  - Campground
+  - Granite Falls Forest
+  lots:
+  - name: Campground
+    neighbourhood: Campground
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: Forest Hideaway
+    neighbourhood: Campground
+    size: 40×30
+    lot_type: Vacation Rental
+  - name: Green Getaway
+    neighbourhood: Campground
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: Lakeside Retreat
+    neighbourhood: Campground
+    size: 40×30
+    lot_type: Vacation Rental
+  - name: Riverside Retreat
+    neighbourhood: Campground
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: Granite Falls Forest
+    neighbourhood: Granite Falls Forest
+    size: 50×50
+    lot_type: National Park
+  - name: Hermit's House
+    size: 30×20
+    hidden: true
+- name: Selvadorada
+  pack: Jungle Adventure
+  pack_type: game_pack
+  destination: true
+  description: A jungle destination with a lively market town, overgrown paths, and ancient ruins.
+  neighbourhoods:
+  - Puerto Llamante Marketplace
+  - Belomisia Jungle
+  lots:
+  - name: Alam Museum of Archaeology
+    neighbourhood: Puerto Llamante Marketplace
+    size: 64×64
+    lot_type: Museum
+  - name: Cantina "El Arbol del Jaguar"
+    neighbourhood: Puerto Llamante Marketplace
+    size: 40×30
+    lot_type: Bar
+  - name: Hillview Hideaway
+    neighbourhood: Puerto Llamante Marketplace
+    size: 20×15
+    lot_type: Vacation Rental
+  - name: Selvadorada Villa
+    neighbourhood: Puerto Llamante Marketplace
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: Belomisia Field Station
+    neighbourhood: Belomisia Jungle
+    size: 30×20
+    lot_type: Vacation Rental
+  - name: Belomisia Trailhead
+    neighbourhood: Belomisia Jungle
+    size: 40×20
+    lot_type: National Park
+  - name: Jungle Bungalow
+    neighbourhood: Belomisia Jungle
+    size: 30×30
+    lot_type: Vacation Rental

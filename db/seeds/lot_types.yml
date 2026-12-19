@@ -1,0 +1,197 @@
+# Lot types, grouped the way the Lot type picker shows them.
+- name: Ancient Ruins
+  category: Pack venues
+  residential: false
+  pack: Get Together
+- name: Apartment
+  category: Housing
+  residential: true
+  pack: City Living, Eco Lifestyle, Royalty & Legacy
+- name: Arts Center
+  category: Parks and community
+  residential: false
+  pack: City Living
+- name: Auditorium
+  category: Pack venues
+  residential: false
+  pack: High School Years
+- name: Backroom
+  category: Food, shops and services
+  residential: false
+  pack: Royalty & Legacy
+- name: Bar
+  category: Food, shops and services
+  residential: false
+  pack: Base Game
+- name: Beach
+  category: Parks and community
+  residential: false
+  pack: Island Living
+- name: Café
+  category: Food, shops and services
+  residential: false
+  pack: Get Together
+- name: Cemetery
+  category: Parks and community
+  residential: false
+  pack: Life & Death
+- name: Central Park
+  category: Parks and community
+  residential: false
+  pack: City Living
+- name: Chalet Gardens
+  category: Pack venues
+  residential: false
+  pack: Get Together
+- name: Community Garden
+  category: Special venues
+  residential: false
+  pack: Eco Lifestyle
+- name: Community Market
+  category: Special venues
+  residential: false
+  pack: Royalty & Legacy
+- name: Community Space
+  category: Special venues
+  residential: false
+  pack: Eco Lifestyle
+- name: Custom Venue
+  category: Special venues
+  residential: false
+  pack: Adventure Awaits
+- name: Generic
+  category: Parks and community
+  residential: false
+  pack: Base Game
+- name: Gym
+  category: Food, shops and services
+  residential: false
+  pack: Base Game
+- name: Haunted House Residential
+  category: Housing
+  residential: true
+  pack: Paranormal Stuff
+- name: High School
+  category: Pack venues
+  residential: false
+  pack: High School Years
+- name: Island Bluff
+  category: Pack venues
+  residential: false
+  pack: Get Together
+- name: Karaoke Bar
+  category: Food, shops and services
+  residential: false
+  pack: City Living
+- name: Library
+  category: Parks and community
+  residential: false
+  pack: Base Game
+- name: Lounge
+  category: Food, shops and services
+  residential: false
+  pack: Base Game
+- name: Maker Space
+  category: Special venues
+  residential: false
+  pack: Eco Lifestyle
+- name: Marketplace
+  category: Special venues
+  residential: false
+  pack: Eco Lifestyle
+- name: Museum
+  category: Parks and community
+  residential: false
+  pack: Base Game
+- name: National Park
+  category: Parks and community
+  residential: false
+  pack: Outdoor Retreat
+- name: Nightclub
+  category: Food, shops and services
+  residential: false
+  pack: Base Game
+- name: Oga's Cantina
+  category: World-specific
+  residential: false
+  pack: Journey to Batuu
+- name: Onsen Bathhouse
+  category: Food, shops and services
+  residential: false
+  pack: Snowy Escape
+- name: Park
+  category: Parks and community
+  residential: false
+  pack: Base Game
+- name: Playground
+  category: Parks and community
+  residential: false
+  pack: Base Game
+- name: Pool
+  category: Parks and community
+  residential: false
+  pack: Base Game
+- name: Recreation Center
+  category: Parks and community
+  residential: false
+  pack: Growing Together
+- name: Residential
+  category: Housing
+  residential: true
+  pack: Base Game
+- name: Residential Rental
+  category: Housing
+  residential: true
+  pack: For Rent
+- name: Resistance Encampment
+  category: World-specific
+  residential: false
+  pack: Journey to Batuu
+- name: Restaurant
+  category: Food, shops and services
+  residential: false
+  pack: Dine Out
+- name: Retail
+  category: Food, shops and services
+  residential: false
+  pack: Get to Work
+- name: Small Business Residential
+  category: Housing
+  residential: true
+  pack: Businesses & Hobbies
+- name: Small Business Venue
+  category: Food, shops and services
+  residential: false
+  pack: Businesses & Hobbies
+- name: Spa
+  category: Food, shops and services
+  residential: false
+  pack: Spa Day
+- name: Thrift and Bubble Tea Store
+  category: Food, shops and services
+  residential: false
+  pack: High School Years
+- name: Tiny Home Residential
+  category: Housing
+  residential: true
+  pack: Tiny Living Stuff
+- name: University Commons
+  category: Parks and community
+  residential: false
+  pack: Discover University
+- name: University Housing
+  category: Housing
+  residential: true
+  pack: Discover University
+- name: Vacation Rental
+  category: Special venues
+  residential: false
+  pack: Base Game
+- name: Vet Clinic
+  category: Food, shops and services
+  residential: false
+  pack: Cats & Dogs
+- name: Wedding Venue
+  category: Parks and community
+  residential: false
+  pack: My Wedding Stories, Base Game
