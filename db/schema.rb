@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_030303) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_032530) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,9 +40,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_030303) do
     t.datetime "updated_at", null: false
     t.string "name", null: false
     t.boolean "say_autumn", default: false, null: false
+    t.bigint "current_game_save_id"
+    t.index ["current_game_save_id"], name: "index_users_on_current_game_save_id"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
   add_foreign_key "game_saves", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "users", "game_saves", column: "current_game_save_id", on_delete: :nullify
 end

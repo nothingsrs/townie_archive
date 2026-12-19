@@ -139,6 +139,19 @@ ul.form-errors { padding-left: var(--space-8); }
   color: var(--accent-green-text);
 }
 
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 12px;
+  background: var(--surface-field);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+}
+
+.save-row { display: flex; align-items: center; gap: var(--space-3); }
+.save-row > :first-child { flex: 1; }
+
 /* Phones */
 @media (max-width: 480px) {
   .auth-card { padding: var(--space-6); }

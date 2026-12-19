@@ -1,3 +1,4 @@
 <%= tag.p notice if notice %>
 <p>Logged in as <%= Current.user.email_address %></p>
+<p>Current save: <%= Current.user.open_save&.name %> · <%= link_to "Your saves", game_saves_path %></p>
 <%= button_to "Log out", session_path, method: :delete %>

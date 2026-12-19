@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_many :game_saves, dependent: :destroy
+  belongs_to :current_game_save, class_name: "GameSave", optional: true
 
   validates :email_address, presence: true, uniqueness: true,
             format: { with: URI::MailTo::EMAIL_REGEXP }
@@ -13,10 +14,16 @@ class User < ApplicationRecord
   normalizes :name, with: ->(name) { name.squish }
 
   after_create :create_default_save
+
+  def open_save
+    current_game_save || game_saves.order(:created_at).first
+  end
+
 end
 
 private
 
 def create_default_save
-  game_saves.create!(name: GameSave::DEFAULT_NAME)
+  save = game_saves.create!(name: GameSave::DEFAULT_NAME)
+  update_column(:current_game_save_id, save.id)
 end

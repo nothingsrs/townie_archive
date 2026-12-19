@@ -5,6 +5,9 @@ Rails.application.routes.draw do
   resource :registration, only: %i[new create]
   resource :session
   resources :passwords, param: :token
+  resources :game_saves, path: "saves", only: %i[index new create edit update] do
+    patch :switch, on: :member
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

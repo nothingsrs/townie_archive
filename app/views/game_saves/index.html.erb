@@ -1,0 +1,28 @@
+<main class="auth-page">
+  <div class="auth-card">
+    <h1>Your saves</h1>
+    <% if notice %>
+      <p role="status" class="form-notice"><%= notice %></p>
+    <% end %>
+
+    <% @game_saves.each do |game_save| %>
+      <div class="save-row">
+        <div>
+          <strong><%= game_save.name %></strong>
+          <% if game_save.starting_season.present? %>
+            <p class="text-muted text-small">Started in <%= season_name(game_save.starting_season) %></p>
+          <% end %>
+        </div>
+        <% if game_save == Current.user.open_save %>
+          <span class="text-small">Current</span>
+        <% else %>
+          <%= button_to "Switch", switch_game_save_path(game_save), method: :patch,
+                        aria: { label: "Switch to #{game_save.name}" } %>
+        <% end %>
+        <%= link_to "Edit", edit_game_save_path(game_save), aria: { label: "Edit #{game_save.name}" } %>
+      </div>
+    <% end %>
+
+    <%= link_to "New blank save", new_game_save_path, class: "button button-primary" %>
+  </div>
+</main>

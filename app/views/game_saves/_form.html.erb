@@ -1,0 +1,28 @@
+<%= form_with model: game_save, class: "form" do |form| %>
+  <% if game_save.errors.any? %>
+    <ul role="alert" class="form-errors">
+      <% game_save.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, "Save name" %>
+    <%= form.text_field :name, required: true, maxlength: 100, placeholder: "e.g. Oakmere Legacy" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :starting_season, "Starting season (optional)" %>
+    <%= form.select :starting_season,
+                    GameSave.starting_seasons.keys.map { |season| [ season_name(season), season ] },
+                    include_blank: "Not set" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :notes, "Notes (optional)" %>
+    <%= form.text_area :notes, rows: 4, placeholder: "Rules, challenges, or goals for this save." %>
+  </div>
+
+  <%= form.submit game_save.new_record? ? "Create save" : "Save changes", class: "button button-primary" %>
+<% end %>
