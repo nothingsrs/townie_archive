@@ -1,0 +1,34 @@
+<main class="auth-page">
+  <div class="auth-card">
+    <%= render "shared/brand" %>
+
+    <h1>Welcome back</h1>
+    <p class="text-muted">Sign in to keep tracking your save.</p>
+
+    <%= tag.p alert, role: "alert", class: "form-errors" if alert %>
+    <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+
+    <%= form_with url: session_path, class: "form" do |form| %>
+      <div class="field">
+        <%= form.label :email_address, "Email" %>
+        <%= form.email_field :email_address, required: true, autofocus: true,
+                             autocomplete: "username", placeholder: "you@example.com",
+                             value: params[:email_address] %>
+      </div>
+
+      <div class="field">
+        <%= form.label :password, "Password" %>
+        <%= form.password_field :password, required: true,
+                                autocomplete: "current-password", maxlength: 72 %>
+      </div>
+
+      <%= link_to "Forgot your password?", new_password_path, class: "forgot-link" %>
+
+      <%= form.submit "Sign in", class: "button button-primary" %>
+    <% end %>
+
+    <p class="auth-switch">New here? <%= link_to "Create an account", new_registration_path %></p>
+  </div>
+
+  <%= render "shared/footer" %>
+</main>

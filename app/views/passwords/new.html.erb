@@ -1,0 +1,27 @@
+<main class="auth-page">
+  <div class="auth-card">
+    <%= render "shared/brand" %>
+
+    <h1>Reset your password</h1>
+    <p class="text-muted">Enter your email and we'll send you a reset link.</p>
+
+    <% if alert %>
+      <p role="alert" class="form-errors"><%= alert %></p>
+    <% end %>
+
+    <%= form_with url: passwords_path, class: "form" do |form| %>
+      <div class="field">
+        <%= form.label :email_address, "Email" %>
+        <%= form.email_field :email_address, required: true, autofocus: true,
+                             autocomplete: "username", placeholder: "you@example.com",
+                             value: params[:email_address] %>
+      </div>
+
+      <%= form.submit "Send reset link", class: "button button-primary" %>
+    <% end %>
+
+    <p class="auth-switch">Remembered it? <%= link_to "Sign in", new_session_path %></p>
+  </div>
+
+  <%= render "shared/footer" %>
+</main>

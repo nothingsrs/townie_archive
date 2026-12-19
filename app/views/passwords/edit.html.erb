@@ -1,0 +1,32 @@
+<main class="auth-page">
+  <div class="auth-card">
+    <%= render "shared/brand" %>
+
+    <h1>Choose a new password</h1>
+    <p class="text-muted">This signs you out on all your devices.</p>
+
+    <% if alert %>
+      <p role="alert" class="form-errors"><%= alert %></p>
+    <% end %>
+
+    <%= form_with url: password_path(params[:token]), method: :put, class: "form" do |form| %>
+      <div class="field">
+        <%= form.label :password, "New password" %>
+        <%= form.password_field :password, required: true, minlength: 8, maxlength: 72,
+                                autocomplete: "new-password", placeholder: "At least 8 characters" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :password_confirmation, "Confirm new password" %>
+        <%= form.password_field :password_confirmation, required: true, maxlength: 72,
+                                autocomplete: "new-password", placeholder: "Re-enter your password" %>
+      </div>
+
+      <%= form.submit "Save new password", class: "button button-primary" %>
+    <% end %>
+
+    <p class="auth-switch">Remembered it? <%= link_to "Sign in", new_session_path %></p>
+  </div>
+
+  <%= render "shared/footer" %>
+</main>

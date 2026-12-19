@@ -1,0 +1,107 @@
+/* Plumbob Archive design tokens, from the "Tokens" variables and text styles in Figma.
+   light-dark(a, b) uses a in light mode (Paper) and b in dark mode (Paper dark). */
+
+:root {
+  color-scheme: light dark; /* follow the visitor's system setting */
+
+  /* Surfaces */
+  --surface-page: light-dark(#fdfbf7, #1c1a17);
+  --surface-sidebar: light-dark(#f6f1e6, #141210);
+  --surface-card: light-dark(#ffffff, #262320);
+  --surface-field: light-dark(#fefdfa, #2d2925);
+  --surface-field-raised: light-dark(#fcfaf5, #322d28);
+  --surface-track: light-dark(#f2ecdf, #3a352e);
+  --surface-hero: light-dark(#f1f7eb, #1e2a21);
+  --surface-scroll-thumb: light-dark(#ddd4bf, #5a5346);
+
+  /* Borders */
+  --border-default: light-dark(#ece5d5, #3c372f);
+  --border-strong: light-dark(#d8c9ad, #4a453c);
+
+  /* Text */
+  --text-primary: light-dark(#2b2a33, #f2eee6);
+  --text-muted: light-dark(#6b6355, #b5ac9d);
+  --text-heading: light-dark(#1f3d2b, #c8ebd4);
+  --text-on-accent: #1f3d2b;
+
+  /* Accents: base for fills, -text for readable text, -bg for soft backgrounds */
+  --accent-green: #5bc27a;
+  --accent-green-hover: light-dark(#4bae6c, #6fd08b);
+  --accent-green-text: light-dark(#247a47, #86d9a2);
+  --accent-green-soft-text: light-dark(#bde9cb, #1f6b3e);
+  --accent-green-bg: light-dark(#e3f5e8, #1f3a2a);
+
+  --accent-pink: #f28ca8;
+  --accent-pink-text: light-dark(#a63a5c, #f5a3bb);
+  --accent-pink-bg: light-dark(#fde8ee, #3f2430);
+
+  --accent-yellow: #f5c451;
+  --accent-yellow-text: light-dark(#7f5f0b, #f0cb6a);
+  --accent-yellow-bg: light-dark(#fff3d1, #3e3418);
+
+  --accent-purple: #9b8ae6;
+  --accent-purple-text: light-dark(#5f4ebe, #b9aef2);
+  --accent-purple-bg: light-dark(#ece8fb, #302a4d);
+
+  --accent-teal: #4fb3bf;
+  --accent-teal-text: light-dark(#1f6c77, #7ccbd6);
+  --accent-teal-bg: light-dark(#ddf1f4, #1c3a40);
+
+  --accent-orange: #f5a66b;
+  --accent-orange-text: light-dark(#8a4b14, #f2b183);
+  --accent-orange-bg: light-dark(#ffe8d4, #402c1c);
+
+  --accent-blue: #8fa3d9;
+  --accent-blue-text: light-dark(#34478a, #a9baec);
+  --accent-blue-bg: light-dark(#e3e9f8, #252d4a);
+
+  /* Danger */
+  --danger-default: light-dark(#b3382e, #f08a7e);
+  --danger-dark: light-dark(#7a2a22, #e8a097);
+  --danger-border: light-dark(#e9b9b3, #6a3a35);
+  --danger-bg: light-dark(#fff5f3, #3a2220);
+
+  /* Fonts */
+  --font-heading: "Lexend", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Font sizes (1rem = 16px) */
+  --size-caption: 0.75rem;      /* 12 */
+  --size-small: 0.8125rem;      /* 13 */
+  --size-body: 0.875rem;        /* 14 */
+  --size-label-large: 0.9375rem; /* 15 */
+  --size-card-title: 1.125rem;  /* 18 */
+  --size-heading: 1.375rem;     /* 22 */
+  --size-modal-title: 1.5rem;   /* 24 */
+  --size-brand: 1.625rem;       /* 26 */
+  --size-stat-small: 1.75rem;   /* 28 */
+  --size-page-title: 1.875rem;  /* 30 */
+  --size-stat: 2rem;            /* 32 */
+  --size-display: 2.375rem;     /* 38 */
+
+  /* Spacing (not Figma variables: a standard scale covering the gaps used there) */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-12: 3rem;    /* 48 */
+
+  /* Corners and shadow (measured from the Create account card) */
+  --radius-checkbox: 5px;
+  --radius-control: 10px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 14px rgb(115 82 26 / 8%);
+}
+
+/* For a theme toggle later: <html data-theme="dark"> or <html data-theme="light"> */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

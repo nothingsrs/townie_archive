@@ -1,0 +1,63 @@
+<main class="auth-page">
+  <div class="auth-card">
+    <%= render "shared/brand" %>
+
+    <h1>Create your account</h1>
+    <p class="text-muted">Free to use. Your saves sync across devices.</p>
+
+    <% if alert %>
+      <p role="alert" class="form-errors"><%= alert %></p>
+    <% end %>
+
+    <%= form_with model: @user, url: registration_path, class: "form" do |form| %>
+      <% if @user.errors.any? %>
+        <div role="alert" class="form-errors">
+          <ul>
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :name, "Display name" %>
+        <%= form.text_field :name, required: true, maxlength: 50, autocomplete: "nickname",
+                            aria: { describedby: "name-hint" } %>
+        <small id="name-hint">Use your real name, a nickname, or your EA or social handle.</small>
+      </div>
+
+      <div class="field">
+        <%= form.label :email_address, "Email" %>
+        <%= form.email_field :email_address, required: true, autocomplete: "email",
+                             placeholder: "you@example.com" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :password %>
+        <%= form.password_field :password, required: true, minlength: 8,
+                                autocomplete: "new-password", placeholder: "At least 8 characters" %>
+      </div>
+
+      <div class="field">
+        <%= form.label :password_confirmation, "Confirm password" %>
+        <%= form.password_field :password_confirmation, required: true,
+                                autocomplete: "new-password", placeholder: "Re-enter your password" %>
+      </div>
+
+      <div class="checkbox">
+        <%= form.check_box :terms, required: true %>
+        <%= form.label :terms do %>
+          I agree to the <%= link_to "Terms", terms_path, target: "_blank" %>
+          and <%= link_to "Privacy Policy", privacy_path, target: "_blank" %>
+        <% end %>
+      </div>
+
+      <%= form.submit "Create account", class: "button button-primary" %>
+    <% end %>
+
+    <p class="auth-switch">Already have an account? <%= link_to "Sign in", new_session_path %></p>
+  </div>
+
+  <%= render "shared/footer" %>
+</main>

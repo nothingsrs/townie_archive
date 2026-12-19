@@ -1,0 +1,18 @@
+/* Google Fonts import of
+   Lexend for titles, numbers, the wordmark, and card headers.
+   Atkinson Hyperlegible Next for body text, labels, tags, tables, forms, and navigation.
+ */
+
+@font-face {
+    font-family: "Lexend";
+    src: url("Lexend-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    src: url("AtkinsonHyperlegibleNext-VariableFont_wght.ttf") format("truetype");
+    font-weight: 200 800;
+    font-display: swap;
+}
