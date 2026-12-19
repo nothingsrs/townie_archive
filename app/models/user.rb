@@ -1,6 +1,7 @@
 class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
+  has_many :game_saves, dependent: :destroy
 
   validates :email_address, presence: true, uniqueness: true,
             format: { with: URI::MailTo::EMAIL_REGEXP }
@@ -10,4 +11,12 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :name, with: ->(name) { name.squish }
+
+  after_create :create_default_save
+end
+
+private
+
+def create_default_save
+  game_saves.create!(name: GameSave::DEFAULT_NAME)
 end
