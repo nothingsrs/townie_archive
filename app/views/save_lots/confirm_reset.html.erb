@@ -1,0 +1,25 @@
+<%= render "shared/modal", title: "Reset #{@save_lot.name_in_database} to default?", subtitle: lot_location(@save_lot) do %>
+  <%= form_with url: reset_save_lot_path(@save_lot), method: :patch, class: "form#{" form-wide" if @moving.any?}" do |form| %>
+    <p>
+      This restores its original name, lot type and build status, and clears its value and notes.
+      <% if @save_lot.units.any? %>
+        Its owner and empty units are removed too.
+      <% elsif @save_lot.owner_id_in_database %>
+        Its owner is removed too.
+      <% end %>
+      This can't be undone.
+    </p>
+
+    <% if @moving.any? %>
+      <p><strong>Nobody can live on its original lot type, so choose where everyone goes.</strong></p>
+      <%= render "save_lots/new_homes", moving: @moving, save_lot: @save_lot %>
+    <% elsif @save_lot.households.any? %>
+      <p>Everyone living here stays.</p>
+    <% end %>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close" autofocus>Cancel</button>
+      <%= form.submit "Reset to default", class: "button button-danger" %>
+    </div>
+  <% end %>
+<% end %>

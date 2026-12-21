@@ -1,15 +1,88 @@
 Rails.application.routes.draw do
   get "terms", to: "pages#terms"
   get "privacy", to: "pages#privacy"
+
+  get "about", to: "pages#about"
+  get "help", to: "pages#help"
+
   root "home#index"
+
   resource :registration, only: %i[new create]
   resource :session
   resources :passwords, param: :token
   resources :game_saves, path: "saves", only: %i[index new create edit update] do
     patch :switch, on: :member
+    resource :copy, only: %i[new create], controller: "game_save_copies"
+    resource :deletion, only: %i[new create], controller: "game_save_deletions"
+    resource :export, only: :show, controller: "game_save_exports"
   end
+  resource :import, only: %i[new create edit update show] do
+    get :paste
+    patch :fix
+    delete :clear_fixes
+    post :finish
+  end
+
+  resource :dismissed_warnings, only: %i[create destroy]
   resources :worlds, only: %i[index show]
-  resources :save_lots, path: "lots", only: :update
+  resources :save_lots, path: "lots", only: %i[show edit update] do
+    member do
+      get :owner
+      get :confirm_reset
+      patch :reset
+    end
+    resources :units, only: %i[new create edit update destroy], shallow: true
+  end
+  resources :households do
+    get :confirm_destroy, on: :member
+    resources :pets, only: %i[new create edit update destroy], shallow: true
+    resources :members, only: %i[new create destroy], controller: "household_members"
+  end
+
+  resources :sims do
+    get :confirm_destroy, on: :member
+    resources :clubs, only: %i[new create], controller: "sim_clubs"
+    resource :dynasty, only: %i[new create], controller: "sim_dynasties"
+  end
+
+  resources :clubs do
+    get :confirm_destroy, on: :member
+    resources :members, only: %i[new create destroy], controller: "club_memberships"
+    resources :requirements, only: %i[new create destroy], controller: "club_requirements"
+    resource :hangout, only: %i[edit update], controller: "club_hangouts"
+    resource :activities, only: %i[edit update], controller: "club_activities"
+  end
+
+  resources :dynasties do
+    get :confirm_destroy, on: :member
+    resources :members, only: %i[new create edit update destroy], controller: "dynasty_memberships"
+    resources :values, only: %i[edit update], controller: "dynasty_values"
+    resources :relationships, only: %i[new create destroy], controller: "dynasty_relationships"
+  end
+
+  resources :mods do
+    get :confirm_destroy, on: :member
+    resources :attachments, only: %i[new create destroy], controller: "mod_attachments"
+  end
+  resources :record_mods, only: %i[new create]
+  resource :mod_batch, only: %i[new create] do
+    post :review
+  end
+  resource :required_mods, only: %i[edit update]
+
+  resource :search, only: :show
+
+  resource :account, only: %i[show update destroy] do
+    get :confirm_destroy
+    resource :email, only: %i[edit update], controller: "account_emails"
+    resource :password, only: %i[edit update], controller: "account_passwords"
+  end
+
+  resources :small_businesses, only: %i[new create edit update destroy]
+
+  resources :email_confirmations, only: %i[show create], param: :token
+
+  resource :feedback, only: %i[new create]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

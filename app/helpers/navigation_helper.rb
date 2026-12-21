@@ -4,10 +4,10 @@ module NavigationHelper
     [
       [ "Dashboard", "green", root_path ],
       [ "Worlds & Lots", "teal", worlds_path ],
-      [ "Households", "yellow", nil ],
-      [ "Sims", "pink", nil ],
-      [ "Clubs", "purple", nil ],
-      [ "Dynasties", "orange", nil ]
+      [ "Households", "yellow", households_path ],
+      [ "Sims", "pink", sims_path ],
+      [ "Clubs", "purple", clubs_path ],
+      [ "Dynasties", "orange", dynasties_path ]
     ]
   end
 
@@ -28,6 +28,8 @@ module NavigationHelper
   # "page" on the page itself, "true" on pages inside that section.
   def nav_current(path)
     return "page" if current_page?(path)
+
+    return "true" if path == worlds_path && controller_name == "save_lots"
 
     "true" if path != root_path && request.path.start_with?("#{path}/")
   end

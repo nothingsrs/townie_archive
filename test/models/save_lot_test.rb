@@ -29,6 +29,10 @@ class SaveLotTest < ActiveSupport::TestCase
     assert_not save_lots(:crick_cabana).update(value: -1)
   end
 
+  test "value has a limit" do
+    assert_not save_lots(:crick_cabana).update(value: 10_000_000_000)
+  end
+
   test "deleting a save deletes its lots" do
     assert_difference("SaveLot.count", -2) { game_saves(:one).destroy! }
     assert Lot.exists?(lots(:crick_cabana).id)

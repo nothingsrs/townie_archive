@@ -152,10 +152,15 @@
 .lot-table thead th { padding: 14px 16px 10px 0; color: var(--text-muted); font-size: var(--size-caption); }
 .lot-table tbody tr { border-top: 1px solid var(--border-default); }
 .lot-table tbody :is(th, td) { padding: 14px 16px 14px 0; overflow-wrap: anywhere; }
-.lot-table :is(th, td):first-child { width: 34%; }
-.lot-table :is(th, td):nth-child(3) { width: 16%; }
-.lot-table :is(th, td):nth-child(4) { width: 22%; }
+.lot-table :is(th, td):first-child { width: 28%; }
+.lot-table :is(th, td):nth-child(3) { width: 11%; }
+.lot-table :is(th, td):nth-child(4) { width: 14%; }
+.lot-table :is(th, td):nth-child(5) { width: 19%; }
+.lot-table :is(th, td):nth-child(6) { width: 84px; padding-right: 0; }
+.lot-table tbody .lot-details { padding-block: 8px; }
+.lot-details .jump-link { padding: 6px 12px; }
 .lot-type, .lot-size { color: var(--text-muted); }
+.lot-occupancy.lot-unoccupied { color: var(--text-muted); }
 
 .status-select {
   min-height: 32px;
@@ -187,20 +192,29 @@
   .stat-grid-3 .stat dt { font-size: var(--size-caption); }
   .stat-grid-3 .stat dt i { display: none; }
 
-  /* Each lot becomes two lines: name and status, then type and size */
   .lot-group { padding-inline: var(--space-4); }
+}
+
+/* On tablets and phones, each lot becomes two lines: name and status, then type, size and value */
+@media (max-width: 899px) {
   .lot-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lot-table, .lot-table tbody { display: block; }
 
   .lot-table tbody tr {
     padding: 12px 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px 12px;
+    grid-template-columns: auto auto auto 1fr auto;
+    gap: 6px 12px;
     align-items: center;
   }
 
   .lot-table tbody tr > :is(th, td):nth-child(n) { width: auto; padding: 0; }
-  .lot-table tbody tr > :nth-child(4) { grid-column: 2; grid-row: 1 / span 3; }
-  .lot-type, .lot-size { font-size: var(--size-small); }
+  .lot-table tbody tr > th { grid-column: 1 / 5; }
+  .lot-table tbody tr > .lot-status { grid-column: 5; grid-row: 1; justify-self: end; }
+  .lot-table tbody tr > .lot-details { grid-column: 5; grid-row: 2; justify-self: end; }
+  .lot-table .cell-blank { display: none; }
+  .lot-type, .lot-size, .lot-value { font-size: var(--size-small); }
+  .lot-table tbody .lot-type { overflow-wrap: break-word; }
+  .lot-size, .lot-value { white-space: nowrap; }
+  .lot-group header { margin-bottom: 10px; }
 }

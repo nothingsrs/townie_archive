@@ -16,7 +16,7 @@
 <section class="section">
   <div>
     <h2>Lots by neighborhood</h2>
-    <p class="text-muted">Change a build status right from the list.</p>
+    <p class="text-muted">Open Details to edit a lot, or change a build status right from the list.</p>
   </div>
 
   <% sections = lots_by_neighborhood(@world, @save_lots) %>
@@ -42,7 +42,9 @@
             <th scope="col">Lot</th>
             <th scope="col">Lot type</th>
             <th scope="col">Size</th>
+            <th scope="col">Value</th>
             <th scope="col">Build status</th>
+            <th scope="col"><span class="sr-only">Details</span></th>
           </tr>
         </thead>
         <tbody>
