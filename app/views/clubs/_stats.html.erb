@@ -1,0 +1,19 @@
+<% total = clubs.count %>
+<% sizes = ClubMembership.where(club: clubs).group(:club_id).count %>
+<% memberships = sizes.values.sum %>
+<% sims_in_clubs = ClubMembership.where(club: clubs).distinct.count(:sim_id) %>
+<% largest = sizes.values.max || 0 %>
+<% biggest = sizes.select { |_, size| size == largest }.keys %>
+<% biggest_club = clubs.find(biggest.first) if biggest.one? %>
+
+<dl class="stat-grid">
+  <%= stat_card "Clubs", total, color: "green", note: "In this save" %>
+  <%= stat_card "Memberships", memberships, color: "pink",
+        note: "About #{pluralize(memberships.fdiv(total).round, "member")} per club" %>
+  <%= stat_card "Sims in a club", sims_in_clubs, color: "purple",
+        note: "#{share(sims_in_clubs, Current.user.open_save.sims.count)} of all Sims",
+        path: (sims_path(club: "any", anchor: "list") if sims_in_clubs.positive?) %>
+  <%= stat_card "Largest club", largest, color: "teal",
+        note: biggest_club&.name || (largest.zero? ? "No members yet" : "#{biggest.size} clubs tie"),
+        path: (biggest_club || clubs_path(sort: "largest", anchor: "list") if largest.positive?) %>
+</dl>

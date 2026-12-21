@@ -325,3 +325,13 @@ a.nav-link:hover { color: var(--text-primary); background: var(--surface-track);
   .save-menu::backdrop { background: rgb(43 42 51 / 40%); }
   .save-row { flex-wrap: wrap; }
 }
+
+/* Short windows, such as small laptops: closer links, so Settings stays in view */
+@media (min-width: 600px) and (max-height: 960px) {
+  .sidebar { padding-block: var(--space-4); }
+  .sidebar-brand { padding-bottom: var(--space-3); }
+  .sidebar-nav { gap: 1px; }
+  .sidebar .nav-link { padding-block: 5px; }
+  .sidebar-nav .sidebar-heading { padding-top: var(--space-2); }
+  .save-card { padding-block: 10px; }
+}

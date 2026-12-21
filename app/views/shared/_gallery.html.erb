@@ -1,0 +1,8 @@
+<section class="card">
+  <h2>Gallery</h2>
+  <% if url %>
+    <p><%= link_to "View on the Gallery ↗", url, class: "text-link", target: "_blank", rel: "noopener" %></p>
+  <% else %>
+    <p class="text-muted">No Gallery link yet. You can add one with Edit.</p>
+  <% end %>
+</section>

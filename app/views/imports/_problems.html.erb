@@ -1,0 +1,5 @@
+<% if problems.present? %>
+  <ul role="alert" class="form-errors">
+    <% problems.each do |problem| %><li><%= problem %></li><% end %>
+  </ul>
+<% end %>

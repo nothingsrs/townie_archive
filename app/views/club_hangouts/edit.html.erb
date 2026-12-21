@@ -1,0 +1,32 @@
+<% choices = hangout_choices(@club) %>
+
+<%= render "shared/modal", title: "Choose a hangout", subtitle: @club.name do %>
+  <%= form_with model: @club, url: club_hangout_path(@club), method: :patch, class: "form form-wide" do |form| %>
+    <% @club.errors.full_messages.each do |message| %>
+      <p role="alert" class="form-errors"><%= message %></p>
+    <% end %>
+
+    <div class="form-row" data-controller="lot-picker">
+      <div class="field">
+        <label for="hangout_place">Where</label>
+        <%# Only shortens the Lot menu, so it isn't saved %>
+        <select id="hangout_place" data-lot-picker-target="world" data-action="lot-picker#changeWorld">
+          <%= options_for_select([ [ "Nowhere in particular", "" ] ] + choices.map(&:first)) %>
+        </select>
+      </div>
+
+      <div class="field">
+        <%= form.label :hangout_choice, "Lot" %>
+        <%= form.select :hangout_choice, grouped_options_for_select(choices, @club.hangout_choice),
+              { include_blank: "None" }, data: { lot_picker_target: "lot" } %>
+      </div>
+    </div>
+
+    <p class="dialog-hint">Clubs meet at community lots or a member's home. Pick "Any lot of one type" for something like any café.</p>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save hangout", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

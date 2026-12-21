@@ -5,10 +5,12 @@
         <path d="M11 0 22 15 11 30 0 15Z" fill="var(--accent-green)" />
         <path d="M11 0 22 15H0Z" fill="#7bd493" />
       </svg>
-      <span class="sidebar-label">Plumbob Archive</span>
+      <span class="sidebar-label"><%= Site::NAME %></span>
     </div>
-    <p class="sidebar-label text-muted text-small">A tracker for your saves and forever worlds</p>
+    <p class="sidebar-label text-muted text-small"><%= Site::TAGLINE %></p>
   </div>
+
+  <%= render "shared/search_link", shortcut: true %>
 
   <nav class="sidebar-nav" aria-label="Main">
     <% nav_items.each do |label, color, path| %>
@@ -16,13 +18,18 @@
     <% end %>
 
     <hr>
-    <%= nav_link "Mods & CC", "blue", nil %>
+    <%= nav_link "Mods & CC", "blue", mods_path %>
 
     <p class="sidebar-heading">Resources</p>
     <a href="https://sims.fandom.com" class="nav-link" target="_blank" rel="noopener" title="Sims Wiki (opens in a new tab)">
       <span class="nav-icon" style="background: #7bc4a0"></span>
       <span class="sidebar-label">Sims Wiki ↗</span>
     </a>
+    <%= nav_link "Help", "yellow", help_path %>
+    <%= link_to new_feedback_path, class: "nav-link", title: "Send feedback", data: { turbo_frame: "modal" } do %>
+      <span class="nav-icon" style="background: var(--accent-pink)"></span>
+      <span class="sidebar-label">Send feedback</span>
+    <% end %>
   </nav>
 
   <button type="button" class="save-card" popovertarget="save-menu">
@@ -31,14 +38,17 @@
     <% if Current.user.open_save.starting_season.present? %>
       <span class="save-card-season">Started in <%= season_name(Current.user.open_save.starting_season) %></span>
     <% end %>
-    <span class="text-button">Switch or create save</span>
+    <span class="text-button">Manage saves</span>
   </button>
 
   <div class="account-row">
     <span class="avatar" aria-hidden="true"><%= Current.user.name.first.upcase %></span>
     <div>
       <strong class="sidebar-label"><%= Current.user.name %></strong>
-      <%= button_to "Sign out", session_path, method: :delete, class: "plain-button" %>
+      <div class="account-links">
+        <%= link_to "Settings", account_path, class: "plain-button", aria: { label: "Account settings", current: ("page" if current_page?(account_path)) } %>
+        <%= button_to "Sign out", session_path, method: :delete, class: "plain-button" %>
+      </div>
     </div>
   </div>
 </aside>

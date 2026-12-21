@@ -1,0 +1,19 @@
+<%= render "shared/modal", title: "Add to clubs", subtitle: @sim.name do %>
+  <% if @clubs.any? %>
+    <%= form_with url: sim_clubs_path(@sim), class: "form" do |form| %>
+      <%= render "shared/checkbox_list", legend: "Clubs", field: "club_ids",
+            rows: @clubs.map { |club| [ club.id, club.name, pluralize(club.club_memberships.size, "member") ] } %>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Add to clubs", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No clubs to join</strong>
+      <p><%= @sim.first_name %> is already in every club, or there aren't any yet.</p>
+      <%= link_to "Add a club", new_club_path, class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

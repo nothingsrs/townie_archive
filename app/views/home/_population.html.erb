@@ -1,0 +1,14 @@
+<section id="population" class="section">
+  <header class="section-heading"><h2>Population</h2><span>Age and life state</span></header>
+
+  <% if dashboard.sim_count.zero? %>
+    <%= render "home/no_sims" %>
+  <% else %>
+    <div class="chart-grid">
+      <%= render "home/stacked_chart", title: "Sims by age", rows: dashboard.sims_by_age,
+            total: dashboard.sim_count, colors: DashboardHelper::AGE_COLORS %>
+      <%= render "home/stacked_chart", title: "Sims by life state", rows: dashboard.sims_by_life_state,
+            total: dashboard.sim_count, colors: DashboardHelper::LIFE_STATE_COLORS %>
+    </div>
+  <% end %>
+</section>

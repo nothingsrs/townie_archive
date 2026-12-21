@@ -1,0 +1,163 @@
+<% content_for :title, @household.name %>
+<% content_for :own_heading, "yes" %>
+<% home = @household.save_lot %>
+
+<div>
+  <%= link_to "← Households", households_path, class: "jump-link" %>
+</div>
+
+<header class="hero lot-hero">
+  <span class="identity-tile identity-tile-yellow" aria-hidden="true"><%= initials(@household.name) %></span>
+
+  <div class="lot-heading">
+    <p class="chips"><span class="chip"><%= household_type_name(@household) %></span></p>
+    <h1><%= @household.name %></h1>
+
+    <dl class="key-details">
+      <div><dt>World</dt><dd><%= home ? home.world.name : "—" %></dd></div>
+      <div><dt>Lot</dt><dd><%= home ? link_to(home_name(@household), home) : "—" %></dd></div>
+      <div><dt>Members</dt><dd><%= member_summary(@household) %></dd></div>
+      <div><dt>Generation</dt><dd><%= @household.generation %></dd></div>
+      <div><dt>EA family</dt><dd><%= @household.ea_family? ? "Yes" : "No" %></dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-actions">
+    <%= link_to "Edit", edit_household_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Delete", confirm_destroy_household_path(@household), class: "button button-danger", data: { turbo_frame: "modal" } %>
+  </div>
+</header>
+
+<%= render "households/size_warning", household: @household %>
+
+<div class="card-row">
+  <section class="card">
+    <h2>Finances</h2>
+    <dl class="stat-grid stat-grid-2">
+      <div class="stat">
+        <dt><i style="background: var(--accent-yellow)"></i>Funds</dt>
+        <dd><%= @household.funds ? simoleons(@household.funds) : "Not set" %></dd>
+        <dd class="stat-note">Household funds</dd>
+      </div>
+      <div class="stat">
+        <dt><i style="background: var(--accent-teal)"></i>Lot value</dt>
+        <dd><%= home&.value ? simoleons(home.value) : "—" %></dd>
+        <dd class="stat-note"><%= home ? (home.value ? "In Simoleons" : "Not set") : "Needs a lot" %></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Home</h2>
+    <% if home %>
+      <div class="home-summary">
+        <h3><%= home.name %></h3>
+        <% if @household.unit %><p><strong><%= @household.unit.name %></strong></p><% end %>
+        <p class="text-muted"><%= home.world.name %> · <%= home.neighbourhood&.name || "Hidden lot" %></p>
+        <%= link_to "View lot", home, class: "button button-primary" %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <strong>No world or lot yet</strong>
+        <p>Assign this household to a lot to track its lot value.</p>
+        <%= link_to "Assign lot", edit_household_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+</div>
+
+<div class="card-row">
+  <section class="card">
+    <div class="card-heading">
+      <h2>Sims</h2>
+      <% if @household.sims.any? %>
+        <%= link_to "Add Sims", new_household_member_path(@household), class: "text-link", data: { turbo_frame: "modal" } %>
+      <% end %>
+    </div>
+
+    <% if @household.sims.any? %>
+      <ul class="row-list">
+        <% @household.sims.each do |sim| %>
+          <li>
+            <div>
+              <strong><%= link_to sim.name, sim %></strong>
+              <small><%= sim_summary(sim) %></small>
+            </div>
+            <span class="chip chip-teal"><%= sim.life_state %></span>
+            <%= button_to "Remove", household_member_path(@household, sim), method: :delete, class: "text-link text-link-danger",
+                  aria: { label: "Remove #{sim.name}" },
+                  form: { data: { turbo_confirm: "Remove #{sim.name} from #{@household.name}? They'll stay in your save without a household." } } %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="empty-state">
+        <strong>No Sims yet</strong>
+        <p>Add Sims who need a household, or create a new one.</p>
+        <%= link_to "Add Sims", new_household_member_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <div class="card-heading">
+      <h2>Pets</h2>
+      <% if @household.pets.any? %>
+        <%= link_to "Add pet", new_household_pet_path(@household), class: "text-link", data: { turbo_frame: "modal" } %>
+      <% end %>
+    </div>
+
+    <% if @household.pets.any? %>
+      <ul class="row-list">
+        <% @household.pets.each do |pet| %>
+          <li>
+            <div>
+              <strong><%= pet.name %></strong>
+              <% if pet.breed.present? %><small><%= pet.breed %></small><% end %>
+            </div>
+            <span class="chip chip-green"><%= pet.species.humanize %></span>
+            <%= link_to "Edit", edit_pet_path(pet), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Edit #{pet.name}" } %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="empty-state">
+        <strong>No pets</strong>
+        <p>Add a dog, cat, or other pet to this household.</p>
+        <%= link_to "Add pet", new_household_pet_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+
+</div>
+
+<%= render "shared/record_mods", record: @household %>
+
+<%= render "shared/gallery", url: @household.gallery_url %>
+
+<% owned_lots = @household.owned_lots.includes(:lot_type, :units, :households, lot: :world) %>
+<% if owned_lots.any? %>
+  <section class="card">
+    <h2>Lots owned</h2>
+    <ul class="row-list">
+      <% owned_lots.each do |lot| %>
+        <li>
+          <div>
+            <strong><%= lot.name %></strong>
+            <small><%= [ lot.lot_type.name, lot.world.name, (occupancy(lot) if lot.lot_type.rental?) ].compact.join(" · ") %></small>
+          </div>
+          <%= link_to "View lot", lot, class: "text-link", aria: { label: "View #{lot.name}" } %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+
+<section class="card">
+  <h2>Notes</h2>
+  <% if @household.notes.present? %>
+    <p class="notes"><%= @household.notes %></p>
+  <% else %>
+    <p class="text-muted">No notes yet.</p>
+  <% end %>
+</section>

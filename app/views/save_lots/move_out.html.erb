@@ -1,0 +1,23 @@
+<%= render "shared/modal", title: "Move households out first", subtitle: "#{@save_lot.name_in_database} is about to change lot type" do %>
+  <%= form_with model: @save_lot, class: "form form-wide" do |form| %>
+    <%# Carries over everything from the Edit pop-up, so it all saves together %>
+    <% %i[name lot_type_id build_status value notes].each do |field| %>
+      <%= form.hidden_field field %>
+    <% end %>
+
+    <p>Nobody can stay here once this is <%= @save_lot.lot_type ? "set to #{@save_lot.lot_type.name}" : "without a lot type" %>. Choose where everyone goes.</p>
+    <% if @save_lot.units.any? %>
+      <p>This rental's units and owner will be permanently removed.</p>
+    <% end %>
+    <% if @save_lot.lot_type&.rental? %>
+      <p>Want them to stay as renters? Pick "No lot" for now, then add a unit and move them in.</p>
+    <% end %>
+
+    <%= render "save_lots/new_homes", moving: @moving, save_lot: @save_lot %>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Move out and save", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

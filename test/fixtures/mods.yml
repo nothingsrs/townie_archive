@@ -1,0 +1,22 @@
+cheat_menu:
+  user: one
+  name: Overhauled Cheat Menu
+  kind: mod
+  category: Utility
+  url: https://curseforge.com/sims4/overhauled-cheats
+  source: CurseForge
+  installed: true
+
+clutter:
+  user: one
+  name: Cottage Clutter Pack
+  kind: cc
+  category: Build/Buy
+  url: https://patreon.com/cottageclutter
+  source: Patreon
+
+other_player:
+  user: two
+  name: Another player's mod
+  kind: mod
+  category: Gameplay

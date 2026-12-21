@@ -1,0 +1,29 @@
+<% name = DynastyRelationship::NAMES[@kind] %>
+<% against = @kind == "ally" ? @dynasty.rivals : @dynasty.allies %>
+
+<%= render "shared/modal", title: "Add #{name.pluralize}", subtitle: @dynasty.name do %>
+  <% if @dynasties.any? %>
+    <%= form_with url: dynasty_relationships_path(@dynasty), class: "form" do |form| %>
+      <%= hidden_field_tag :kind, @kind, id: nil %>
+      <%= render "shared/checkbox_list", legend: "Dynasties", field: "dynasty_ids",
+            rows: @dynasties.map { |dynasty| [ dynasty.id, dynasty.name, head_note(dynasty) ] } %>
+      <% if against.any? %>
+        <p class="dialog-hint">
+          A dynasty can't be both an ally and a rival, so <%= against.map(&:name).to_sentence %>
+          <%= against.one? ? "isn't" : "aren't" %> listed.
+        </p>
+      <% end %>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Add #{name.pluralize}", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No dynasties to add</strong>
+      <p>Every other dynasty in this save is already an ally or a rival, or there aren't any yet.</p>
+      <%= link_to "Add a dynasty", new_dynasty_path, class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

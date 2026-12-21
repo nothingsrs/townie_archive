@@ -1,0 +1,27 @@
+<% grown_ups = dashboard.grown_up_count %>
+<% count = pluralize(dashboard.sim_count, "Sim") %>
+
+<section id="sims" class="section">
+  <header class="section-heading"><h2>Sims</h2><span>Relationships, pronouns and careers</span></header>
+
+  <% if dashboard.sim_count.zero? %>
+    <%= render "home/no_sims" %>
+  <% else %>
+    <div class="chart-grid chart-grid-3">
+      <dl class="stat-column">
+        <%= stat_card "Married or partnered", dashboard.couple_count, color: "pink",
+              note: "#{share(dashboard.couple_count, grown_ups)} of #{grown_ups} young adults and older",
+              path: (sims_path(relationship: "couple", anchor: "list") if dashboard.couple_count.positive?) %>
+        <div class="stat">
+          <dt><i style="background: var(--accent-purple)"></i>Single</dt>
+          <dd><%= dashboard.single_count %></dd>
+          <dd class="stat-note"><%= share(dashboard.single_count, grown_ups) %> of <%= grown_ups %> young adults and older</dd>
+        </div>
+      </dl>
+      <%= render "home/bar_list", title: "Sims by pronouns", note: "#{count} by listed pronouns",
+            rows: dashboard.sims_by_pronouns, color: "purple" %>
+      <%= render "home/bar_list", title: "Sims by career track", note: "#{count}, including those without a career",
+            rows: dashboard.sims_by_career, color: "teal" %>
+    </div>
+  <% end %>
+</section>

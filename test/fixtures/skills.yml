@@ -1,0 +1,9 @@
+gardening:
+  name: Gardening
+  pack: Base Game
+  club_requirement: true
+
+pottery:
+  name: Pottery
+  pack: Businesses & Hobbies
+  club_requirement: false

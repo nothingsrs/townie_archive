@@ -1,0 +1,9 @@
+garden:
+  name: Tend Garden
+  category: Outdoor
+  pack: Base Game
+
+bake:
+  name: Bake
+  category: Food and Drinks
+  pack: Get to Work

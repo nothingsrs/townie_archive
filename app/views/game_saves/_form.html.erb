@@ -1,12 +1,10 @@
 <%= form_with model: game_save, class: "form" do |form| %>
   <% if game_save.errors.any? %>
-    <div role="alert" class="form-errors">
-      <ul>
-        <% game_save.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
+    <ul role="alert" class="form-errors">
+      <% game_save.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
   <% end %>
 
   <div class="field">
@@ -20,6 +18,15 @@
           GameSave.starting_seasons.keys.map { |season| [ season_name(season), season ] },
           include_blank: "Not set" %>
   </div>
+
+  <% if game_save.persisted? && game_save.households.any? %>
+    <div class="field">
+      <%= form.label :default_rental_owner_id, "Default rental owner (optional)" %>
+      <%= form.select :default_rental_owner_id, game_save.households.by_name.pluck(:name, :id),
+            { include_blank: "None" }, aria: { describedby: "owner-hint" } %>
+      <small id="owner-hint">Owns every rental you haven't given its own owner.</small>
+    </div>
+  <% end %>
 
   <div class="field">
     <%= form.label :notes, "Notes (optional)" %>

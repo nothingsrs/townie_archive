@@ -1,4 +1,9 @@
-You can reset your password on
+Hi <%= @user.name %>,
+
+Someone asked to reset the password for your <%= Site::NAME %> account. If it was you, open this link to choose a new one:
+
 <%= edit_password_url(@user.password_reset_token) %>
 
-This link will expire in <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
+The link works for <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
+
+Didn't ask for this? You can ignore this email, and your password will stay the same.

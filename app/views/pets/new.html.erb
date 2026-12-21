@@ -1,0 +1,3 @@
+<%= render "shared/modal", title: "Add a pet", subtitle: @household.name do %>
+  <%= render "pets/form", pet: @pet, household: @household %>
+<% end %>

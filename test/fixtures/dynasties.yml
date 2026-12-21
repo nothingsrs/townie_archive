@@ -1,0 +1,12 @@
+hartwell:
+  game_save: one
+  name: Hartwell Legacy
+  generation: 2
+  prestige: 6
+  unity: 8
+  ideals: [ Caring ]
+  skills: [ Gardening ]
+
+other_player:
+  game_save: two
+  name: Another player's dynasty

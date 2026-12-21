@@ -3,7 +3,7 @@ require "test_helper"
 class GameSaveTest < ActiveSupport::TestCase
   test "new users get a default save" do
     user = User.create!(name: "Naika33", email_address: "fresh@example.com", password: "password123")
-    assert_equal [ "Default save" ], user.game_saves.pluck(:name)
+    assert_equal [ GameSave::DEFAULT_NAME ], user.game_saves.pluck(:name)
   end
 
   test "needs a name" do

@@ -1,0 +1,35 @@
+<% contents = save_contents(@game_save) %>
+
+<%= render "shared/modal", title: "Delete #{@game_save.name}?", subtitle: "Your other saves aren't affected" do %>
+  <% if @only_save %>
+    <p>This is your only save, so it can't be deleted. Create another one first, then come back.</p>
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Close</button>
+      <%= link_to "New blank save", new_game_save_path, class: "button button-primary" %>
+    </div>
+  <% else %>
+    <p>
+      This permanently deletes the save<%= ", with its #{contents}" if contents.present? %>, plus everything you've changed on its lots.
+      Your Mods &amp; CC library stays. This can't be undone.
+    </p>
+    <p>
+      Want to keep a copy? <%= link_to "Export it first", game_save_export_path(@game_save), data: { turbo: false } %>.
+    </p>
+
+    <%= form_with url: game_save_deletion_path(@game_save), class: "form" do |form| %>
+      <% if @problem %>
+        <ul role="alert" class="form-errors"><li><%= @problem %></li></ul>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :confirmation, "Type DELETE to confirm" %>
+        <%= form.text_field :confirmation, required: true, autocomplete: "off", autocapitalize: "characters", spellcheck: false %>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Delete save", class: "button button-danger" %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

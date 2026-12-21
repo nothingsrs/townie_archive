@@ -1,0 +1,9 @@
+<%# An on/off switch that saves straight away %>
+<div class="status-row">
+  <div>
+    <strong><%= name %></strong>
+    <small><%= note %></small>
+  </div>
+  <%= button_to mod_path(mod), method: :patch, params: { mod: { field => !on } }, class: "switch",
+        role: "switch", aria: { checked: on.to_s, label: name } do %><span></span><% end %>
+</div>

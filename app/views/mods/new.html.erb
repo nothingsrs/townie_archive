@@ -1,0 +1,3 @@
+<%= render "shared/modal", title: "Add mod or CC", subtitle: @record ? "For #{@record.name}, and your library" : "For your library, shared by all your saves" do %>
+  <%= render "mods/form", mod: @mod %>
+<% end %>

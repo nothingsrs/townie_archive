@@ -1,0 +1,21 @@
+<tr>
+  <th scope="row">
+    <%= sim.name %>
+    <% if sim.pronouns %><small class="cell-note"><%= sim.pronouns %></small><% end %>
+  </th>
+  <td><%= sim.age.humanize %></td>
+  <td><%= sim.life_state %></td>
+  <td class="cell-home">
+    <strong><%= sim.household&.name || "No household" %></strong>
+    <small><%= sim.household&.save_lot&.world&.name || "No world" %></small>
+  </td>
+  <td class="cell-home">
+    <strong><%= sim_dynasty_label(sim) %></strong>
+    <small><%= sim_clubs_label(sim) %></small>
+  </td>
+  <td data-label="Relationship"><%= sim.relationship_status.humanize %></td>
+  <td><%= career_name(sim) %></td>
+  <td class="cell-details">
+    <%= link_to "Profile", sim, class: "jump-link", aria: { label: "Profile for #{sim.name}" } %>
+  </td>
+</tr>

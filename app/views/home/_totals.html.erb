@@ -1,0 +1,23 @@
+<% empty = "Nothing added yet" %>
+<% households = dashboard.households %>
+<% housed = dashboard.housed_count %>
+<% club_count = dashboard.game_save.clubs.count %>
+<% dynasties = dashboard.game_save.dynasties %>
+<% dynasty_count = dynasties.count %>
+
+<section id="totals" class="section">
+  <header class="section-heading"><h2>Totals</h2><span>In this save</span></header>
+
+  <dl class="stat-grid stat-grid-6">
+    <%= stat_card "Sims", dashboard.sim_count, color: "pink", path: sims_path,
+          note: dashboard.sim_count.zero? ? empty : "#{dashboard.sims.without_household.count} without a household" %>
+    <%= stat_card "Households", dashboard.household_count, color: "yellow", path: households_path,
+          note: dashboard.household_count.zero? ? empty : "#{housed} on a lot, #{dashboard.household_count - housed} without" %>
+    <%= stat_card "Lots", dashboard.lot_count, color: "teal", path: worlds_path, note: "#{dashboard.occupied_count} occupied" %>
+    <%= stat_card "Clubs", club_count, color: "purple", path: clubs_path,
+          note: club_count.zero? ? empty : "#{pluralize(dashboard.sims_in_clubs, "Sim")} in a club" %>
+    <%= stat_card "Dynasties", dynasty_count, color: "orange", path: dynasties_path,
+          note: dynasty_count.zero? ? empty : "Generation #{dynasties.maximum(:generation)} is the highest" %>
+    <%= stat_card "Household funds", short_simoleons(households.sum(:funds)), color: "green", note: "Across all households" %>
+  </dl>
+</section>

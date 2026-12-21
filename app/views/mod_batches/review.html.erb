@@ -1,0 +1,54 @@
+<% for_all = [ (@record ? "used by #{@record.name}" : "for your whole game"), ("installed" if @installed), ("required in #{@game_save.name}" if @required) ].compact %>
+
+<%= render "shared/modal", title: "Check your links", subtitle: "All #{for_all.to_sentence}" do %>
+  <%= form_with url: mod_batch_path, class: "form form-wide", data: { controller: "batch" } do |form| %>
+    <%= hidden_field_tag :attach_to, params[:attach_to], id: nil %>
+    <%= hidden_field_tag :installed, "1", id: nil if @installed %>
+    <%= hidden_field_tag :required, "1", id: nil if @required %>
+
+    <p role="status"><strong data-batch-target="count"><%= pluralize(@mods.size, "link") %></strong> to add. We guessed the names and types, so check them first.</p>
+
+    <% { @repeats => "already in your library", @unreadable => "not web addresses" }.each do |skipped, reason| %>
+      <% if skipped.present? %>
+        <p class="size-warning"><strong>Skipped <%= skipped.size %>, <%= reason %>:</strong> <%= skipped.map { |mod| mod.url.truncate(50) }.to_sentence %></p>
+      <% end %>
+    <% end %>
+    <% if @left_out.to_i.positive? %>
+      <p class="size-warning"><strong>The last <%= pluralize(@left_out, "line") %> didn't fit.</strong> Add these first, then paste the rest.</p>
+    <% end %>
+
+    <div class="batch-rows">
+      <% @mods.each_with_index do |mod, index| %>
+        <fieldset class="batch-row" data-batch-target="row">
+          <legend class="sr-only">Link <%= index + 1 %></legend>
+          <div class="card-heading">
+            <small><%= mod.source %> · <%= short_link(mod, length: 45) %></small>
+            <button type="button" class="text-link text-link-danger" data-action="batch#remove" aria-label="Remove link <%= index + 1 %>">Remove</button>
+          </div>
+          <%= hidden_field_tag "mods[][url]", mod.url, id: nil %>
+
+          <div class="field">
+            <%= label_tag "name-#{index}", "Name" %>
+            <%= text_field_tag "mods[][name]", mod.name, id: "name-#{index}", required: true, maxlength: 200, placeholder: "We couldn't find a name in this link" %>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <%= label_tag "kind-#{index}", "Type" %>
+              <%= select_tag "mods[][kind]", options_for_select(Mod::KINDS.invert.to_a, mod.kind), id: "kind-#{index}" %>
+            </div>
+            <div class="field">
+              <%= label_tag "category-#{index}", "Category" %>
+              <%= select_tag "mods[][category]", options_for_select(Mod::CATEGORIES, mod.category), id: "category-#{index}" %>
+            </div>
+          </div>
+          <% mod.errors.full_messages.each do |message| %><p role="alert" class="unmet"><%= message %></p><% end %>
+        </fieldset>
+      <% end %>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Add to library", class: "button button-primary", data: { batch_target: "submit" } %>
+    </div>
+  <% end %>
+<% end %>

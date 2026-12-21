@@ -1,0 +1,15 @@
+<%= render "shared/modal", title: "Choose an owner", subtitle: @save_lot.name do %>
+  <%= form_with model: @save_lot, class: "form" do |form| %>
+    <div class="field">
+      <%= form.label :owner_id, "Owner" %>
+      <%= form.select :owner_id, @save_lot.game_save.households.by_name.pluck(:name, :id),
+            { include_blank: no_owner_label(@save_lot) }, aria: { describedby: "owner-hint" } %>
+      <small id="owner-hint"><%= @save_lot.lot_type&.rental? ? "An owner can have several rentals, and can live in a unit or somewhere else." : "A household can own several businesses." %></small>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save owner", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

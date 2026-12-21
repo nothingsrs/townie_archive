@@ -1,0 +1,48 @@
+<%= render "shared/modal", title: "Add requirements", subtitle: @club.name do %>
+  <%= form_with url: club_requirements_path(@club), class: "form", data: { controller: "requirement-type list-filter" } do |form| %>
+    <% if @error %>
+      <p role="alert" class="form-errors"><%= @error %></p>
+    <% end %>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="requirement_kind">Type</label>
+        <%# Only chooses which values to show, so it isn't saved %>
+        <select id="requirement_kind" data-requirement-type-target="menu" data-action="requirement-type#update">
+          <%= options_for_select(ClubRequirement::KINDS.invert.to_a) %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="requirement_search">Search</label>
+        <input type="search" id="requirement_search" autocomplete="off" data-list-filter-target="search"
+               data-action="list-filter#filter keydown.enter->list-filter#filter:prevent">
+      </div>
+    </div>
+
+    <fieldset class="sim-choices">
+      <legend>Any of these</legend>
+      <% ClubRequirement::KINDS.each_key do |kind| %>
+        <div class="choice-group" data-kind="<%= kind %>" data-requirement-type-target="group">
+          <% requirement_rows(@club, kind).each do |choice, label| %>
+            <div class="checkbox" data-list-filter-target="row">
+              <%= check_box_tag "choices[]", choice, false, id: choice.parameterize %>
+              <%= label_tag choice.parameterize do %><strong><%= label %></strong><% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <div class="field skill-level">
+      <%= form.label :level, "Level or higher" %>
+      <%= form.number_field :level, value: params[:level] || 2, min: ClubRequirement::SKILL_LEVELS.min, max: ClubRequirement::SKILL_LEVELS.max, step: 1 %>
+    </div>
+
+    <p class="dialog-hint">A Sim needs one value of each type. For example, tick Teen and Adult to allow both.</p>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Add requirements", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

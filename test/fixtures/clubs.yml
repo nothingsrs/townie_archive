@@ -1,0 +1,9 @@
+garden_society:
+  game_save: one
+  leader: odessa
+  name: Garden Society
+  description: Gardeners swapping seeds, cuttings and tips.
+
+other_player:
+  game_save: two
+  name: Another player's club

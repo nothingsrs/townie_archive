@@ -1,0 +1,6 @@
+<%= render "shared/email", title: "Confirm your email", link: @link, button: "Confirm email",
+      lasts: distance_of_time_in_words(0, EmailConfirmation::LINK_LASTS),
+      ignore: "Didn't create a #{Site::NAME} account? You can ignore this email." do %>
+  <p>Hi <%= @user.name %>,</p>
+  <p>Click the button to confirm this is your email address. You'll need it if you ever forget your password.</p>
+<% end %>

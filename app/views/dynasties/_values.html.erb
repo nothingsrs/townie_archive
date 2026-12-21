@@ -1,0 +1,14 @@
+<div class="dynasty-values">
+  <div class="card-heading">
+    <h3><%= kind.capitalize %></h3>
+    <%= link_to "Choose #{kind}", edit_dynasty_value_path(dynasty, kind), class: "text-link", data: { turbo_frame: "modal" } %>
+  </div>
+  <% if names.any? %>
+    <ul class="chips activity-chips">
+      <% names.each do |name| %><li class="chip <%= chip %>"><%= name %></li><% end %>
+    </ul>
+    <p class="text-muted text-small"><%= names.size %> of <%= pluralize(Dynasty::MAX_CHOICES, kind.singularize) %></p>
+  <% else %>
+    <p class="text-muted text-small">No <%= kind %> yet. Choose up to <%= Dynasty::MAX_CHOICES %>.</p>
+  <% end %>
+</div>

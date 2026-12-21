@@ -1,0 +1,51 @@
+/* About, Help, Terms and Privacy, and the links to them in every footer */
+.info-page {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-5) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* base .page-footer is narrower, for the sign-in pages */
+.info-page .page-footer { max-width: none; margin-top: auto; }
+
+.info-header { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-4); }
+.info-header .button { grid-area: 1 / 2 / span 2; }
+
+.card.info-text { padding: var(--space-8); gap: var(--space-3); font-size: 1rem; line-height: 1.6; }
+.card.info-text h1 { color: var(--text-heading); }
+.card.info-text h2 { margin-top: var(--space-4); color: var(--text-heading); font-size: var(--size-heading); font-weight: var(--weight-semibold); }
+.info-text h3 { margin-top: var(--space-2); font-size: var(--size-card-title); }
+.info-text section { display: grid; gap: var(--space-3); scroll-margin-top: var(--space-4); }
+.info-text ul, .info-text ol { margin: 0; padding-left: var(--space-6); display: grid; gap: var(--space-2); }
+.info-text dl { margin: 0; }
+.info-text dt { font-weight: var(--weight-bold); }
+.info-text dd { margin: 0 0 var(--space-3); }
+.info-text mark { padding: 1px 6px; background: var(--accent-yellow-bg); border-radius: 6px; color: var(--accent-yellow-text); }
+
+.info-text kbd {
+  padding: 2px 7px;
+  background: var(--surface-field-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: var(--size-body);
+  font-weight: var(--weight-bold);
+}
+
+.info-contents { padding: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); background: var(--accent-green-bg); border-radius: var(--radius-control); }
+.info-contents a { font-weight: var(--weight-bold); }
+
+.info-text details { padding-bottom: var(--space-3); border-bottom: 1px solid var(--border-default); }
+.info-text summary { font-weight: var(--weight-bold); cursor: pointer; }
+.info-text details p { margin-top: var(--space-2); }
+
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-1); font-size: var(--size-small); }
+
+@media (max-width: 480px) {
+  .card.info-text { padding: var(--space-5); }
+}

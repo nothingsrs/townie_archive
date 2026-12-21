@@ -1,0 +1,7 @@
+<aside class="confirm-email" aria-label="Confirm your email">
+  <p><strong>Please confirm your email.</strong> Click the link we sent to <%= Current.user.email_address %>.</p>
+  <div>
+    <%= button_to "Send it again", email_confirmations_path, class: "text-link" %>
+    <%= link_to "Change email", edit_account_email_path, class: "text-link", data: { turbo_frame: "modal" } %>
+  </div>
+</aside>

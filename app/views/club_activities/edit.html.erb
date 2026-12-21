@@ -1,0 +1,32 @@
+<% chosen = @club.activity_ids %>
+
+<%= render "shared/modal", title: "Choose activities", subtitle: @club.name do %>
+  <%= form_with url: club_activities_path(@club), method: :patch, class: "form", data: { controller: "list-filter" } do |form| %>
+    <div class="field">
+      <label for="activity-search">Search activities</label>
+      <%# No name, so the search itself isn't sent with the form %>
+      <input type="search" id="activity-search" autocomplete="off" data-list-filter-target="search"
+             data-action="list-filter#filter keydown.enter->list-filter#filter:prevent">
+    </div>
+
+    <fieldset class="sim-choices">
+      <legend>Activities</legend>
+      <% @activities_by_category.each do |category, activities| %>
+        <div class="choice-group">
+          <h3><%= category %></h3>
+          <% activities.each do |activity| %>
+            <div class="checkbox" data-list-filter-target="row">
+              <%= check_box_tag "activity_ids[]", activity.id, chosen.include?(activity.id), id: dom_id(activity) %>
+              <%= label_tag dom_id(activity) do %><strong><%= activity.name %></strong><% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save activities", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

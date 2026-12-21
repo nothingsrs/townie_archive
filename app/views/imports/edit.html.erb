@@ -1,0 +1,53 @@
+<%= render "shared/modal", title: "Match your columns", subtitle: "#{@import.source} · #{pluralize(@import.tabs.size + @import.backup.size, "tab")} found" do %>
+  <%= render "imports/steps", first: "Upload", step: 2 %>
+
+  <%= form_with url: import_path, method: :patch, class: "form form-wide", data: { controller: "autosubmit" } do |form| %>
+    <%= render "imports/problems", problems: @problems %>
+
+    <% @import.tabs.each_with_index do |tab, index| %>
+      <details class="import-tab" <%= "open" if index.zero? || @problems.present? %>>
+        <summary><strong><%= tab["name"] %></strong> <small><%= pluralize(tab["rows"].size, "row") %> · <%= tab["kind"] ? "#{pluralize(tab["columns"].compact.size, "column")} matched" : "skipped" %></small></summary>
+
+        <div class="column-match">
+          <label for="kind-<%= index %>"><strong>What's on this tab?</strong></label>
+          <%= select_tag "kinds[#{index}]", options_for_select([ *Import::KINDS.invert.to_a, [ "Skip this tab", "" ] ], tab["kind"].to_s),
+                id: "kind-#{index}", data: { action: "autosubmit#submit" } %>
+        </div>
+
+        <% if tab["kind"] %>
+          <% tab["headers"].each_with_index do |header, column| %>
+            <% example = column_example(tab, column) %>
+            <% next if header.nil? && example.nil? %>
+            <div class="column-match">
+              <label for="column-<%= index %>-<%= column %>">
+                <strong><%= header || "No heading" %></strong>
+                <small><%= example ? "e.g. #{example.truncate(40)}" : "Empty" %></small>
+              </label>
+              <%= select_tag "columns[#{index}][#{column}]", field_options(tab["kind"], tab["columns"][column]), id: "column-#{index}-#{column}" %>
+            </div>
+          <% end %>
+        <% end %>
+      </details>
+    <% end %>
+
+    <% if @import.backup.any? %>
+      <fieldset class="backup-tabs">
+        <legend>Also in this export</legend>
+        <% @import.backup.each_with_index do |(name, tab), index| %>
+          <div class="checkbox">
+            <%= check_box_tag "backup[]", name, tab["use"], id: "backup-#{index}" %>
+            <%= label_tag "backup-#{index}", name %>
+          </div>
+        <% end %>
+        <small>These already match. Untick any you don't want.</small>
+      </fieldset>
+    <% end %>
+
+    <p class="dialog-hint">Skipped columns aren't imported. You can fix values that don't match on the next step.</p>
+
+    <div class="dialog-actions">
+      <%= link_to "Back", new_import_path, class: "button button-secondary" %>
+      <%= form.submit "Next", class: "button button-primary", data: { turbo_submits_with: "Checking…" } %>
+    </div>
+  <% end %>
+<% end %>

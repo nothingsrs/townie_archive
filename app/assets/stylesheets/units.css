@@ -1,0 +1,9 @@
+/* Units on a rental's page, and in their pop-up */
+.row-list .unit-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-2); }
+.unit-heading .chips { gap: 4px; }
+.unit-heading .chip { font-size: var(--size-caption); }
+.stars { color: var(--accent-yellow-text); letter-spacing: 1px; white-space: nowrap; }
+.stars .star-empty { color: var(--border-strong); }
+
+.choice-chips.unit-rules { max-height: none; padding: 0; }
+.unit-rules legend { margin-bottom: var(--space-2); padding: 0; font-size: var(--size-small); font-weight: var(--weight-bold); }

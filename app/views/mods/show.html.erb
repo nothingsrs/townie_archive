@@ -1,0 +1,113 @@
+<% content_for :title, @mod.name %>
+<% content_for :own_heading, "yes" %>
+<% save_name = Current.user.open_save.name %>
+
+<div>
+  <%= link_to "← Mods & CC", mods_path, class: "jump-link" %>
+</div>
+
+<header class="hero lot-hero">
+  <span class="identity-tile identity-tile-blue" aria-hidden="true"><%= initials(@mod.name) %></span>
+
+  <div class="lot-heading">
+    <p class="chips">
+      <span class="chip"><%= kind_name(@mod) %></span>
+      <span class="chip"><%= @mod.category %></span>
+    </p>
+    <h1><%= @mod.name %></h1>
+
+    <dl class="key-details">
+      <% if @mod.creator %><div><dt>Creator</dt><dd><%= @mod.creator %></dd></div><% end %>
+      <div><dt>Source</dt><dd><%= @mod.source || "No link" %></dd></div>
+      <div><dt>Used by</dt><dd><%= used_by(@mod, Current.user.open_save).first %></dd></div>
+      <div><dt>Installed</dt><dd><%= @mod.installed? ? "Yes" : "No" %></dd></div>
+      <div><dt>In this save</dt><dd><%= @required ? "Required" : "Optional" %></dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-actions">
+    <% if @mod.url %>
+      <%= link_to "Open link ↗", @mod.url, class: "button button-primary", target: "_blank", rel: "noopener noreferrer" %>
+    <% end %>
+    <%= link_to "Edit", edit_mod_path(@mod), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Delete", confirm_destroy_mod_path(@mod), class: "button button-danger", data: { turbo_frame: "modal" } %>
+  </div>
+</header>
+
+<% if @required && !@mod.installed? %>
+  <%= dismissible_warning "mod_missing-#{Current.user.open_save.id}", @mod, situation: "not installed" do %>
+    <strong><%= save_name %> needs this, but it isn't installed.</strong> Turn on Installed once it's in your Mods folder.
+  <% end %>
+<% end %>
+
+<div class="card-row card-row-even">
+  <section class="card">
+    <h2>Link</h2>
+    <% if @mod.url %>
+      <div class="link-box" data-controller="clipboard" data-clipboard-text-value="<%= @mod.url %>">
+        <span><%= @mod.url %></span>
+        <button type="button" class="button button-secondary" data-action="clipboard#copy" aria-live="polite">Copy</button>
+      </div>
+      <p class="text-muted text-small">Check now and then that the file is still available.</p>
+    <% else %>
+      <div class="empty-state">
+        <strong>No link</strong>
+        <p>Add one if you know where this came from.</p>
+        <%= link_to "Add link", edit_mod_path(@mod), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <h2>Status</h2>
+    <%= render "mods/switch", mod: @mod, field: :installed, on: @mod.installed?, name: "Installed",
+          note: "It's in my Mods folder, for all my saves." %>
+    <%= render "mods/switch", mod: @mod, field: :required_here, on: @required, name: "Required in #{save_name}",
+          note: "This save needs it. Your other saves aren't affected." %>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-heading">
+    <h2>Used by</h2>
+    <% if @attachments.any? %>
+      <%= link_to "Attach to more", new_mod_attachment_path(@mod), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if @attachments.any? %>
+    <ul class="row-list row-list-wide">
+      <% @attachments.each do |attachment| %>
+        <% record = attachment.record %>
+        <li>
+          <div>
+            <strong><%= link_to record.name, record %></strong>
+            <small><%= record_note(record) %></small>
+          </div>
+          <span class="chip"><%= ModAttachment::KINDS[attachment.kind] %></span>
+          <%= button_to "Detach", mod_attachment_path(@mod, attachment), method: :delete, class: "text-link text-link-danger",
+                aria: { label: "Detach from #{record.name}" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <strong><%= @elsewhere.zero? ? "Applies to your whole game" : "Not used in #{save_name}" %></strong>
+      <p>Attach it if it's for a particular Sim, household or lot.</p>
+      <%= link_to "Attach to a record", new_mod_attachment_path(@mod), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+
+  <% if @elsewhere.positive? %>
+    <p class="dialog-hint">Also attached to <%= pluralize(@elsewhere, "record") %> in your other saves.</p>
+  <% end %>
+</section>
+
+<section class="card">
+  <h2>Notes</h2>
+  <% if @mod.notes.present? %>
+    <p class="notes"><%= @mod.notes %></p>
+  <% else %>
+    <p class="text-muted">No notes yet. You can add install notes or a version number with Edit.</p>
+  <% end %>
+</section>

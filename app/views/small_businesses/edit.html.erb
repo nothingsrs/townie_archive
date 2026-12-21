@@ -1,0 +1,9 @@
+<%= render "shared/modal", title: "Edit small business", subtitle: @business.name_in_database do %>
+  <%= render "small_businesses/form", business: @business %>
+
+  <div class="dialog-remove">
+    <%= button_to "Delete business", small_business_path(@business), method: :delete, class: "button button-danger",
+          params: { from: params[:from] }.compact,
+          form: { data: { turbo_confirm: "Delete #{@business.name_in_database}? This can't be undone." } } %>
+  </div>
+<% end %>

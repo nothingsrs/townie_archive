@@ -1,6 +1,97 @@
 <% content_for :title, "Dashboard" %>
+<% content_for :own_heading, "yes" %>
+<% game_save = @dashboard.game_save %>
 
-<section class="card">
-  <h2>Welcome, <%= Current.user.name %></h2>
-  <p class="text-muted">Your stats will appear here once you can add Sims and households.</p>
-</section>
+<header class="title-row">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="text-muted">
+      <% if @dashboard.blank? %>
+        <%= game_save.name %> is a blank save. Add your first entries and your stats will appear here.
+      <% else %>
+        Everything in <%= game_save.name %> at a glance.
+      <% end %>
+    </p>
+  </div>
+  <button type="button" class="button button-primary" popovertarget="add-menu">Add entry</button>
+</header>
+
+<div id="add-menu" class="save-menu add-menu" popover>
+  <%= link_to new_sim_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="save-icon" style="background: var(--accent-pink-bg)"></span>
+    <span class="menu-text"><strong>Add a Sim</strong><small>Create a Sim profile</small></span>
+  <% end %>
+  <%= link_to new_household_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="save-icon" style="background: var(--accent-yellow-bg)"></span>
+    <span class="menu-text"><strong>Add a household</strong><small>Group Sims and pets</small></span>
+  <% end %>
+  <%= link_to new_club_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="save-icon" style="background: var(--accent-purple-bg)"></span>
+    <span class="menu-text"><strong>Add a club</strong><small>Name, leader and members</small></span>
+  <% end %>
+  <%= link_to new_dynasty_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="save-icon" style="background: var(--accent-orange-bg)"></span>
+    <span class="menu-text"><strong>Add a dynasty</strong><small>Head, heir and members</small></span>
+  <% end %>
+  <%= link_to new_mod_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="save-icon" style="background: var(--accent-blue-bg)"></span>
+    <span class="menu-text"><strong>Add a mod or CC</strong><small>Name, link and category</small></span>
+  <% end %>
+  <%= link_to new_import_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="save-icon" style="background: var(--accent-green-bg)"></span>
+    <span class="menu-text"><strong>Import from a spreadsheet</strong><small>Bring in Sims, households and pets</small></span>
+  <% end %>
+</div>
+
+<% if @dashboard.blank? %>
+  <section class="hero welcome">
+    <h2>Let's get <%= game_save.name %> started</h2>
+    <p>
+      Add things one at a time, in whichever order you like, or
+      <%= link_to "import from a spreadsheet", new_import_path, data: { turbo_frame: "modal" } %> you already use.
+    </p>
+
+    <div class="welcome-cards">
+      <div class="card">
+        <span class="welcome-icon" style="background: var(--accent-pink-bg)"></span>
+        <h3>Add a Sim</h3>
+        <p class="text-muted">Start with one Sim and build outwards.</p>
+        <%= link_to "Add a Sim", new_sim_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+      <div class="card">
+        <span class="welcome-icon" style="background: var(--accent-yellow-bg)"></span>
+        <h3>Add a household</h3>
+        <p class="text-muted">Group Sims and pets and track their funds.</p>
+        <%= link_to "Add a household", new_household_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+      <div class="card">
+        <span class="welcome-icon" style="background: var(--accent-teal-bg)"></span>
+        <h3>Explore the worlds</h3>
+        <p class="text-muted">Rename lots and track your builds.</p>
+        <%= link_to "Browse worlds", worlds_path, class: "button button-secondary" %>
+      </div>
+    </div>
+  </section>
+<% else %>
+  <nav class="jump-links" aria-label="Dashboard sections">
+    <% DashboardHelper::DASHBOARD_SECTIONS.each do |id, label| %>
+      <a href="#<%= id %>" class="jump-link"><%= label %></a>
+    <% end %>
+  </nav>
+<% end %>
+
+<% unless @dashboard.first_steps.values.all? %>
+  <%= render "home/first_steps", steps: @dashboard.first_steps %>
+<% end %>
+
+<%= render "home/sort_out", dashboard: @dashboard unless @dashboard.blank? %>
+
+<%= render "home/totals", dashboard: @dashboard %>
+
+<% unless @dashboard.blank? %>
+  <%= render "home/population", dashboard: @dashboard %>
+  <%= render "home/households", dashboard: @dashboard %>
+  <%= render "home/dynasties_clubs", dashboard: @dashboard %>
+  <%= render "home/sims", dashboard: @dashboard %>
+  <%= render "home/lots", dashboard: @dashboard %>
+<% end %>

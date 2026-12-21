@@ -1,0 +1,46 @@
+<% units = save_lot.units.includes(household: %i[sims pets]) %>
+
+<section class="card">
+  <div class="card-heading">
+    <h2>Units</h2>
+    <% if units.any? && save_lot.editable? %>
+      <%= link_to "Add unit", new_save_lot_unit_path(save_lot), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if units.any? %>
+    <ul class="row-list">
+      <% units.each do |unit| %>
+        <li>
+          <div>
+            <div class="unit-heading">
+              <strong><%= unit.name %></strong>
+              <%= unit_rating(unit) %>
+              <% if unit.rules.any? %>
+                <span class="chips" role="list" aria-label="Unit rules">
+                  <% unit.rules.each do |rule| %><span class="chip" role="listitem"><%= rule %></span><% end %>
+                </span>
+              <% end %>
+            </div>
+            <% if unit.household %>
+              <span class="row-note"><%= link_to unit.household.name, unit.household %> · <%= member_summary(unit.household) %></span>
+            <% else %>
+              <span class="row-note">Vacant</span>
+            <% end %>
+            <% if unit_terms(unit) %><span class="row-note"><%= unit_terms(unit) %></span><% end %>
+          </div>
+          <%= link_to unit.household ? "Edit" : "Edit or move in", edit_unit_path(unit), class: "text-link",
+                data: { turbo_frame: "modal" }, aria: { label: "Edit #{unit.name}" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <strong>No units yet</strong>
+      <p>Add the units you built, then move households in.</p>
+      <% if save_lot.editable? %>
+        <%= link_to "Add unit", new_save_lot_unit_path(save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      <% end %>
+    </div>
+  <% end %>
+</section>

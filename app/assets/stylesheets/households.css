@@ -1,0 +1,190 @@
+/* Households, Sims, Clubs and Dynasties pages, plus pieces shared with the lot page */
+
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.title-row .button { flex: none; }
+
+.text-link { color: var(--accent-green-text); font-size: var(--size-small); font-weight: var(--weight-bold); text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+button.text-link { padding: 0; background: none; border: 0; cursor: pointer; }
+.text-link-danger { color: var(--danger-default); }
+
+.size-warning {
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-yellow-bg);
+  border-radius: var(--radius-control);
+  color: var(--accent-yellow-text);
+}
+/* Stylesheets load from A to Z, so these name both classes to win over .chip in layout.css */
+.chip.chip-green, .lot-hero .chip.chip-green { background: var(--accent-green-bg); border-color: transparent; }
+.lot-hero .chip.chip-green { color: var(--accent-green-text); }
+.chip.chip-teal, .lot-hero .chip.chip-teal { background: var(--accent-teal-bg); border-color: transparent; color: var(--accent-teal-text); }
+.chip.chip-purple, .lot-hero .chip.chip-purple { background: var(--accent-purple-bg); border-color: transparent; color: var(--accent-purple-text); }
+.chip.chip-yellow, .lot-hero .chip.chip-yellow { background: var(--accent-yellow-bg); border-color: transparent; color: var(--accent-yellow-text); }
+.chip.chip-pink, .lot-hero .chip.chip-pink { background: var(--accent-pink-bg); border-color: transparent; color: var(--accent-pink-text); }
+.identity-tile.identity-tile-purple { background: var(--accent-purple-bg); color: var(--accent-purple-text); }
+.identity-tile.identity-tile-pink { background: var(--accent-pink-bg); color: var(--accent-pink-text); }
+.identity-tile.identity-tile-orange { background: var(--accent-orange-bg); color: var(--accent-orange-text); }
+.identity-tile.identity-tile-yellow { background: var(--accent-yellow-bg); color: var(--accent-yellow-text); }
+
+/* Two cards side by side, the first one wider */
+.card-row { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--space-6); }
+.card-row-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-row .card { align-content: start; }
+.card-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+
+.empty-state {
+  padding: var(--space-5) var(--space-4);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  background: var(--surface-field);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.empty-state p { color: var(--text-muted); font-size: var(--size-small); }
+.empty-state .button { margin-top: var(--space-1); }
+
+.home-summary { display: grid; justify-items: start; gap: var(--space-2); overflow-wrap: anywhere; }
+.home-summary h3 { font-size: var(--size-heading); font-weight: var(--weight-medium); }
+
+.stat .stat-note, .stat-grid-2 .stat .stat-note {
+  color: var(--accent-green-text);
+  font-family: var(--font-body);
+  font-size: var(--size-caption);
+  font-weight: var(--weight-bold);
+}
+
+/* Pets, units and rentals */
+.row-list { padding: 0; list-style: none; }
+.row-list li { padding: 10px 0; display: flex; align-items: center; gap: var(--space-3); }
+.row-list li + li { border-top: 1px solid var(--border-default); }
+.row-list div { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; }
+.row-list :is(small, .row-note) { color: var(--text-muted); font-size: var(--size-small); }
+.row-list .text-link { flex: none; }
+.row-list strong a { color: inherit; }
+
+.lot-occupancy { display: block; color: var(--accent-green-text); font-size: var(--size-caption); }
+.stat-grid.stat-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.stat-grid.stat-grid-6 { grid-template-columns: repeat(3, 1fr); }
+/* Four on the first row, three on the second */
+.stat-grid.stat-grid-7 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.stat-grid-7 .stat { grid-column: span 3; }
+.stat-grid-7 .stat:nth-child(n + 5) { grid-column: span 4; }
+
+/* Household and Sim lists */
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: end; gap: var(--space-3); }
+.filters-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+.filters-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) auto; }
+.filters-6 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.filter-search { grid-column: 1 / -1; }
+.filters .button { min-height: 40px; }
+.filters-6 .button { justify-self: start; }
+
+.household-table { width: 100%; border-collapse: collapse; text-align: left; }
+.household-table thead th { padding: 10px 12px; background: var(--surface-field-raised); color: var(--text-muted); font-size: var(--size-caption); }
+.household-table tbody tr { border-top: 1px solid var(--border-default); }
+.household-table tbody :is(th, td) { padding: 10px 12px; }
+.household-table tbody :is(th, .cell-home) { overflow-wrap: break-word; }
+.household-table :is(.chip, .jump-link, .cell-note, [data-label]) { white-space: nowrap; }
+.cell-home :is(strong, small) { display: block; }
+.cell-note { display: block; color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-regular); }
+.cell-home small { color: var(--text-muted); font-size: var(--size-caption); }
+.household-table .cell-details { text-align: right; }
+.cell-details .jump-link { padding: 6px 12px; }
+.list-footer { margin-top: var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+
+/* Clubs */
+.row-list .requirement { grid-template-columns: 160px minmax(0, 1fr); gap: 2px var(--space-3); }
+.row-list .requirement-or { padding-top: 0; border-top: 0; }
+.unmet { color: var(--accent-yellow-text); font-weight: var(--weight-bold); }
+.activity-chips { margin: 0; padding: 0; list-style: none; }
+
+/* Dynasties */
+.stat .level-bar { margin: var(--space-2) 0 0; display: flex; gap: 4px; }
+.level-bar i { flex: 1; height: 8px; border-radius: 3px; background: var(--surface-track); }
+.dynasty-values { display: grid; gap: var(--space-2); }
+.dynasty-values + .dynasty-values { padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
+.dynasty-values h3 { color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
+
+.choice-chips { min-width: 0; max-height: 320px; margin: 0; padding: 4px; display: flex; flex-wrap: wrap; gap: var(--space-2); overflow-y: auto; border: 0; }
+.choice-chip { position: relative; }
+.choice-chip[hidden] { display: none; }
+.choice-chip label { padding: 6px 14px; display: block; background: var(--surface-field); border: 1px solid var(--border-default); border-radius: 999px; font-size: var(--size-small); font-weight: var(--weight-bold); cursor: pointer; }
+.choice-chip :checked + label { background: var(--accent-green-bg); border-color: var(--accent-green-text); color: var(--accent-green-text); }
+.choice-chip :checked + label::before { content: "✓ "; }
+.choice-chip :disabled + label { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
+.choice-chip :focus-visible + label { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
+.choice-count { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.choice-count button { flex: none; }
+
+/* Pop-ups */
+.field[hidden] { display: none; }
+.sim-choices { max-height: 320px; margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); overflow-y: auto; border: 1px solid var(--border-default); border-radius: 14px; }
+.sim-choices .checkbox[hidden] { display: none; }
+.sim-choices legend { padding: 0 6px; font-weight: var(--weight-bold); }
+.sim-choices strong { color: var(--text-primary); }
+.choice-group { display: grid; gap: var(--space-3); }
+.choice-group h3 { color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
+.choice-group[hidden],
+.choice-group:not(:has(.checkbox:not([hidden]))) { display: none; } /* every row filtered out */
+
+/* The lot menu only applies to businesses on a separate lot */
+.business-lot { display: none; }
+.form:has(option[value="separate"]:checked) .business-lot { display: grid; }
+
+/* The level box only applies to skills */
+.skill-level { display: none; }
+.form:has(option[value="skill"]:checked) .skill-level { display: grid; }
+
+.move-household { margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); border: 1px solid var(--border-default); border-radius: 14px; }
+.move-household legend { padding: 0 6px; font-weight: var(--weight-bold); }
+.dialog:has(.form-wide) { width: 640px; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-4); }
+.dialog-remove { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
+
+@media (max-width: 1199px) {
+  .stat-grid.stat-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filters-5, .filters-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filters-5 .button { justify-self: start; }
+}
+
+@media (max-width: 899px) {
+  .card-row, .card-row-even { grid-template-columns: minmax(0, 1fr); }
+  .stat-grid-7 .stat, .stat-grid-7 .stat:nth-child(n + 5) { grid-column: span 6; }
+  .stat-grid-7 .stat:last-child { grid-column: 1 / -1; }
+  .filters, .filters-3, .filters-5, .filters-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters .button { justify-self: start; }
+}
+
+@media (max-width: 1199px) {
+  /* Each row becomes a small block, with its labels written out */
+  .household-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .household-table, .household-table tbody { display: block; }
+
+  .household-table tbody tr {
+    position: relative;
+    padding: 12px 92px 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+
+  .household-table tbody :is(th, td) { padding: 0; overflow-wrap: anywhere; }
+  .household-table tbody :is(th, .cell-home) { flex-basis: 100%; }
+  .cell-home :is(strong, small) { display: inline; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-regular); }
+  .cell-home small::before { content: "· "; }
+  .household-table td { color: var(--text-muted); font-size: var(--size-small); }
+  .household-table td[data-label]::before { content: attr(data-label) ": "; }
+  .household-table .cell-details { position: absolute; top: 12px; right: 0; }
+}
+
+@media (max-width: 599px) {
+  .card-row { gap: var(--space-4); }
+  .row-list .requirement { grid-template-columns: minmax(0, 1fr); }
+  .row-list-wide li { flex-wrap: wrap; }
+  .row-list-wide div { flex-basis: 100%; }
+  .form-row, .stat-grid.stat-grid-2.stat-grid-stack { grid-template-columns: minmax(0, 1fr); }
+  .stat-grid.stat-grid-5, .stat-grid.stat-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

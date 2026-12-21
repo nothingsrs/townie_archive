@@ -1,0 +1,22 @@
+<%= render "shared/modal", title: "Delete your account?", subtitle: @user.email_address do %>
+  <p>
+    This permanently deletes your account, <%= account_contents(@user) %>, your Mods &amp; CC library and everything linked to them.
+    This can't be undone.
+  </p>
+
+  <%= form_with url: account_path, method: :delete, class: "form" do |form| %>
+    <% if @problem %>
+      <ul role="alert" class="form-errors"><li><%= @problem %></li></ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :confirmation, "Type DELETE to confirm" %>
+      <%= form.text_field :confirmation, required: true, autocomplete: "off", autocapitalize: "characters", spellcheck: false %>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Delete account", class: "button button-danger" %>
+    </div>
+  <% end %>
+<% end %>

@@ -29,11 +29,21 @@ ActiveRecord::Base.transaction do
     end
   end
 
+  read.call("careers").each.with_index do |row, position|
+    Career.find_or_initialize_by(name: row["name"]).update!(row.merge("position" => position))
+  end
+
+  { "aspirations" => Aspiration, "activities" => Activity, "skills" => Skill, "traits" => Trait }.each do |file, model|
+    read.call(file).each { |row| model.find_or_initialize_by(name: row["name"]).update!(row) }
+  end
+
   # Saves made before a lot existed get their copy here.
   GameSave.find_each(&:add_missing_lots)
 end
 
 unless Rails.env.test?
   puts "Loaded #{World.count} worlds, #{Neighbourhood.count} neighbourhoods, " \
-       "#{LotType.count} lot types and #{Lot.count} lots."
+       "#{LotType.count} lot types, #{Lot.count} lots, #{Career.count} careers, " \
+       "#{Aspiration.count} aspirations, #{Activity.count} club activities, #{Skill.count} skills " \
+       "and #{Trait.count} traits."
 end

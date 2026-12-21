@@ -1,0 +1,8 @@
+<ol class="steps" aria-label="Steps">
+  <% [ first, "Match columns", "Review" ].each.with_index(1) do |name, number| %>
+    <li class="<%= "done" if number < step %>"<% if number == step %> aria-current="step"<% end %>>
+      <span aria-hidden="true"><%= number < step ? "✓" : number %></span> <%= name %>
+      <% if number < step %><span class="sr-only">(done)</span><% end %>
+    </li>
+  <% end %>
+</ol>

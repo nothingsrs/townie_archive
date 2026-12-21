@@ -8,13 +8,15 @@
         <% unless content_for?(:own_heading) %>
           <h1><%= yield :title %></h1>
         <% end %>
+        <%= render "shared/search_link" %>
       </header>
 
       <div class="save-bar">
         <%= render "shared/save_name" %>
-        <button type="button" class="text-button" popovertarget="save-menu">Switch or create save</button>
+        <button type="button" class="text-button" popovertarget="save-menu">Manage saves</button>
       </div>
 
+      <%= render "shared/confirm_email" unless Current.user.email_confirmed? %>
       <%= tag.p alert, role: "alert", class: "form-errors" if alert %>
       <%= tag.p notice, role: "status", class: "form-notice" if notice %>
 

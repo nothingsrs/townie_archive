@@ -1,0 +1,22 @@
+<%= render "shared/modal", title: "Change email", subtitle: "Currently #{@user.email_address_in_database}" do %>
+  <%= form_with model: @user, url: account_email_path, method: :patch, class: "form" do |form| %>
+    <%= render "accounts/errors", user: @user %>
+
+    <div class="field">
+      <%= form.label :email_address, "New email" %>
+      <%= form.email_field :email_address, value: (@user.email_address if @user.email_address_changed?), required: true,
+            autofocus: true, autocomplete: "email", placeholder: "you@example.com", aria: { describedby: "email-hint" } %>
+      <small id="email-hint">You'll use this to sign in, so check it's right.</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :password_challenge, "Current password" %>
+      <%= form.password_field :password_challenge, required: true, autocomplete: "current-password" %>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Change email", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

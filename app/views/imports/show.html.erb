@@ -1,0 +1,74 @@
+<% plan = @import.plan %>
+<% shown = plan.problems.first(50) %>
+
+<%= render "shared/modal", title: "Review your import", subtitle: "#{@import.source} · Going into #{@import.game_save.name}" do %>
+  <%= render "imports/steps", first: "Upload", step: 3 %>
+
+  <div class="form form-wide">
+    <%= render "imports/problems", problems: [ @problem ].compact %>
+
+    <dl class="import-totals">
+      <div><dt><%= "Sim".pluralize(plan.sims.size) %> to add</dt><dd><%= plan.sims.size %></dd></div>
+      <div><dt><%= "Household".pluralize(plan.households.size) %> to add</dt><dd><%= plan.households.size %></dd></div>
+      <div><dt><%= "Pet".pluralize(plan.pets.size) %> to add</dt><dd><%= plan.pets.size %></dd></div>
+      <div><dt><%= "Thing".pluralize(plan.problems.size) %> to check</dt><dd><%= plan.problems.size %></dd></div>
+    </dl>
+
+    <% others = import_summary(plan, except: [ "Sim", "household", "pet" ]) %>
+    <% if others.present? %><p><strong>Also to add:</strong> <%= others %>.</p><% end %>
+
+    <% if shown.any? %>
+      <section class="import-problems" aria-labelledby="to-check">
+        <h3 id="to-check">To check</h3>
+        <p class="text-muted text-small">You can import without fixing these. Each one says what will happen.</p>
+        <ul>
+          <% shown.each_with_index do |problem, index| %>
+            <li>
+              <% if problem.fixable? %>
+                <details>
+                  <summary>
+                    <span><strong><%= problem.title %></strong> <small><%= problem.text %></small>
+                      <% if problem_rows(problem) %><small><%= problem_rows(problem) %></small><% end %></span>
+                    <span class="button button-secondary">Fix</span>
+                  </summary>
+                  <%= form_with url: fix_import_path, method: :patch, class: "fix-form" do |form| %>
+                    <%= hidden_field_tag :key, problem.key, id: nil %>
+                    <label for="fix-<%= index %>" class="sr-only">New value</label>
+                    <% if problem.options %>
+                      <%= select_tag :value, options_for_select(problem.options), id: "fix-#{index}" %>
+                    <% else %>
+                      <%= text_field_tag :value, nil, id: "fix-#{index}", required: true, maxlength: 2000 %>
+                    <% end %>
+                    <%= form.submit "Apply", class: "button button-secondary" %>
+                  <% end %>
+                </details>
+              <% else %>
+                <strong><%= problem.title %></strong> <small><%= problem.text %></small>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+        <% if plan.problems.size > shown.size %>
+          <p class="text-small">And <%= plan.problems.size - shown.size %> more. They'll appear here as you fix these.</p>
+        <% end %>
+      </section>
+    <% end %>
+
+    <% if @import.fixes.any? %>
+      <div class="fixes-made">
+        <span role="status"><%= pluralize(@import.fixes.size, "fix") %> applied.</span>
+        <%= button_to "Undo all", clear_fixes_import_path, method: :delete, class: "text-link" %>
+      </div>
+    <% end %>
+
+    <% if plan.empty? %>
+      <p class="size-warning">There's nothing to import yet. Fix something above, or go back and check your columns.</p>
+    <% end %>
+
+    <div class="dialog-actions">
+      <%= link_to "Back", edit_import_path, class: "button button-secondary" %>
+      <%= button_to plan.problems.any? ? "Import the rest" : "Import everything", finish_import_path, class: "button button-primary",
+            disabled: plan.empty?, data: { turbo_submits_with: "Importing…" } %>
+    </div>
+  </div>
+<% end %>

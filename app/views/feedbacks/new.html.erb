@@ -1,0 +1,30 @@
+<%= render "shared/modal", title: "Send feedback", subtitle: "Tell us what's broken, or what would make this better" do %>
+  <%= form_with model: @feedback, url: feedback_path, class: "form" do |form| %>
+    <% if @feedback.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @feedback.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+      </ul>
+    <% end %>
+
+    <fieldset class="segments">
+      <legend>What is it about?</legend>
+      <% Feedback::KINDS.each do |kind, label| %>
+        <label><%= radio_button_tag "feedback[kind]", kind, @feedback.kind == kind %> <span><%= label %></span></label>
+      <% end %>
+    </fieldset>
+
+    <div class="field">
+      <%= form.label :message, "Your message" %>
+      <%= form.text_area :message, rows: 6, required: true, autofocus: true, maxlength: Feedback::MAX_LENGTH, aria: { describedby: "feedback-hint" },
+            placeholder: "If something went wrong, what were you doing, and what happened?" %>
+      <small id="feedback-hint">
+        We'll also note <%= @feedback.page ? "that you're on #{@feedback.page}" : "which page you're on" %>, and may reply to <%= Current.user.email_address %>.
+      </small>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Send", class: "button button-primary", data: { turbo_submits_with: "Sending…" } %>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,24 @@
+<%= form_with url: clubs_path, method: :get, class: "filters filters-3",
+      data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: "club-list", turbo_action: "advance" } do |form| %>
+  <div class="field filter-search">
+    <%= form.label :q, "Search by name" %>
+    <%= form.search_field :q, value: filters[:q], placeholder: "e.g. Midnight Bakers", autocomplete: "off" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :sort, "Sort by" %>
+    <%= form.select :sort, options_for_select(Club::SORTS.invert.to_a, filters[:sort]) %>
+  </div>
+
+  <div class="field">
+    <%= form.label :size, "Size" %>
+    <%= form.select :size, options_for_select(Club::SIZES.invert.to_a, filters[:size]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :joining, "Joining" %>
+    <%= form.select :joining, options_for_select(ClubsHelper::JOINING_LABELS.invert.to_a, filters[:joining]), include_blank: "All" %>
+  </div>
+
+  <%= link_to "Clear filters", clubs_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
+<% end %>

@@ -1,0 +1,20 @@
+<%= render "shared/modal", title: "Add members", subtitle: @dynasty.name do %>
+  <% if @sims.any? %>
+    <%= form_with url: dynasty_members_path(@dynasty), class: "form" do |form| %>
+      <%= render "shared/checkbox_list", legend: "Sims without a dynasty", field: "sim_ids",
+            rows: @sims.map { |sim| [ sim.id, sim.name, [ sim_summary(sim), sim.household&.name ].compact.join(" · ") ] } %>
+      <p class="dialog-hint">A Sim can only be in one dynasty at a time. New members join with the Member role, and you can change it afterwards.</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Add to dynasty", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No Sims to add</strong>
+      <p>Every Sim in this save is already in a dynasty, or there aren't any yet.</p>
+      <%= link_to "Create a Sim", new_sim_path, class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

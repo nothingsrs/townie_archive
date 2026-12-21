@@ -1,0 +1,36 @@
+<%= render "shared/modal", title: "Import from a spreadsheet", subtitle: "Bring Sims, households and pets into #{Current.user.open_save.name}" do %>
+  <%= render "imports/steps", first: "Upload", step: 1 %>
+
+  <%= form_with url: import_path, multipart: true, class: "form form-wide", data: { controller: "file-drop" } do |form| %>
+    <%= render "imports/problems", problems: [ @problem ].compact %>
+
+    <div class="import-template">
+      <h3>Start with the template</h3>
+      <p>Fill it in or paste your columns into it, and they'll match automatically.</p>
+      <div>
+        <%= link_to "Copy in Google Sheets", ImportsHelper::TEMPLATE_COPY_URL, class: "button button-secondary", target: "_blank", rel: "noopener" %>
+        <%= link_to "Download .xlsx", ImportsHelper::TEMPLATE_FILE, class: "button button-secondary", download: "", data: { turbo: false } %>
+      </div>
+    </div>
+
+    <div class="drop-area">
+      <span class="drop-icon" aria-hidden="true">↑</span>
+      <label for="import-file" data-file-drop-target="name">Drop a .csv or .xlsx file here</label>
+      <small id="file-hint">Up to <%= number_with_delimiter(Import::MAX_ROWS) %> rows. Use one row for each Sim, household or pet.</small>
+      <span class="button button-secondary" aria-hidden="true">Choose a file</span>
+      <%= file_field_tag :file, id: "import-file", accept: ".xlsx,.csv", required: true, aria: { describedby: "file-hint" },
+            data: { file_drop_target: "input", action: "file-drop#show" } %>
+    </div>
+
+    <p class="dialog-hint">
+      Have your own spreadsheet? That works too. You'll match the columns on the next step.
+      A file you exported from <%= Site::NAME %> works as well.
+      <%= link_to "How importing works", help_path(anchor: "import"), target: "_blank", rel: "noopener" %>
+    </p>
+
+    <div class="dialog-actions">
+      <%= link_to "Paste cells instead", paste_import_path, class: "button button-secondary" %>
+      <%= form.submit "Next", class: "button button-primary", data: { turbo_submits_with: "Reading…" } %>
+    </div>
+  <% end %>
+<% end %>

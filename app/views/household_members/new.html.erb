@@ -1,0 +1,21 @@
+<%= render "shared/modal", title: "Add Sims", subtitle: @household.name do %>
+  <% if @sims.any? %>
+    <%= form_with url: household_members_path(@household), class: "form" do |form| %>
+      <%= render "shared/checkbox_list", legend: "Sims without a household", field: "sim_ids",
+            rows: @sims.map { |sim| [ sim.id, sim.name, sim_summary(sim) ] } %>
+
+      <p>Someone new? <%= link_to "Create a Sim", new_sim_path(household: @household.id), class: "text-link" %></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Add to household", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>Every Sim has a household</strong>
+      <p>Create a new Sim here, or move one from another household with Edit on their page.</p>
+      <%= link_to "Create a Sim", new_sim_path(household: @household.id), class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

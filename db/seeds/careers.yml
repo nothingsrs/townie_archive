@@ -1,0 +1,177 @@
+- name: Self-Employed
+  kind: Freelance
+  pack: Base Game
+- name: Astronaut
+  kind: Full-time
+  pack: Base Game
+- name: Athlete
+  kind: Full-time
+  pack: Base Game
+- name: Business
+  kind: Full-time
+  pack: Base Game
+- name: Criminal
+  kind: Full-time
+  pack: Base Game
+- name: Culinary
+  kind: Full-time
+  pack: Base Game
+- name: Entertainer
+  kind: Full-time
+  pack: Base Game
+- name: Painter
+  kind: Full-time
+  pack: Base Game
+- name: Secret Agent
+  kind: Full-time
+  pack: Base Game
+- name: Style Influencer
+  kind: Full-time
+  pack: Base Game
+- name: Tech Guru
+  kind: Full-time
+  pack: Base Game
+- name: Writer
+  kind: Full-time
+  pack: Base Game
+- name: Critic
+  kind: Full-time
+  pack: City Living
+- name: Politician
+  kind: Full-time
+  pack: City Living
+- name: Social Media
+  kind: Full-time
+  pack: City Living
+- name: Gardener
+  kind: Full-time
+  pack: Seasons
+- name: Military
+  kind: Full-time
+  pack: StrangerVille
+- name: Conservationist
+  kind: Full-time
+  pack: Island Living
+- name: Education
+  kind: Full-time
+  pack: Discover University
+- name: Engineer
+  kind: Full-time
+  pack: Discover University
+- name: Law
+  kind: Full-time
+  pack: Discover University
+- name: Civil Designer
+  kind: Full-time
+  pack: Eco Lifestyle
+- name: Salaryperson
+  kind: Full-time
+  pack: Snowy Escape
+- name: Romance Consultant
+  kind: Full-time
+  pack: Lovestruck
+- name: Undertaker
+  kind: Full-time
+  pack: Life & Death
+- name: Park Worker
+  kind: Full-time
+  pack: Adventure Awaits
+- name: Detective
+  kind: Active
+  pack: Get to Work
+- name: Doctor
+  kind: Active
+  pack: Get to Work
+- name: Scientist
+  kind: Active
+  pack: Get to Work
+- name: Actor
+  kind: Active
+  pack: Get Famous
+- name: Interior Decorator
+  kind: Active
+  pack: Dream Home Decorator
+- name: Reaper
+  kind: Active
+  pack: Life & Death
+- name: Naturopath
+  kind: Active
+  pack: Enchanted by Nature
+- name: Noble
+  kind: Active
+  pack: Royalty & Legacy
+- name: Babysitter
+  kind: Part-time
+  pack: Base Game
+- name: Barista
+  kind: Part-time
+  pack: Base Game
+- name: Fast Food Employee
+  kind: Part-time
+  pack: Base Game
+- name: Manual Laborer
+  kind: Part-time
+  pack: Base Game
+- name: Retail Employee
+  kind: Part-time
+  pack: Base Game
+- name: Diver
+  kind: Part-time
+  pack: Island Living
+- name: Fisherman
+  kind: Part-time
+  pack: Island Living
+- name: Lifeguard
+  kind: Part-time
+  pack: Island Living
+- name: Simfluencer
+  kind: Part-time
+  pack: High School Years
+- name: Video Game Streamer
+  kind: Part-time
+  pack: High School Years
+- name: Handyperson
+  kind: Part-time
+  pack: For Rent
+- name: Freelance Artist
+  kind: Freelance
+  pack: Base Game
+- name: Freelance Programmer
+  kind: Freelance
+  pack: Base Game
+- name: Freelance Writer
+  kind: Freelance
+  pack: Base Game
+- name: Freelance Fashion Photographer
+  kind: Freelance
+  pack: Moschino Stuff
+- name: Freelance Crafter
+  kind: Freelance
+  pack: Eco Lifestyle
+- name: Paranormal Investigator
+  kind: Freelance
+  pack: Paranormal Stuff
+- name: Cheer Team Member
+  kind: School or university activity
+  pack: High School Years
+- name: Chess Team Member
+  kind: School or university activity
+  pack: High School Years
+- name: Computer Team Member
+  kind: School or university activity
+  pack: High School Years
+- name: Football Team Member
+  kind: School or university activity
+  pack: High School Years
+- name: Drama Club
+  kind: School or university activity
+  pack: Get Famous
+- name: Scout
+  kind: School or university activity
+  pack: Seasons
+- name: E-Sports Competitor
+  kind: School or university activity
+  pack: Discover University
+- name: Soccer Team Player
+  kind: School or university activity
+  pack: Discover University

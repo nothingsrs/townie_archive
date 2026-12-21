@@ -1,15 +1,19 @@
-<% by_status = save_lots.group_by(&:build_status).transform_values(&:size) %>
+<% buildable = save_lots.select(&:editable?) %>
+<% by_status = buildable.group_by(&:build_status).transform_values(&:size) %>
 <% by_status.default = 0 %>
 <% residential, community = save_lots.filter_map(&:lot_type).partition(&:residential?).map(&:size) %>
+<% occupied = save_lots.count { |save_lot| save_lot.households.any? } %>
 
 <div id="world-stats" class="section">
   <section class="section">
     <header class="section-heading"><h2>Lot totals</h2></header>
-    <dl class="stat-grid">
+    <dl class="stat-grid stat-grid-6">
       <div class="stat"><dt><i style="background: var(--accent-teal)"></i>Neighborhoods</dt><dd><%= world.neighbourhoods.size %></dd></div>
       <div class="stat"><dt><i style="background: var(--accent-blue)"></i>Lots</dt><dd><%= save_lots.size %></dd></div>
       <div class="stat"><dt><i style="background: var(--accent-green)"></i>Residential lots</dt><dd><%= residential %></dd></div>
       <div class="stat"><dt><i style="background: var(--accent-purple)"></i>Community lots</dt><dd><%= community %></dd></div>
+      <div class="stat"><dt><i style="background: var(--accent-yellow)"></i>Occupied lots</dt><dd><%= occupied %></dd></div>
+      <div class="stat"><dt><i style="background: var(--border-strong)"></i>Unoccupied lots</dt><dd><%= residential - occupied %></dd></div>
     </dl>
   </section>
 
@@ -24,7 +28,7 @@
     <div>
       <p class="progress-label">
         <strong>Overall build progress</strong>
-        <span><%= by_status["completed"] %> of <%= pluralize(save_lots.size, "lot") %> completed</span>
+        <span><%= by_status["completed"] %> of <%= pluralize(buildable.size, "lot") %> completed</span>
       </p>
       <div class="progress-bar" aria-hidden="true">
         <% %w[completed in_progress not_started].each do |status| %>

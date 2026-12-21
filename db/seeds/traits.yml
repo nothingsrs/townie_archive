@@ -1,0 +1,237 @@
+- name: Active
+  category: Lifestyle
+  pack: Base Game
+- name: Adventurous
+  category: Lifestyle
+  pack: Snowy Escape
+- name: Ambitious
+  category: Emotional
+  pack: Base Game
+- name: Animal Enthusiast
+  category: Social
+  pack: Cottage Living
+- name: Art Lover
+  category: Hobby
+  pack: Base Game
+- name: Bookworm
+  category: Hobby
+  pack: Base Game
+- name: Bro
+  category: Social
+  pack: Base Game
+- name: Cat Lover
+  category: Social
+  pack: Cats & Dogs
+- name: Chased by Death
+  category: Lifestyle
+  pack: Life & Death
+- name: Cheerful
+  category: Emotional
+  pack: Base Game
+- name: Childish
+  category: Emotional
+  pack: Base Game
+- name: Child of the Islands
+  category: Lifestyle
+  pack: Island Living
+- name: Child of the Ocean
+  category: Lifestyle
+  pack: Island Living
+- name: Child of the Village
+  category: Lifestyle
+  pack: For Rent
+- name: Clumsy
+  category: Emotional
+  pack: Base Game
+- name: Competitive
+  category: Lifestyle
+  pack: Adventure Awaits
+- name: Creative
+  category: Emotional
+  pack: Base Game
+- name: Cringe
+  category: Social
+  pack: For Rent
+- name: Dance Machine
+  category: Hobby
+  pack: Get Together
+- name: Disruptive
+  category: Lifestyle
+  pack: Enchanted by Nature
+- name: Dog Lover
+  category: Social
+  pack: Cats & Dogs
+- name: Erratic
+  category: Emotional
+  pack: Base Game
+- name: Evil
+  category: Social
+  pack: Base Game
+- name: Family-Oriented
+  category: Social
+  pack: Base Game
+- name: Foodie
+  category: Hobby
+  pack: Base Game
+- name: Freegan
+  category: Lifestyle
+  pack: Eco Lifestyle
+- name: Geek
+  category: Hobby
+  pack: Base Game
+- name: Generous
+  category: Social
+  pack: For Rent
+- name: Genius
+  category: Emotional
+  pack: Base Game
+- name: Gloomy
+  category: Emotional
+  pack: Base Game
+- name: Glutton
+  category: Lifestyle
+  pack: Base Game
+- name: Good
+  category: Social
+  pack: Base Game
+- name: Goofball
+  category: Emotional
+  pack: Base Game
+- name: Green Fiend
+  category: Lifestyle
+  pack: Eco Lifestyle
+- name: Hates Children
+  category: Social
+  pack: Base Game
+- name: High Maintenance
+  category: Emotional
+  pack: Spa Day
+- name: Hot-Headed
+  category: Emotional
+  pack: Base Game
+- name: Horse Lover
+  category: Social
+  pack: Horse Ranch
+- name: Insider
+  category: Social
+  pack: Get Together
+- name: Infected
+  category: Hidden
+  pack: StrangerVille
+- name: Jealous
+  category: Social
+  pack: Base Game
+- name: Kleptomaniac
+  category: Lifestyle
+  pack: Base Game
+- name: Lactose Intolerant
+  category: Lifestyle
+  pack: Cottage Living
+- name: Lazy
+  category: Lifestyle
+  pack: Base Game
+- name: Loner
+  category: Social
+  pack: Base Game
+- name: Lovebug
+  category: Emotional
+  pack: Lovestruck
+- name: Loves Outdoors
+  category: Hobby
+  pack: Base Game
+- name: Macabre
+  category: Lifestyle
+  pack: Life & Death
+- name: Maker
+  category: Hobby
+  pack: Eco Lifestyle
+- name: Materialistic
+  category: Lifestyle
+  pack: Base Game
+- name: Mean
+  category: Social
+  pack: Base Game
+- name: Music Lover
+  category: Hobby
+  pack: Base Game
+- name: Mystical
+  category: Lifestyle
+  pack: Enchanted by Nature
+- name: Neat
+  category: Lifestyle
+  pack: Base Game
+- name: Noncommittal
+  category: Social
+  pack: Base Game
+- name: Nosy
+  category: Social
+  pack: For Rent
+- name: Outgoing
+  category: Social
+  pack: Base Game
+- name: Overachiever
+  category: Lifestyle
+  pack: High School Years
+- name: Paranoid
+  category: Emotional
+  pack: StrangerVille
+- name: Party Animal
+  category: Social
+  pack: High School Years
+- name: Perfectionist
+  category: Lifestyle
+  pack: Base Game
+- name: Plant Lover
+  category: Social
+  pack: Enchanted by Nature
+- name: Practice Makes Perfect
+  category: Emotional
+  pack: Base Game
+- name: Proper
+  category: Social
+  pack: Snowy Escape
+- name: Rancher
+  category: Lifestyle
+  pack: Horse Ranch
+- name: Recycle Disciple
+  category: Hobby
+  pack: Eco Lifestyle
+- name: Romantic
+  category: Emotional
+  pack: Base Game
+- name: Romantically Reserved
+  category: Emotional
+  pack: Lovestruck
+- name: Self-Absorbed
+  category: Social
+  pack: Get Famous
+- name: Self-Assured
+  category: Emotional
+  pack: Base Game
+- name: Slob
+  category: Lifestyle
+  pack: Base Game
+- name: Skeptical
+  category: Lifestyle
+  pack: Life & Death
+- name: Snob
+  category: Social
+  pack: Base Game
+- name: Socially Awkward
+  category: Social
+  pack: High School Years
+- name: Squeamish
+  category: Emotional
+  pack: Outdoor Retreat
+- name: Unflirty
+  category: Emotional
+  pack: City Living
+- name: Vegetarian
+  category: Lifestyle
+  pack: Base Game
+- name: Wise
+  category: Emotional
+  pack: For Rent
+- name: Loyal
+  category: Social
+  pack: Base Game

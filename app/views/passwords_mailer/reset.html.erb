@@ -1,6 +1,6 @@
-<p>
-  You can reset your password on
-  <%= link_to "this password reset page", edit_password_url(@user.password_reset_token) %>.
-
-  This link will expire in <%= distance_of_time_in_words(0, @user.password_reset_token_expires_in) %>.
-</p>
+<%= render "shared/email", title: "Reset your password", link: edit_password_url(@user.password_reset_token), button: "Choose a new password",
+      lasts: distance_of_time_in_words(0, @user.password_reset_token_expires_in),
+      ignore: "Didn't ask for this? You can ignore this email, and your password will stay the same." do %>
+  <p>Hi <%= @user.name %>,</p>
+  <p>Someone asked to reset the password for your <%= Site::NAME %> account. If it was you, click the button to choose a new one.</p>
+<% end %>

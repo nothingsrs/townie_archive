@@ -33,6 +33,14 @@
     </span>
   <% end %>
 
+  <%= link_to new_game_save_copy_path(Current.user.open_save), class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="plus-icon" aria-hidden="true">+</span>
+    <span class="menu-text">
+      <strong>Duplicate save</strong>
+      <small>Copy the save you have open</small>
+    </span>
+  <% end %>
+
   <hr>
-  <%= link_to "Manage saves", game_saves_path, class: "menu-manage" %>
+  <%= link_to "Edit or delete saves", game_saves_path, class: "menu-manage" %>
 </div>

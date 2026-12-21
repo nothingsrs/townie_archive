@@ -1,0 +1,33 @@
+<%= render "shared/modal", title: "Add several links", subtitle: "Paste one link per line, then check what we found" do %>
+  <%= form_with url: review_mod_batch_path, class: "form form-wide" do |form| %>
+    <% if @problem %>
+      <ul role="alert" class="form-errors"><li><%= @problem %></li></ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :links, "Links" %>
+      <%= form.text_area :links, value: params[:links], rows: 7, required: true, autofocus: true,
+            placeholder: "https://patreon.com/…\nhttps://curseforge.com/sims4/…", aria: { describedby: "links-hint" } %>
+      <small id="links-hint">Up to <%= ModBatchesController::MAX_LINKS %> at a time. Anything already in your library is skipped.</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :attach_to, "Used by (applies to all)" %>
+      <%= form.select :attach_to, record_options(@game_save, params[:attach_to]), include_blank: "General (whole game)" %>
+    </div>
+
+    <div class="checkbox">
+      <%= check_box_tag :installed, "1", @installed %>
+      <%= label_tag :installed, "All installed in my Mods folder" %>
+    </div>
+    <div class="checkbox">
+      <%= check_box_tag :required, "1", @required %>
+      <%= label_tag :required, "All required in #{@game_save.name}" %>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Review links", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

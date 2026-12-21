@@ -1,0 +1,33 @@
+<% labels = {
+     save: [ "Create your save" ],
+     sim: [ "Add your first Sim", new_sim_path, "modal" ],
+     household: [ "Add a household", new_household_path, "modal" ],
+     home: [ "Give a household a home", households_path, "_top" ]
+   } %>
+<% done = steps.values.count(true) %>
+
+<section class="card">
+  <div class="card-heading">
+    <h2>Getting started</h2>
+    <strong class="steps-done"><%= done %> of <%= steps.size %> done</strong>
+  </div>
+
+  <div class="progress-bar steps-bar" aria-hidden="true">
+    <% steps.size.times do |index| %><i class="<%= "progress-completed" if index < done %>"></i><% end %>
+  </div>
+
+  <ul class="row-list steps-list">
+    <% steps.each do |step, finished| %>
+      <% label, path, frame = labels[step] %>
+      <li>
+        <span class="step-mark <%= "step-mark-done" if finished %>" aria-hidden="true"><%= "✓" if finished %></span>
+        <div><%= finished ? tag.span(label, class: "text-muted") : tag.strong(label) %></div>
+        <% if finished %>
+          <span class="sr-only">Done</span>
+        <% else %>
+          <%= link_to "Start", path, class: "jump-link", data: { turbo_frame: frame }, aria: { label: "Start: #{label}" } %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</section>

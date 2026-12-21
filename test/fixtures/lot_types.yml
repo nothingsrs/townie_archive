@@ -6,3 +6,8 @@ residential:
 gym:
   name: Gym
   category: Food, shops and services
+
+rental:
+  name: Residential Rental
+  category: Housing
+  residential: true

@@ -1,0 +1,41 @@
+<%= render "shared/modal", title: "Search everything", subtitle: "In #{Current.user.open_save.name} and your library" do %>
+  <div class="search" data-controller="search"
+       data-action="keydown.down->search#move keydown.up->search#move turbo:frame-load->search#loaded">
+    <%= form_with url: search_path, method: :get, data: { search_target: "form", turbo_frame: "search-results" } do |form| %>
+      <div class="field">
+        <%= form.label :q, "Search", class: "sr-only" %>
+        <%= form.search_field :q, value: @search.words, autofocus: true, autocomplete: "off", maxlength: 100,
+              placeholder: "Sims, households, lots, clubs…", data: { search_target: "input", action: "search#type keydown.enter->search#enter" } %>
+      </div>
+    <% end %>
+
+    <div class="search-results" data-search-target="results">
+      <%= turbo_frame_tag "search-results", target: "_top" do %>
+        <% if !@search.ready? %>
+          <p class="dialog-hint">Type at least <%= Search::MIN_LENGTH %> letters. You can press ⌘K or Ctrl+K on any page to search.</p>
+        <% elsif @search.groups.empty? %>
+          <p role="status">Nothing matches “<%= @search.words %>”.</p>
+        <% else %>
+          <p class="sr-only" role="status"><%= pluralize(@search.groups.sum { |group| group.records.size }, "result") %></p>
+          <% @search.groups.each do |group| %>
+            <section>
+              <h3 class="sidebar-heading"><%= search_heading(group.kind) %></h3>
+              <% group.records.each do |record| %>
+                <%= link_to search_destination(record), class: "search-result" do %>
+                  <strong><%= record.name %></strong>
+                  <small><%= search_note(record) %></small>
+                <% end %>
+              <% end %>
+              <% more = search_more_path(group.kind, @search.words) if group.more %>
+              <% if more %>
+                <%= link_to "See all", more, class: "text-link search-more", aria: { label: "See all matching #{search_heading(group.kind)}" } %>
+              <% elsif group.more %>
+                <p class="dialog-hint search-more">There are more. Type a longer name to narrow it down.</p>
+              <% end %>
+            </section>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

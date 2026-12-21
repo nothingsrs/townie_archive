@@ -1,0 +1,11 @@
+<%= render "shared/modal", title: "Delete #{@mod.name}?", subtitle: "Mods & CC" do %>
+  <p>
+    This removes it from your library, so it goes from all your saves<%= " and the #{pluralize(@mod.mod_attachments.size, "record")} using it" if @mod.mod_attachments.any? %>.
+    The file in your Mods folder isn't touched. This can't be undone.
+  </p>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close" autofocus>Cancel</button>
+    <%= button_to "Delete from library", mod_path(@mod), method: :delete, class: "button button-danger" %>
+  </div>
+<% end %>

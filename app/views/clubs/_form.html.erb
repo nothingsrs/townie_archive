@@ -1,0 +1,36 @@
+<%= form_with model: club, class: "form" do |form| %>
+  <% if club.errors.any? %>
+    <ul role="alert" class="form-errors">
+      <% club.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, "Club name" %>
+    <%= form.text_field :name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. Oakmere Garden Society" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :leader_id, "Club leader (optional)" %>
+    <%= form.select :leader_id, leader_options(club), { include_blank: "None" }, aria: { describedby: "leader-hint" } %>
+    <small id="leader-hint">The leader is always a member, so they'll be added if they aren't one yet.</small>
+  </div>
+
+  <div class="field">
+    <%= form.label :joining, "Joining" %>
+    <%= form.select :joining, ClubsHelper::JOINING_LABELS.invert.to_a, {}, aria: { describedby: "joining-hint" } %>
+    <small id="joining-hint">Open to join: any Sim who meets the requirements can join. Invite only: the leader invites Sims.</small>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, "Description (optional)" %>
+    <%= form.text_area :description, rows: 4, placeholder: "What the club does and who it is for." %>
+  </div>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+    <%= form.submit club.new_record? ? "Add club" : "Save changes", class: "button button-primary" %>
+  </div>
+<% end %>

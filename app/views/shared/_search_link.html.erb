@@ -1,0 +1,10 @@
+<%# Opens the search pop-up. "shortcut" adds ⌘K and Ctrl+K, so only use it once on a page. %>
+<%= link_to search_path, class: "search-link", title: "Search everything",
+      data: { turbo_frame: "modal",
+              controller: ("shortcut" if local_assigns[:shortcut]),
+              action: ("keydown.meta+k@window->shortcut#click keydown.ctrl+k@window->shortcut#click" if local_assigns[:shortcut]) } do %>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <circle cx="7" cy="7" r="4.8" /><path d="m10.6 10.6 3.4 3.4" />
+  </svg>
+  <span class="sidebar-label">Search everything</span>
+<% end %>

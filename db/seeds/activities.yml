@@ -1,0 +1,567 @@
+- name: All Things Grilled Cheese
+  category: Food and Drinks
+  pack: Base Game
+- name: Bake
+  category: Food and Drinks
+  pack: Get to Work
+- name: Cook
+  category: Food and Drinks
+  pack: Base Game
+- name: Drink Bar Drinks
+  category: Food and Drinks
+  pack: Base Game
+- name: Drink Coffee
+  category: Food and Drinks
+  pack: Base Game
+- name: Drink Ranch Nectar
+  category: Food and Drinks
+  pack: Horse Ranch
+- name: Drink Tea
+  category: Food and Drinks
+  pack: Base Game
+- name: Eat
+  category: Food and Drinks
+  pack: Base Game
+- name: Eat Popcorn
+  category: Food and Drinks
+  pack: Movie Hangout Stuff
+- name: Grab Quick Snacks
+  category: Food and Drinks
+  pack: Base Game
+- name: Grill
+  category: Food and Drinks
+  pack: Base Game
+- name: Have Breakfast
+  category: Food and Drinks
+  pack: Base Game
+- name: Have Dinner
+  category: Food and Drinks
+  pack: Base Game
+- name: Have Lunch
+  category: Food and Drinks
+  pack: Base Game
+- name: Make Smoothies
+  category: Food and Drinks
+  pack: Adventure Awaits
+- name: Make Ranch Nectar
+  category: Food and Drinks
+  pack: Horse Ranch
+- name: Make Treats
+  category: Food and Drinks
+  pack: Businesses & Hobbies
+- name: Mix Bar Drinks
+  category: Food and Drinks
+  pack: Base Game
+- name: Serve Meal
+  category: Food and Drinks
+  pack: Base Game
+- name: Acting Routines
+  category: Art and Music
+  pack: Get Famous
+- name: Cross-stitch
+  category: Art and Music
+  pack: Cottage Living
+- name: DJ
+  category: Art and Music
+  pack: Get Together
+- name: Dance
+  category: Art and Music
+  pack: Base Game
+- name: Do Comedy
+  category: Art and Music
+  pack: Base Game
+- name: Do Pottery
+  category: Art and Music
+  pack: Businesses & Hobbies
+- name: Knitting
+  category: Art and Music
+  pack: Nifty Knitting Stuff
+- name: Listen to Music
+  category: Art and Music
+  pack: Base Game
+- name: Paint
+  category: Art and Music
+  pack: Base Game
+- name: Papercraft
+  category: Art and Music
+  pack: Base Game
+- name: Play an Instrument
+  category: Art and Music
+  pack: Base Game
+- name: Play Guitar
+  category: Art and Music
+  pack: Base Game
+- name: Play Piano
+  category: Art and Music
+  pack: Base Game
+- name: Play Pipe Organ
+  category: Art and Music
+  pack: Vampires
+- name: Play Violin
+  category: Art and Music
+  pack: Base Game
+- name: Practice Tattooing
+  category: Art and Music
+  pack: Businesses & Hobbies
+- name: Produce New Track
+  category: Art and Music
+  pack: Get Famous
+- name: Sing
+  category: Art and Music
+  pack: City Living
+- name: Take Photos
+  category: Art and Music
+  pack: Base Game
+- name: View Art
+  category: Art and Music
+  pack: Base Game
+- name: View Collectibles
+  category: Art and Music
+  pack: Base Game
+- name: Waltz
+  category: Art and Music
+  pack: Royalty & Legacy
+- name: Watch Live Entertainment
+  category: Art and Music
+  pack: Base Game
+- name: Write Comedy
+  category: Art and Music
+  pack: Base Game
+- name: Build Robots
+  category: Hobbies
+  pack: Discover University
+- name: Care for Small Pets
+  category: Hobbies
+  pack: My First Pet Stuff
+- name: Cheerlead
+  category: Hobbies
+  pack: High School Years
+- name: Craft Apothecary Elixirs
+  category: Hobbies
+  pack: Enchanted by Nature
+- name: Debate
+  category: Hobbies
+  pack: Discover University
+- name: Do Gemology
+  category: Hobbies
+  pack: Crystal Creations Stuff
+- name: Do Research
+  category: Hobbies
+  pack: Discover University
+- name: Do Seances
+  category: Hobbies
+  pack: Paranormal Stuff
+- name: Do Spa Activities
+  category: Hobbies
+  pack: Spa Day
+- name: Do Yoga
+  category: Hobbies
+  pack: Spa Day
+- name: Duel & Practice with Swords
+  category: Hobbies
+  pack: Royalty & Legacy
+- name: Fabricate Objects
+  category: Hobbies
+  pack: Eco Lifestyle
+- name: Flower Arranging
+  category: Hobbies
+  pack: Seasons
+- name: Give Massages
+  category: Hobbies
+  pack: Spa Day
+- name: Go Out to the Movies
+  category: Hobbies
+  pack: Growing Together
+- name: Go Skating
+  category: Hobbies
+  pack: Seasons
+- name: Lift Free Weights
+  category: Hobbies
+  pack: Base Game
+- name: Make Juice Fizzing Products
+  category: Hobbies
+  pack: Eco Lifestyle
+- name: Meditate
+  category: Hobbies
+  pack: Spa Day
+- name: Offer Mentoring
+  category: Hobbies
+  pack: Base Game
+- name: Practice Speech & Storytelling
+  category: Hobbies
+  pack: Base Game
+- name: Program
+  category: Hobbies
+  pack: Base Game
+- name: Read
+  category: Hobbies
+  pack: Base Game
+- name: Record Video
+  category: Hobbies
+  pack: Get Famous
+- name: Research Romance
+  category: Hobbies
+  pack: Lovestruck
+- name: "Rocket Science!"
+  category: Hobbies
+  pack: Base Game
+- name: Study Historical Deaths & Theories
+  category: Hobbies
+  pack: Life & Death
+- name: Use Bubble Blower
+  category: Hobbies
+  pack: City Living
+- name: Use Cauldron
+  category: Hobbies
+  pack: Realm of Magic
+- name: Use Microscope
+  category: Hobbies
+  pack: Base Game
+- name: Use Science Objects
+  category: Hobbies
+  pack: Get to Work
+- name: Use Spinning Bike
+  category: Hobbies
+  pack: Base Game
+- name: Use Telescope
+  category: Hobbies
+  pack: Base Game
+- name: Watch Movies on TV
+  category: Hobbies
+  pack: Movie Hangout Stuff
+- name: Woodwork
+  category: Hobbies
+  pack: Base Game
+- name: Work Out
+  category: Hobbies
+  pack: Base Game
+- name: Write
+  category: Hobbies
+  pack: Base Game
+- name: Do Archery
+  category: Fun and Games
+  pack: Adventure Awaits
+- name: Go Bowling
+  category: Fun and Games
+  pack: Bowling Night Stuff
+- name: Go Skiing
+  category: Fun and Games
+  pack: Snowy Escape
+- name: Go Sledding
+  category: Fun and Games
+  pack: Snowy Escape
+- name: Go Snowboard
+  category: Fun and Games
+  pack: Snowy Escape
+- name: Play Arcade Machine
+  category: Fun and Games
+  pack: Get Together
+- name: Play Basketball
+  category: Fun and Games
+  pack: City Living
+- name: Play Cards
+  category: Fun and Games
+  pack: Base Game
+- name: Play Chess
+  category: Fun and Games
+  pack: Base Game
+- name: Play Darts
+  category: Fun and Games
+  pack: Base Game
+- name: "Play Don't Wake the Llama"
+  category: Fun and Games
+  pack: Base Game
+- name: Play Foosball
+  category: Fun and Games
+  pack: Base Game
+- name: Play Football Toss
+  category: Fun and Games
+  pack: High School Years
+- name: Play Hopscotch
+  category: Fun and Games
+  pack: For Rent
+- name: Play Horseshoes
+  category: Fun and Games
+  pack: Outdoor Retreat
+- name: Play Physical Games
+  category: Fun and Games
+  pack: Base Game
+- name: Play Pub Games
+  category: Fun and Games
+  pack: Base Game
+- name: Play Rock Paper Scissors
+  category: Fun and Games
+  pack: Base Game
+- name: Play Simbles
+  category: Fun and Games
+  pack: Growing Together
+- name: Play Soccer
+  category: Fun and Games
+  pack: Discover University
+- name: Play Table Games
+  category: Fun and Games
+  pack: Base Game
+- name: Play Video Games
+  category: Fun and Games
+  pack: Base Game
+- name: "Play Who's Up Party Games"
+  category: Fun and Games
+  pack: Lovestruck
+- name: Put Puzzles Together
+  category: Fun and Games
+  pack: Growing Together
+- name: Use Tarot Cards
+  category: Fun and Games
+  pack: Life & Death
+- name: Use Lawn Water Slide
+  category: Fun and Games
+  pack: Backyard Stuff
+- name: Wear Costumes from Costume Trunk
+  category: Fun and Games
+  pack: Lovestruck
+- name: Cast Chaotic Spells
+  category: Mischief and Mayhem
+  pack: Realm of Magic
+- name: Cast Helpful Spells
+  category: Mischief and Mayhem
+  pack: Realm of Magic
+- name: Cast Spells
+  category: Mischief and Mayhem
+  pack: Realm of Magic
+- name: Cause Mischief and Mayhem
+  category: Mischief and Mayhem
+  pack: Base Game
+- name: Drink Plasma
+  category: Mischief and Mayhem
+  pack: Vampires
+- name: Hack
+  category: Mischief and Mayhem
+  pack: Base Game
+- name: Possess Objects
+  category: Mischief and Mayhem
+  pack: Base Game
+- name: Prank
+  category: Mischief and Mayhem
+  pack: High School Years
+- name: Roar
+  category: Mischief and Mayhem
+  pack: Outdoor Retreat
+- name: Sabotage Objects
+  category: Mischief and Mayhem
+  pack: Base Game
+- name: Swipe Objects
+  category: Mischief and Mayhem
+  pack: Base Game
+- name: Use Alien Powers
+  category: Mischief and Mayhem
+  pack: Get to Work
+- name: Use Evil Ghost Mastery
+  category: Mischief and Mayhem
+  pack: Life & Death
+- name: Use Fairy Abilities
+  category: Mischief and Mayhem
+  pack: Enchanted by Nature
+- name: Use Good Ghost Mastery
+  category: Mischief and Mayhem
+  pack: Life & Death
+- name: Use Vampire Powers
+  category: Mischief and Mayhem
+  pack: Vampires
+- name: Use Voodoo Doll
+  category: Mischief and Mayhem
+  pack: Base Game
+- name: Use Werewolf Abilities
+  category: Mischief and Mayhem
+  pack: Werewolves
+- name: Brew Herbal Remedies
+  category: Outdoor
+  pack: Outdoor Retreat
+- name: Build Natural Living Skill
+  category: Outdoor
+  pack: Enchanted by Nature
+- name: Campfire
+  category: Outdoor
+  pack: Base Game
+- name: Care for Animals
+  category: Outdoor
+  pack: "Cats & Dogs, Horse Ranch, Cottage Living"
+- name: Collect Butterflies
+  category: Outdoor
+  pack: Base Game
+- name: Conservation Activities
+  category: Outdoor
+  pack: Island Living
+- name: Do Water Activities
+  category: Outdoor
+  pack: Base Game
+- name: Dive in the Ocean
+  category: Outdoor
+  pack: Island Living
+- name: Enjoy Water Slides
+  category: Outdoor
+  pack: Adventure Awaits
+- name: Enjoy the Outdoors
+  category: Outdoor
+  pack: Base Game
+- name: Excavate
+  category: Outdoor
+  pack: Jungle Adventure
+- name: Fall Activities
+  category: Outdoor
+  pack: Seasons
+- name: Fish
+  category: Outdoor
+  pack: Base Game
+- name: Go Hiking
+  category: Outdoor
+  pack: Snowy Escape
+- name: Go Rock Climbing
+  category: Outdoor
+  pack: Snowy Escape
+- name: Hangout by Fire
+  category: Outdoor
+  pack: Base Game
+- name: Jog Outdoors
+  category: Outdoor
+  pack: Base Game
+- name: "Look For, Breed, or Release Axolotls"
+  category: Outdoor
+  pack: Lovestruck
+- name: Look for Frogs
+  category: Outdoor
+  pack: Base Game
+- name: Moonbathing
+  category: Outdoor
+  pack: Werewolves
+- name: Outdoor Recreation
+  category: Outdoor
+  pack: Base Game
+- name: Play in Park Fountains
+  category: Outdoor
+  pack: Romantic Garden Stuff
+- name: Play with Pets
+  category: Outdoor
+  pack: Cats & Dogs
+- name: Spring Activities
+  category: Outdoor
+  pack: Seasons
+- name: Summer Activities
+  category: Outdoor
+  pack: Seasons
+- name: Swim
+  category: Outdoor
+  pack: Base Game
+- name: Tend Garden
+  category: Outdoor
+  pack: Base Game
+- name: Tend and Harvest Garden
+  category: Outdoor
+  pack: Base Game
+- name: "Use Gilbert Gardens' Walking Trails"
+  category: Outdoor
+  pack: Growing Together
+- name: Use Hot Tub
+  category: Outdoor
+  pack: Base Game
+- name: Use Kayaks
+  category: Outdoor
+  pack: Adventure Awaits
+- name: Use Water Vehicles
+  category: Outdoor
+  pack: Island Living
+- name: Use the Jump Platform
+  category: Outdoor
+  pack: Base Game
+- name: Wander Maze
+  category: Outdoor
+  pack: Base Game
+- name: Winter Activities
+  category: Outdoor
+  pack: Seasons
+- name: Be Flirty
+  category: Social
+  pack: Base Game
+- name: Be Friendly
+  category: Social
+  pack: Base Game
+- name: Be Funny
+  category: Social
+  pack: Base Game
+- name: Be Mean
+  category: Social
+  pack: Base Game
+- name: Be Mischievous
+  category: Social
+  pack: Base Game
+- name: Be Romantic
+  category: Social
+  pack: Base Game
+- name: Fight
+  category: Social
+  pack: Base Game
+- name: Give Speech
+  category: Social
+  pack: City Living
+- name: Hug
+  category: Social
+  pack: Base Game
+- name: Kiss
+  category: Social
+  pack: Base Game
+- name: Scare
+  category: Social
+  pack: Base Game
+- name: Tell Jokes
+  category: Social
+  pack: Base Game
+- name: WooHoo
+  category: Social
+  pack: Base Game
+- name: Battle with Voidcritters
+  category: Kids Activities
+  pack: Kids Room Stuff
+- name: Do Homework
+  category: Kids Activities
+  pack: Base Game
+- name: Perform Puppet Shows
+  category: Kids Activities
+  pack: Kids Room Stuff
+- name: Play in Closet
+  category: Kids Activities
+  pack: Base Game
+- name: Play Marbles
+  category: Kids Activities
+  pack: For Rent
+- name: Play on Playground Equipment
+  category: Kids Activities
+  pack: Base Game
+- name: Play with Toys
+  category: Kids Activities
+  pack: Base Game
+- name: Use Activity Table
+  category: Kids Activities
+  pack: Base Game
+- name: Use Science Table
+  category: Kids Activities
+  pack: Base Game
+- name: Bathe and Shower
+  category: Home Activities
+  pack: Base Game
+- name: Browse the Web
+  category: Home Activities
+  pack: Base Game
+- name: Clean
+  category: Home Activities
+  pack: Base Game
+- name: Fix Objects
+  category: Home Activities
+  pack: Base Game
+- name: Sleep
+  category: Home Activities
+  pack: Base Game
+- name: Try on Outfits
+  category: Home Activities
+  pack: Base Game
+- name: Watch TV
+  category: Home Activities
+  pack: Base Game

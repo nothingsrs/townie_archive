@@ -1,0 +1,26 @@
+<% game_save = dashboard.game_save %>
+<% labels = {
+     sims: [ "Sim doesn't have a household", "Sims don't have a household", sims_path(household: "none", anchor: "list") ],
+     mods: [ "required mod or CC isn't installed", "required mods or CC aren't installed", mods_path(status: "missing", importance: "required", anchor: "list") ]
+   } %>
+<% rows = dashboard.to_sort_out.filter_map do |kind, count|
+     warning = warning_params("to_sort_out_#{kind}", game_save, count)
+     [ kind, count, warning ] if count.positive? && !warning_dismissed?(warning)
+   end %>
+
+<% if rows.any? %>
+  <section class="card sort-out">
+    <h2>To sort out</h2>
+    <ul class="row-list">
+      <% rows.each do |kind, count, warning| %>
+        <% one, many, path = labels[kind] %>
+        <% text = "#{count} #{count == 1 ? one : many}" %>
+        <li>
+          <div><strong><%= text %></strong></div>
+          <%= link_to "View", path, class: "text-link", aria: { label: "View: #{text}" } %>
+          <%= button_to "Dismiss", dismissed_warnings_path, params: warning, class: "text-link", aria: { label: "Dismiss: #{text}" } %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

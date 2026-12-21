@@ -1,0 +1,57 @@
+<%= form_with model: household, class: "form form-wide" do |form| %>
+  <% if household.errors.any? %>
+    <ul role="alert" class="form-errors">
+      <% household.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, "Household name" %>
+    <%= form.text_field :name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. The Marlowes" %>
+  </div>
+
+  <%= render "shared/home_picker", household: household, field_name: "household[home_choice]", except: nil %>
+
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :funds, "Funds (optional)" %>
+      <%= form.number_field :funds, min: 0, max: Household::MAX_FUNDS, step: 1, placeholder: "e.g. 20000",
+                            aria: { describedby: "funds-hint" } %>
+      <small id="funds-hint">Amount in Simoleons, numbers only.</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :generation, "Generation" %>
+      <%= form.number_field :generation, required: true, min: 1, max: Household::MAX_GENERATION, step: 1 %>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="checkbox">
+      <%= form.check_box :ea_family %>
+      <%= form.label :ea_family, "EA family, premade with the game" %>
+    </div>
+    <div class="checkbox">
+      <%= form.check_box :roommates %>
+      <%= form.label :roommates, "Roommates, not a family" %>
+    </div>
+  </div>
+  <p class="dialog-hint">Other household types are worked out from Sims and pets. Small pets don't count.</p>
+
+  <div class="field">
+    <%= form.label :gallery_url, "Gallery link (optional)" %>
+    <%= form.url_field :gallery_url, placeholder: "https://…" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :notes, "Notes (optional)" %>
+    <%= form.text_area :notes, rows: 4, placeholder: "Story, goals, or anything you want to remember." %>
+  </div>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+    <%= form.submit household.new_record? ? "Add household" : "Save changes", class: "button button-primary" %>
+  </div>
+<% end %>

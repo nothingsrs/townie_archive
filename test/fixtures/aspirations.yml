@@ -1,0 +1,11 @@
+renaissance:
+  name: Renaissance Sim
+  category: Knowledge
+  age: Teen and older
+  pack: Base Game
+
+whiz_kid:
+  name: Whiz Kid
+  category: Mental
+  age: Child
+  pack: Base Game

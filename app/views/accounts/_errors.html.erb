@@ -1,0 +1,7 @@
+<% if user.errors.any? %>
+  <ul role="alert" class="form-errors">
+    <% account_errors(user).each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>

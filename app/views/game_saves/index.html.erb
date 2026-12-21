@@ -17,6 +17,10 @@
       <% end %>
       <%= link_to "Edit", edit_game_save_path(game_save), class: "button button-secondary",
             data: { turbo_frame: "modal" }, aria: { label: "Edit #{game_save.name}" } %>
+      <%= link_to "Duplicate", new_game_save_copy_path(game_save), class: "button button-secondary",
+            data: { turbo_frame: "modal" }, aria: { label: "Duplicate #{game_save.name}" } %>
+      <%= link_to "Export", game_save_export_path(game_save), class: "button button-secondary",
+            data: { turbo: false }, aria: { label: "Export #{game_save.name}" } %>
     </div>
   <% end %>
 </section>

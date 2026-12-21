@@ -1,0 +1,34 @@
+<%= form_with url: households_path, method: :get, class: "filters filters-5",
+      data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: "household-list", turbo_action: "advance" } do |form| %>
+  <div class="field filter-search">
+    <%= form.label :q, "Search by name" %>
+    <%= form.search_field :q, value: filters[:q], placeholder: "e.g. Willow Fen", autocomplete: "off" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :world, "World" %>
+    <%= form.select :world, options_for_select(World.order(:name).pluck(:name, :id), filters[:world].to_i), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :type, "Household type" %>
+    <%= form.select :type, options_for_select(Household::TYPES.invert.to_a, filters[:type]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :generation, "Generation" %>
+    <%= form.select :generation, options_for_select(generations, filters[:generation].to_i), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :ea_family, "EA family" %>
+    <%= form.select :ea_family, options_for_select([ %w[Yes yes], %w[No no] ], filters[:ea_family]), include_blank: "Any" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :home, "Lot" %>
+    <%= form.select :home, options_for_select([ [ "On a lot", "yes" ], [ "Townie", "no" ] ], filters[:home]), include_blank: "Any" %>
+  </div>
+
+  <%= link_to "Clear filters", households_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
+<% end %>

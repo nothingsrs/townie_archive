@@ -1,6 +1,9 @@
 <footer class="page-footer">
-  <p><%= Date.current.year %> · <%= link_to "NothingSerious", "https://nothingserious.software" %></p>
-  <p>Sims 4 belongs to EA. Mods, and this site, are not affiliated with EA.</p>
-  <p><%= link_to "Terms of Service", terms_path, target: "_blank" %> · <%= link_to "Privacy Policy", privacy_path, target: "_blank" %></p>
-
+  <nav class="footer-links" aria-label="About this site">
+    <% info_pages.each do |name, path| %>
+      <%= link_to name, path, aria: { current: ("page" if current_page?(path)) } %>
+    <% end %>
+  </nav>
+  <p><%= Date.current.year %> · Developed by <%= maker_link %></p>
+  <p><%= Site::DISCLAIMER %></p>
 </footer>

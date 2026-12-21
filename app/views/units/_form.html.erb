@@ -1,0 +1,61 @@
+<%= form_with model: (unit.new_record? ? [ save_lot, unit ] : unit), class: "form form-wide" do |form| %>
+  <% if unit.errors.any? %>
+    <ul role="alert" class="form-errors">
+      <% unit.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, "Unit name" %>
+    <%= form.text_field :name, required: true, maxlength: 50, autofocus: true, placeholder: "e.g. Unit 5" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :resident_id, "Household (optional)" %>
+    <%= form.select :resident_id, resident_options(save_lot.game_save, unit.resident_id),
+          { include_blank: "None" }, aria: { describedby: "resident-hint" } %>
+    <small id="resident-hint">Choosing a household that lives somewhere else moves it here.</small>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :rent_per_day, "Rent per day (optional)" %>
+      <%= form.number_field :rent_per_day, min: 0, max: Unit::MAX_RENT, step: 1, placeholder: "e.g. 65", aria: { describedby: "rent-hint" } %>
+      <small id="rent-hint">Amount in Simoleons, numbers only.</small>
+    </div>
+    <div class="field">
+      <%= form.label :lease_days, "Lease length in days (optional)" %>
+      <%= form.number_field :lease_days, min: Unit::LEASE_DAYS.min, max: Unit::LEASE_DAYS.max, step: 1, placeholder: "e.g. 7" %>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :value, "Unit value (optional)" %>
+      <%= form.number_field :value, min: 0, max: Unit::MAX_VALUE, step: 1, placeholder: "e.g. 48000" %>
+    </div>
+    <div class="field">
+      <%= form.label :rating, "Unit rating" %>
+      <%= form.select :rating, rating_options, include_blank: "Not set" %>
+    </div>
+  </div>
+
+  <fieldset class="choice-chips unit-rules">
+    <legend>Unit rules (optional)</legend>
+    <%# An empty value, so the last rule can be taken off %>
+    <%= hidden_field_tag "unit[rules][]", "", id: nil %>
+    <% Unit::RULES.each do |rule| %>
+      <div class="choice-chip">
+        <%= check_box_tag "unit[rules][]", rule, unit.rules.include?(rule), id: "rule-#{rule.parameterize}", class: "sr-only" %>
+        <%= label_tag "rule-#{rule.parameterize}", rule %>
+      </div>
+    <% end %>
+  </fieldset>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+    <%= form.submit unit.new_record? ? "Add unit" : "Save changes", class: "button button-primary" %>
+  </div>
+<% end %>

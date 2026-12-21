@@ -1,0 +1,6 @@
+<% if household.over_game_limit? %>
+  <%= dismissible_warning :household_size, household, situation: household.member_count do %>
+    <strong><%= household.name %> has <%= household.member_count %> members.</strong>
+    The game allows <%= Household::GAME_LIMIT %> Sims and pets in a household unless you use a mod. Small pets don't count.
+  <% end %>
+<% end %>

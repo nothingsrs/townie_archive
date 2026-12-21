@@ -1,0 +1,9 @@
+Hi <%= @user.name %>,
+
+Open this link to confirm this is your email address. You'll need it if you ever forget your password.
+
+<%= @link %>
+
+The link works for <%= distance_of_time_in_words(0, EmailConfirmation::LINK_LASTS) %>.
+
+Didn't create a <%= Site::NAME %> account? You can ignore this email.

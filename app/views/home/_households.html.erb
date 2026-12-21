@@ -1,0 +1,42 @@
+<% count = pluralize(dashboard.household_count, "household") %>
+<% richest = dashboard.richest_households.to_a %>
+
+<section id="households" class="section">
+  <header class="section-heading"><h2>Households</h2><span>Types and wealth</span></header>
+
+  <% if dashboard.household_count.zero? %>
+    <div class="card">
+      <div class="empty-state">
+        <strong>No households yet</strong>
+        <p>Add households to see their types and funds here.</p>
+        <%= link_to "Add a household", new_household_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    </div>
+  <% else %>
+    <div class="chart-grid chart-grid-3">
+      <%= render "home/bar_list", title: "Households by type", note: "#{count} by living arrangement",
+            rows: dashboard.households_by_type, color: "yellow" %>
+      <%= render "home/bar_list", title: "Households by wealth", note: "#{count} by funds",
+            rows: dashboard.households_by_wealth, color: "green" %>
+
+      <section class="card">
+        <div class="card-heading">
+          <h3>Richest households</h3>
+          <%= link_to "View all", households_path, class: "text-link" %>
+        </div>
+        <% if richest.any? %>
+          <ul class="row-list">
+            <% richest.each do |household| %>
+              <li>
+                <div><strong><%= link_to household.name, household %></strong></div>
+                <strong class="text-muted"><%= short_simoleons(household.funds) %></strong>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="chart-empty">Add funds to a household to see it here.</p>
+        <% end %>
+      </section>
+    </div>
+  <% end %>
+</section>

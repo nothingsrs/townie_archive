@@ -1,0 +1,54 @@
+<% career = %w[employed none].include?(filters[:career]) ? filters[:career] : filters[:career].to_i %>
+<% club = %w[any none].include?(filters[:club]) ? filters[:club] : filters[:club].to_i %>
+<% dynasty = %w[any none].include?(filters[:dynasty]) ? filters[:dynasty] : filters[:dynasty].to_i %>
+
+<%= form_with url: sims_path, method: :get, class: "filters filters-6",
+      data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: "sim-list", turbo_action: "advance" } do |form| %>
+  <div class="field filter-search">
+    <%= form.label :q, "Search by name" %>
+    <%= form.search_field :q, value: filters[:q], placeholder: "e.g. Odessa Hartwell", autocomplete: "off" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :age, "Age" %>
+    <%= form.select :age, options_for_select(age_options, filters[:age]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :life_state, "Life state" %>
+    <%= form.select :life_state, life_state_options(filters[:life_state], filter: true), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :relationship, "Relationship" %>
+    <%= form.select :relationship, options_for_select([ [ "Married or partnered (young adult and older)", "couple" ], *relationship_options ], filters[:relationship]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :career, "Career track" %>
+    <%= form.select :career, options_for_select([ [ "Employed (young adult and older)", "employed" ], [ "No career", "none" ] ], career) + career_options(career), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :household, "Household" %>
+    <%= form.select :household, options_for_select([ [ "In a household", "any" ], [ "No household", "none" ] ], filters[:household]), include_blank: "Any" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :dynasty, "Dynasty" %>
+    <%= form.select :dynasty,
+          options_for_select([ [ "In a dynasty", "any" ], [ "No dynasty", "none" ] ], dynasty) +
+          options_for_select(Current.user.open_save.dynasties.sorted("name").pluck(:name, :id), dynasty),
+          include_blank: "Any" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :club, "Clubs" %>
+    <%= form.select :club,
+          options_for_select([ [ "In a club", "any" ], [ "No clubs", "none" ] ], club) +
+          options_for_select(Current.user.open_save.clubs.sorted("name").pluck(:name, :id), club),
+          include_blank: "Any" %>
+  </div>
+
+  <%= link_to "Clear filters", sims_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
+<% end %>

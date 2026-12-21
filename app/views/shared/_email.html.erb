@@ -1,0 +1,11 @@
+<%# The look of every email. Email apps ignore stylesheets, so the styles are written on each tag. %>
+<div style="max-width: 480px; margin: 0 auto; padding: 24px; color: #2b2a33; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5;">
+  <h1 style="color: #1f3d2b; font-size: 22px;"><%= title %></h1>
+  <%= yield %>
+  <p style="margin: 24px 0;">
+    <a href="<%= link %>" style="display: inline-block; padding: 12px 24px; background: #247a47; border-radius: 10px; color: #ffffff; font-weight: bold; text-decoration: none;"><%= button %></a>
+  </p>
+  <p>The link works for <%= lasts %>. If the button doesn't work, copy this into your browser:</p>
+  <p style="word-break: break-all;"><%= link_to link, link, style: "color: #247a47;" %></p>
+  <p style="color: #6b6459; font-size: 14px;"><%= ignore %></p>
+</div>

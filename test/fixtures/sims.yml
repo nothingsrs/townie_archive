@@ -1,0 +1,21 @@
+odessa:
+  game_save: one
+  household: willow_fen
+  first_name: Odessa
+  last_name: Hartwell
+  pronouns: She / her
+  age: elder
+  life_state: Spellcaster
+  relationship_status: partnered
+  career: education
+  aspiration: renaissance
+
+mira:
+  game_save: one
+  first_name: Mira
+  age: teen
+
+other_player:
+  game_save: two
+  first_name: Someone
+  last_name: Else

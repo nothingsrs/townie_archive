@@ -1,0 +1,26 @@
+<%= render "shared/modal", title: "Paste from a spreadsheet", subtitle: "Copy your cells, including the row of headings" do %>
+  <%= render "imports/steps", first: "Paste", step: 1 %>
+
+  <%= form_with url: import_path, class: "form form-wide" do |form| %>
+    <%= render "imports/problems", problems: [ @problem ].compact %>
+
+    <fieldset class="segments">
+      <legend>What are you pasting?</legend>
+      <% Import::KINDS.each do |kind, label| %>
+        <label><%= radio_button_tag :kind, kind, (params[:kind].presence_in(Import::KINDS.keys) || "sims") == kind %> <span><%= label %></span></label>
+      <% end %>
+    </fieldset>
+
+    <div class="field">
+      <%= form.label :cells, "Your cells" %>
+      <%= form.text_area :cells, value: params[:cells], rows: 8, required: true, autofocus: true, class: "paste-cells", spellcheck: false,
+            placeholder: "First name\tLast name\tAge\tHousehold", aria: { describedby: "cells-hint" } %>
+      <small id="cells-hint">Up to <%= number_with_delimiter(Import::MAX_ROWS) %> rows at a time. If you have households, paste them first.</small>
+    </div>
+
+    <div class="dialog-actions">
+      <%= link_to "Back", new_import_path, class: "button button-secondary" %>
+      <%= form.submit "Next", class: "button button-primary", data: { turbo_submits_with: "Reading…" } %>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,44 @@
+<% residential = dashboard.residential_count %>
+<% community = dashboard.community_count %>
+<% occupied = dashboard.occupied_count %>
+<% unoccupied = dashboard.unoccupied_count %>
+
+<section id="worlds-lots" class="section">
+  <header class="section-heading"><h2>Worlds & lots</h2><span>Lot inventory and progress</span></header>
+
+  <dl class="stat-grid">
+    <div class="stat">
+      <dt><i style="background: var(--accent-green)"></i>Residential lots</dt>
+      <dd><%= residential %></dd>
+      <dd class="stat-note"><%= share(residential, dashboard.lot_count) %> of all lots</dd>
+    </div>
+    <div class="stat">
+      <dt><i style="background: var(--accent-purple)"></i>Community lots</dt>
+      <dd><%= community %></dd>
+      <dd class="stat-note"><%= share(community, dashboard.lot_count) %> of all lots</dd>
+    </div>
+    <div class="stat">
+      <dt><i style="background: var(--accent-yellow)"></i>Occupied lots</dt>
+      <dd><%= occupied %></dd>
+      <dd class="stat-note"><%= share(occupied, residential) %> of residential lots</dd>
+    </div>
+    <div class="stat">
+      <dt><i style="background: var(--border-strong)"></i>Unoccupied lots</dt>
+      <dd><%= unoccupied %></dd>
+      <dd class="stat-note"><%= share(unoccupied, residential) %> of residential lots</dd>
+    </div>
+  </dl>
+
+  <div class="chart-grid">
+    <%= render "home/bar_list", title: "Community lots by type", note: pluralize(community, "community lot"),
+          rows: dashboard.community_lots_by_type, color: "purple", empty: "No community lots." %>
+    <%= render "home/bar_list", title: "Residential lots by type", note: pluralize(residential, "residential lot"),
+          rows: dashboard.residential_lots_by_type, color: "green", empty: "No residential lots." %>
+    <%= render "home/bar_list", title: "Builds completed per world", note: "Completed builds out of the lots you can build on",
+          rows: dashboard.builds_by_world.map { |world, done, total| [ world, done.fdiv(total), "#{done}/#{total}" ] },
+          largest: 1, color: "green", empty: "Mark a lot as Completed to see its world here." %>
+    <%= render "home/bar_list", title: "Average lot value per world", note: "Only counts lots with a value",
+          rows: dashboard.average_value_by_world.map { |world, value| [ world, value, short_simoleons(value) ] },
+          color: "teal", empty: "Give a lot a value to see its world here." %>
+  </div>
+</section>

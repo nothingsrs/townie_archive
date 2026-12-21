@@ -1,0 +1,55 @@
+<% dynasties = dashboard.largest_dynasties.to_a %>
+<% clubs = dashboard.largest_clubs.to_a %>
+<% ideals = dashboard.dynasties_by_ideal %>
+<% shown = ideals.first(Dashboard::MAX_ROWS) %>
+
+<section id="dynasties-clubs" class="section">
+  <header class="section-heading"><h2>Dynasties &amp; clubs</h2><span>The largest first</span></header>
+
+  <div class="chart-grid chart-grid-3">
+    <section class="card">
+      <div class="card-heading">
+        <h3>Dynasties</h3>
+        <%= link_to "View all", dynasties_path, class: "text-link", aria: { label: "View all dynasties" } %>
+      </div>
+      <% if dynasties.any? %>
+        <ul class="row-list">
+          <% dynasties.each do |dynasty| %>
+            <li>
+              <div>
+                <strong><%= link_to dynasty.name, dynasty %></strong>
+                <small><%= dynasty.heir ? "Heir: #{dynasty.heir.name}" : "No heir" %></small>
+              </div>
+              <span class="text-muted"><%= pluralize(dynasty.dynasty_memberships.size, "member") %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="chart-empty">Add a dynasty to see it here.</p>
+      <% end %>
+    </section>
+
+    <%= render "home/bar_list", title: "Dynasties by ideal",
+          note: shown.size < ideals.size ? "Top #{shown.size} of #{ideals.size} ideals" : "Each one can have up to #{Dynasty::MAX_CHOICES}",
+          rows: shown, color: "purple", empty: "Choose a dynasty's ideals to see them here." %>
+
+    <section class="card">
+      <div class="card-heading">
+        <h3>Clubs</h3>
+        <%= link_to "View all", clubs_path, class: "text-link", aria: { label: "View all clubs" } %>
+      </div>
+      <% if clubs.any? %>
+        <ul class="row-list">
+          <% clubs.each do |club| %>
+            <li>
+              <div><strong><%= link_to club.name, club %></strong></div>
+              <span class="text-muted"><%= pluralize(club.club_memberships.size, "member") %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="chart-empty">Add a club to see it here.</p>
+      <% end %>
+    </section>
+  </div>
+</section>

@@ -6,6 +6,8 @@
   <%= pluralize(worlds.count(&:destination?), "vacation world") %> in The Sims 4.
 </p>
 
+<%= render "worlds/totals", game_save: Current.user.open_save %>
+
 <nav class="jump-links" aria-label="World groups">
   <% WorldsHelper::PACK_GROUPS.each do |type, label| %>
     <% if @worlds_by_pack[type] %>
@@ -33,6 +35,7 @@
           <dl class="world-stats">
             <div><dt>Neighborhoods</dt><dd><%= @neighbourhood_counts.fetch(world.id, 0) %></dd></div>
             <div><dt>Lots</dt><dd><%= @lot_counts.fetch(world.id, 0) %></dd></div>
+            <div><dt>Households</dt><dd><%= @household_counts.fetch(world.id, 0) %></dd></div>
           </dl>
 
           <%= link_to "View world", world, class: "world-link", aria: { label: "View #{world.name}" } %>

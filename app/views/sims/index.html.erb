@@ -1,0 +1,56 @@
+<% content_for :title, "Sims" %>
+<% content_for :own_heading, "yes" %>
+
+<header class="title-row">
+  <div>
+    <h1>Sims</h1>
+    <p class="text-muted">Browse the Sims in <%= Current.user.open_save.name %>.</p>
+  </div>
+  <%= link_to "Add Sim", new_sim_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
+</header>
+
+<% if @sims.none? %>
+  <section class="card">
+    <div class="empty-state">
+      <strong>No Sims yet</strong>
+      <p>Add your first Sim. You can give them a household now or later.</p>
+      <%= link_to "Add Sim", new_sim_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  </section>
+<% else %>
+  <%= render "sims/stats", sims: @sims %>
+
+  <section id="list" class="card">
+    <h2>Sim roster</h2>
+    <%= render "sims/filters", filters: @filters %>
+
+    <%= turbo_frame_tag "sim-list", target: "_top" do %>
+      <% if @results.any? %>
+        <table class="household-table">
+          <thead>
+            <tr>
+              <th scope="col">Sim</th>
+              <th scope="col">Age</th>
+              <th scope="col">Life state</th>
+              <th scope="col">Household / world</th>
+              <th scope="col">Dynasty / clubs</th>
+              <th scope="col">Relationship</th>
+              <th scope="col">Career track</th>
+              <th scope="col"><span class="sr-only">Profile</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <%= render partial: "sims/row", collection: @results, as: :sim %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="empty-state">
+          <strong>No Sims match these filters</strong>
+          <p>Try fewer filters, or clear them to see everyone.</p>
+        </div>
+      <% end %>
+
+      <%= render "shared/list_footer", noun: "Sim", path: ->(page) { sims_path(@filters.merge(page: page)) } %>
+    <% end %>
+  </section>
+<% end %>

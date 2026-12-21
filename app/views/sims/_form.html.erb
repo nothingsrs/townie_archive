@@ -1,0 +1,103 @@
+<%= form_with model: sim, class: "form form-wide", data: { controller: "new-household" } do |form| %>
+  <% if sim.errors.any? %>
+    <ul role="alert" class="form-errors">
+      <% sim.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <% if sim.new_record? && (params[:household] || params[:from_household]) %>
+    <%= hidden_field_tag :from_household, "yes", id: nil %>
+  <% end %>
+
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :first_name, "First name" %>
+      <%= form.text_field :first_name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. Odessa",
+            data: { new_household_target: "first", action: "new-household#suggest" } %>
+    </div>
+    <div class="field">
+      <%= form.label :last_name, "Last name (optional)" %>
+      <%= form.text_field :last_name, maxlength: 100, placeholder: "e.g. Hartwell",
+            data: { new_household_target: "last", action: "new-household#suggest" } %>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :pronouns, "Pronouns (optional)" %>
+      <%= form.text_field :pronouns, maxlength: 100, list: "pronoun-suggestions", autocomplete: "off", placeholder: "Choose or type your own" %>
+      <datalist id="pronoun-suggestions"><%= options_for_select(Sim::PRONOUNS) %></datalist>
+    </div>
+    <div class="field">
+      <%= form.label :age, "Age" %>
+      <%= form.select :age, age_options %>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :relationship_status, "Relationship status" %>
+      <%= form.select :relationship_status, relationship_options, {}, aria: { describedby: "relationship-hint" } %>
+      <small id="relationship-hint">Children and younger are saved as Not applicable.</small>
+    </div>
+    <div class="field">
+      <%= form.label :life_state, "Life state" %>
+      <%= form.select :life_state, life_state_options(sim.life_state) %>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form" data-controller="career">
+      <div class="field">
+        <%= form.label :career_id, "Career track" %>
+        <%= form.select :career_id, career_options(sim.career_id), { include_blank: "No career" },
+              data: { career_target: "menu", action: "career#update" } %>
+      </div>
+      <div class="field" data-career-target="occupation">
+        <%= form.label :occupation, "What do they do? (optional)" %>
+        <%= form.text_field :occupation, maxlength: 100, placeholder: "e.g. Florist" %>
+      </div>
+    </div>
+    <div class="field">
+      <%= form.label :aspiration_id, "Aspiration" %>
+      <%= form.select :aspiration_id, aspiration_options(sim.aspiration_id), include_blank: "Not set" %>
+    </div>
+  </div>
+
+  <div class="form">
+    <div class="field">
+      <%= form.label :household_choice, "Household" %>
+      <%= form.select :household_choice, [ [ "+ New household", "new" ], *sim.game_save.households.by_name.pluck(:name, :id) ],
+            { include_blank: "None" }, aria: { describedby: "household-hint" },
+            data: { new_household_target: "menu", action: "new-household#update" } %>
+      <small id="household-hint">Choose None for a Sim who isn't in a household yet.</small>
+    </div>
+    <div class="field" data-new-household-target="name">
+      <%= form.label :new_household_name, "New household's name" %>
+      <%= form.text_field :new_household_name, maxlength: 100, autocomplete: "off", aria: { describedby: "new-household-hint" },
+            data: { new_household_target: "input", action: "new-household#edit" } %>
+      <small id="new-household-hint">Named after the Sim unless you change it. You can add its home, funds and pets later.</small>
+      <p class="household-match" role="status" data-new-household-target="match" hidden>
+        <span></span>
+        <button type="button" class="text-link" data-action="new-household#useMatch">Add them to it</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.label :gallery_url, "Gallery link (optional)" %>
+    <%= form.url_field :gallery_url, placeholder: "https://…" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :notes, "Notes (optional)" %>
+    <%= form.text_area :notes, rows: 4, placeholder: "Anything you want to remember about this Sim." %>
+  </div>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+    <%= form.submit sim.new_record? ? "Add Sim" : "Save changes", class: "button button-primary" %>
+  </div>
+<% end %>

@@ -1,0 +1,392 @@
+- name: Friend of the Animals
+  category: Animal
+  age: Teen and older
+  pack: Cats & Dogs
+- name: Bodybuilder
+  category: Athletic
+  age: Teen and older
+  pack: Base Game
+- name: Extreme Sports Enthusiast
+  category: Athletic
+  age: Teen and older
+  pack: Snowy Escape
+- name: Championship Rider
+  category: Athletic
+  age: Teen and older
+  pack: Horse Ranch
+- name: Painter Extraordinaire
+  category: Creativity
+  age: Teen and older
+  pack: Base Game
+- name: Musical Genius
+  category: Creativity
+  age: Teen and older
+  pack: Base Game
+- name: Bestselling Author
+  category: Creativity
+  age: Teen and older
+  pack: Base Game
+- name: Master Actor/Actress
+  category: Creativity
+  age: Teen and older
+  pack: Get Famous
+- name: Master Maker
+  category: Creativity
+  age: Teen and older
+  pack: Eco Lifestyle
+- name: Lord/Lady of the Knits
+  category: Creativity
+  age: Teen and older
+  pack: Nifty Knitting Stuff
+- name: Public Enemy
+  category: Deviance
+  age: Teen and older
+  pack: Base Game
+- name: Chief of Mischief
+  category: Deviance
+  age: Teen and older
+  pack: Base Game
+- name: Villainous Valentine
+  category: Deviance
+  age: Teen and older
+  pack: Base Game
+- name: Seeker of Secrets
+  category: Deviance
+  age: Teen and older
+  pack: For Rent
+- name: Sticky Fingers
+  category: Deviance
+  age: Teen and older
+  pack: Base Game
+- name: Master of Grudges
+  category: Deviance
+  age: Teen and older
+  pack: Base Game
+- name: Social Puppeteer
+  category: Deviance
+  age: Teen and older
+  pack: Royalty & Legacy
+- name: Fairy Stories
+  category: Fairy
+  age: Teen and older
+  pack: Enchanted by Nature
+- name: Discordant Fairy
+  category: Fairy
+  age: Teen and older
+  pack: Enchanted by Nature
+- name: Harmonious Fairy
+  category: Fairy
+  age: Teen and older
+  pack: Enchanted by Nature
+- name: Successful Lineage
+  category: Family
+  age: Teen and older
+  pack: Base Game
+- name: Big Happy Family
+  category: Family
+  age: Teen and older
+  pack: Base Game
+- name: Vampire Family
+  category: Family
+  age: Teen and older
+  pack: Vampires
+- name: Super Parent
+  category: Family
+  age: Teen and older
+  pack: Parenthood
+- name: Master Chef
+  category: Food
+  age: Teen and older
+  pack: Base Game
+- name: Master Mixologist
+  category: Food
+  age: Teen and older
+  pack: Base Game
+- name: Expert Nectar Maker
+  category: Food
+  age: Teen and older
+  pack: Horse Ranch
+- name: Appliance Wiz
+  category: Food
+  age: Teen and older
+  pack: Home Chef Hustle Stuff
+- name: Fabulously Wealthy
+  category: Fortune
+  age: Teen and older
+  pack: Base Game
+- name: Mansion Baron
+  category: Fortune
+  age: Teen and older
+  pack: Base Game
+- name: Market Magnate
+  category: Fortune
+  age: Teen and older
+  pack: Home Chef Hustle Stuff
+- name: Five-Star Property Owner
+  category: Fortune
+  age: Teen and older
+  pack: For Rent
+- name: Renaissance Sim
+  category: Knowledge
+  age: Teen and older
+  pack: Base Game
+- name: Nerd Brain
+  category: Knowledge
+  age: Teen and older
+  pack: Base Game
+- name: Computer Whiz
+  category: Knowledge
+  age: Teen and older
+  pack: Base Game
+- name: Master Vampire
+  category: Knowledge
+  age: Teen and older
+  pack: Vampires
+- name: Archaeology Scholar
+  category: Knowledge
+  age: Teen and older
+  pack: Jungle Adventure
+- name: Spellcraft & Sorcery
+  category: Knowledge
+  age: Teen and older
+  pack: Realm of Magic
+- name: Academic
+  category: Knowledge
+  age: Teen and older
+  pack: Discover University
+- name: Ghost Historian
+  category: Knowledge
+  age: Teen and older
+  pack: Life & Death
+- name: Master Mentor
+  category: Knowledge
+  age: Teen and older
+  pack: Businesses & Hobbies
+- name: Elixir Enthusiast
+  category: Knowledge
+  age: Teen and older
+  pack: Enchanted by Nature
+- name: City Native
+  category: Location
+  age: Teen and older
+  pack: City Living
+- name: StrangerVille Mystery
+  category: Location
+  age: Teen and older
+  pack: StrangerVille
+- name: Beach Life
+  category: Location
+  age: Teen and older
+  pack: Island Living
+- name: Mt. Komorebi Sightseer
+  category: Location
+  age: Teen and older
+  pack: Snowy Escape
+- name: Perfectly Pristine
+  category: Location
+  age: Teen and older
+  pack: Bust the Dust Kit
+- name: Fabulously Filthy
+  category: Location
+  age: Teen and older
+  pack: Bust the Dust Kit
+- name: Fount of Tomarani Knowledge
+  category: Location
+  age: Teen and older
+  pack: For Rent
+- name: Serial Romantic
+  category: Love
+  age: Teen and older
+  pack: Base Game
+- name: Soulmate
+  category: Love
+  age: Teen and older
+  pack: Base Game
+- name: Romantic Explorer
+  category: Love
+  age: Teen and older
+  pack: Lovestruck
+- name: Paragon Partner
+  category: Love
+  age: Teen and older
+  pack: Lovestruck
+- name: Freelance Botanist
+  category: Nature
+  age: Teen and older
+  pack: Base Game
+- name: The Curator
+  category: Nature
+  age: Teen and older
+  pack: Base Game
+- name: Angling Ace
+  category: Nature
+  age: Teen and older
+  pack: Base Game
+- name: Outdoor Enthusiast
+  category: Nature
+  age: Teen and older
+  pack: Outdoor Retreat
+- name: Jungle Explorer
+  category: Nature
+  age: Teen and older
+  pack: Jungle Adventure
+- name: Purveyor of Potions
+  category: Nature
+  age: Teen and older
+  pack: Realm of Magic
+- name: Eco Innovator
+  category: Nature
+  age: Teen and older
+  pack: Eco Lifestyle
+- name: Country Caretaker
+  category: Nature
+  age: Teen and older
+  pack: Cottage Living
+- name: Crystal Crafter
+  category: Nature
+  age: Teen and older
+  pack: Crystal Creations Stuff
+- name: Nature Nomad
+  category: Nature
+  age: Teen and older
+  pack: Enchanted by Nature
+- name: Critter Hunter
+  category: Nature
+  age: Teen and older
+  pack: Adventure Awaits
+- name: Joke Star
+  category: Popularity
+  age: Teen and older
+  pack: Base Game
+- name: Party Animal
+  category: Popularity
+  age: Teen and older
+  pack: Base Game
+- name: Friend of the World
+  category: Popularity
+  age: Teen and older
+  pack: Base Game
+- name: Neighborhood Confidante
+  category: Popularity
+  age: Teen and older
+  pack: Base Game
+- name: Leader of the Pack
+  category: Popularity
+  age: Teen and older
+  pack: Get Together
+- name: Good Vampire
+  category: Popularity
+  age: Teen and older
+  pack: Vampires
+- name: World-Famous Celebrity
+  category: Popularity
+  age: Teen and older
+  pack: Get Famous
+- name: Discerning Dweller
+  category: Popularity
+  age: Teen and older
+  pack: For Rent
+- name: Esteemed Entrepreneur
+  category: Popularity
+  age: Teen and older
+  pack: Businesses & Hobbies
+- name: Hope vs. Order
+  category: Star Wars
+  age: Teen and older
+  pack: Journey to Batuu
+- name: Paragon of Hope
+  category: Star Wars
+  age: Teen and older
+  pack: Journey to Batuu
+- name: Enforcer of Order
+  category: Star Wars
+  age: Teen and older
+  pack: Journey to Batuu
+- name: Galactic Privateer
+  category: Star Wars
+  age: Teen and older
+  pack: Journey to Batuu
+- name: Inner Peace
+  category: Wellness
+  age: Teen and older
+  pack: Spa Day
+- name: Self-Care Specialist
+  category: Wellness
+  age: Teen and older
+  pack: Spa Day
+- name: Zen Guru
+  category: Wellness
+  age: Teen and older
+  pack: Spa Day
+- name: Werewolf Initiate
+  category: Werewolf
+  age: Teen and older
+  pack: Werewolves
+- name: Lone Wolf
+  category: Werewolf
+  age: Teen and older
+  pack: Werewolves
+- name: Emissary of the Collective
+  category: Werewolf
+  age: Teen and older
+  pack: Werewolves
+- name: Wildfang Renegade
+  category: Werewolf
+  age: Teen and older
+  pack: Werewolves
+- name: Cure Seeker
+  category: Werewolf
+  age: Teen and older
+  pack: Werewolves
+- name: Artistic Prodigy
+  category: Creativity
+  age: Child
+  pack: Base Game
+- name: Rambunctious Scamp
+  category: Motor
+  age: Child
+  pack: Base Game
+- name: Social Butterfly
+  category: Social
+  age: Child
+  pack: Base Game
+- name: Cool Kid on the Block
+  category: Social
+  age: Child
+  pack: Adventure Awaits
+- name: Whiz Kid
+  category: Mental
+  age: Child
+  pack: Base Game
+- name: Slumber Party Animal
+  category: Multi-skill
+  age: Child
+  pack: Growing Together
+- name: Mind and Body
+  category: Multi-skill
+  age: Child
+  pack: Growing Together
+- name: Playtime Captain
+  category: Multi-skill
+  age: Child
+  pack: Growing Together
+- name: Creative Genius
+  category: Multi-skill
+  age: Child
+  pack: Growing Together
+- name: Drama Llama
+  category: Teen
+  age: Teen only
+  pack: High School Years
+- name: Goal Oriented
+  category: Teen
+  age: Teen only
+  pack: High School Years
+- name: Live Fast
+  category: Teen
+  age: Teen only
+  pack: High School Years
+- name: Admired Icon
+  category: Teen
+  age: Teen only
+  pack: High School Years

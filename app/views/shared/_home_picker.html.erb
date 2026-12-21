@@ -1,0 +1,20 @@
+<%# World and Lot menus. Only the Lot menu is saved; World just shortens it. %>
+<% homes_by_world = home_choices(household, except: except) %>
+<% picker_id = dom_id(household, :home) %>
+
+<div class="form-row" data-controller="lot-picker">
+  <div class="field">
+    <label for="<%= picker_id %>_world">World</label>
+    <select id="<%= picker_id %>_world" data-lot-picker-target="world" data-action="lot-picker#changeWorld">
+      <%= options_for_select([ [ "None", "" ] ] + homes_by_world.map(&:first)) %>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="<%= picker_id %>">Lot</label>
+    <%= select_tag field_name, grouped_options_for_select(homes_by_world, household.home_choice),
+          include_blank: "No lot", id: picker_id,
+          data: { lot_picker_target: "lot" }, aria: { describedby: "#{picker_id}_hint" } %>
+    <small id="<%= picker_id %>_hint">Only empty homes and units are listed.</small>
+  </div>
+</div>

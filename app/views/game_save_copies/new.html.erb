@@ -1,0 +1,36 @@
+<%= render "shared/modal", title: "Duplicate save", subtitle: "Copy #{@original.name}" do %>
+  <%= form_with url: game_save_copy_path(@original), class: "form" do |form| %>
+    <% if @copy.game_save.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @copy.game_save.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :name, "New save name" %>
+      <%= form.text_field :name, value: @copy.game_save.name, required: true, maxlength: 100, autofocus: true %>
+    </div>
+
+    <fieldset class="copy-parts">
+      <legend>What to copy</legend>
+      <% copy_options(@original).each do |part, name, note| %>
+        <div class="status-row">
+          <label for="part-<%= part %>"><strong><%= name %></strong> <small><%= note %></small></label>
+          <%= check_box_tag "parts[]", part, @copy.part?(part), id: "part-#{part}", class: "switch-box" %>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <p class="dialog-hint">
+      Connections are kept when both sides are copied. Without lots, for example, households start with no home.
+      The original save is never changed.
+    </p>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Duplicate save", class: "button button-primary", data: { turbo_submits_with: "Duplicating…" } %>
+    </div>
+  <% end %>
+<% end %>

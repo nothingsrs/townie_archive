@@ -1,0 +1,20 @@
+<%= render "shared/modal", title: "Add members", subtitle: @club.name do %>
+  <% if @sims.any? %>
+    <%= form_with url: club_members_path(@club), class: "form" do |form| %>
+      <%= render "shared/checkbox_list", legend: "Sims not in this club", field: "sim_ids",
+            rows: @sims.map { |sim| [ sim.id, sim.name, member_note(@club, sim) ] } %>
+      <p class="dialog-hint">A Sim can belong to more than one club.</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Add to club", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No more Sims to add</strong>
+      <p>Every Sim in this save is already in the club, or there aren't any yet.</p>
+      <%= link_to "Create a Sim", new_sim_path, class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

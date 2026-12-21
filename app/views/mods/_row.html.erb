@@ -1,0 +1,20 @@
+<% required = required_ids.include?(mod.id) %>
+<% user, note = used_by(mod, Current.user.open_save) %>
+<tr>
+  <th scope="row">
+    <%= mod.name %>
+    <% if mod.creator %><small class="cell-note">By <%= mod.creator %></small><% end %>
+    <% if mod.url %><small class="cell-note"><%= short_link(mod, length: 40) %></small><% end %>
+  </th>
+  <td><%= kind_name(mod) %></td>
+  <td><%= mod.category %></td>
+  <td><%= mod.source || "No link" %></td>
+  <td class="cell-home">
+    <strong><%= user %></strong>
+    <small><%= note %></small>
+  </td>
+  <td class="cell-status"><span class="chips"><%= installed_chip(mod, required) %> <%= required_chip(required) %></span></td>
+  <td class="cell-details">
+    <%= link_to "Details", mod, class: "jump-link", aria: { label: "Details for #{mod.name}" } %>
+  </td>
+</tr>

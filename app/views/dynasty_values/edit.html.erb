@@ -1,0 +1,50 @@
+<% chosen = @dynasty.public_send(@kind) %>
+
+<%= render "shared/modal", title: "Choose #{@kind}", subtitle: @dynasty.name do %>
+  <%= form_with url: dynasty_value_path(@dynasty, @kind), method: :patch, class: "form form-wide",
+        data: { controller: "list-filter choice-limit", choice_limit_max_value: Dynasty::MAX_CHOICES } do |form| %>
+    <% if @dynasty.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @dynasty.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% if @choices.size > 20 %>
+      <div class="field">
+        <label for="choice-search">Search <%= @kind %></label>
+        <%# No name, so the search itself isn't sent with the form %>
+        <input type="search" id="choice-search" autocomplete="off" data-list-filter-target="search"
+               data-action="list-filter#filter keydown.enter->list-filter#filter:prevent">
+      </div>
+    <% end %>
+
+    <fieldset class="choice-chips">
+      <legend class="sr-only"><%= @kind.capitalize %></legend>
+      <% @choices.each do |name| %>
+        <% id = "choice-#{name.parameterize}" %>
+        <div class="choice-chip" data-list-filter-target="row">
+          <%= check_box_tag "choices[]", name, chosen.include?(name), id: id, class: "sr-only",
+                data: { choice_limit_target: "box", action: "choice-limit#update",
+                        clashes: (Dynasty.clashes_with(name).join(",").presence if @kind == "ideals") } %>
+          <%= label_tag id, name %>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <div class="choice-count">
+      <p class="dialog-hint">
+        <strong role="status" data-choice-limit-target="count"><%= chosen.size %> of <%= Dynasty::MAX_CHOICES %> selected</strong>.
+        Deselect one to choose another.
+      </p>
+      <button type="button" class="text-link" data-action="choice-limit#clear">Clear selection</button>
+    </div>
+    <p class="dialog-hint" role="status" data-choice-limit-target="clash" hidden></p>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save #{@kind}", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

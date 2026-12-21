@@ -1,0 +1,28 @@
+<% names = ModAttachment::KINDS.transform_values(&:pluralize) %>
+
+<%= render "shared/modal", title: "Attach to a record", subtitle: @mod.name do %>
+  <nav class="jump-links kind-links" aria-label="What to attach it to">
+    <% names.each do |kind, name| %>
+      <%= link_to name, new_mod_attachment_path(@mod, kind: kind), class: "jump-link", aria: { current: ("true" if kind == @kind) } %>
+    <% end %>
+  </nav>
+
+  <% if @records.any? %>
+    <%= form_with url: mod_attachments_path(@mod), class: "form" do |form| %>
+      <%= hidden_field_tag :kind, @kind, id: nil %>
+      <%= render "shared/checkbox_list", legend: "#{names[@kind]} in #{Current.user.open_save.name}", field: "record_ids",
+            rows: @records.map { |record| [ record.id, record.name, record_note(record) ] } %>
+      <p class="dialog-hint">You can attach it to as many as you like.</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Attach", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No <%= @kind == "sim" ? "Sims" : @kind.pluralize %> to choose</strong>
+      <p>They all have this already, or there aren't any in this save yet.</p>
+    </div>
+  <% end %>
+<% end %>

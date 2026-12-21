@@ -1,0 +1,26 @@
+<% key = ModAttachment.key_for(@record) %>
+
+<%= render "shared/modal", title: "Attach mods or CC", subtitle: @record.name do %>
+  <% if @mods.any? %>
+    <%= form_with url: record_mods_path, class: "form" do |form| %>
+      <%= hidden_field_tag :record, key, id: nil %>
+      <%= render "shared/checkbox_list", legend: "Your library", field: "mod_ids",
+            rows: @mods.map { |mod| [ mod.id, mod.name, [ kind_name(mod), mod.category, mod.source ].compact.join(" · ") ] } %>
+      <p class="dialog-hint">
+        Not in your library yet?
+        <%= link_to "Add something new", new_mod_path(attach_to: key), class: "text-link" %>
+      </p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Attach", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>Nothing left to attach</strong>
+      <p>Everything in your library is already here, or it's empty.</p>
+      <%= link_to "Add something new", new_mod_path(attach_to: key), class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

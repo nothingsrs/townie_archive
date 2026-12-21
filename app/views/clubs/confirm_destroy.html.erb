@@ -1,0 +1,12 @@
+<%= render "shared/modal", title: "Delete #{@club.name}?", subtitle: @club.game_save.name do %>
+  <p>
+    This removes the club<%= " and its #{pluralize(@club.club_memberships.size, "membership")}" if @club.club_memberships.any? %>.
+    Its requirements and activities go too.
+    Its Sims stay in your save. This can't be undone.
+  </p>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close" autofocus>Cancel</button>
+    <%= button_to "Delete club", club_path(@club), method: :delete, class: "button button-danger" %>
+  </div>
+<% end %>

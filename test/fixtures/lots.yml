@@ -7,7 +7,7 @@ crick_cabana:
 
 studio:
   world: del_sol_valley
-  name: Studio
+  name: Movie Studio
   size: 50×50
   hidden: true
   editable: false

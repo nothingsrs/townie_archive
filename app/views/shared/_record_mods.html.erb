@@ -1,0 +1,39 @@
+<%# The mods and CC used by one Sim, household or lot %>
+<% attachments = ModAttachment.of(record).includes(:mod).sort_by { |attachment| attachment.mod.name.downcase } %>
+<% attach_path = new_record_mod_path(record: ModAttachment.key_for(record)) %>
+
+<section class="card">
+  <div class="card-heading">
+    <h2>Mods &amp; CC</h2>
+    <% if attachments.any? %>
+      <%= link_to "Attach more", attach_path, class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if attachments.any? %>
+    <ul class="row-list row-list-wide">
+      <% attachments.each do |attachment| %>
+        <% mod = attachment.mod %>
+        <li>
+          <div>
+            <strong><%= link_to mod.name, mod %></strong>
+            <small><%= [ mod.category, mod.source ].compact.join(" · ") %></small>
+          </div>
+          <% unless mod.installed? %><span class="chip chip-yellow">Not installed</span><% end %>
+          <span class="chip"><%= kind_name(mod) %></span>
+          <% if mod.url %>
+            <%= link_to "Open ↗", mod.url, class: "text-link", target: "_blank", rel: "noopener noreferrer", aria: { label: "Open the link for #{mod.name}" } %>
+          <% end %>
+          <%= button_to "Detach", mod_attachment_path(mod, attachment, from: "record"), method: :delete, class: "text-link text-link-danger",
+                aria: { label: "Detach #{mod.name}" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <strong>No mods or CC attached</strong>
+      <p>Attach the ones <%= record.name %> uses, so you can find them again.</p>
+      <%= link_to "Attach mods or CC", attach_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+</section>

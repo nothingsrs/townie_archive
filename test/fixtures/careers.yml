@@ -1,0 +1,9 @@
+education:
+  name: Education
+  kind: Full-time
+  pack: Discover University
+
+self_employed:
+  name: Self-Employed
+  kind: Freelance
+  pack: Base Game

@@ -53,9 +53,11 @@
     <orderEntry type="library" scope="PROVIDED" name="bundler (v4.0.20, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="TEST" name="bundler-audit (v0.9.3, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="TEST" name="capybara (v3.40.0, rbenv: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="caxlsx (v4.5.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="concurrent-ruby (v1.3.8, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="connection_pool (v3.0.3, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="crass (v1.0.10, rbenv: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="csv (v3.3.7, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="date (v3.7.1, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="debug (v1.12.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="dotenv (v3.2.0, rbenv: 4.0.10) [gem]" level="project" />
@@ -67,6 +69,7 @@
     <orderEntry type="library" scope="PROVIDED" name="ffi (v1.17.4, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="fugit (v1.14.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="globalid (v1.5.0, rbenv: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="htmlentities (v4.4.2, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="i18n (v1.15.2, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="image_processing (v1.14.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="importmap-rails (v2.2.3, rbenv: 4.0.10) [gem]" level="project" />
@@ -122,6 +125,7 @@
     <orderEntry type="library" scope="PROVIDED" name="rdoc (v8.1.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="regexp_parser (v2.13.4, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="reline (v0.8.0, rbenv: 4.0.10) [gem]" level="project" />
+    <orderEntry type="library" scope="PROVIDED" name="roo (v4.0.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="rubocop (v1.93.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="rubocop-ast (v1.54.0, rbenv: 4.0.10) [gem]" level="project" />
     <orderEntry type="library" scope="PROVIDED" name="rubocop-performance (v1.27.0, rbenv: 4.0.10) [gem]" level="project" />

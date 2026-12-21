@@ -1,0 +1,45 @@
+<%= form_with model: dynasty, class: "form" do |form| %>
+  <% if dynasty.errors.any? %>
+    <ul role="alert" class="form-errors">
+      <% dynasty.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, "Dynasty name" %>
+    <%= form.text_field :name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. Hartwell Legacy" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :generation, "Generation" %>
+    <%= form.number_field :generation, required: true, min: 1, max: Dynasty::MAX_GENERATION, step: 1, inputmode: "numeric" %>
+  </div>
+
+  <div class="form-row">
+    <% levels = Dynasty::LEVELS.map { |level| [ "Level #{level}", level ] } %>
+    <div class="field">
+      <%= form.label :prestige, "Prestige level" %>
+      <%= form.select :prestige, levels %>
+    </div>
+    <div class="field">
+      <%= form.label :unity, "Unity level" %>
+      <%= form.select :unity, levels %>
+    </div>
+  </div>
+
+  <% if dynasty.new_record? %>
+    <div class="field">
+      <%= form.label :head_id, "Dynasty head (optional)" %>
+      <%= form.select :head_id, dynasty.game_save.sims.without_dynasty.by_name.map { |sim| [ sim.name, sim.id ] },
+            { include_blank: "None" }, aria: { describedby: "head-hint" } %>
+      <small id="head-hint">Only Sims who aren't in a dynasty are listed. You can add members, ideals and allies next.</small>
+    </div>
+  <% end %>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+    <%= form.submit dynasty.new_record? ? "Add dynasty" : "Save changes", class: "button button-primary" %>
+  </div>
+<% end %>

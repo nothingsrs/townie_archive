@@ -1,0 +1,195 @@
+- name: Acting
+  pack: Get Famous
+  club_requirement: true
+- name: Apothecary
+  pack: Enchanted by Nature
+  club_requirement: true
+- name: Archaeology
+  pack: Jungle Adventure
+  club_requirement: true
+- name: Archery
+  pack: Adventure Awaits
+  club_requirement: true
+- name: Baking
+  pack: Get to Work
+  club_requirement: true
+- name: Bowling
+  pack: Bowling Night Stuff
+  club_requirement: true
+- name: Charisma
+  pack: Base Game
+  club_requirement: true
+- name: Comedy
+  pack: Base Game
+  club_requirement: true
+- name: Cooking
+  pack: Base Game
+  club_requirement: true
+- name: Creativity
+  pack: Base Game
+  club_requirement: true
+- name: Cross-stitch
+  pack: Cottage Living
+  club_requirement: true
+- name: Diving
+  pack: Adventure Awaits
+  club_requirement: true
+- name: DJ Mixing
+  pack: Get Together
+  club_requirement: true
+- name: Dancing
+  pack: Get Together
+  club_requirement: true
+- name: Entomology
+  pack: Adventure Awaits
+  club_requirement: true
+- name: Entrepreneur
+  pack: High School Years
+  club_requirement: true
+- name: Fabrication
+  pack: Eco Lifestyle
+  club_requirement: true
+- name: Fishing
+  pack: Base Game
+  club_requirement: true
+- name: Fitness
+  pack: Base Game
+  club_requirement: true
+- name: Flower Arranging
+  pack: Seasons
+  club_requirement: true
+- name: Gardening
+  pack: Base Game
+  club_requirement: true
+- name: Gourmet Cooking
+  pack: Base Game
+  club_requirement: true
+- name: Guitar
+  pack: Base Game
+  club_requirement: true
+- name: Handiness
+  pack: Base Game
+  club_requirement: true
+- name: Herbalism
+  pack: Outdoor Retreat
+  club_requirement: true
+- name: Horse Riding
+  pack: Horse Ranch
+  club_requirement: true
+- name: Juice Fizzing
+  pack: Eco Lifestyle
+  club_requirement: true
+- name: Knitting
+  pack: Nifty Knitting Stuff
+  club_requirement: true
+- name: Logic
+  pack: Base Game
+  club_requirement: true
+- name: Media Production
+  pack: Get Famous
+  club_requirement: true
+- name: Medium
+  pack: Paranormal Stuff
+  club_requirement: true
+- name: Mental
+  pack: Base Game
+  club_requirement: true
+- name: Mischief
+  pack: Base Game
+  club_requirement: true
+- name: Mixology
+  pack: Base Game
+  club_requirement: true
+- name: Motor
+  pack: Base Game
+  club_requirement: true
+- name: Natural Living
+  pack: Enchanted by Nature
+  club_requirement: true
+- name: Nectar Making
+  pack: Horse Ranch
+  club_requirement: true
+- name: Painting
+  pack: Base Game
+  club_requirement: true
+- name: Papercraft
+  pack: Adventure Awaits
+  club_requirement: true
+- name: Parenting
+  pack: Parenthood
+  club_requirement: true
+- name: Pet Training
+  pack: Cats & Dogs
+  club_requirement: true
+- name: Photography
+  pack: Base Game
+  club_requirement: true
+- name: Piano
+  pack: Base Game
+  club_requirement: true
+- name: Pipe Organ
+  pack: Vampires
+  club_requirement: true
+- name: Pottery
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Programming
+  pack: Base Game
+  club_requirement: true
+- name: Research & Debate
+  pack: Discover University
+  club_requirement: true
+- name: Robotics
+  pack: Discover University
+  club_requirement: true
+- name: Rock Climbing
+  pack: Snowy Escape
+  club_requirement: true
+- name: Rocket Science
+  pack: Base Game
+  club_requirement: true
+- name: Romance
+  pack: Lovestruck
+  club_requirement: true
+- name: Selvadoradian Culture
+  pack: Jungle Adventure
+  club_requirement: true
+- name: Singing
+  pack: City Living
+  club_requirement: true
+- name: Skiing
+  pack: Snowy Escape
+  club_requirement: true
+- name: Snowboarding
+  pack: Snowy Escape
+  club_requirement: true
+- name: Social
+  pack: Base Game
+  club_requirement: true
+- name: Swordsmanship
+  pack: Royalty & Legacy
+  club_requirement: true
+- name: Tattooing
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Thanatology
+  pack: Life & Death
+  club_requirement: true
+- name: Vampire Lore
+  pack: Vampires
+  club_requirement: true
+- name: Veterinarian
+  pack: Cats & Dogs
+  club_requirement: true
+- name: Video Gaming
+  pack: Base Game
+  club_requirement: true
+- name: Violin
+  pack: Base Game
+  club_requirement: true
+- name: Wellness
+  pack: Spa Day
+  club_requirement: true
+- name: Writing
+  pack: Base Game
+  club_requirement: true

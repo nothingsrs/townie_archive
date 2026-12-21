@@ -1,0 +1,11 @@
+<% moving.each do |household| %>
+  <fieldset class="move-household">
+    <legend><%= household.name %></legend>
+    <% household.errors.full_messages.each do |message| %>
+      <p role="alert" class="form-errors"><%= message %></p>
+    <% end %>
+    <%= render "shared/home_picker", household: household, field_name: "homes[#{household.id}]", except: save_lot.id %>
+  </fieldset>
+<% end %>
+
+<p class="dialog-hint">"No lot" keeps a household in your save without a home.</p>

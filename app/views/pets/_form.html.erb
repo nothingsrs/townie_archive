@@ -1,0 +1,31 @@
+<%= form_with model: (pet.new_record? ? [ household, pet ] : pet), class: "form" do |form| %>
+  <% if pet.errors.any? %>
+    <div role="alert" class="form-errors">
+      <ul>
+        <% pet.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, "Pet name" %>
+    <%= form.text_field :name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. Clover" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :species, "Species" %>
+    <%= form.select :species, species_options %>
+  </div>
+
+  <div class="field">
+    <%= form.label :breed, "Breed (optional)" %>
+    <%= form.text_field :breed, maxlength: 100, placeholder: "e.g. Golden retriever" %>
+  </div>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+    <%= form.submit pet.new_record? ? "Add pet" : "Save changes", class: "button button-primary" %>
+  </div>
+<% end %>

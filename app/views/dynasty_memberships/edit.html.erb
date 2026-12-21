@@ -1,0 +1,22 @@
+<%= render "shared/modal", title: "Change role", subtitle: "#{@membership.sim.name} · #{@dynasty.name}" do %>
+  <%= form_with model: @membership, url: dynasty_member_path(@dynasty, @membership.sim), class: "form" do |form| %>
+    <% if @membership.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @membership.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :role, "Role" %>
+      <%= form.select :role, DynastyMembership.roles.keys.map { |role| [ role.humanize, role ] }, {}, aria: { describedby: "role-hint" } %>
+      <small id="role-hint">A dynasty has one head and one heir. Choosing Head or Heir makes the current one a Member.</small>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save role", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

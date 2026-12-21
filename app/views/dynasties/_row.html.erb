@@ -1,0 +1,14 @@
+<tr>
+  <th scope="row"><%= dynasty.name %></th>
+  <td class="cell-home">
+    <strong><%= dynasty.head&.name || "No head" %></strong>
+    <small><%= dynasty.heir ? "Heir: #{dynasty.heir.name}" : "No heir" %></small>
+  </td>
+  <td data-label="Members"><%= dynasty.dynasty_memberships.size %></td>
+  <td data-label="Prestige">Level <%= dynasty.prestige %></td>
+  <td data-label="Unity">Level <%= dynasty.unity %></td>
+  <td><%= dynasty.ideals.any? ? dynasty.ideals.join(", ") : "No ideals" %></td>
+  <td class="cell-details">
+    <%= link_to "Details", dynasty, class: "jump-link", aria: { label: "Details for #{dynasty.name}" } %>
+  </td>
+</tr>

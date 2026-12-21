@@ -1,0 +1,26 @@
+<%# One bar split into colored parts, with a list underneath. The list holds the same numbers, so screen readers skip the bar. %>
+<section class="card">
+  <div class="card-heading">
+    <h3><%= title %></h3>
+    <%= link_to "View Sims", sims_path, class: "text-link" %>
+  </div>
+
+  <p class="chart-total"><strong><%= total %></strong> <%= "Sim".pluralize(total) %> in this save</p>
+
+  <div class="stacked-bar" aria-hidden="true">
+    <% rows.each_with_index do |(_, count), index| %>
+      <% if count.positive? %><i style="flex-grow: <%= count %>; background: <%= colors[index] ? "var(--accent-#{colors[index]})" : "var(--border-strong)" %>"></i><% end %>
+    <% end %>
+  </div>
+
+  <ul class="legend">
+    <% rows.each_with_index do |(label, count), index| %>
+      <li>
+        <i style="background: <%= colors[index] ? "var(--accent-#{colors[index]})" : "var(--border-strong)" %>"></i>
+        <span><%= label %></span>
+        <strong><%= count %></strong>
+        <small><%= share(count, total) %></small>
+      </li>
+    <% end %>
+  </ul>
+</section>

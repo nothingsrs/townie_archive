@@ -1,0 +1,33 @@
+<% name = DynastyRelationship::NAMES[kind] %>
+
+<section class="card">
+  <div class="card-heading">
+    <h2><%= name.pluralize.capitalize %></h2>
+    <% if others.any? %>
+      <%= link_to "Add #{name.pluralize}", new_dynasty_relationship_path(dynasty, kind: kind), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if others.any? %>
+    <ul class="row-list row-list-wide">
+      <% others.each do |other| %>
+        <li>
+          <div>
+            <strong><%= link_to other.name, other %></strong>
+            <small><%= head_note(other) %></small>
+          </div>
+          <span class="chip <%= kind == "ally" ? "chip-green" : "chip-pink" %>"><%= kind.capitalize %></span>
+          <%= button_to "Remove", dynasty_relationship_path(dynasty, other), method: :delete, class: "text-link text-link-danger",
+                aria: { label: "Remove #{name} with #{other.name}" },
+                form: { data: { turbo_confirm: "Remove the #{name} with #{other.name}?" } } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <strong>No <%= name.pluralize %></strong>
+      <p><%= kind == "ally" ? "Allies back this dynasty in disputes." : "Rivals compete for prestige." %></p>
+      <%= link_to "Add #{name.pluralize}", new_dynasty_relationship_path(dynasty, kind: kind), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+</section>

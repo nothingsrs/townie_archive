@@ -1,9 +1,17 @@
 class GameSave < ApplicationRecord
-  DEFAULT_NAME = "Default save"
+  DEFAULT_NAME = "New save"
+
+  has_many :small_businesses, dependent: :delete_all
+  has_many :households, dependent: :destroy
+  has_many :sims, dependent: :destroy
   has_many :save_lots, dependent: :delete_all
+  has_many :clubs, dependent: :destroy
+  has_many :dynasties, dependent: :destroy
   after_create :add_missing_lots
 
   belongs_to :user
+  belongs_to :default_rental_owner, class_name: "Household", optional: true
+  validate :rental_owner_is_in_this_save, if: :default_rental_owner_id
 
   enum :starting_season,
        { spring: "spring", summer: "summer", fall: "fall", winter: "winter" },
@@ -27,5 +35,11 @@ class GameSave < ApplicationRecord
     end
 
     SaveLot.insert_all(rows) if rows.any?
+  end
+
+  private
+
+  def rental_owner_is_in_this_save
+    errors.add(:base, "That owner isn't in this save") unless default_rental_owner&.game_save_id == id
   end
 end

@@ -1,0 +1,15 @@
+<% kinds = @dynasty.relationships.group(:kind).count %>
+<% losses = [ (pluralize(@dynasty.dynasty_memberships.size, "membership") if @dynasty.dynasty_memberships.any?),
+              *DynastyRelationship::NAMES.filter_map { |kind, name| pluralize(kinds[kind], name) if kinds[kind] } ].compact %>
+
+<%= render "shared/modal", title: "Delete #{@dynasty.name}?", subtitle: @dynasty.game_save.name do %>
+  <p>
+    This removes the dynasty<%= " and its #{losses.to_sentence}" if losses.any? %>.
+    Its Sims stay in your save. This can't be undone.
+  </p>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close" autofocus>Cancel</button>
+    <%= button_to "Delete dynasty", dynasty_path(@dynasty), method: :delete, class: "button button-danger" %>
+  </div>
+<% end %>

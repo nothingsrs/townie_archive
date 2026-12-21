@@ -1,0 +1,14 @@
+willow_fen:
+  game_save: one
+  name: Willow Fen
+  funds: 98000
+  generation: 2
+
+vatore:
+  game_save: one
+  name: Vatore household
+  ea_family: true
+
+other_player:
+  game_save: two
+  name: Someone else

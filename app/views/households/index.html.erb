@@ -1,0 +1,56 @@
+<% content_for :title, "Households" %>
+<% content_for :own_heading, "yes" %>
+
+<header class="title-row">
+  <div>
+    <h1>Households</h1>
+    <p class="text-muted">Browse the households in <%= Current.user.open_save.name %>.</p>
+  </div>
+  <%= link_to "Add household", new_household_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
+</header>
+
+<% if @households.none? %>
+  <section class="card">
+    <div class="empty-state">
+      <strong>No households yet</strong>
+      <p>Add your first one, then give it a home, Sims and pets.</p>
+      <%= link_to "Add household", new_household_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  </section>
+<% else %>
+  <%= render "households/stats", households: @households %>
+
+  <section id="list" class="card">
+    <h2>Household directory</h2>
+    <%= render "households/filters", filters: @filters, generations: @households.distinct.order(:generation).pluck(:generation) %>
+
+    <%= turbo_frame_tag "household-list", target: "_top" do %>
+      <% if @results.any? %>
+        <table class="household-table">
+          <thead>
+            <tr>
+              <th scope="col">Household</th>
+              <th scope="col">World / lot</th>
+              <th scope="col">Type</th>
+              <th scope="col">Sims and pets</th>
+              <th scope="col">Funds</th>
+              <th scope="col">Generation</th>
+              <th scope="col">EA family</th>
+              <th scope="col"><span class="sr-only">Details</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <%= render partial: "households/row", collection: @results, as: :household %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="empty-state">
+          <strong>No matches</strong>
+          <p>Try a different name, or clear the filters.</p>
+        </div>
+      <% end %>
+
+      <%= render "shared/list_footer", noun: "household", path: ->(page) { households_path(@filters.merge(page: page)) } %>
+    <% end %>
+  </section>
+<% end %>

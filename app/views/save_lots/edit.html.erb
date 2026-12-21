@@ -1,0 +1,48 @@
+<%= render "shared/modal", title: "Edit lot", subtitle: lot_location(@save_lot) do %>
+  <%= form_with model: @save_lot, class: "form" do |form| %>
+    <% if @save_lot.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @save_lot.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :name, "Lot name" %>
+      <%= form.text_field :name, required: true, maxlength: 100, autofocus: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :lot_type_id, "Lot type" %>
+      <%= form.select :lot_type_id, lot_type_options(@save_lot.lot_type_id), include_blank: "Not set" %>
+      <% if @save_lot.units.any? || @save_lot.owner_id_in_database %>
+        <small>Choosing another type permanently removes this lot's <%= @save_lot.units.any? ? "units and owner" : "owner" %>.</small>
+      <% elsif @save_lot.small_business %>
+        <small>Choosing another type leaves <%= @save_lot.small_business.name %> without a lot.</small>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= form.label :build_status, "Build status" %>
+      <%= form.select :build_status, build_status_options %>
+    </div>
+
+    <div class="field">
+      <%= form.label :value, "Lot value (optional)" %>
+      <%= form.number_field :value, min: 0, max: SaveLot::MAX_VALUE, step: 1, placeholder: "e.g. 48000",
+                            aria: { describedby: "value-hint" } %>
+      <small id="value-hint">Amount in Simoleons, numbers only.</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :notes, "Notes (optional)" %>
+      <%= form.text_area :notes, rows: 4, placeholder: "Plans, stories, or anything you want to remember." %>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save changes", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

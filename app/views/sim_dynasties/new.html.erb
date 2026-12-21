@@ -1,0 +1,23 @@
+<%= render "shared/modal", title: "Add to dynasty", subtitle: @sim.name do %>
+  <% if @dynasties.any? %>
+    <%= form_with url: sim_dynasty_path(@sim), class: "form" do |form| %>
+      <div class="field">
+        <%= form.label :dynasty_id, "Dynasty" %>
+        <%= form.select :dynasty_id, @dynasties.map { |dynasty| [ dynasty.name, dynasty.id ] },
+              { include_blank: "Choose a dynasty" }, required: true, aria: { describedby: "dynasty-hint" } %>
+        <small id="dynasty-hint">They join with the Member role. You can change it on the dynasty's page.</small>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Add to dynasty", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No dynasties yet</strong>
+      <p>Add one first. You can choose <%= @sim.first_name %> as its head.</p>
+      <%= link_to "Add a dynasty", new_dynasty_path, class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

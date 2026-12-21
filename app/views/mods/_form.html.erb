@@ -1,0 +1,65 @@
+<%= form_with model: mod, class: "form form-wide" do |form| %>
+  <% if mod.errors.any? %>
+    <ul role="alert" class="form-errors">
+      <% mod.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= hidden_field_tag :attach_to, params[:attach_to], id: nil if params[:attach_to].present? %>
+
+  <div class="field">
+    <%= form.label :name, "Name" %>
+    <%= form.text_field :name, required: true, maxlength: 200, autofocus: true, placeholder: "e.g. Cottage Clutter Pack" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :creator, "Creator (optional)" %>
+    <%= form.text_field :creator, maxlength: 100, autocomplete: "off", placeholder: "Who made it" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :url, "Link (optional)" %>
+    <%# A text box, so links pasted without https:// work too %>
+    <%= form.text_field :url, inputmode: "url", autocomplete: "off", placeholder: "https://…", aria: { describedby: "url-hint" } %>
+    <small id="url-hint">The source, such as Patreon or CurseForge, is filled in from the link.</small>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :kind, "Type" %>
+      <%= form.select :kind, Mod::KINDS.invert.to_a %>
+    </div>
+    <div class="field">
+      <%= form.label :category, "Category" %>
+      <%= form.select :category, Mod::CATEGORIES %>
+    </div>
+  </div>
+
+  <div class="checkbox">
+    <%= form.check_box :installed %>
+    <%= form.label :installed, "Installed in my Mods folder" %>
+  </div>
+  <div class="checkbox">
+    <%= form.check_box :required_here %>
+    <%= form.label :required_here, "Required in #{Current.user.open_save.name}" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :notes, "Notes (optional)" %>
+    <%= form.text_area :notes, rows: 4, placeholder: "Install notes, version, or anything you want to remember." %>
+  </div>
+
+  <% if mod.new_record? %>
+    <p class="dialog-hint">
+      Have a list of links?
+      <%= link_to "Add several at once", new_mod_batch_path(attach_to: params[:attach_to].presence), class: "text-link" %>
+    </p>
+  <% end %>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+    <%= form.submit mod.new_record? ? "Add to library" : "Save changes", class: "button button-primary" %>
+  </div>
+<% end %>

@@ -1,0 +1,20 @@
+<%= render "shared/modal", title: "Choose required", subtitle: "What #{@game_save.name} can't do without" do %>
+  <% if @mods.any? %>
+    <%= form_with url: required_mods_path, method: :patch, class: "form" do |form| %>
+      <%= render "shared/checkbox_list", legend: "Your library", field: "mod_ids", chosen: @chosen,
+            rows: @mods.map { |mod| [ mod.id, mod.name, [ kind_name(mod), mod.category, ("not installed" unless mod.installed?) ].compact.join(" · ") ] } %>
+      <p class="dialog-hint">This only changes <%= @game_save.name %>. Each save has its own list.</p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Save requirements", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>Your library is empty</strong>
+      <p>Add some mods or CC first.</p>
+      <%= link_to "Add mod or CC", new_mod_path, class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

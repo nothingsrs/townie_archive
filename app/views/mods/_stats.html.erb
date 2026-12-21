@@ -1,0 +1,17 @@
+<% kinds = mods.group(:kind).count %>
+<% missing = mods.not_installed.ids %>
+<% missing_required = missing.count { |id| required_ids.include?(id) } %>
+
+<dl class="stat-grid stat-grid-6">
+  <%= stat_card "Total entries", kinds.values.sum, color: "green", note: "In your library" %>
+  <% [ [ "cc", "CC", "pink", "Custom content" ], [ "mod", "Mods", "purple", "Script and gameplay mods" ],
+       [ "file", "Files", "blue", "Tray files and presets" ] ].each do |kind, label, color, note| %>
+    <%= stat_card label, kinds.fetch(kind, 0), color: color, note: note,
+          path: (mods_path(kind: kind, anchor: "list") if kinds.key?(kind)) %>
+  <% end %>
+  <%= stat_card "Not installed", missing.size, color: "yellow",
+        note: missing_required.zero? ? "None are required" : "#{missing_required} required in this save",
+        path: (mods_path(status: "missing", anchor: "list") if missing.any?) %>
+  <%= stat_card "Required", required_ids.size, color: "teal", note: "In #{Current.user.open_save.name}",
+        path: (mods_path(importance: "required", anchor: "list") if required_ids.any?) %>
+</dl>

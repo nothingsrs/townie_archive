@@ -1,0 +1,23 @@
+<tr>
+  <th scope="row"><%= household.name %></th>
+  <td class="cell-home">
+    <% if household.save_lot %>
+      <strong><%= household.save_lot.world.name %></strong>
+      <small><%= home_name(household) %></small>
+    <% else %>
+      <strong>Townie</strong>
+      <small>No lot</small>
+    <% end %>
+  </td>
+  <td><span class="chip"><%= household_type_name(household) %></span></td>
+  <td class="cell-home">
+    <strong><%= household.sims.any? ? pluralize(household.sims.size, "Sim") : "No Sims" %></strong>
+    <small><%= pet_count(household) %></small>
+  </td>
+  <td data-label="Funds"><%= household.funds ? simoleons(household.funds) : "—" %></td>
+  <td data-label="Generation"><%= household.generation %></td>
+  <td data-label="EA family"><%= household.ea_family? ? "Yes" : "No" %></td>
+  <td class="cell-details">
+    <%= link_to "Details", household, class: "jump-link", aria: { label: "Details for #{household.name}" } %>
+  </td>
+</tr>

@@ -1,3 +1,7 @@
 <%= render "shared/modal", title: "Edit save", subtitle: @game_save.name_in_database do %>
   <%= render "form", game_save: @game_save %>
+
+  <div class="dialog-remove">
+    <%= link_to "Delete save", new_game_save_deletion_path(@game_save), class: "button button-danger" %>
+  </div>
 <% end %>

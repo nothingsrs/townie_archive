@@ -1,0 +1,100 @@
+<% content_for :title, "Account" %>
+<% content_for :own_heading, "yes" %>
+
+<header class="title-row">
+  <div>
+    <h1>Account</h1>
+    <p class="text-muted">Manage your profile, password and preferences.</p>
+  </div>
+  <%= button_to "Sign out", session_path, method: :delete, class: "button button-secondary" %>
+</header>
+
+<div class="card-row">
+  <div class="card-stack">
+    <section class="card">
+      <h2>Profile</h2>
+      <%= form_with model: @user, url: account_path, method: :patch, class: "form" do |form| %>
+        <%= render "accounts/errors", user: @user %>
+
+        <div class="field">
+          <%= form.label :name, "Display name" %>
+          <div class="field-with-button">
+            <%= form.text_field :name, required: true, maxlength: 50, autocomplete: "nickname", aria: { describedby: "name-hint" } %>
+            <%= form.submit "Save", class: "button button-secondary" %>
+          </div>
+          <small id="name-hint">Your real name or a nickname. Only you can see it.</small>
+        </div>
+      <% end %>
+
+      <div class="status-row account-email">
+        <div>
+          <strong>Email</strong>
+          <small><%= @user.email_address %> · <%= @user.email_confirmed? ? "Confirmed" : "Not confirmed yet" %></small>
+        </div>
+        <%= link_to "Change email", edit_account_email_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-heading">
+        <h2>Your saves</h2>
+        <%= link_to "Manage saves", game_saves_path, class: "text-link" %>
+      </div>
+      <ul class="row-list">
+        <% @user.game_saves.order(:created_at).each do |game_save| %>
+          <li>
+            <div>
+              <strong><%= game_save.name %></strong>
+              <small><%= [ ("Started in #{season_name(game_save.starting_season)}" if game_save.starting_season.present?), pluralize(game_save.sims.count, "Sim") ].compact.join(" · ") %></small>
+            </div>
+            <% if game_save == Current.user.open_save %><span class="chip chip-green">Current</span><% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  </div>
+
+  <div class="card-stack">
+    <section class="card">
+      <h2>Password</h2>
+      <% if @user.password_changed_at %>
+        <p class="text-muted text-small">Last changed <%= time_ago_in_words(@user.password_changed_at) %> ago.</p>
+      <% end %>
+      <div><%= link_to "Change password", edit_account_password_path, class: "button button-secondary", data: { turbo_frame: "modal" } %></div>
+    </section>
+
+    <section class="card">
+      <h2>Preferences</h2>
+      <%= form_with model: @user, url: account_path, method: :patch, data: { controller: "autosubmit", action: "change->autosubmit#submit" } do |form| %>
+        <div class="checkbox">
+          <%= form.check_box :say_autumn %>
+          <%= form.label :say_autumn, "Say “Autumn” instead of “Fall”" %>
+        </div>
+      <% end %>
+      <% dismissed = DismissedWarning.where(user: @user).count %>
+      <% if dismissed.positive? %>
+        <div class="status-row dismissed-warnings">
+          <small>You've dismissed <%= pluralize(dismissed, "warning") %>.</small>
+          <%= button_to "Show again", dismissed_warnings_path, method: :delete, class: "text-link" %>
+        </div>
+      <% end %>
+    </section>
+
+    <section class="card">
+      <h2>Your data</h2>
+      <p class="text-muted text-small">
+        Export everything in <%= Current.user.open_save.name %> as a spreadsheet, or import one. For another save, go to Manage saves.
+      </p>
+      <div class="data-buttons">
+        <%= link_to "Export (.xlsx)", game_save_export_path(Current.user.open_save), class: "button button-secondary", data: { turbo: false } %>
+        <%= link_to "Import", new_import_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    </section>
+
+    <section class="card card-danger">
+      <h2>Delete account</h2>
+      <p class="text-muted text-small">Permanently deletes your account and every save in it. This can't be undone.</p>
+      <div><%= link_to "Delete account", confirm_destroy_account_path, class: "button button-danger", data: { turbo_frame: "modal" } %></div>
+    </section>
+  </div>
+</div>

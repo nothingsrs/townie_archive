@@ -1,0 +1,100 @@
+<% content_for :title, @dynasty.name %>
+<% content_for :own_heading, "yes" %>
+<% head, heir = @dynasty.head, @dynasty.heir %>
+
+<div>
+  <%= link_to "← Dynasties", dynasties_path, class: "jump-link" %>
+</div>
+
+<header class="hero lot-hero">
+  <span class="identity-tile identity-tile-orange" aria-hidden="true"><%= initials(@dynasty.name) %></span>
+
+  <div class="lot-heading">
+    <h1><%= @dynasty.name %></h1>
+
+    <dl class="key-details">
+      <div><dt>Dynasty head</dt><dd><%= head ? link_to(head.name, head) : "—" %></dd></div>
+      <div><dt>Heir</dt><dd><%= heir ? link_to(heir.name, heir) : "—" %></dd></div>
+      <div><dt>Members</dt><dd><%= @memberships.size %></dd></div>
+      <div><dt>Generation</dt><dd><%= @dynasty.generation %></dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-actions">
+    <%= link_to "Edit", edit_dynasty_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Delete", confirm_destroy_dynasty_path(@dynasty), class: "button button-danger", data: { turbo_frame: "modal" } %>
+  </div>
+</header>
+
+<% if @memberships.any? && head.nil? %>
+  <%= dismissible_warning :dynasty_head, @dynasty, situation: @memberships.map(&:sim_id).sort do %>
+    <strong><%= @dynasty.name %> has no head.</strong>
+    Use Change role to choose one<%= ". #{heir.name} is the heir, so they're next in line" if heir %>.
+  <% end %>
+<% end %>
+
+<% if @dynasty.clashing_ideals.any? %>
+  <%= dismissible_warning :dynasty_ideals, @dynasty, situation: @dynasty.clashing_ideals do %>
+    <strong><%= @dynasty.clashing_ideals.map(&:to_sentence).to_sentence %> can't be combined in the game.</strong>
+    Use Choose ideals to change one.
+  <% end %>
+<% end %>
+
+<div class="card-row">
+  <section class="card">
+    <h2>Standing</h2>
+    <dl class="stat-grid stat-grid-2 stat-grid-stack">
+      <%= render "dynasties/level", name: "Prestige", level: @dynasty.prestige, color: "yellow" %>
+      <%= render "dynasties/level", name: "Unity", level: @dynasty.unity, color: "green" %>
+    </dl>
+    <p class="text-muted text-small">Change these with Edit.</p>
+  </section>
+
+  <section class="card">
+    <h2>Ideals and skills</h2>
+    <%= render "dynasties/values", dynasty: @dynasty, kind: "ideals", names: @dynasty.ideals, chip: "chip-purple" %>
+    <%= render "dynasties/values", dynasty: @dynasty, kind: "skills", names: @dynasty.skills, chip: "chip-teal" %>
+  </section>
+</div>
+
+<div class="card-row card-row-even">
+  <%= render "dynasties/relationships", dynasty: @dynasty, kind: "ally", others: @dynasty.allies %>
+  <%= render "dynasties/relationships", dynasty: @dynasty, kind: "rival", others: @dynasty.rivals %>
+</div>
+
+<section class="card">
+  <div class="card-heading">
+    <h2>Members</h2>
+    <% if @memberships.any? %>
+      <%= link_to "Add members", new_dynasty_member_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if @memberships.any? %>
+    <ul class="row-list row-list-wide">
+      <% @memberships.each do |membership| %>
+        <% sim = membership.sim %>
+        <li>
+          <div>
+            <strong><%= link_to sim.name, sim %></strong>
+            <small><%= [ sim_summary(sim), sim.household&.name ].compact.join(" · ") %></small>
+          </div>
+          <%= role_chip(membership) %>
+          <%= link_to "Change role", edit_dynasty_member_path(@dynasty, sim), class: "text-link", data: { turbo_frame: "modal" },
+                aria: { label: "Change role for #{sim.name}" } %>
+          <% unless membership.role_head? %>
+            <%= button_to "Remove", dynasty_member_path(@dynasty, sim), method: :delete, class: "text-link text-link-danger",
+                  aria: { label: "Remove #{sim.name}" },
+                  form: { data: { turbo_confirm: "Remove #{sim.name} from #{@dynasty.name}?" } } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <strong>No members yet</strong>
+      <p>Add Sims to this dynasty, then choose its head and heir.</p>
+      <%= link_to "Add members", new_dynasty_member_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+</section>

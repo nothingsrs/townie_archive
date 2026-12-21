@@ -1,0 +1,39 @@
+<%= form_with url: mods_path, method: :get, class: "filters filters-6",
+      data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: "mod-list", turbo_action: "advance" } do |form| %>
+  <div class="field filter-search">
+    <%= form.label :q, "Search by name, creator or source" %>
+    <%= form.search_field :q, value: filters[:q], placeholder: "e.g. Cottage Clutter Pack", autocomplete: "off" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :kind, "Type" %>
+    <%= form.select :kind, options_for_select(Mod::KINDS.invert.to_a, filters[:kind]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :category, "Category" %>
+    <%= form.select :category, options_for_select(Mod::CATEGORIES, filters[:category]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :source, "Source" %>
+    <%= form.select :source, source_options(mods, filters[:source]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :used_by, "Used by" %>
+    <%= form.select :used_by, used_by_options(filters[:used_by]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :status, "Status" %>
+    <%= form.select :status, options_for_select(ModsHelper::STATUSES.to_a, filters[:status]), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :importance, "In this save" %>
+    <%= form.select :importance, options_for_select([ [ "Required", "required" ], [ "Optional", "optional" ] ], filters[:importance]), include_blank: "All" %>
+  </div>
+
+  <%= link_to "Clear filters", mods_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
+<% end %>

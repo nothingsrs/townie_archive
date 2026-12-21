@@ -1,13 +1,44 @@
 require "test_helper"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
-  test "should get terms" do
-    get terms_url
-    assert_response :success
+  setup { @pages = { about_url => "About #{Site::NAME}", help_url => "Help", terms_url => "Terms", privacy_url => "Privacy Policy" } }
+
+  test "anyone can read every page" do
+    @pages.each do |address, heading|
+      get address
+      assert_response :success
+      assert_select "h1", heading
+      assert_select "a[href='#{new_session_path}']", "Sign in"
+    end
   end
 
-  test "should get privacy" do
-    get privacy_url
-    assert_response :success
+  test "signed-in players get a way back to their save" do
+    sign_in_as users(:one)
+    @pages.each_key do |address|
+      get address
+      assert_select "a[href='#{root_path}']", "Back to your save"
+    end
+  end
+
+  test "every footer links to the pages, with EA's wording" do
+    get new_session_url
+    assert_select ".footer-links a", 4
+    assert_select ".page-footer p", Site::DISCLAIMER
+  end
+
+  test "each link at the top of Help goes to a section" do
+    get help_url
+    links = css_select(".info-contents a")
+    assert_operator links.size, :>, 1
+    links.each { |link| assert_select "section#{link["href"]}", 1 }
+  end
+
+  test "the import pop-up and sidebar link to Help" do
+    sign_in_as users(:one)
+    get root_url
+    assert_select ".sidebar-nav a[href='#{help_path}']", "Help"
+
+    get new_import_url, headers: { "Turbo-Frame" => "modal" }
+    assert_select "a[target=_blank][href='#{help_path(anchor: "import")}']"
   end
 end

@@ -1,0 +1,5 @@
+<div class="size-warning dismissible">
+  <p><%= content %></p>
+  <%= button_to "Dismiss", dismissed_warnings_path, params: { key: key, situation: situation },
+        class: "text-link", aria: { label: "Dismiss this warning" } %>
+</div>

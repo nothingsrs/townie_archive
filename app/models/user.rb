@@ -1,7 +1,12 @@
 class User < ApplicationRecord
+  include EmailConfirmation
   has_secure_password
+
   has_many :sessions, dependent: :destroy
   has_many :game_saves, dependent: :destroy
+  has_many :mods, dependent: :destroy
+  has_many :feedbacks, dependent: :delete_all
+
   belongs_to :current_game_save, class_name: "GameSave", optional: true
 
   validates :email_address, presence: true, uniqueness: true,
@@ -18,6 +23,8 @@ class User < ApplicationRecord
   def open_save
     current_game_save || game_saves.order(:created_at).first
   end
+
+  before_save -> { self.password_changed_at = Time.current }, if: :password_digest_changed?
 
 end
 

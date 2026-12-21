@@ -1,0 +1,8 @@
+<%= render "shared/modal", title: "Edit pet", subtitle: "#{@pet.name_in_database} · #{@household.name}" do %>
+  <%= render "pets/form", pet: @pet, household: @household %>
+
+  <div class="dialog-remove">
+    <%= button_to "Remove pet", pet_path(@pet), method: :delete, class: "button button-danger",
+          form: { data: { turbo_confirm: "Remove #{@pet.name_in_database}? This can't be undone." } } %>
+  </div>
+<% end %>

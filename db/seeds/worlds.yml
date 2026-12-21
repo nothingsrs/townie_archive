@@ -696,7 +696,7 @@
     neighbourhood: The Pinnacles
     size: 50×40
     lot_type: Residential
-  - name: Studio
+  - name: Movie Studio
     size: 50×50
     hidden: true
     editable: false

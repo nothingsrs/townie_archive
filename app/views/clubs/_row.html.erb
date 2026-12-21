@@ -1,0 +1,13 @@
+<tr>
+  <th scope="row"><%= club.name %></th>
+  <td class="cell-home">
+    <strong><%= club.leader&.name || "No leader" %></strong>
+    <% if club.leader %><small>Club leader</small><% end %>
+  </td>
+  <td data-label="Members"><%= club.club_memberships.size %></td>
+  <td><%= joining_chip(club) %></td>
+  <td><%= truncate(club.description.presence, length: 60, separator: " ") || "—" %></td>
+  <td class="cell-details">
+    <%= link_to "Details", club, class: "jump-link", aria: { label: "Details for #{club.name}" } %>
+  </td>
+</tr>

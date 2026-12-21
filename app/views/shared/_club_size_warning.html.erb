@@ -1,0 +1,6 @@
+<% if club.over_game_limit? %>
+  <%= dismissible_warning :club_size, club, situation: club.club_memberships.size do %>
+    <strong><%= club.name %> has <%= club.club_memberships.size %> members.</strong>
+    The game allows <%= Club::GAME_LIMIT %> members in a club unless you use a mod.
+  <% end %>
+<% end %>

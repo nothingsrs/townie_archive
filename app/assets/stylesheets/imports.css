@@ -1,0 +1,66 @@
+/* Import from a spreadsheet */
+.steps { margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; }
+.steps li { display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-bold); }
+.steps li > span:first-child { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--border-default); border-radius: 50%; }
+.steps .done > span:first-child { background: var(--accent-green-bg); border-color: var(--accent-green-text); color: var(--accent-green-text); }
+.steps [aria-current] { color: var(--text-primary); }
+.steps [aria-current] > span:first-child { background: var(--accent-green); border-color: transparent; color: #1f3d2b; }
+
+.import-template { padding: var(--space-4); display: grid; gap: var(--space-2); background: var(--accent-green-bg); border-radius: 14px; font-size: var(--size-small); }
+.import-template h3 { font-size: var(--size-body); font-weight: var(--weight-bold); }
+.import-template div { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* The invisible file box sits on top, so the whole area can be clicked or dropped on */
+.drop-area { position: relative; padding: var(--space-6) var(--space-4); display: grid; justify-items: center; gap: var(--space-2); background: var(--surface-field); border: 1px dashed var(--border-strong); border-radius: 14px; text-align: center; }
+.drop-area label { font-weight: var(--weight-bold); overflow-wrap: anywhere; }
+.drop-area small { color: var(--text-muted); }
+.drop-area input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop-area:hover { background: var(--surface-field-raised); }
+.drop-area:focus-within { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
+.drop-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--accent-teal-bg); border-radius: 50%; color: var(--accent-teal-text); font-weight: var(--weight-bold); }
+
+.segments { min-width: 0; margin: 0; padding: 0; border: 0; }
+.segments legend { margin-bottom: var(--space-2); font-size: var(--size-small); }
+.segments label { display: inline-block; cursor: pointer; }
+.segments input { position: absolute; opacity: 0; }
+.segments span { padding: 8px 16px; display: block; background: var(--surface-track); border: 1px solid transparent; border-radius: var(--radius-control); color: var(--text-muted); font-weight: var(--weight-bold); }
+.segments input:checked + span { background: var(--surface-card); border-color: var(--border-strong); color: var(--text-primary); }
+.segments input:focus-visible + span { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
+.field .paste-cells { font-size: var(--size-small); white-space: pre; overflow-x: auto; }
+
+.import-tab { padding: 0 var(--space-4); border: 1px solid var(--border-default); border-radius: 14px; }
+.import-tab summary { padding: var(--space-3) 0; cursor: pointer; }
+.import-tab small { color: var(--text-muted); }
+.column-match { padding: var(--space-3) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: var(--space-3); border-top: 1px solid var(--border-default); }
+.column-match label { overflow-wrap: anywhere; }
+.column-match small { display: block; }
+.column-match select, .fix-form select, .fix-form input[type="text"] { width: 100%; min-height: 40px; padding: 8px 12px; background: var(--surface-field); border: 1px solid var(--border-default); border-radius: var(--radius-control); color: var(--text-primary); }
+
+.backup-tabs { min-width: 0; margin: 0; padding: var(--space-3) var(--space-4); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); border: 1px solid var(--border-default); border-radius: 14px; }
+.backup-tabs legend { padding: 0 6px; font-weight: var(--weight-bold); }
+.backup-tabs small { grid-column: 1 / -1; color: var(--text-muted); }
+
+.import-totals { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.import-totals div { padding: var(--space-3); display: flex; flex-direction: column-reverse; justify-content: flex-end; background: var(--surface-field); border: 1px solid var(--border-default); border-radius: 14px; }
+.import-totals dt { color: var(--text-muted); font-size: var(--size-small); }
+.import-totals dd { margin: 0; font-size: var(--size-card-title); font-weight: var(--weight-bold); }
+
+.import-problems { display: grid; gap: var(--space-2); }
+.import-problems h3 { font-size: var(--size-body); font-weight: var(--weight-bold); }
+.import-problems ul { max-height: 320px; margin: 0; padding: 0 var(--space-4); overflow-y: auto; background: var(--accent-yellow-bg); border-radius: 14px; list-style: none; }
+.import-problems li { padding: var(--space-3) 0; overflow-wrap: anywhere; }
+.import-problems li + li { border-top: 1px solid var(--border-default); }
+.import-problems small { display: block; }
+.import-problems summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); cursor: pointer; list-style: none; }
+.import-problems summary::-webkit-details-marker { display: none; }
+.import-problems summary .button { flex: none; }
+.fix-form { padding-top: var(--space-3); display: flex; gap: var(--space-2); }
+.fix-form .button { flex: none; width: auto; }
+.fixes-made { display: flex; align-items: center; gap: var(--space-3); font-size: var(--size-small); }
+
+@media (max-width: 599px) {
+  .import-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* On the account page */
+.data-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }

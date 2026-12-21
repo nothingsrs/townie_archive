@@ -1,0 +1,198 @@
+<% content_for :title, @club.name %>
+<% content_for :own_heading, "yes" %>
+<% leader = @club.leader %>
+
+<div>
+  <%= link_to "← Clubs", clubs_path, class: "jump-link" %>
+</div>
+
+<header class="hero lot-hero">
+  <span class="identity-tile identity-tile-purple" aria-hidden="true"><%= initials(@club.name) %></span>
+
+  <div class="lot-heading">
+    <p class="chips"><%= joining_chip(@club) %></p>
+    <h1><%= @club.name %></h1>
+
+    <dl class="key-details">
+      <div><dt>Club leader</dt><dd><%= leader ? link_to(leader.name, leader) : "—" %></dd></div>
+      <div><dt>Members</dt><dd><%= @members.size %></dd></div>
+    </dl>
+  </div>
+
+  <div class="hero-actions">
+    <%= link_to "Edit", edit_club_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Delete", confirm_destroy_club_path(@club), class: "button button-danger", data: { turbo_frame: "modal" } %>
+  </div>
+</header>
+
+<%= render "shared/club_size_warning", club: @club %>
+
+<% unmet = @members.filter_map { |sim| [ sim.id, @club.unmet_kinds(sim).sort ] if @club.unmet_kinds(sim).any? }.sort %>
+<% unmet_count = unmet.size %>
+<% if unmet_count.positive? %>
+  <%= dismissible_warning :club_requirements, @club, situation: unmet do %>
+    <strong><%= pluralize(unmet_count, "member") %> <%= unmet_count == 1 ? "doesn't" : "don't" %> meet this club's requirements.</strong>
+    They can stay. See Members below for details.
+  <% end %>
+<% end %>
+
+<div class="card-row">
+  <section class="card">
+    <h2>Description</h2>
+    <% if @club.description.present? %>
+      <p class="notes"><%= @club.description %></p>
+    <% else %>
+      <div class="empty-state">
+        <strong>No description yet</strong>
+        <p>Add a short description of what this club does and who it is for.</p>
+        <%= link_to "Add description", edit_club_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <h2>Club leader</h2>
+    <% if leader %>
+      <div class="home-summary">
+        <h3><%= leader.name %></h3>
+        <p class="text-muted"><%= [ sim_summary(leader), leader.household&.name ].compact.join(" · ") %></p>
+        <%= link_to "View profile", leader, class: "button button-primary" %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <strong>No leader yet</strong>
+        <p>Choose the Sim who runs this club.</p>
+        <%= link_to "Choose leader", edit_club_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+</div>
+
+<div class="card-row">
+  <section class="card">
+    <div class="card-heading">
+      <h2>Requirements</h2>
+      <% if @club.requirements.any? %>
+        <%= link_to "Add requirement", new_club_requirement_path(@club), class: "text-link", data: { turbo_frame: "modal" } %>
+      <% end %>
+    </div>
+
+    <% if @club.requirements.any? %>
+      <ul class="row-list">
+        <% @club.requirements.group_by(&:kind).each do |kind, same_kind| %>
+          <% same_kind.each_with_index do |requirement, index| %>
+            <li class="<%= "requirement-or" if index.positive? %>">
+              <div class="requirement">
+                <span class="text-muted"><%= index.zero? ? ClubRequirement::KINDS[kind] : "or" %></span>
+                <strong><%= requirement_text(requirement) %></strong>
+              </div>
+              <%= button_to "Remove", club_requirement_path(@club, requirement), method: :delete, class: "text-link text-link-danger",
+                    aria: { label: "Remove #{requirement_text(requirement)}" } %>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+    <% else %>
+      <div class="empty-state">
+        <strong>No requirements</strong>
+        <p>Any Sim can join this club.</p>
+        <%= link_to "Add requirement", new_club_requirement_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+
+    <% untracked = @club.requirements.reject(&:tracked?).map { |requirement| ClubRequirement::KINDS[requirement.kind].downcase.pluralize }.uniq %>
+    <% if untracked.any? %>
+      <p class="dialog-hint">We can't check <%= untracked.to_sentence %> yet, because Sims don't have that information here.</p>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <h2>Hangout</h2>
+    <% if @club.hangout_outdated? %>
+      <%= dismissible_warning :club_hangout, @club, situation: [ @club.hangout_lot_id, @club.hangout_lot_type_id ].inspect do %>
+        Clubs can only meet at community lots or a member's home, so this one needs changing.
+      <% end %>
+    <% end %>
+    <% if @club.hangout_lot %>
+      <% residents = @club.member_homes[@club.hangout_lot_id] %>
+      <div class="home-summary">
+        <span class="chip chip-teal">Specific lot</span>
+        <h3><%= @club.hangout_lot.name %></h3>
+        <p class="text-muted"><%= [ (residents ? "#{residents.map(&:name).to_sentence}'s home" : @club.hangout_lot.lot_type&.name), @club.hangout_lot.world.name ].compact.join(" · ") %></p>
+        <%= link_to "View lot", @club.hangout_lot, class: "button button-primary" %>
+        <%= link_to "Change hangout", edit_club_hangout_path(@club), class: "text-link", data: { turbo_frame: "modal" } %>
+      </div>
+    <% elsif @club.hangout_lot_type %>
+      <div class="home-summary">
+        <span class="chip chip-teal">Lot type</span>
+        <h3><%= any_lot(@club.hangout_lot_type) %></h3>
+        <p class="text-muted">Meets at any lot of this type</p>
+        <%= link_to "Change hangout", edit_club_hangout_path(@club), class: "text-link", data: { turbo_frame: "modal" } %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <strong>No hangout</strong>
+        <p>Choose a lot or a lot type where the club meets.</p>
+        <%= link_to "Add hangout", edit_club_hangout_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+</div>
+
+<% activities = @club.activities.order(:name) %>
+<section class="card">
+  <div class="card-heading">
+    <h2>Activities</h2>
+    <% if activities.any? %>
+      <%= link_to "Choose activities", edit_club_activities_path(@club), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if activities.any? %>
+    <ul class="chips activity-chips">
+      <% activities.each do |activity| %><li class="chip"><%= activity.name %></li><% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <strong>No activities yet</strong>
+      <p>Choose what the club does when it meets.</p>
+      <%= link_to "Choose activities", edit_club_activities_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+</section>
+
+<section class="card">
+  <div class="card-heading">
+    <h2>Members</h2>
+    <% if @members.any? %>
+      <%= link_to "Add members", new_club_member_path(@club), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if @members.any? %>
+    <ul class="row-list">
+      <% @members.each do |sim| %>
+        <li>
+          <div>
+            <strong><%= link_to sim.name, sim %></strong>
+            <small><%= member_note(@club, sim) %></small>
+          </div>
+          <% if sim == leader %>
+            <span class="chip chip-purple">Leader</span>
+          <% else %>
+            <span class="chip chip-green">Member</span>
+            <%= button_to "Remove", club_member_path(@club, sim), method: :delete, class: "text-link text-link-danger",
+                  aria: { label: "Remove #{sim.name}" },
+                  form: { data: { turbo_confirm: "Remove #{sim.name} from #{@club.name}?" } } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="empty-state">
+      <strong>No members yet</strong>
+      <p>Add Sims to this club. The leader is added automatically.</p>
+      <%= link_to "Add members", new_club_member_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+</section>
