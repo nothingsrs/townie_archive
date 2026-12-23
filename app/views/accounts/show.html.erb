@@ -65,17 +65,35 @@
 
     <section class="card">
       <h2>Preferences</h2>
-      <%= form_with model: @user, url: account_path, method: :patch, data: { controller: "autosubmit", action: "change->autosubmit#submit" } do |form| %>
+      <%= form_with url: theme_path, method: :patch, class: "pref-section",
+            data: { controller: "theme autosubmit", action: "change->autosubmit#submit submit->theme#apply" } do %>
+        <fieldset class="segments" aria-describedby="theme-hint">
+          <legend><h3>Appearance</h3></legend>
+          <% ThemesHelper::THEMES.each do |theme, label| %>
+            <label><%= radio_button_tag :theme, theme, current_theme == theme %> <span><%= label %></span></label>
+          <% end %>
+        </fieldset>
+        <small id="theme-hint">System follows your device. This is saved on this device only.</small>
+      <% end %>
+
+      <%= form_with model: @user, url: account_path, method: :patch, class: "pref-section",
+            data: { controller: "autosubmit", action: "change->autosubmit#submit" } do |form| %>
+        <h3>Seasons</h3>
         <div class="checkbox">
-          <%= form.check_box :say_autumn %>
+          <%= form.check_box :say_autumn, aria: { describedby: "season-hint" } %>
           <%= form.label :say_autumn, "Say “Autumn” instead of “Fall”" %>
         </div>
+        <small id="season-hint">Changes the word wherever a save's season is shown, such as “Started in Fall”.</small>
       <% end %>
+
       <% dismissed = DismissedWarning.where(user: @user).count %>
       <% if dismissed.positive? %>
-        <div class="status-row dismissed-warnings">
-          <small>You've dismissed <%= pluralize(dismissed, "warning") %>.</small>
-          <%= button_to "Show again", dismissed_warnings_path, method: :delete, class: "text-link" %>
+        <div class="pref-section">
+          <h3>Warnings</h3>
+          <div class="status-row dismissed-warnings">
+            <small>You've dismissed <%= pluralize(dismissed, "warning") %>.</small>
+            <%= button_to "Show again", dismissed_warnings_path, method: :delete, class: "text-link" %>
+          </div>
         </div>
       <% end %>
     </section>

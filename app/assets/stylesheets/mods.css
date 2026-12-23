@@ -22,7 +22,7 @@
 
 .household-table th .cell-note { overflow-wrap: anywhere; white-space: normal; }
 
-.link-box { padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); display: flex; align-items: center; gap: var(--space-3); background: var(--surface-field); border: 1px solid var(--border-default); border-radius: var(--radius-control); }
+.link-box { padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); display: flex; align-items: center; gap: var(--space-3); background: var(--surface-field); border: 1px solid var(--border-field); border-radius: var(--radius-control); }
 .link-box span { flex: 1; min-width: 0; color: var(--accent-green-text); font-weight: var(--weight-bold); overflow-wrap: anywhere; }
 .link-box .button { flex: none; min-width: 84px; }
 

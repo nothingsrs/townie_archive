@@ -1,0 +1,45 @@
+/* The sun and moon button in the sidebar. The colors for each mode are in variables.css. */
+.theme-form { flex: none; margin-left: auto; }
+
+.theme-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.theme-button:hover { border-color: var(--border-strong); color: var(--text-primary); }
+
+/* In light mode, hide the sun */
+.theme-button[value="light"] { display: none; }
+
+/* In dark mode, swap them: first when it's chosen, then when it comes from the device */
+:root[data-theme="dark"] .theme-button[value="light"] { display: grid; }
+:root[data-theme="dark"] .theme-button[value="dark"] { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-button[value="light"] { display: grid; }
+  :root:not([data-theme="light"]) .theme-button[value="dark"] { display: none; }
+}
+
+@media (min-width: 600px) and (max-width: 1099px) {
+  .theme-form { margin: 0; }
+}
+
+/* Makes room for the button next to Settings and Sign out */
+.account-row .account-links { column-gap: var(--space-2); white-space: nowrap; }
+
+
+/* The Preferences card in Settings: one section each, with a line between */
+.pref-section { display: grid; gap: var(--space-2); }
+.pref-section + .pref-section { padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
+.pref-section h3 { margin: 0; font-size: var(--size-body); font-weight: var(--weight-bold); }
+.pref-section legend { margin-bottom: var(--space-2); padding: 0; }
+.pref-section > small { color: var(--text-muted); font-size: var(--size-small); }
+.pref-section .status-row { padding: 0; }

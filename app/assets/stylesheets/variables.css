@@ -17,6 +17,7 @@
   /* Borders */
   --border-default: light-dark(#ece5d5, #3c372f);
   --border-strong: light-dark(#d8c9ad, #4a453c);
+  --border-field: light-dark(#bfac88, #665d4f);
 
   /* Text */
   --text-primary: light-dark(#2b2a33, #f2eee6);
@@ -102,6 +103,6 @@
   --shadow-card: 0 4px 14px rgb(115 82 26 / 8%);
 }
 
-/* For a theme toggle later: <html data-theme="dark"> or <html data-theme="light"> */
+/* Set by the light and dark mode toggle */
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

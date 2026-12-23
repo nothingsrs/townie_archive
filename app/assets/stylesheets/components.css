@@ -56,7 +56,7 @@
   padding: 10px 12px;
   line-height: 18px;
   background: var(--surface-field);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-field);
   border-radius: var(--radius-control);
 }
 
@@ -82,7 +82,9 @@
 
 /* Rails wraps invalid fields in this div. "contents" stops it affecting the layout. */
 .field_with_errors { display: contents; }
-.field_with_errors input { border-color: var(--danger-default); }
+.field_with_errors input,
+.field_with_errors select,
+.field_with_errors textarea { border-color: var(--danger-default); }
 
 .form-errors {
   padding: var(--space-3) var(--space-4);
@@ -145,7 +147,7 @@ ul.form-errors { padding-left: var(--space-8); }
   min-height: 40px;
   padding: 10px 12px;
   background: var(--surface-field);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-field);
   border-radius: var(--radius-control);
 }
 
