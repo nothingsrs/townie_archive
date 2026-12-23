@@ -1,0 +1,4 @@
+/* The Album mark in shared/_logo.html.erb */
+.logo { flex: none; }
+.logo .logo-ink { fill: var(--text-heading); stroke: var(--text-heading); }
+.logo .logo-paper { fill: light-dark(#ffffff, #f2eee6); stroke: var(--text-heading); }

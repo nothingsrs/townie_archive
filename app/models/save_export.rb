@@ -5,9 +5,9 @@ class SaveExport
     @game_save = game_save
   end
 
-  # "Oakmere Legacy" becomes "plumbob-oakmere-legacy.xlsx"
+  # "Oakmere Legacy" becomes "townie-archive-oakmere-legacy.xlsx"
   def filename
-    "plumbob-#{@game_save.name.parameterize.presence || "save"}.xlsx"
+    "townie-archive-#{@game_save.name.parameterize.presence || "save"}.xlsx"
   end
 
   def to_xlsx

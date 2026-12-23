@@ -1,9 +1,9 @@
 # The app's details, so a new name only has to change here. Not a database table.
 module Site
-  NAME = "Plumbob Archive"
-  TAGLINE = "A tracker for your saves and forever worlds"
+  NAME = "Townie Archive"
+  TAGLINE = "Your tracker for saves and forever worlds"
   MAKER = "Nothing Serious"
-  MAKER_URL = "https://nothingserious.software" # change to nil if site not live
+  MAKER_URL = "https://nothingserious.software"
 
   # Fill these in before launch. Until then, the pages show a placeholder.
   EMAIL = nil # such as "hello@example.com"

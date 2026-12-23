@@ -1,7 +1,7 @@
 module ImportsHelper
   # Opens "Make a copy" in Google Sheets. The sheet has to stay shared with anyone who has the link.
   TEMPLATE_COPY_URL = "https://docs.google.com/spreadsheets/d/1l2ORnW58xBo9EB7l8KgLecvuuhJiOw4YSqt8-qrGVt4/copy".freeze
-  TEMPLATE_FILE = "/plumbob-import-template.xlsx".freeze
+  TEMPLATE_FILE = "/townie-archive-import-template.xlsx".freeze
 
   # The first filled-in cell of a column, so it's easy to recognize
   def column_example(tab, column)

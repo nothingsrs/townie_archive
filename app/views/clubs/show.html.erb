@@ -25,6 +25,13 @@
   </div>
 </header>
 
+<% if leader.nil? %>
+  <%= dismissible_warning :club_leader, @club, situation: @members.map(&:id).sort do %>
+    <strong><%= @club.name %> has no leader.</strong>
+    The game needs every club to have one. Use Choose leader to pick one.
+  <% end %>
+<% end %>
+
 <%= render "shared/club_size_warning", club: @club %>
 
 <% unmet = @members.filter_map { |sim| [ sim.id, @club.unmet_kinds(sim).sort ] if @club.unmet_kinds(sim).any? }.sort %>

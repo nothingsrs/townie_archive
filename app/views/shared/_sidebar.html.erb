@@ -1,10 +1,7 @@
 <aside id="sidebar" class="sidebar" popover>
   <div class="sidebar-brand">
     <div class="brand">
-      <svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true">
-        <path d="M11 0 22 15 11 30 0 15Z" fill="var(--accent-green)" />
-        <path d="M11 0 22 15H0Z" fill="#7bd493" />
-      </svg>
+      <%= render "shared/logo", size: 32 %>
       <span class="sidebar-label"><%= Site::NAME %></span>
     </div>
     <p class="sidebar-label text-muted text-small"><%= Site::TAGLINE %></p>

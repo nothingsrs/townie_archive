@@ -56,6 +56,7 @@ Rails.application.routes.draw do
   resources :dynasties do
     get :confirm_destroy, on: :member
     resources :members, only: %i[new create edit update destroy], controller: "dynasty_memberships"
+    resource :head, only: %i[edit update], controller: "dynasty_heads"
     resources :values, only: %i[edit update], controller: "dynasty_values"
     resources :relationships, only: %i[new create destroy], controller: "dynasty_relationships"
   end

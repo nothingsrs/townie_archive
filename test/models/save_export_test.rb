@@ -85,8 +85,8 @@ class SaveExportTest < ActiveSupport::TestCase
   end
 
   test "the file is named after the save" do
-    assert_equal "plumbob-oakmere-legacy.xlsx", SaveExport.new(@save).filename
-    assert_equal "plumbob-save.xlsx", SaveExport.new(GameSave.new(name: "私のセーブ")).filename
+    assert_equal "townie-archive-oakmere-legacy.xlsx", SaveExport.new(@save).filename
+    assert_equal "townie-archive-save.xlsx", SaveExport.new(GameSave.new(name: "私のセーブ")).filename
   end
 
   private

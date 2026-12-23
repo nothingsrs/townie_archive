@@ -26,10 +26,14 @@
   </div>
 </header>
 
-<% if @memberships.any? && head.nil? %>
+<% if head.nil? %>
   <%= dismissible_warning :dynasty_head, @dynasty, situation: @memberships.map(&:sim_id).sort do %>
     <strong><%= @dynasty.name %> has no head.</strong>
-    Use Change role to choose one<%= ". #{heir.name} is the heir, so they're next in line" if heir %>.
+    <% if @memberships.none? %>
+      The game needs every dynasty to have one. Use Choose head to pick one.
+    <% else %>
+      Use Choose head to pick one<%= ". #{heir.name} is the heir, so they're next in line" if heir %>.
+    <% end %>
   <% end %>
 <% end %>
 
@@ -51,18 +55,41 @@
   </section>
 
   <section class="card">
-    <h2>Ideals and skills</h2>
-    <%= render "dynasties/values", dynasty: @dynasty, kind: "ideals", names: @dynasty.ideals, chip: "chip-purple" %>
-    <%= render "dynasties/values", dynasty: @dynasty, kind: "skills", names: @dynasty.skills, chip: "chip-teal" %>
+    <div class="card-heading">
+      <h2>Dynasty head</h2>
+      <% if head %>
+        <%= link_to "Change", edit_dynasty_head_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change head" } %>
+      <% end %>
+    </div>
+    <% if head %>
+      <div class="home-summary">
+        <h3><%= head.name %></h3>
+        <p class="text-muted"><%= [ sim_summary(head), head.household&.name ].compact.join(" · ") %></p>
+        <p class="text-muted text-small">Heir: <%= heir ? link_to(heir.name, heir) : "none yet" %></p>
+        <%= link_to "View profile", head, class: "button button-primary" %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <strong>No head yet</strong>
+        <p>Choose the Sim who leads this dynasty. They can be a member already, or a Sim who isn't in a dynasty.</p>
+        <%= link_to "Choose head", edit_dynasty_head_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
   </section>
 </div>
+
+<section class="card">
+  <h2>Ideals and skills</h2>
+  <%= render "dynasties/values", dynasty: @dynasty, kind: "ideals", names: @dynasty.ideals, chip: "chip-purple" %>
+  <%= render "dynasties/values", dynasty: @dynasty, kind: "skills", names: @dynasty.skills, chip: "chip-teal" %>
+</section>
 
 <div class="card-row card-row-even">
   <%= render "dynasties/relationships", dynasty: @dynasty, kind: "ally", others: @dynasty.allies %>
   <%= render "dynasties/relationships", dynasty: @dynasty, kind: "rival", others: @dynasty.rivals %>
 </div>
 
-<section class="card">
+<section class="card" id="members">
   <div class="card-heading">
     <h2>Members</h2>
     <% if @memberships.any? %>

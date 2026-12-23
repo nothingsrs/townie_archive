@@ -4,6 +4,17 @@
     This can't be undone.
   </p>
 
+  <% led = @sim.led_clubs.order(:name).to_a %>
+  <% heads = @sim.dynasty if @sim.dynasty_membership&.role_head? %>
+  <% if led.any? || heads %>
+    <div class="size-warning">
+      <p>
+        <strong><%= @sim.name %> leads <%= (led.map(&:name) + [ heads&.name ]).compact.to_sentence %>.</strong>
+        <%= led.size + (heads ? 1 : 0) == 1 ? "It" : "Each" %> will need a new <%= [ ("leader" if led.any?), ("head" if heads) ].compact.join(" or ") %>, and its page will remind you.
+      </p>
+    </div>
+  <% end %>
+
   <div class="dialog-actions">
     <button type="button" class="button button-secondary" data-action="dialog#close" autofocus>Cancel</button>
     <%= button_to "Delete Sim", sim_path(@sim), method: :delete, class: "button button-danger" %>

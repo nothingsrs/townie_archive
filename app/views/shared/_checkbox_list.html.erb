@@ -1,4 +1,5 @@
-<%# A list to tick, with a search box once it gets long. Rows are [ id, name, note ]. "chosen" has the ids already ticked. %>
+<%# A list to tick, with a search box once it gets long. Rows are [ id, name, note ]. "chosen" has the ids already ticked.
+    With single: true, only one can be chosen, and "field" is sent as one value. %>
 <div class="form" data-controller="list-filter">
   <% if rows.size > 8 %>
     <div class="field">
@@ -13,7 +14,11 @@
     <legend><%= legend %></legend>
     <% rows.each do |id, name, note| %>
       <div class="checkbox" data-list-filter-target="row">
-        <%= check_box_tag "#{field}[]", id, local_assigns.fetch(:chosen, []).include?(id), id: "#{field}_#{id}" %>
+        <% if local_assigns[:single] %>
+          <%= radio_button_tag field, id, local_assigns.fetch(:chosen, []).include?(id), id: "#{field}_#{id}", required: true %>
+        <% else %>
+          <%= check_box_tag "#{field}[]", id, local_assigns.fetch(:chosen, []).include?(id), id: "#{field}_#{id}" %>
+        <% end %>
         <%= label_tag "#{field}_#{id}" do %>
           <strong><%= name %></strong> <%= note %>
         <% end %>

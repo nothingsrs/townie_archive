@@ -17,6 +17,7 @@ class Sim < ApplicationRecord
   belongs_to :aspiration, optional: true
   has_many :club_memberships
   has_many :clubs, through: :club_memberships
+  has_many :led_clubs, class_name: "Club", foreign_key: :leader_id, inverse_of: :leader
   has_one :dynasty_membership
   has_one :dynasty, through: :dynasty_membership
   has_many :small_businesses, foreign_key: :owner_id, inverse_of: :owner

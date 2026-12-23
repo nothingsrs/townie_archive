@@ -11,7 +11,7 @@ class GameSaveExportsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_equal XlsxFile::TYPE, response.media_type
-    assert_match "plumbob-oakmere-legacy.xlsx", response.headers["Content-Disposition"]
+    assert_match "townie-archive-oakmere-legacy.xlsx", response.headers["Content-Disposition"]
     assert response.body.b.start_with?("PK")
   end
 
