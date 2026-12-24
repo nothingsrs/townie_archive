@@ -69,16 +69,19 @@
 }
 
 /* The jump links stay at the top while scrolling, and sections stop below them */
+/* Styled like the tab picker: a beige track with white links, and the section you're in highlighted */
 .dashboard-jumps {
   position: sticky;
   top: var(--space-3);
   z-index: 5;
-  padding: var(--space-2);
-  background: var(--surface-card);
-  border: 1px solid var(--border-default);
+  padding: 6px;
+  background: var(--surface-track);
+  border: 1px solid var(--border-strong);
   border-radius: 16px;
   box-shadow: var(--shadow-card);
 }
+.dashboard-jumps .jump-link { border-color: transparent; }
+.dashboard-jumps .jump-link[aria-current="true"] { background: var(--accent-green-bg); border-color: var(--accent-green-text); color: var(--accent-green-text); }
 .app-main .section[id] { scroll-margin-top: 96px; }
 
 .business-list li { justify-content: space-between; }

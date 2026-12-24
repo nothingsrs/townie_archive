@@ -60,6 +60,6 @@ class DashboardCardsTest < ActionDispatch::IntegrationTest
 
   test "the jump links stay at the top" do
     get root_url
-    assert_select "nav.jump-links.dashboard-jumps"
+    assert_select "nav.jump-links.dashboard-jumps[data-controller=jump-links] a[data-jump-links-target=link]", DashboardHelper::DASHBOARD_SECTIONS.size
   end
 end
