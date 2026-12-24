@@ -1,0 +1,101 @@
+# A few of the game's labels. Each one's reverse has to be here too.
+
+parent:
+  name: Parent
+  kind: family
+  feminine: Mother
+  masculine: Father
+  reverse_name: Child
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 0
+
+child:
+  name: Child
+  kind: family
+  feminine: Daughter
+  masculine: Son
+  reverse_name: Parent
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 1
+
+sibling:
+  name: Sibling
+  kind: family
+  feminine: Sister
+  masculine: Brother
+  reverse_name: Sibling
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 2
+
+grandparent:
+  name: Grandparent
+  kind: family
+  feminine: Grandmother
+  masculine: Grandfather
+  reverse_name: Grandchild
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 7
+
+grandchild:
+  name: Grandchild
+  kind: family
+  feminine: Granddaughter
+  masculine: Grandson
+  reverse_name: Grandparent
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 8
+
+friend:
+  name: Friend
+  kind: friendship
+  feminine: Friend
+  masculine: Friend
+  reverse_name: Friend
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 27
+
+best_friend:
+  name: Best friend
+  kind: friendship
+  feminine: Best friend
+  masculine: Best friend
+  reverse_name: Best friend
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 29
+
+partner:
+  name: Partner
+  kind: romance
+  feminine: Girlfriend
+  masculine: Boyfriend
+  reverse_name: Partner
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  position: 34
+
+promised:
+  name: Promised
+  kind: romance
+  feminine: Promised
+  masculine: Promised
+  reverse_name: Promised
+  ages: [teen]
+  pack: High School Years
+  position: 35
+
+spouse:
+  name: Spouse
+  kind: romance
+  feminine: Wife
+  masculine: Husband
+  reverse_name: Spouse
+  ages: [young_adult, adult, elder]
+  pack: Base Game
+  position: 37

@@ -1,0 +1,22 @@
+<% other = @relationship.other_than(@sim) %>
+<% types = RelationshipType.ordered.where(kind: @relationship.kind) %>
+<%= render "shared/modal", title: "Change relationship", subtitle: "#{@sim.name} and #{other.name}" do %>
+  <%= form_with url: sim_relationship_path(@sim, @relationship), method: :patch, class: "form", data: { controller: "relationship-picker" } do |form| %>
+    <%= render "sim_relationships/errors", relationship: @relationship %>
+
+    <div class="field">
+      <%= label_tag :relationship_type_id, "#{other.first_name} is #{@sim.first_name}'s" %>
+      <%= select_tag :relationship_type_id, relationship_label_options(@sim, other, types, @relationship.type_for(@sim).id),
+            data: { action: "relationship-picker#update" } %>
+    </div>
+    <p class="dialog-hint" data-relationship-picker-target="hint"></p>
+    <p class="dialog-hint">To make it a <%= (RelationshipType::KINDS - [ @relationship.kind ]).to_sentence(two_words_connector: " or ", last_word_connector: " or ") %> relationship, remove it and add a new one.</p>
+
+    <div class="dialog-actions">
+      <%= form.button "Remove relationship", name: "remove", value: "1", formnovalidate: true, class: "button button-danger",
+            data: { turbo_confirm: "Remove the relationship between #{@sim.first_name} and #{other.first_name}? It goes from both their pages." } %>
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save changes", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

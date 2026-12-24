@@ -18,7 +18,14 @@
 
     <dl class="key-details">
       <div><dt>Pronouns</dt><dd><%= @sim.pronouns || "—" %></dd></div>
-      <div><dt>Relationship status</dt><dd><%= @sim.relationship_status.humanize %></dd></div>
+      <% unless @sim.young? %>
+        <%# From the Relationships card: the most committed romance, or Single %>
+        <% if (partner = @sim.partner_relationship) %>
+          <div><dt><%= partner.label_for(@sim) %></dt><dd><%= link_to partner.other_than(@sim).name, partner.other_than(@sim) %></dd></div>
+        <% else %>
+          <div><dt>Relationship status</dt><dd>Single</dd></div>
+        <% end %>
+      <% end %>
       <div><dt>Household</dt><dd><%= household ? link_to(household.name, household) : "—" %></dd></div>
     </dl>
   </div>
@@ -44,6 +51,13 @@
   <%= dismissible_warning :skill_fit, @sim, situation: [ @sim.age, @sim.sim_skills.map(&:skill_id).sort ] do %>
     <strong><%= skill_warnings.join(" ") %></strong>
     It still saves, for players with mods. Change the skills with Change, or dismiss this if you use a mod.
+  <% end %>
+<% end %>
+
+<% if (relationship_warnings = @sim.relationship_warnings).any? %>
+  <%= dismissible_warning :relationship_fit, @sim, situation: Relationship.involving(@sim).order(:id).pluck(:id, :relationship_type_id) do %>
+    <strong><%= relationship_warnings.join(" ") %></strong>
+    It still saves, for players with mods. Change the relationship from the card, or dismiss this if you use a mod.
   <% end %>
 <% end %>
 
@@ -137,6 +151,8 @@
     <% end %>
   </section>
 </div>
+
+<%= render "sims/relationships_card", sim: @sim %>
 
 <% if @sim.grown_up? %>
   <section class="card">

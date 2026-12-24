@@ -1,0 +1,47 @@
+<%# Everyone a Sim is related to, in three columns. Each pair is saved once, so a label shows on both Sims' pages. %>
+<% groups = sim.relationships_by_kind %>
+<section class="card relationships-card">
+  <div class="card-heading">
+    <h2>Relationships</h2>
+    <% if groups.values.any?(&:any?) %>
+      <%= link_to "Add relationship", new_sim_relationship_path(sim), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  </div>
+
+  <% if groups.values.any?(&:any?) %>
+    <div class="relationship-columns">
+      <% groups.each do |kind, rows| %>
+        <div class="relationship-column">
+          <h3><%= kind.humanize %></h3>
+          <% if rows.any? %>
+            <ul class="relationship-rows">
+              <% rows.each do |row| %>
+                <% other = row.other_than(sim) %>
+                <li class="relationship-row">
+                  <span class="identity-tile relationship-tile" aria-hidden="true"><%= initials(other.name) %></span>
+                  <div class="relationship-who">
+                    <%= link_to other.name, sim_path(other), class: "relationship-name" %>
+                    <span class="text-muted text-small"><%= other.age.humanize %></span>
+                  </div>
+                  <div class="relationship-label">
+                    <span class="chip chip-green"><%= row.label_for(sim) %></span>
+                    <%= link_to "Change", edit_sim_relationship_path(sim, row), class: "text-link text-small",
+                          data: { turbo_frame: "modal" }, aria: { label: "Change relationship with #{other.name}" } %>
+                  </div>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="text-muted text-small">None yet</p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <strong>No relationships yet</strong>
+      <p>Add <%= sim.first_name %>'s family, friends and romances. Each one shows on both Sims' pages.</p>
+      <%= link_to "Add relationship", new_sim_relationship_path(sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+</section>

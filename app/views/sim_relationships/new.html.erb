@@ -1,0 +1,26 @@
+<% if @relationship %>
+  <%= render "sim_relationships/details" %>
+<% else %>
+  <%= render "shared/modal", title: "Add relationship", subtitle: "Step 1 of 2 · Who is #{@sim.first_name} related to?" do %>
+    <% if @others.any? %>
+      <%= form_with url: new_sim_relationship_path(@sim), method: :get, class: "form" do |form| %>
+        <%= render "shared/checkbox_list", legend: "Sims in this save", field: "other_sim_id", single: true,
+              rows: @others.map { |other| [ other.id, other.name, sim_summary(other) ] } %>
+        <p class="dialog-hint">
+          Sims <%= @sim.first_name %> is already related to are still listed, for a second label such as Spouse and Best friend.
+        </p>
+
+        <div class="dialog-actions">
+          <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+          <%= form.submit "Next", name: nil, class: "button button-primary" %>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="empty-state">
+        <strong>No other Sims yet</strong>
+        <p>Relationships are between Sims in this save, so add another Sim first.</p>
+        <%= link_to "Create a Sim", new_sim_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

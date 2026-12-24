@@ -12,11 +12,11 @@ class SaveExportTest < ActiveSupport::TestCase
   test "has a tab for everything, starting with the import template's columns" do
     tabs = SaveExport.new(@save).tabs
 
-    assert_equal [ "About this save", "Households", "Sims", "Pets", "Lots", "Units", "Small businesses", "Clubs", "Club members",
+    assert_equal [ "About this save", "Households", "Sims", "Relationships", "Pets", "Lots", "Units", "Small businesses", "Clubs", "Club members",
                    "Dynasties", "Dynasty members", "Dynasty relationships", "Mods & CC" ], tabs.keys
     assert_equal [ "Household name", "World", "Lot", "Unit", "Funds", "Generation", "Roommates", "EA family", "Notes" ],
                  tabs["Households"].first.first(9)
-    assert_equal [ "First name", "Last name", "Pronouns", "Relationship status", "Age", "Life state", "Career", "Aspiration", "Household", "Notes" ],
+    assert_equal [ "First name", "Last name", "Pronouns", "Age", "Life state", "Career", "Aspiration", "Household", "Notes", "Occupation" ],
                  tabs["Sims"].first.first(10)
     assert_equal [ "Pet name", "Species", "Household", "Breed" ], tabs["Pets"].first
     tabs.each { |name, rows| assert_equal [ rows.first.size ], rows.map(&:size).uniq, name }
@@ -33,8 +33,8 @@ class SaveExportTest < ActiveSupport::TestCase
                  fen.values_at("World", "Lot", "Unit", "Funds", "Generation", "EA family")
 
     odessa = row("Sims", "First name" => "Odessa")
-    assert_equal [ "Partnered", "Elder", "Spellcaster", "Education", "Renaissance Sim", "Willow Fen" ],
-                 odessa.values_at("Relationship status", "Age", "Life state", "Career", "Aspiration", "Household")
+    assert_equal [ "Elder", "Spellcaster", "Education", "Renaissance Sim", "Willow Fen" ],
+                 odessa.values_at("Age", "Life state", "Career", "Aspiration", "Household")
     assert_equal [ "No career", nil ], row("Sims", "First name" => "Mira").values_at("Career", "Household")
 
     assert_equal [ "Dog", "Willow Fen" ], row("Pets", "Pet name" => "Clover").values_at("Species", "Household")
@@ -77,7 +77,7 @@ class SaveExportTest < ActiveSupport::TestCase
     zip = Zip::File.open_buffer(StringIO.new(SaveExport.new(@save).to_xlsx))
     zip.each { |entry| files[entry.name] = entry.get_input_stream.read.force_encoding("UTF-8") }
 
-    assert_equal 13, files.keys.grep(%r{worksheets/sheet\d+\.xml\z}).size
+    assert_equal 14, files.keys.grep(%r{worksheets/sheet\d+\.xml\z}).size
     assert_match "Mods &amp; CC", files["xl/workbook.xml"]
     assert files.values.any? { |xml| xml.include?("=1+1") }
     assert files.values.none? { |xml| xml.include?("<f>") }

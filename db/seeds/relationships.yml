@@ -1,0 +1,290 @@
+# From the Relationships tab of the static data sheet. Each label is how the other Sim is shown:
+# "feminine" and "masculine" for Sims with she or he pronouns, the name for anyone else.
+# "reverse" is the label on the other Sim's page, so each pair of Sims is saved once.
+- name: "Parent"
+  kind: family
+  feminine: "Mother"
+  masculine: "Father"
+  reverse_name: "Child"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Child"
+  kind: family
+  feminine: "Daughter"
+  masculine: "Son"
+  reverse_name: "Parent"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Sibling"
+  kind: family
+  feminine: "Sister"
+  masculine: "Brother"
+  reverse_name: "Sibling"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Half-sibling"
+  kind: family
+  feminine: "Half-sister"
+  masculine: "Half-brother"
+  reverse_name: "Half-sibling"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Step-parent"
+  kind: family
+  feminine: "Stepmother"
+  masculine: "Stepfather"
+  reverse_name: "Stepchild"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Stepchild"
+  kind: family
+  feminine: "Stepdaughter"
+  masculine: "Stepson"
+  reverse_name: "Step-parent"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Step-sibling"
+  kind: family
+  feminine: "Stepsister"
+  masculine: "Stepbrother"
+  reverse_name: "Step-sibling"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Grandparent"
+  kind: family
+  feminine: "Grandmother"
+  masculine: "Grandfather"
+  reverse_name: "Grandchild"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Grandchild"
+  kind: family
+  feminine: "Granddaughter"
+  masculine: "Grandson"
+  reverse_name: "Grandparent"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Great-grandparent"
+  kind: family
+  feminine: "Great-grandmother"
+  masculine: "Great-grandfather"
+  reverse_name: "Great-grandchild"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Great-grandchild"
+  kind: family
+  feminine: "Great-granddaughter"
+  masculine: "Great-grandson"
+  reverse_name: "Great-grandparent"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Aunt or uncle"
+  kind: family
+  feminine: "Aunt"
+  masculine: "Uncle"
+  reverse_name: "Niece or nephew"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Niece or nephew"
+  kind: family
+  feminine: "Niece"
+  masculine: "Nephew"
+  reverse_name: "Aunt or uncle"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Grand-aunt or grand-uncle"
+  kind: family
+  feminine: "Grand-aunt"
+  masculine: "Grand-uncle"
+  reverse_name: "Grandniece or grandnephew"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Grandniece or grandnephew"
+  kind: family
+  feminine: "Grandniece"
+  masculine: "Grandnephew"
+  reverse_name: "Grand-aunt or grand-uncle"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Cousin"
+  kind: family
+  feminine: "Cousin"
+  masculine: "Cousin"
+  reverse_name: "Cousin"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Parent's cousin"
+  kind: family
+  feminine: "Parent's cousin"
+  masculine: "Parent's cousin"
+  reverse_name: "Cousin's child"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Cousin's child"
+  kind: family
+  feminine: "Cousin's child"
+  masculine: "Cousin's child"
+  reverse_name: "Parent's cousin"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Parent-in-law"
+  kind: family
+  feminine: "Mother-in-law"
+  masculine: "Father-in-law"
+  reverse_name: "Child-in-law"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Child-in-law"
+  kind: family
+  feminine: "Daughter-in-law"
+  masculine: "Son-in-law"
+  reverse_name: "Parent-in-law"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Sibling-in-law"
+  kind: family
+  feminine: "Sister-in-law"
+  masculine: "Brother-in-law"
+  reverse_name: "Sibling-in-law"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Relative-in-law"
+  kind: family
+  feminine: "Relative-in-law"
+  masculine: "Relative-in-law"
+  reverse_name: "Relative-in-law"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Distant relative"
+  kind: family
+  feminine: "Distant relative"
+  masculine: "Distant relative"
+  reverse_name: "Distant relative"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Distant relative-in-law"
+  kind: family
+  feminine: "Distant relative-in-law"
+  masculine: "Distant relative-in-law"
+  reverse_name: "Distant relative-in-law"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Ancestor"
+  kind: family
+  feminine: "Ancestor"
+  masculine: "Ancestor"
+  reverse_name: "Descendant"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Descendant"
+  kind: family
+  feminine: "Descendant"
+  masculine: "Descendant"
+  reverse_name: "Ancestor"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Acquaintance"
+  kind: friendship
+  feminine: "Acquaintance"
+  masculine: "Acquaintance"
+  reverse_name: "Acquaintance"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Friend"
+  kind: friendship
+  feminine: "Friend"
+  masculine: "Friend"
+  reverse_name: "Friend"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Good friend"
+  kind: friendship
+  feminine: "Good friend"
+  masculine: "Good friend"
+  reverse_name: "Good friend"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Best friend"
+  kind: friendship
+  feminine: "Best friend"
+  masculine: "Best friend"
+  reverse_name: "Best friend"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Disliked"
+  kind: friendship
+  feminine: "Disliked"
+  masculine: "Disliked"
+  reverse_name: "Disliked"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Despised"
+  kind: friendship
+  feminine: "Despised"
+  masculine: "Despised"
+  reverse_name: "Despised"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Enemy"
+  kind: friendship
+  feminine: "Enemy"
+  masculine: "Enemy"
+  reverse_name: "Enemy"
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Romantic interest"
+  kind: romance
+  feminine: "Romantic interest"
+  masculine: "Romantic interest"
+  reverse_name: "Romantic interest"
+  ages: [teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Partner"
+  kind: romance
+  feminine: "Girlfriend"
+  masculine: "Boyfriend"
+  reverse_name: "Partner"
+  ages: [teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Promised"
+  kind: romance
+  feminine: "Promised"
+  masculine: "Promised"
+  reverse_name: "Promised"
+  ages: [teen]
+  pack: "High School Years"
+- name: "Engaged"
+  kind: romance
+  feminine: "Fiancée"
+  masculine: "Fiancé"
+  reverse_name: "Engaged"
+  ages: [young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Spouse"
+  kind: romance
+  feminine: "Wife"
+  masculine: "Husband"
+  reverse_name: "Spouse"
+  ages: [young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Ex"
+  kind: romance
+  feminine: "Ex"
+  masculine: "Ex"
+  reverse_name: "Ex"
+  ages: [teen, young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Ex-spouse"
+  kind: romance
+  feminine: "Ex-wife"
+  masculine: "Ex-husband"
+  reverse_name: "Ex-spouse"
+  ages: [young_adult, adult, elder]
+  pack: "Base Game"
+- name: "Late spouse"
+  kind: romance
+  feminine: "Late wife"
+  masculine: "Late husband"
+  reverse_name: "Late spouse"
+  ages: [young_adult, adult, elder]
+  pack: "Base Game"

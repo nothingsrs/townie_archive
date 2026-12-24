@@ -25,11 +25,6 @@
 
 <div class="form-row">
   <div class="field">
-    <%= form.label :relationship_status, "Relationship status" %>
-    <%= form.select :relationship_status, relationship_options, {}, aria: { describedby: "relationship-hint" } %>
-    <small id="relationship-hint">Children and younger are saved as Not applicable.</small>
-  </div>
-  <div class="field">
     <%= form.label :life_state, "Life state" %>
     <%= form.select :life_state, life_state_options(sim.life_state) %>
   </div>

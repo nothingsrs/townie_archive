@@ -1,0 +1,52 @@
+<%# Step 2 of Add relationship: the kind, then the label. Kinds the pair already has, or that their ages don't allow, are locked. %>
+<% other = @relationship.other_sim %>
+<% types = RelationshipType.ordered.group_by(&:kind) %>
+<% taken = Relationship.between(@sim, other).includes(:relationship_type).map(&:kind) %>
+<% fitting = ->(kind) { types.fetch(kind, []).any? { |type| type.allowed_between?(@sim, other) } } %>
+<% open = @relationship.relationship_type&.kind || RelationshipType::KINDS.find { |kind| taken.exclude?(kind) && fitting.(kind) } %>
+
+<%= render "shared/modal", title: "Add relationship", subtitle: "Step 2 of 2 · #{@sim.name} and #{other.name}" do %>
+  <% if open %>
+    <%= form_with url: sim_relationships_path(@sim), class: "form", data: { controller: "relationship-picker" } do |form| %>
+      <%= render "sim_relationships/errors", relationship: @relationship %>
+      <%= hidden_field_tag :other_sim_id, other.id %>
+
+      <fieldset class="field">
+        <legend>Type</legend>
+        <div class="choice-chips relationship-kinds">
+          <% RelationshipType::KINDS.each do |kind| %>
+            <% locked = taken.include?(kind) || !fitting.(kind) %>
+            <div class="choice-chip">
+              <%= radio_button_tag :kind, kind, kind == open, id: "kind-#{kind}", class: "sr-only", disabled: locked,
+                    data: { action: "relationship-picker#choose" } %>
+              <%= label_tag "kind-#{kind}", kind.humanize, title: (taken.include?(kind) ? "They already have one. Change it from the card." : ("Romance isn't available for children, or between a teen and an adult" if locked)) %>
+            </div>
+          <% end %>
+        </div>
+        <% if taken.any? %>
+          <p class="dialog-hint">They already have a <%= taken.to_sentence %> relationship, so it's locked. Change it from the card instead.</p>
+        <% end %>
+      </fieldset>
+
+      <% RelationshipType::KINDS.each do |kind| %>
+        <div class="field" data-relationship-picker-target="panel" data-kind="<%= kind %>" <%= "hidden" unless kind == open %>>
+          <%= label_tag "relationship-type-#{kind}", "#{other.first_name} is #{@sim.first_name}'s" %>
+          <%= select_tag :relationship_type_id, relationship_label_options(@sim, other, types.fetch(kind, []), @relationship.relationship_type_id),
+                id: "relationship-type-#{kind}", disabled: kind != open, data: { action: "relationship-picker#update" } %>
+        </div>
+      <% end %>
+      <p class="dialog-hint" data-relationship-picker-target="hint"></p>
+
+      <div class="dialog-actions">
+        <%= link_to "Back", new_sim_relationship_path(@sim), class: "button button-secondary" %>
+        <%= form.submit "Add relationship", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>Nothing left to add</strong>
+      <p><%= other.first_name %> and <%= @sim.first_name %> already have every kind of relationship their ages allow. Change one from the card.</p>
+      <%= link_to "Back", new_sim_relationship_path(@sim), class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

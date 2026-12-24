@@ -3,7 +3,7 @@ require "test_helper"
 class ClubRequirementTest < ActiveSupport::TestCase
   setup do
     @club = clubs(:garden_society)
-    @odessa = sims(:odessa) # elder, spellcaster, partnered, education career, in a household with §98,000
+    @odessa = sims(:odessa) # elder, spellcaster, single, education career, in a household with §98,000
     @mira = sims(:mira)     # teen, no career, no household
   end
 
@@ -58,6 +58,13 @@ class ClubRequirementTest < ActiveSupport::TestCase
     assert_met "life_state:Non-occult", @mira
     assert_met "wealth:Middle class", @odessa
     assert_unmet "wealth:Poor", @odessa
+  end
+
+  test "married comes from a Spouse relationship" do
+    alden = Sim.create!(game_save: @odessa.game_save, first_name: "Alden", age: "elder")
+    Relationship.create!(sim: @odessa, other_sim: alden, relationship_type: relationship_types(:spouse))
+    assert_met "relationship:Married", @odessa, alden
+    assert_unmet "relationship:Not married", @odessa
   end
 
   test "wealth brackets match the game" do

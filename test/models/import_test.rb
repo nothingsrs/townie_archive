@@ -42,8 +42,8 @@ class ImportTest < ActiveSupport::TestCase
     fen = @save.households.find_by!(name: "Willow Fen")
     assert_equal [ "Crick Cabana", "Unit 1", 98_000, true ], [ fen.save_lot.name, fen.unit.name, fen.funds, fen.roommates ]
     assert_equal %w[Pip Winona], fen.sims.map(&:first_name).sort
-    assert_equal [ "married", "Education" ], @save.sims.find_by!(first_name: "Winona").then { |sim| [ sim.relationship_status, sim.career.name ] }
-    assert_equal "not_applicable", @save.sims.find_by!(first_name: "Pip").relationship_status
+    # Relationship status comes from relationships now, so that column is skipped
+    assert_equal [ "Single", "Education" ], @save.sims.find_by!(first_name: "Winona").then { |sim| [ sim.relationship_status, sim.career.name ] }
     assert_equal [ "young_adult", nil, nil ], @save.sims.find_by!(first_name: "Mira").then { |sim| [ sim.age, sim.career, sim.household ] }
     assert_equal [ "Mochi" ], @save.households.find_by!(name: "New family").pets.map(&:name)
   end
@@ -107,6 +107,54 @@ class ImportTest < ActiveSupport::TestCase
     before.except("About this save").each { |name, rows| assert_equal comparable(rows), comparable(after[name]), name }
     assert_equal [ "spring", "Be kind", "Vatore household" ], @save.reload.then { |save| [ save.starting_season, save.notes, save.default_rental_owner.name ] }
     assert_equal 2, @user.mods.count
+  end
+
+  test "traits, skills and relationships come back from an export" do
+    fill_the_first_save
+    import_tabs(tabs_of(game_saves(:one))).plan.save!
+
+    odessa = @save.sims.find_by!(first_name: "Odessa")
+    mira = @save.sims.find_by!(first_name: "Mira")
+    assert_equal [ "Bookworm", "Long Lived" ], odessa.traits.map(&:name)
+    assert_equal [ [ "Gardening", 8 ], [ "Logic", 3 ] ], odessa.sim_skills.map { |row| [ row.skill.name, row.level ] }
+    assert_equal [ "Child" ], Relationship.involving(odessa).map { |row| row.label_for(odessa) }
+  end
+
+  test "traits and skills can be typed on the Sims tab" do
+    import = start("Sims" => [ [ "First name", "Age", "Traits", "Skill levels" ],
+                               [ "Pip", "Child", "Bookworm, Clingy; Good; Evil; Sparkly", "Logic: 12; Charisma 4; Juggling 3; Painting" ] ])
+    assert_equal [ "first_name", "age", "traits", "skills" ], import.tabs.first["columns"]
+
+    problems = import.plan.problems.map(&:text)
+    assert_includes problems, "Evil and Good can't be combined in the game. Evil will be left out."
+    assert_includes problems, "Logic only goes to level 10, so it will be 10."
+    assert(problems.any? { |text| text.include?("“Sparkly”") })
+    assert(problems.any? { |text| text.include?("“Juggling 3”") })
+    assert(problems.any? { |text| text.include?("“Painting”") })
+
+    import.plan.save!
+    pip = @save.sims.sole
+    assert_equal [ traits(:bookworm), traits(:clingy_phase), traits(:good) ].map(&:id).sort, pip.trait_ids.sort # the childhood Clingy, for her age
+    assert_equal [ [ "Logic", 10 ], [ "Charisma", 4 ] ], pip.sim_skills.map { |row| [ row.skill.name, row.level ] }
+  end
+
+  test "a Relationships tab connects Sims, with gendered labels too" do
+    sheets = {
+      "Sims" => [ [ "First name", "Last name", "Age", "Pronouns" ], [ "Cosima", "Hartwell", "Adult", "She / her" ], [ "Posy", "Vale", "Child", nil ] ],
+      "Relationships" => [ [ "Sim", "Relationship", "Other Sim" ], [ "Cosima Hartwell", "Daughter", "Odessa Hartwell" ],
+                           [ "Posy Vale", "Partner", "Cosima Hartwell" ], [ "Someone Unknown", "Friend", "Cosima Hartwell" ] ]
+    }
+    odessa = @save.sims.create!(first_name: "Odessa", last_name: "Hartwell", age: "elder", pronouns: "She / her")
+    plan = start(sheets).plan
+
+    assert(plan.problems.any? { |problem| problem.text.start_with?("Romance isn't available for children") })
+    assert(plan.problems.any? { |problem| problem.text.include?("“Someone Unknown”") })
+    assert_equal 1, plan.additions["relationship"]
+    plan.save!
+
+    cosima = @save.sims.find_by!(first_name: "Cosima")
+    assert_equal [ "Daughter" ], Relationship.involving(odessa).map { |row| row.label_for(odessa) }
+    assert_equal [ "Mother" ], Relationship.involving(cosima).map { |row| row.label_for(cosima) }
   end
 
   test "bringing an export back twice adds nothing the second time" do
@@ -193,6 +241,12 @@ class ImportTest < ActiveSupport::TestCase
     DynastyRelationship.create!(dynasty: dynasties(:hartwell), other: rival, kind: "rival")
     mods(:cheat_menu).mod_attachments.create!(record: odessa)
     mods(:cheat_menu).mod_attachments.create!(record: lot)
+
+    odessa.update!(trait_ids: [ traits(:bookworm).id, traits(:long_lived).id ])
+    mira.update!(trait_ids: [ traits(:cheerful).id ])
+    SimSkill.create!(sim: odessa, skill: skills(:gardening), level: 8)
+    SimSkill.create!(sim: odessa, skill: skills(:logic), level: 3)
+    Relationship.create!(sim: odessa, other_sim: mira, relationship_type: relationship_types(:child))
   end
 
   def tabs_of(save) = SaveExport.new(GameSave.find(save.id)).tabs

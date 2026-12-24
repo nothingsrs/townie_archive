@@ -1,0 +1,17 @@
+/* The Relationships card on a Sim's page: family, friendship and romance side by side */
+.relationship-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.relationship-column h3 { margin: 0 0 var(--space-3); color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
+.relationship-rows { margin: 0; padding: 0; list-style: none; }
+.relationship-row { padding: var(--space-3) 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
+.relationship-row + .relationship-row { border-top: 1px solid var(--border-default); }
+.identity-tile.relationship-tile { width: 32px; height: 32px; border-radius: 10px; font-family: inherit; font-size: var(--size-caption); }
+.relationship-who { min-width: 0; display: grid; }
+.relationship-name { overflow: hidden; color: var(--text-heading); font-weight: var(--weight-bold); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.relationship-name:hover { text-decoration: underline; }
+.relationship-row .chip { white-space: nowrap; }
+.relationship-label { display: grid; justify-items: end; gap: 2px; }
+.relationship-kinds { padding: 0; }
+
+@media (max-width: 900px) {
+  .relationship-columns { grid-template-columns: minmax(0, 1fr); }
+}

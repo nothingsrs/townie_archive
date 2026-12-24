@@ -13,9 +13,21 @@ class SimTest < ActiveSupport::TestCase
     assert @sim.update(pronouns: "Ze / zir")
   end
 
-  test "relationship status doesn't apply to children" do
-    @sim.update!(age: "child", relationship_status: "married")
-    assert @sim.not_applicable?
+  test "relationship status comes from the most committed romance" do
+    assert_equal "Single", @sim.relationship_status
+    alden = Sim.create!(game_save: @sim.game_save, first_name: "Alden", age: "elder")
+    Relationship.create!(sim: alden, other_sim: @sim, relationship_type: relationship_types(:partner))
+    assert_equal "Partnered", @sim.relationship_status
+
+    ezra = Sim.create!(game_save: @sim.game_save, first_name: "Ezra", age: "elder")
+    Relationship.create!(sim: @sim, other_sim: ezra, relationship_type: relationship_types(:spouse))
+    assert_equal "Married", @sim.relationship_status
+    assert_equal ezra, @sim.partner_relationship.other_than(@sim)
+    assert_equal [ alden ], Sim.with_partner(%w[Partner]).where.not(id: @sim.id).to_a
+    assert_not_includes Sim.single, @sim
+
+    @sim.update!(age: "child")
+    assert_equal "Not applicable", @sim.relationship_status
   end
 
   test "a typed-in job is only kept for the self-employed" do
@@ -37,7 +49,7 @@ class SimTest < ActiveSupport::TestCase
     all = game_saves(:one).sims
 
     assert_equal [ @sim ], all.matching(q: "odessa hart", age: "elder", life_state: "occult")
-    assert_equal [ @sim ], all.matching(career: careers(:education).id.to_s, relationship: "partnered")
+    assert_equal [ @sim ], all.matching(career: careers(:education).id.to_s, relationship: "single")
     assert_equal [ sims(:mira) ], all.matching(career: "none", life_state: "Sim")
   end
 

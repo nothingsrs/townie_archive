@@ -22,7 +22,7 @@
 
   <div class="field">
     <%= form.label :relationship, "Relationship" %>
-    <%= form.select :relationship, options_for_select([ [ "Married or partnered (young adult and older)", "couple" ], *relationship_options ], filters[:relationship]), include_blank: "All" %>
+    <%= form.select :relationship, options_for_select(relationship_filter_options, filters[:relationship]), include_blank: "All" %>
   </div>
 
   <div class="field">

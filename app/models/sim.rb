@@ -24,6 +24,9 @@ class Sim < ApplicationRecord
   has_many :small_businesses, foreign_key: :owner_id, inverse_of: :owner
   has_many :sim_traits, dependent: :delete_all
   has_many :traits, -> { order(:name) }, through: :sim_traits
+  # Each pair of Sims is saved once, from either side, so see all_relationships for both. Removed with the Sim by the database.
+  has_many :relationships, inverse_of: :sim
+  has_many :reverse_relationships, class_name: "Relationship", foreign_key: :other_sim_id, inverse_of: :other_sim
   # Highest level first, then by name. Removed with the Sim by the database.
   has_many :sim_skills, -> { includes(:skill).order(level: :desc).order(Skill.arel_table[:name].asc).references(:skill) }, inverse_of: :sim
 
@@ -41,20 +44,26 @@ class Sim < ApplicationRecord
   enum :university_status, { not_enrolled: "not_enrolled", enrolled: "enrolled", graduated: "graduated" }, validate: true
   enum :university, UNIVERSITIES.keys.index_by(&:itself), prefix: :at, validate: { allow_nil: true }
 
-  enum :relationship_status,
-       { single: "single", partnered: "partnered", married: "married", not_applicable: "not_applicable" },
-       validate: true
-
   scope :by_name, -> { order(arel_table[:first_name].lower, arel_table[:last_name].lower, :id) }
   scope :grown_up, -> { where(age: GROWN_UP) }
+
+  # Relationship status comes from relationships: the most committed romance a Sim has, in this order.
+  # These labels read the same from both sides, so either Sim in the pair has the same status.
+  STATUSES = { "Spouse" => "Married", "Engaged" => "Engaged", "Promised" => "Promised", "Partner" => "Partnered", "Late spouse" => "Widowed" }.freeze
+  COUPLE_TYPES = %w[Spouse Engaged Partner].freeze # the "Married or partnered" count, for young adults and older
+  STATUS_FILTERS = { "married" => %w[Spouse], "engaged" => %w[Engaged], "partnered" => %w[Partner Promised] }.freeze
+
+  scope :with_partner, ->(types) { where(partner_condition(types)) }
+  scope :without_partner, ->(types) { where.not(partner_condition(types)) }
+  # Teens and older without a spouse, fiancé, promise or partner
+  scope :single, -> { where.not(age: RelationshipType::YOUNG).without_partner(%w[Spouse Engaged Promised Partner]) }
   scope :occult, -> { where(life_state: OCCULTS) }
   scope :without_household, -> { where(household_id: nil) }
   scope :without_dynasty, -> { where.not(id: DynastyMembership.select(:sim_id)) }
 
   normalizes :first_name, :last_name, :pronouns, :occupation, with: ->(text) { text.squish.presence }
 
-  # Relationship status doesn't apply to children, and a typed-in job is only for the self-employed.
-  before_validation { self.relationship_status = "not_applicable" if infant? || toddler? || child? }
+  # A typed-in job is only for the self-employed.
   before_validation { self.occupation = nil unless career&.self_employed? }
   before_validation :tidy_university
 
@@ -115,11 +124,12 @@ class Sim < ApplicationRecord
     end
 
     # "couple" and "employed" match the stats cards, which only count young adults and older
-    if filters[:relationship] == "couple"
-      sims = sims.grown_up.where(relationship_status: %w[married partnered])
-    elsif filters[:relationship].present?
-      sims = sims.where(relationship_status: filters[:relationship])
-    end
+    sims = case filters[:relationship]
+           when "couple" then sims.grown_up.with_partner(COUPLE_TYPES)
+           when "single" then sims.single
+           when *STATUS_FILTERS.keys then sims.with_partner(STATUS_FILTERS[filters[:relationship]])
+           else sims
+           end
 
     sims = case filters[:university].presence
            when nil then sims
@@ -186,6 +196,52 @@ class Sim < ApplicationRecord
   rescue ActiveRecord::RecordInvalid => error
     errors.add(:base, error.record.errors.full_messages.to_sentence)
     false
+  end
+
+  # Both sides of every relationship, grouped as on the card: { "family" => [...], "friendship" => [...], "romance" => [...] }
+  def relationships_by_kind
+    rows = Relationship.involving(self).includes(:relationship_type, :sim, :other_sim).to_a
+    RelationshipType::KINDS.index_with do |kind|
+      rows.select { |row| row.kind == kind }.sort_by { |row| [ row.type_for(self).position, row.other_than(self).name.to_s ] }
+    end
+  end
+
+  def relationship_warnings
+    Relationship.involving(self).includes(:relationship_type, :sim, :other_sim).filter_map(&:age_warning)
+  end
+
+  def young? = age.in?(RelationshipType::YOUNG)
+
+  # The relationship behind the status, such as a spouse, or nil when single
+  def partner_relationship
+    Relationship.involving(self).joins(:relationship_type).where(relationship_types: { name: STATUSES.keys })
+                .includes(:relationship_type, :sim, :other_sim).min_by { |row| STATUSES.keys.index(row.relationship_type.name) }
+  end
+
+  # "Married", "Engaged", "Promised", "Partnered", "Widowed", "Single", or "Not applicable" for children and younger
+  def relationship_status = Sim.relationship_statuses_for([ self ])[id]
+
+  def married? = relationship_status == "Married"
+
+  # Statuses for a list of Sims in two queries, for the Sims list and exports: { sim_id => "Married" }
+  def self.relationship_statuses_for(sims)
+    ids = sims.map(&:id)
+    found = Relationship.joins(:relationship_type).where(relationship_types: { name: STATUSES.keys })
+                        .where(sim_id: ids).or(Relationship.joins(:relationship_type).where(relationship_types: { name: STATUSES.keys }).where(other_sim_id: ids))
+                        .pluck(:sim_id, :other_sim_id, "relationship_types.name")
+    best = Hash.new { |hash, key| hash[key] = [] }
+    found.each { |one, two, type| best[one] << type; best[two] << type }
+
+    sims.to_h do |sim|
+      type = best[sim.id].min_by { |name| STATUSES.keys.index(name) }
+      [ sim.id, sim.young? ? "Not applicable" : STATUSES.fetch(type, "Single") ]
+    end
+  end
+
+  # SQL for "this Sim is on either side of one of these romances"
+  def self.partner_condition(types)
+    pairs = Relationship.joins(:relationship_type).where(relationship_types: { name: types })
+    Arel.sql("(sims.id IN (#{pairs.select(:sim_id).to_sql}) OR sims.id IN (#{pairs.select(:other_sim_id).to_sql}))")
   end
 
   def age_plural

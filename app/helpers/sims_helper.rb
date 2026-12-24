@@ -15,8 +15,10 @@ module SimsHelper
     Sim.ages.keys.map { |age| [ age.humanize, age ] }
   end
 
-  def relationship_options
-    Sim.relationship_statuses.keys.map { |status| [ status.humanize, status ] }
+  # The Sims filter. Statuses come from each Sim's relationships.
+  def relationship_filter_options
+    [ [ "Married or partnered (young adult and older)", "couple" ], [ "Married", "married" ], [ "Engaged", "engaged" ],
+      [ "Partnered or promised", "partnered" ], [ "Single", "single" ] ]
   end
 
   def life_state_options(selected, filter: false)

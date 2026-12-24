@@ -3,6 +3,7 @@
 class ImportPlan
   include Values
   include Backup
+  include Details
 
   ADD_ANYWAY = "Add anyway"
   REPLACE = "Use the imported version"
@@ -18,7 +19,7 @@ class ImportPlan
   def initialize(import)
     @import = import
     @save = import.game_save
-    @homes, @sims, @pets, @problems = [], [], [], []
+    @homes, @sims, @pets, @problems, @sim_details = [], [], [], [], []
     @shared = {} # problems that several rows can have, by key
     @repeated = Hash.new { |repeated, kind| repeated[kind] = [] } # names that are already in the save
 
@@ -27,6 +28,7 @@ class ImportPlan
     import.rows_of("sims").each { |row| plan_sim(row) }
     import.rows_of("pets").each { |row| plan_pet(row) }
     plan_backup
+    plan_relationships
     report_repeats
   end
 
@@ -35,7 +37,7 @@ class ImportPlan
 
   # How much there is of everything, such as { "Sim" => 142, "club" => 3 }
   def additions
-    { "Sim" => @sims.size, "household" => @homes.size, "pet" => @pets.size }.merge(backup_additions)
+    { "Sim" => @sims.size, "household" => @homes.size, "pet" => @pets.size }.merge(backup_additions, details_additions)
   end
 
   # All or nothing. Sims and pets go in with one query for each thousand, so large imports stay fast.
@@ -45,6 +47,7 @@ class ImportPlan
       @homes.each { |home| save_household(home) }
       insert(Sim, @sims)
       insert(Pet, @pets)
+      save_sim_details
       save_backup
     end
   end
@@ -144,7 +147,6 @@ class ImportPlan
       game_save: @save, first_name: first_name, last_name: last_name, pronouns: row["pronouns"],
       age: choice(row, "age", "Age", ages, otherwise: "It will be Young adult.") || "young_adult",
       life_state: choice(row, "life_state", "Life state", life_states, otherwise: "It will be Sim.") || "Sim",
-      relationship_status: choice(row, "relationship_status", "Relationship status", relationships, otherwise: "It will be Single.") || "single",
       career: job, school_activity: activity, occupation: row["occupation"],
       university_status: choice(row, "university_status", "University", university_statuses, otherwise: "It will be Not enrolled.") ||
         (row["university"] || row["degree"] ? "enrolled" : "not_enrolled"),
@@ -156,6 +158,7 @@ class ImportPlan
     return unless valid?(row, sim)
 
     @sims << member = Member.new(sim, home_called(row["household"]))
+    plan_details(row, member)
     sims_by_name[key_for(name)] ||= member
     sims_by_name[key_for("#{name} ##{row["id"]}")] = member if row["id"]
   end

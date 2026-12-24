@@ -97,7 +97,7 @@ class Dashboard
   # Sims
 
   def grown_up_count = @grown_up_count ||= sims.grown_up.count
-  def couple_count = sims.grown_up.where(relationship_status: %w[married partnered]).count
+  def couple_count = sims.grown_up.with_partner(Sim::COUPLE_TYPES).count
   def single_count = sims.grown_up.single.count
 
   def sims_by_pronouns

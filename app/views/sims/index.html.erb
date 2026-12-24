@@ -40,7 +40,7 @@
             </tr>
           </thead>
           <tbody>
-            <%= render partial: "sims/row", collection: @results, as: :sim %>
+            <%= render partial: "sims/row", collection: @results, as: :sim, locals: { statuses: Sim.relationship_statuses_for(@results) } %>
           </tbody>
         </table>
       <% else %>

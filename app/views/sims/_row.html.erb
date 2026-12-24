@@ -13,7 +13,7 @@
     <strong><%= sim_dynasty_label(sim) %></strong>
     <small><%= sim_clubs_label(sim) %></small>
   </td>
-  <td data-label="Relationship"><%= sim.relationship_status.humanize %></td>
+  <td data-label="Relationship"><%= local_assigns[:statuses]&.dig(sim.id) || sim.relationship_status %></td>
   <td><%= career_name(sim) %></td>
   <td class="cell-details">
     <%= link_to "Profile", sim, class: "jump-link", aria: { label: "Profile for #{sim.name}" } %>

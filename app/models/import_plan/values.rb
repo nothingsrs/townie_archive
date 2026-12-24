@@ -5,7 +5,6 @@ module ImportPlan::Values
   private
 
   def ages = @ages ||= labels(Sim.ages.keys).merge(AGE_NAMES)
-  def relationships = @relationships ||= labels(Sim.relationship_statuses.keys).merge("na" => "not_applicable")
   def life_states = @life_states ||= Sim::LIFE_STATES.index_by { |name| Import.simplify(name) }.merge("human" => "Sim")
   def species_names = @species_names ||= labels(Pet.species.keys)
   def careers = @careers ||= Career.order(:name).index_by { |career| Import.simplify(career.name) }.merge("nocareer" => false, "none" => false, "unemployed" => false)

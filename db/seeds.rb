@@ -39,6 +39,10 @@ ActiveRecord::Base.transaction do
   end
   Trait.where.not(id: traits.map(&:id)).where.missing(:sim_traits).delete_all
 
+  read.call("relationships").each.with_index do |row, position|
+    RelationshipType.find_or_initialize_by(name: row["name"]).update!(row.merge("position" => position))
+  end
+
   { "aspirations" => Aspiration, "activities" => Activity, "skills" => Skill, "degrees" => Degree }.each do |file, model|
     read.call(file).each { |row| model.find_or_initialize_by(name: row["name"]).update!(row) }
   end
@@ -50,6 +54,6 @@ end
 unless Rails.env.test?
   puts "Loaded #{World.count} worlds, #{Neighbourhood.count} neighbourhoods, " \
        "#{LotType.count} lot types, #{Lot.count} lots, #{Career.count} careers, " \
-       "#{Aspiration.count} aspirations, #{Activity.count} club activities, #{Skill.count} skills " \
-       "and #{Trait.count} traits."
+       "#{Aspiration.count} aspirations, #{Activity.count} club activities, #{Skill.count} skills, " \
+       "#{Trait.count} traits and #{RelationshipType.count} relationship labels."
 end

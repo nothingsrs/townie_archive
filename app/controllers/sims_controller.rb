@@ -63,7 +63,7 @@ class SimsController < ApplicationController
   end
 
   def sim_params
-    params.expect(sim: [ *%i[first_name last_name pronouns age life_state relationship_status
+    params.expect(sim: [ *%i[first_name last_name pronouns age life_state
                              career_id school_activity_id university_status university degree_id distinguished honors occupation aspiration_id household_id household_choice new_household_name notes],
                          trait_ids: [] ])
   end

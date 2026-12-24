@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_001400) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_001600) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -287,6 +287,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_001400) do
     t.index ["household_id"], name: "index_pets_on_household_id"
   end
 
+  create_table "relationship_types", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "kind", null: false
+    t.string "feminine", null: false
+    t.string "masculine", null: false
+    t.string "reverse_name", null: false
+    t.string "ages", default: [], null: false, array: true
+    t.string "pack", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_relationship_types_on_name", unique: true
+  end
+
+  create_table "relationships", force: :cascade do |t|
+    t.bigint "sim_id", null: false
+    t.bigint "other_sim_id", null: false
+    t.bigint "relationship_type_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["other_sim_id"], name: "index_relationships_on_other_sim_id"
+    t.index ["relationship_type_id"], name: "index_relationships_on_relationship_type_id"
+    t.index ["sim_id", "other_sim_id"], name: "index_relationships_on_sim_id_and_other_sim_id"
+  end
+
   create_table "save_lots", force: :cascade do |t|
     t.bigint "game_save_id", null: false
     t.bigint "lot_id", null: false
@@ -342,7 +367,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_001400) do
     t.string "pronouns"
     t.string "age", default: "young_adult", null: false
     t.string "life_state", default: "Sim", null: false
-    t.string "relationship_status", default: "single", null: false
     t.string "occupation"
     t.text "notes"
     t.datetime "created_at", null: false
@@ -475,6 +499,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_001400) do
   add_foreign_key "mods", "users"
   add_foreign_key "neighbourhoods", "worlds"
   add_foreign_key "pets", "households"
+  add_foreign_key "relationships", "relationship_types"
+  add_foreign_key "relationships", "sims", column: "other_sim_id", on_delete: :cascade
+  add_foreign_key "relationships", "sims", on_delete: :cascade
   add_foreign_key "save_lots", "game_saves"
   add_foreign_key "save_lots", "households", column: "owner_id", on_delete: :nullify
   add_foreign_key "save_lots", "lot_types"

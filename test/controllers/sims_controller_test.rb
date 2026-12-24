@@ -28,10 +28,17 @@ class SimsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "stats cards open the Sims they count" do
-    sims(:mira).update!(age: "teen", relationship_status: "partnered", career: careers(:education))
+    sims(:mira).update!(age: "teen", career: careers(:education))
+    # Odessa's husband, in her household, so the household counts below only change by one
+    alden = Sim.create!(game_save: game_saves(:one), household: households(:willow_fen), first_name: "Alden", last_name: "Hartwell", age: "elder")
+    Relationship.create!(sim: sims(:odessa), other_sim: alden, relationship_type: relationship_types(:spouse))
     get sims_url
 
-    { "Married or partnered" => "Odessa Hartwell", "Occult" => "Odessa Hartwell", "Employed" => "Odessa Hartwell" }.each do |label, name|
+    get css_select(".stat-link[aria-label^='Married or partnered: 2']").first["href"]
+    assert_select "tbody th", 2
+    get sims_url
+
+    { "Occult" => "Odessa Hartwell", "Employed" => "Odessa Hartwell" }.each do |label, name|
       get css_select(".stat-link[aria-label^='#{label}: 1']").first["href"]
       assert_select "tbody th", 1
       assert_select "tbody th", /#{name}/
@@ -42,7 +49,7 @@ class SimsControllerTest < ActionDispatch::IntegrationTest
     assert_select "tbody th", /Mira/
     assert_select "tbody th", 1
     get sims_url(household: "any")
-    assert_select "tbody th", 1
+    assert_select "tbody th", 2
   end
 
   test "lists and filters the Sims in the open save" do
