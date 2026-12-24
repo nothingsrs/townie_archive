@@ -1,0 +1,8 @@
+<% rows = @dashboard.full(@key) %>
+<%= render "shared/modal", title: @title, subtitle: pluralize(rows.size, @noun.singularize) do %>
+  <%= render "home/bars", rows: bar_rows(@key, rows), largest: (1 if @key == "builds"), color: @color %>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-primary" data-action="dialog#close">Close</button>
+  </div>
+<% end %>

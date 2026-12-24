@@ -1,0 +1,3 @@
+/* "Show all" under a dashboard list */
+.show-all-link { justify-self: start; }
+dialog .bar-list { max-height: 60vh; overflow-y: auto; }
