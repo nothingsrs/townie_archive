@@ -9,6 +9,8 @@
       <p role="alert" class="form-errors"><%= alert %></p>
     <% end %>
 
+    <%= render "shared/social_logins" %>
+
     <%= form_with model: @user, url: registration_path, class: "form" do |form| %>
       <% if @user.errors.any? %>
         <div role="alert" class="form-errors">

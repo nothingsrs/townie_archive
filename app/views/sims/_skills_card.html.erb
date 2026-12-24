@@ -1,0 +1,24 @@
+<%# A Sim's five highest skills, with a pop-up for the rest. Sims have no limit on skills. %>
+<% skills = sim.sim_skills.to_a %>
+<section class="card skills-card">
+  <div class="card-heading">
+    <h2>Skills</h2>
+    <% if skills.any? %>
+      <%= link_to "Change", edit_sim_section_path(sim, "skills"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change skills" } %>
+    <% end %>
+  </div>
+  <% if skills.any? %>
+    <ul class="skill-rows">
+      <%= render partial: "sims/skill_row", collection: skills.first(5), as: :sim_skill %>
+    </ul>
+    <% if skills.size > 5 %>
+      <%= link_to "Show all #{skills.size} skills", sim_skills_path(sim), class: "text-link", data: { turbo_frame: "modal" } %>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No skills yet</strong>
+      <p>Add the skills <%= sim.first_name %> is learning, with a level for each.</p>
+      <%= link_to "Add skills", edit_sim_section_path(sim, "skills"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
+  <% end %>
+</section>

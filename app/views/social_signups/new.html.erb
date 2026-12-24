@@ -1,0 +1,42 @@
+<% content_for :title, "Finish signing up" %>
+
+<main class="auth-page">
+  <div class="auth-card">
+    <%= render "shared/brand" %>
+
+    <h1>Finish signing up</h1>
+    <p class="text-muted">You're signing up with <%= provider_name %> as <strong><%= @user.email_address %></strong>.</p>
+
+    <%= form_with model: @user, url: social_signup_path, method: :post, class: "form" do |form| %>
+      <% if @user.errors.any? %>
+        <div role="alert" class="form-errors">
+          <ul>
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= form.label :name, "Display name" %>
+        <%= form.text_field :name, required: true, maxlength: 50, autocomplete: "nickname", aria: { describedby: "name-hint" } %>
+        <small id="name-hint">From <%= provider_name %>. Change it if you like. Only you can see it.</small>
+      </div>
+
+      <div class="checkbox">
+        <%= form.check_box :terms, required: true %>
+        <%= form.label :terms do %>
+          I agree to the <%= link_to "Terms", terms_path, target: "_blank" %>
+          and <%= link_to "Privacy Policy", privacy_path, target: "_blank" %>
+        <% end %>
+      </div>
+
+      <%= form.submit "Create account", class: "button button-primary" %>
+    <% end %>
+
+    <p class="auth-switch">Not you? <%= link_to "Start again", new_registration_path %></p>
+  </div>
+
+  <%= render "shared/footer" %>
+</main>

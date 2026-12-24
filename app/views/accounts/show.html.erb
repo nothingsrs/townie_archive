@@ -57,10 +57,35 @@
   <div class="card-stack">
     <section class="card">
       <h2>Password</h2>
-      <% if @user.password_changed_at %>
-        <p class="text-muted text-small">Last changed <%= time_ago_in_words(@user.password_changed_at) %> ago.</p>
+      <% if !@user.password_set? %>
+        <p class="text-muted text-small">You sign in with Discord. Set a password to sign in with your email too.</p>
+        <div><%= link_to "Set a password", edit_account_password_path, class: "button button-secondary", data: { turbo_frame: "modal" } %></div>
+      <% else %>
+        <% if @user.password_changed_at %>
+          <p class="text-muted text-small">Last changed <%= time_ago_in_words(@user.password_changed_at) %> ago.</p>
+        <% end %>
+        <div><%= link_to "Change password", edit_account_password_path, class: "button button-secondary", data: { turbo_frame: "modal" } %></div>
       <% end %>
-      <div><%= link_to "Change password", edit_account_password_path, class: "button button-secondary", data: { turbo_frame: "modal" } %></div>
+    </section>
+
+    <section class="card">
+      <h2>Linked logins</h2>
+      <% Identity::PROVIDERS.each do |provider, provider_name| %>
+        <% login = @user.login_for(provider) %>
+        <div class="status-row">
+          <div>
+            <strong><%= provider_name %></strong>
+            <small><%= login ? "Linked. You can sign in with #{provider_name}." : "Not linked" %></small>
+          </div>
+          <% if login && @user.password_set? %>
+            <%= button_to "Unlink", account_login_path(provider), method: :delete, class: "button button-secondary" %>
+          <% elsif login %>
+            <small class="text-muted">Set a password to unlink</small>
+          <% else %>
+            <%= button_to "Link #{provider_name}", "/auth/#{provider}", method: :post, class: "button button-secondary", form: { data: { turbo: false } } %>
+          <% end %>
+        </div>
+      <% end %>
     </section>
 
     <section class="card">

@@ -1,0 +1,6 @@
+<div class="field">
+  <%= form.label :funds, "Funds (optional)" %>
+  <%= form.number_field :funds, min: 0, max: Household::MAX_FUNDS, step: 1, placeholder: "e.g. 20000",
+                        aria: { describedby: "funds-hint" } %>
+  <small id="funds-hint">Amount in Simoleons, numbers only.</small>
+</div>

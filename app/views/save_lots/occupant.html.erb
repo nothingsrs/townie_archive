@@ -1,0 +1,31 @@
+<%= render "shared/modal", title: @current ? "Change household" : "Add household", subtitle: @save_lot.name do %>
+  <%= form_with url: move_in_save_lot_path(@save_lot), method: :patch, class: "form" do |form| %>
+    <% if @homeless.any? || @elsewhere.any? %>
+      <% if @homeless.any? %>
+        <%= render "shared/checkbox_list", legend: "Households without a home", field: "household_id", single: true,
+              rows: @homeless.map { |household| [ household.id, household.name, member_summary(household) ] } %>
+      <% end %>
+      <% if @elsewhere.any? %>
+        <%= render "shared/checkbox_list", legend: "Households living elsewhere", field: "household_id", single: true,
+              rows: @elsewhere.map { |household| [ household.id, household.name, [ member_summary(household), "lives at #{(household.unit || household.save_lot).name}" ].join(" · ") ] } %>
+      <% end %>
+      <p class="dialog-hint">
+        A household living elsewhere moves out of its old home.<%= " #{@current.name} moves out and is left without a home." if @current %>
+      </p>
+    <% else %>
+      <p class="text-muted">There are no other households in this save yet.</p>
+    <% end %>
+
+    <p><%= link_to "Create a new household instead", new_household_path(lot: @save_lot.id), class: "text-link", data: { turbo_frame: "modal" } %></p>
+
+    <div class="dialog-actions">
+      <% if @current %>
+        <%= form.button "Move #{@current.name} out", name: "move_out", value: "1", formnovalidate: true, class: "button button-danger" %>
+      <% end %>
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <% if @homeless.any? || @elsewhere.any? %>
+        <%= form.submit "Move in", class: "button button-primary" %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

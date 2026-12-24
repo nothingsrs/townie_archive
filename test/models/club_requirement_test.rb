@@ -70,10 +70,17 @@ class ClubRequirementTest < ActiveSupport::TestCase
 
   test "says nothing about what it can't check" do
     assert_nil build("wealth:Poor").met_by?(@mira)
-    assert_nil build("trait:Bookworm").met_by?(@odessa)
+    assert_nil build("celebrity:One star").met_by?(@odessa)
 
-    build("skill:Gardening", level: 2).save!
+    build("celebrity:One star").save!
     assert_empty @club.unmet_kinds(@odessa)
+  end
+
+  test "a skill requirement is met at that level or higher" do
+    assert_equal false, build("skill:Gardening", level: 4).met_by?(@odessa)
+    SimSkill.create!(sim: @odessa, skill: skills(:gardening), level: 4)
+    assert_equal true, build("skill:Gardening", level: 4).met_by?(@odessa.reload)
+    assert_equal false, build("skill:Gardening", level: 5).met_by?(@odessa)
   end
 
   private

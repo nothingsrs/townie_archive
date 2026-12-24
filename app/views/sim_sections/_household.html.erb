@@ -1,0 +1,4 @@
+<%# A new household is named after the Sim, as when adding one %>
+<input type="hidden" value="<%= sim.first_name %>" data-new-household-target="first">
+<input type="hidden" value="<%= sim.last_name %>" data-new-household-target="last">
+<%= render "sims/fields/household", form: form, sim: sim %>

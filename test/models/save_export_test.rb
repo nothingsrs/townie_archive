@@ -14,8 +14,8 @@ class SaveExportTest < ActiveSupport::TestCase
 
     assert_equal [ "About this save", "Households", "Sims", "Pets", "Lots", "Units", "Small businesses", "Clubs", "Club members",
                    "Dynasties", "Dynasty members", "Dynasty relationships", "Mods & CC" ], tabs.keys
-    assert_equal [ "Household name", "World", "Lot", "Unit", "Funds", "Generation", "Roommates", "EA family", "Gallery link", "Notes" ],
-                 tabs["Households"].first.first(10)
+    assert_equal [ "Household name", "World", "Lot", "Unit", "Funds", "Generation", "Roommates", "EA family", "Notes" ],
+                 tabs["Households"].first.first(9)
     assert_equal [ "First name", "Last name", "Pronouns", "Relationship status", "Age", "Life state", "Career", "Aspiration", "Household", "Notes" ],
                  tabs["Sims"].first.first(10)
     assert_equal [ "Pet name", "Species", "Household", "Breed" ], tabs["Pets"].first

@@ -1,4 +1,69 @@
 bookworm:
   name: Bookworm
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+
+cheerful:
+  name: Cheerful
+  kind: personality
+  category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+
+good:
+  name: Good
+  kind: personality
+  category: Social
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+  conflicts: [Evil, Mean]
+
+evil:
+  name: Evil
+  kind: personality
+  category: Social
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+  conflicts: [Good]
+
+loner:
+  name: Loner
+  kind: personality
+  category: Social
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+
+wise:
+  name: Wise
+  kind: personality
+  category: Emotional
+  ages: [elder]
+  pack: For Rent
+  club_requirement: false
+
+clingy_toddler:
+  name: Clingy
+  kind: toddler
+  ages: [toddler]
+  pack: Base Game
+
+clingy_phase:
+  name: Clingy
+  kind: reward
+  category: Childhood Phase
+  ages: [child]
+  pack: Parenthood
+
+long_lived:
+  name: Long Lived
+  kind: reward
+  category: Adult Aspiration
+  ages: [teen, young_adult, adult, elder]
   pack: Base Game

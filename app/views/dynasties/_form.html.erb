@@ -17,19 +17,19 @@
     <%= form.number_field :generation, required: true, min: 1, max: Dynasty::MAX_GENERATION, step: 1, inputmode: "numeric" %>
   </div>
 
-  <div class="form-row">
-    <% levels = Dynasty::LEVELS.map { |level| [ "Level #{level}", level ] } %>
-    <div class="field">
-      <%= form.label :prestige, "Prestige level" %>
-      <%= form.select :prestige, levels %>
-    </div>
-    <div class="field">
-      <%= form.label :unity, "Unity level" %>
-      <%= form.select :unity, levels %>
-    </div>
-  </div>
-
   <% if dynasty.new_record? %>
+    <div class="form-row">
+      <% levels = Dynasty::LEVELS.map { |level| [ "Level #{level}", level ] } %>
+      <div class="field">
+        <%= form.label :prestige, "Prestige level" %>
+        <%= form.select :prestige, levels %>
+      </div>
+      <div class="field">
+        <%= form.label :unity, "Unity level" %>
+        <%= form.select :unity, levels %>
+      </div>
+    </div>
+
     <div class="field">
       <%= form.label :head_id, "Dynasty head (optional)" %>
       <%= form.select :head_id, dynasty.game_save.sims.without_dynasty.by_name.map { |sim| [ sim.name, sim.id ] },

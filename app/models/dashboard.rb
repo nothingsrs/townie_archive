@@ -106,6 +106,19 @@ class Dashboard
     listed + [ [ "Other or not set", sim_count - listed.sum(&:last) ] ]
   end
 
+  def student_count(status) = sims.where(university_status: status).count
+
+  # Enrolled and graduated Sims
+  def sims_by_degree
+    counts = sims.where.not(university_status: "not_enrolled").left_joins(:degree).group("degrees.name").count
+    top_rows(counts.transform_keys { |name| name || "Degree not set" }, other: "Other degrees")
+  end
+
+  def sims_by_university
+    counts = sims.where.not(university_status: "not_enrolled").group(:university).count
+    counts.map { |school, count| [ Sim::UNIVERSITIES[school] || "School not set", count ] }.sort_by { |name, count| [ -count, name ] }
+  end
+
   def sims_by_career
     counts = sims.left_joins(:career).group("careers.name").count
     top_rows(counts.transform_keys { |name| name || "No career" }, other: "Other careers")

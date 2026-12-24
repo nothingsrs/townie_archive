@@ -2,7 +2,7 @@ class SimsController < ApplicationController
   include SidebarLayout
   include Pagination
 
-  FILTERS = %i[q age life_state relationship career household dynasty club].freeze
+  FILTERS = %i[q age life_state relationship career activity university household dynasty club].freeze
 
   before_action :set_sim, except: %i[index new create]
 
@@ -63,7 +63,8 @@ class SimsController < ApplicationController
   end
 
   def sim_params
-    params.expect(sim: %i[first_name last_name pronouns age life_state relationship_status
-                          career_id occupation aspiration_id household_id household_choice new_household_name gallery_url notes])
+    params.expect(sim: [ *%i[first_name last_name pronouns age life_state relationship_status
+                             career_id school_activity_id university_status university degree_id distinguished honors occupation aspiration_id household_id household_choice new_household_name notes],
+                         trait_ids: [] ])
   end
 end

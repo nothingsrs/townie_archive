@@ -1,0 +1,10 @@
+<%= render "shared/modal", title: "All skills", subtitle: "#{@sim.name_in_database} · #{@sim_skills.size} skills" do %>
+  <ul class="skill-rows">
+    <%= render partial: "sims/skill_row", collection: @sim_skills, as: :sim_skill %>
+  </ul>
+
+  <div class="dialog-actions">
+    <button type="button" class="button button-secondary" data-action="dialog#close">Close</button>
+    <%= link_to "Change skills", edit_sim_section_path(@sim, "skills"), class: "button button-primary", data: { turbo_frame: "modal" } %>
+  </div>
+<% end %>

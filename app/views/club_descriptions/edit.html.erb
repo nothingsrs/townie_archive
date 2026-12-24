@@ -1,0 +1,13 @@
+<%= render "shared/modal", title: @club.description.present? ? "Change description" : "Add description", subtitle: @club.name do %>
+  <%= form_with model: @club, url: club_description_path(@club), method: :patch, class: "form" do |form| %>
+    <div class="field">
+      <%= form.label :description, "Description" %>
+      <%= form.text_area :description, rows: 6, autofocus: true, placeholder: "What the club does and who it is for." %>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save description", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

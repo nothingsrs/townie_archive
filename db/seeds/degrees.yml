@@ -1,0 +1,41 @@
+# University degrees from Discover University. Both schools offer all of them,
+# and each is distinguished at the school that specializes in it.
+- name: Art History
+  distinguished_at: [britechester]
+  position: 0
+- name: Biology
+  distinguished_at: [foxbury]
+  position: 1
+- name: Communications
+  distinguished_at: [britechester]
+  position: 2
+- name: Computer Science
+  distinguished_at: [foxbury]
+  position: 3
+- name: Culinary Arts
+  distinguished_at: [britechester]
+  position: 4
+- name: Drama
+  distinguished_at: [britechester]
+  position: 5
+- name: Economics
+  distinguished_at: [foxbury]
+  position: 6
+- name: Fine Art
+  distinguished_at: [britechester]
+  position: 7
+- name: History
+  distinguished_at: [britechester]
+  position: 8
+- name: Language and Literature
+  distinguished_at: [britechester]
+  position: 9
+- name: Physics
+  distinguished_at: [foxbury]
+  position: 10
+- name: Psychology
+  distinguished_at: [foxbury]
+  position: 11
+- name: Villainy
+  distinguished_at: [foxbury]
+  position: 12

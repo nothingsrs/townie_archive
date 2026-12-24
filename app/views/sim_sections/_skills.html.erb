@@ -1,0 +1,37 @@
+<%# A level for each skill, where blank means the Sim doesn't have it. Their skills come first;
+    the rest are skills for their age, with a search. Skills for other ages show only if they already have them. %>
+<% levels = @skill_levels || sim.sim_skills.to_h { |sim_skill| [ sim_skill.skill_id, sim_skill.level ] } %>
+<% skills = Skill.order(:name).to_a %>
+<% theirs, others = skills.partition { |skill| levels[skill.id].present? } %>
+<% others = others.select { |skill| skill.fits?(sim.age) } %>
+
+<div class="skill-picker" data-controller="skill-picker">
+  <% [ [ "Their skills", theirs ], [ "Add skills", others ] ].each do |heading, list| %>
+    <% next if list.empty? %>
+    <section class="skill-picker-group" aria-labelledby="skills-<%= heading.parameterize %>">
+      <h3 id="skills-<%= heading.parameterize %>"><%= heading %></h3>
+      <% if list.equal?(others) %>
+        <div class="field">
+          <label for="skill-search">Search skills</label>
+          <%# No name, so the search itself isn't sent %>
+          <input type="search" id="skill-search" autocomplete="off" data-skill-picker-target="search"
+                 data-action="skill-picker#filter keydown.enter->skill-picker#filter:prevent">
+        </div>
+      <% end %>
+      <ul class="skill-choices">
+        <% list.each do |skill| %>
+          <li class="skill-choice" <%= tag.attributes(data: { skill_picker_target: ("row" if list.equal?(others)) }) %>>
+            <label for="skill-level-<%= skill.id %>"><%= skill.name %></label>
+            <%= select_tag "skill_levels[#{skill.id}]",
+                  options_for_select(skill.levels.map { |level| [ "Level #{level}", level ] }, levels[skill.id]),
+                  include_blank: list.equal?(theirs) ? "Remove" : "Not learned", id: "skill-level-#{skill.id}" %>
+          </li>
+        <% end %>
+      </ul>
+      <% if list.equal?(others) %>
+        <p class="dialog-hint" data-skill-picker-target="empty" hidden>No skills match.</p>
+      <% end %>
+    </section>
+  <% end %>
+  <p class="dialog-hint">Only skills for the Sim's age are listed. Most skills go to level 10; some stop at 3 or 5, and Vampire Lore goes to 15.</p>
+</div>

@@ -1,0 +1,54 @@
+<%# Picks a Sim's traits, on two tabs: the Personality/CAS traits the game limits by age, and everything else.
+    Traits for other ages are hidden unless they're already chosen. Used in Change traits and in Add a Sim. %>
+<% chosen = @chosen_trait_ids || sim.trait_ids %>
+<div class="trait-picker" data-controller="trait-picker"
+     data-trait-picker-age-value="<%= sim.age %>" data-trait-picker-limits-value="<%= Sim::CAS_LIMITS.to_json %>">
+  <%# Sent even when nothing is ticked, so every trait can be removed %>
+  <%= hidden_field_tag "sim[trait_ids][]", "", id: nil %>
+
+  <div class="tab-picker" role="tablist" aria-label="Kinds of traits">
+    <button type="button" role="tab" id="traits-tab-cas" aria-controls="traits-panel-cas" aria-selected="true"
+            data-trait-picker-target="tab" data-panel="cas" data-action="trait-picker#show">
+      Personality/CAS (<span data-trait-picker-target="casCount"></span>)
+    </button>
+    <button type="button" role="tab" id="traits-tab-earned" aria-controls="traits-panel-earned" aria-selected="false"
+            data-trait-picker-target="tab" data-panel="earned" data-action="trait-picker#show">
+      Reward and other (<span data-trait-picker-target="earnedCount"></span>)
+    </button>
+  </div>
+
+  <% [ [ "cas", "Personality/CAS", Trait.cas ], [ "earned", "reward and other", Trait.earned ] ].each do |key, label, scope| %>
+    <div class="trait-panel" role="tabpanel" id="traits-panel-<%= key %>" aria-labelledby="traits-tab-<%= key %>"
+         data-trait-picker-target="panel" data-panel="<%= key %>" <%= "hidden" unless key == "cas" %>>
+      <div class="field">
+        <label for="trait-search-<%= key %>">Search <%= label %> traits</label>
+        <%# No name, so the search itself isn't sent with the form %>
+        <input type="search" id="trait-search-<%= key %>" autocomplete="off" data-trait-picker-target="search"
+               data-action="trait-picker#filter keydown.enter->trait-picker#filter:prevent">
+      </div>
+
+      <% trait_groups(scope).each do |group, traits| %>
+        <div class="trait-group" data-trait-picker-target="group">
+          <h3><%= group %></h3>
+          <div class="choice-chips trait-chips">
+            <% traits.each do |trait| %>
+              <div class="choice-chip" data-trait-picker-target="chip" data-ages="<%= trait.ages.join(" ") %>"
+                   data-name="<%= trait.name %>" data-clashes="<%= trait.conflicts.join(",") if trait.cas? %>">
+                <%= check_box_tag "sim[trait_ids][]", trait.id, chosen.include?(trait.id), id: "trait-#{trait.id}", class: "sr-only",
+                      data: { kind: key, action: "trait-picker#update" } %>
+                <%= label_tag "trait-#{trait.id}", trait.name %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+      <p class="dialog-hint" data-trait-picker-target="empty" hidden>No traits match. Traits for other ages aren't listed.</p>
+    </div>
+  <% end %>
+
+  <p class="dialog-hint" role="status" data-trait-picker-target="clash" hidden></p>
+  <p class="size-warning" role="status" data-trait-picker-target="reminder" hidden></p>
+  <p class="dialog-hint">
+    Only traits for the Sim's age are listed. Personality/CAS traits are limited by age in the game, and some can't be combined; reward and other traits aren't.
+  </p>
+</div>

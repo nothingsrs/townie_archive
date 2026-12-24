@@ -98,7 +98,8 @@ class HouseholdsControllerTest < ActionDispatch::IntegrationTest
 
   test "edits a household from the pop-up" do
     get edit_household_url(@household), headers: MODAL
-    assert_response :success
+    assert_select "dialog input[name='household[name]']"
+    assert_select "dialog input[name='household[funds]']", 0, "funds change from the Finances card"
 
     patch household_url(@household), headers: MODAL, as: :turbo_stream, params: { household: { roommates: "1" } }
     assert @household.reload.roommates?

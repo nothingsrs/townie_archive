@@ -1,0 +1,19 @@
+<div class="form">
+  <div class="field">
+    <%= form.label :household_choice, "Household" %>
+    <%= form.select :household_choice, [ [ "+ New household", "new" ], *sim.game_save.households.by_name.pluck(:name, :id) ],
+          { include_blank: "None" }, aria: { describedby: "household-hint" },
+          data: { new_household_target: "menu", action: "new-household#update" } %>
+    <small id="household-hint">Choose None for a Sim who isn't in a household yet.</small>
+  </div>
+  <div class="field" data-new-household-target="name">
+    <%= form.label :new_household_name, "New household's name" %>
+    <%= form.text_field :new_household_name, maxlength: 100, autocomplete: "off", aria: { describedby: "new-household-hint" },
+          data: { new_household_target: "input", action: "new-household#edit" } %>
+    <small id="new-household-hint">Named after the Sim unless you change it. You can add its home, funds and pets later.</small>
+    <p class="household-match" role="status" data-new-household-target="match" hidden>
+      <span></span>
+      <button type="button" class="text-link" data-action="new-household#useMatch">Add them to it</button>
+    </p>
+  </div>
+</div>

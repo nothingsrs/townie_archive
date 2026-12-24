@@ -1,0 +1,9 @@
+physics:
+  name: Physics
+  distinguished_at: [foxbury]
+  position: 10
+
+drama:
+  name: Drama
+  distinguished_at: [britechester]
+  position: 5

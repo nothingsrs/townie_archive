@@ -12,11 +12,13 @@
     <%= form.text_field :name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. Oakmere Garden Society" %>
   </div>
 
-  <div class="field">
-    <%= form.label :leader_id, "Club leader (optional)" %>
-    <%= form.select :leader_id, leader_options(club), { include_blank: "None" }, aria: { describedby: "leader-hint" } %>
-    <small id="leader-hint">The game needs every club to have a leader. The leader is always a member, so they'll be added if they aren't one yet.</small>
-  </div>
+  <% if club.new_record? %>
+    <div class="field">
+      <%= form.label :leader_id, "Club leader (optional)" %>
+      <%= form.select :leader_id, leader_options(club), { include_blank: "None" }, aria: { describedby: "leader-hint" } %>
+      <small id="leader-hint">The game needs every club to have a leader. The leader is always a member, so they'll be added if they aren't one yet.</small>
+    </div>
+  <% end %>
 
   <div class="field">
     <%= form.label :joining, "Joining" %>
@@ -24,10 +26,12 @@
     <small id="joining-hint">Open to join: any Sim who meets the requirements can join. Invite only: the leader invites Sims.</small>
   </div>
 
-  <div class="field">
-    <%= form.label :description, "Description (optional)" %>
-    <%= form.text_area :description, rows: 4, placeholder: "What the club does and who it is for." %>
-  </div>
+  <% if club.new_record? %>
+    <div class="field">
+      <%= form.label :description, "Description (optional)" %>
+      <%= form.text_area :description, rows: 4, placeholder: "What the club does and who it is for." %>
+    </div>
+  <% end %>
 
   <div class="dialog-actions">
     <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>

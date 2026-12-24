@@ -1,0 +1,25 @@
+<%= render "shared/modal", title: HouseholdSectionsController::TITLES[@section], subtitle: @household.name_in_database do %>
+  <%= form_with model: @household, url: household_section_path(@household, @section), method: :patch, class: "form form-wide" do |form| %>
+    <% if @household.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @household.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% if @section == "finances" %>
+      <%= render "households/fields/funds", form: form %>
+      <p class="dialog-hint">Lot value comes from the household's lot. Change it on the lot's page.</p>
+    <% elsif @section == "home" %>
+      <%= render "shared/home_picker", household: @household, field_name: "household[home_choice]", except: nil %>
+    <% else %>
+      <%= render "households/fields/notes", form: form %>
+    <% end %>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

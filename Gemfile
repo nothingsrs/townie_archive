@@ -69,3 +69,9 @@ gem "caxlsx", "~> 4.5"
 
 gem "roo", "~> 4.0"
 gem "csv", "~> 3.3"
+
+gem 'resend'
+
+gem "omniauth"
+gem "omniauth-discord"
+gem "omniauth-rails_csrf_protection"

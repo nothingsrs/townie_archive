@@ -1,195 +1,356 @@
-- name: Acting
-  pack: Get Famous
-  club_requirement: true
-- name: Apothecary
-  pack: Enchanted by Nature
-  club_requirement: true
-- name: Archaeology
-  pack: Jungle Adventure
-  club_requirement: true
+# From the Skills tab of the static data sheet. Horse skills are left out, since only horses have them.
+- name: Creativity
+  ages: [child]
+  max_level: 10
+  pack: Base Game
+  club_requirement: false
+- name: Mental
+  ages: [child]
+  max_level: 10
+  pack: Base Game
+  club_requirement: false
+- name: Motor
+  ages: [child]
+  max_level: 10
+  pack: Base Game
+  club_requirement: false
+- name: Social
+  ages: [child]
+  max_level: 10
+  pack: Base Game
+  club_requirement: false
+- name: Communication
+  ages: [toddler]
+  max_level: 5
+  pack: Base Game
+  club_requirement: false
+- name: Imagination
+  ages: [toddler]
+  max_level: 5
+  pack: Base Game
+  club_requirement: false
+- name: Movement
+  ages: [toddler]
+  max_level: 5
+  pack: Base Game
+  club_requirement: false
+- name: Potty
+  ages: [toddler]
+  max_level: 3
+  pack: Base Game
+  club_requirement: false
+- name: Thinking
+  ages: [toddler]
+  max_level: 5
+  pack: Base Game
+  club_requirement: false
 - name: Archery
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
   pack: Adventure Awaits
   club_requirement: true
-- name: Baking
-  pack: Get to Work
+- name: Diving
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Adventure Awaits
   club_requirement: true
-- name: Bowling
-  pack: Bowling Night Stuff
+- name: Entomology
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Adventure Awaits
+  club_requirement: true
+- name: Papercraft
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Adventure Awaits
   club_requirement: true
 - name: Charisma
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Comedy
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Cooking
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
-  club_requirement: true
-- name: Creativity
-  pack: Base Game
-  club_requirement: true
-- name: Cross-stitch
-  pack: Cottage Living
-  club_requirement: true
-- name: Diving
-  pack: Adventure Awaits
-  club_requirement: true
-- name: DJ Mixing
-  pack: Get Together
-  club_requirement: true
-- name: Dancing
-  pack: Get Together
-  club_requirement: true
-- name: Entomology
-  pack: Adventure Awaits
-  club_requirement: true
-- name: Entrepreneur
-  pack: High School Years
-  club_requirement: true
-- name: Fabrication
-  pack: Eco Lifestyle
   club_requirement: true
 - name: Fishing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Fitness
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
-- name: Flower Arranging
-  pack: Seasons
-  club_requirement: true
 - name: Gardening
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Gourmet Cooking
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Guitar
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Handiness
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
-  club_requirement: true
-- name: Herbalism
-  pack: Outdoor Retreat
-  club_requirement: true
-- name: Horse Riding
-  pack: Horse Ranch
-  club_requirement: true
-- name: Juice Fizzing
-  pack: Eco Lifestyle
-  club_requirement: true
-- name: Knitting
-  pack: Nifty Knitting Stuff
   club_requirement: true
 - name: Logic
-  pack: Base Game
-  club_requirement: true
-- name: Media Production
-  pack: Get Famous
-  club_requirement: true
-- name: Medium
-  pack: Paranormal Stuff
-  club_requirement: true
-- name: Mental
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Mischief
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Mixology
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
-  club_requirement: true
-- name: Motor
-  pack: Base Game
-  club_requirement: true
-- name: Natural Living
-  pack: Enchanted by Nature
-  club_requirement: true
-- name: Nectar Making
-  pack: Horse Ranch
   club_requirement: true
 - name: Painting
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
-- name: Papercraft
-  pack: Adventure Awaits
-  club_requirement: true
-- name: Parenting
-  pack: Parenthood
-  club_requirement: true
-- name: Pet Training
-  pack: Cats & Dogs
-  club_requirement: true
 - name: Photography
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Piano
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
-- name: Pipe Organ
-  pack: Vampires
-  club_requirement: true
-- name: Pottery
-  pack: Businesses & Hobbies
-  club_requirement: false
 - name: Programming
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
-  club_requirement: true
-- name: Research & Debate
-  pack: Discover University
-  club_requirement: true
-- name: Robotics
-  pack: Discover University
-  club_requirement: true
-- name: Rock Climbing
-  pack: Snowy Escape
   club_requirement: true
 - name: Rocket Science
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
-  club_requirement: true
-- name: Romance
-  pack: Lovestruck
-  club_requirement: true
-- name: Selvadoradian Culture
-  pack: Jungle Adventure
-  club_requirement: true
-- name: Singing
-  pack: City Living
-  club_requirement: true
-- name: Skiing
-  pack: Snowy Escape
-  club_requirement: true
-- name: Snowboarding
-  pack: Snowy Escape
-  club_requirement: true
-- name: Social
-  pack: Base Game
-  club_requirement: true
-- name: Swordsmanship
-  pack: Royalty & Legacy
-  club_requirement: true
-- name: Tattooing
-  pack: Businesses & Hobbies
-  club_requirement: false
-- name: Thanatology
-  pack: Life & Death
-  club_requirement: true
-- name: Vampire Lore
-  pack: Vampires
-  club_requirement: true
-- name: Veterinarian
-  pack: Cats & Dogs
   club_requirement: true
 - name: Video Gaming
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
   club_requirement: true
 - name: Violin
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
-  club_requirement: true
-- name: Wellness
-  pack: Spa Day
   club_requirement: true
 - name: Writing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
   pack: Base Game
+  club_requirement: true
+- name: Bowling
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Bowling Night Stuff
+  club_requirement: true
+- name: Pottery
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Tattooing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Pet Training
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Cats & Dogs
+  club_requirement: true
+- name: Veterinarian
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Cats & Dogs
+  club_requirement: true
+- name: Singing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: City Living
+  club_requirement: true
+- name: Cross-stitch
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Cottage Living
+  club_requirement: true
+- name: Gemology
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Crystal Creations
+  club_requirement: true
+- name: Research & Debate
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Discover University
+  club_requirement: true
+- name: Robotics
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Discover University
+  club_requirement: true
+- name: Fabrication
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Eco Lifestyle
+  club_requirement: true
+- name: Juice Fizzing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Eco Lifestyle
+  club_requirement: true
+- name: Apothecary
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Enchanted by Nature
+  club_requirement: true
+- name: Natural Living
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Enchanted by Nature
+  club_requirement: true
+- name: Acting
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Get Famous
+  club_requirement: true
+- name: Media Production
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Get Famous
+  club_requirement: true
+- name: Baking
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Get to Work
+  club_requirement: true
+- name: Dancing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Get Together
+  club_requirement: true
+- name: DJ Mixing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Get Together
+  club_requirement: true
+- name: Entrepreneur
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: High School Years
+  club_requirement: true
+- name: Horse Riding
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Horse Ranch
+  club_requirement: true
+- name: Nectar Making
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Horse Ranch
+  club_requirement: true
+- name: Archaeology
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Jungle Adventure
+  club_requirement: true
+- name: Selvadoradian Culture
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Jungle Adventure
+  club_requirement: true
+- name: Thanatology
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Life & Death
+  club_requirement: true
+- name: Romance
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Lovestruck
+  club_requirement: true
+- name: Knitting
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Nifty Knitting Stuff
+  club_requirement: true
+- name: Herbalism
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Outdoor Retreat
+  club_requirement: true
+- name: Medium
+  ages: [teen, young_adult, adult, elder]
+  max_level: 5
+  pack: Paranormal Stuff
+  club_requirement: true
+- name: Parenting
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Parenthood
+  club_requirement: true
+- name: Swordsmanship
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Royalty & Legacy
+  club_requirement: true
+- name: Flower Arranging
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Seasons
+  club_requirement: true
+- name: Rock Climbing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Snowy Escape
+  club_requirement: true
+- name: Skiing
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Snowy Escape
+  club_requirement: true
+- name: Snowboarding
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Snowy Escape
+  club_requirement: true
+- name: Wellness
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Spa Day
+  club_requirement: true
+- name: Pipe Organ
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+  pack: Vampires
+  club_requirement: true
+- name: Vampire Lore
+  ages: [teen, young_adult, adult, elder]
+  max_level: 15
+  pack: Vampires
   club_requirement: true

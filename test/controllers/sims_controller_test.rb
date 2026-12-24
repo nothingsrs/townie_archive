@@ -109,9 +109,10 @@ class SimsControllerTest < ActionDispatch::IntegrationTest
 
   test "edits a Sim" do
     get edit_sim_url(@sim), headers: MODAL
-    assert_response :success
+    assert_select "dialog input[name='sim[first_name]']"
+    assert_select "dialog select[name='sim[career_id]']", 0, "career changes from its card"
 
-    patch sim_url(@sim), params: { sim: { career_id: careers(:self_employed).id, occupation: "Florist" } }
+    patch sim_section_url(@sim, "career"), params: { sim: { career_id: careers(:self_employed).id, occupation: "Florist" } }
     get sim_url(@sim)
     assert_select "dd", "Florist"
   end

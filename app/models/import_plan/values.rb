@@ -9,6 +9,10 @@ module ImportPlan::Values
   def life_states = @life_states ||= Sim::LIFE_STATES.index_by { |name| Import.simplify(name) }.merge("human" => "Sim")
   def species_names = @species_names ||= labels(Pet.species.keys)
   def careers = @careers ||= Career.order(:name).index_by { |career| Import.simplify(career.name) }.merge("nocareer" => false, "none" => false, "unemployed" => false)
+  def activities = @activities ||= Career.activities.order(:name).index_by { |activity| Import.simplify(activity.name) }
+  def university_statuses = @university_statuses ||= labels(Sim.university_statuses.keys).merge("student" => "enrolled", "yes" => "enrolled", "no" => "not_enrolled", "graduate" => "graduated")
+  def universities = @universities ||= Sim::UNIVERSITIES.to_h { |key, name| [ Import.simplify(name), key ] }.merge("britechester" => "britechester", "foxbury" => "foxbury", "ub" => "britechester")
+  def degrees = @degrees ||= Degree.order(:name).index_by { |degree| Import.simplify(degree.name) }
   def aspirations = @aspirations ||= Aspiration.order(:name).index_by { |aspiration| Import.simplify(aspiration.name) }
   def labels(keys) = keys.index_by { |key| Import.simplify(key) }
 
@@ -53,16 +57,6 @@ module ImportPlan::Values
     end
 
     add_problem key, label, "“#{text.truncate(40)}” isn't a number from #{range.min.to_fs(:delimited)} to #{range.max.to_fs(:delimited)}. #{otherwise}", options: nil, row: row
-    nil
-  end
-
-  def gallery_link(row)
-    text = row["gallery_url"] || return
-    key = "value.Gallery link.#{text.downcase}"
-    link = [ text, @import.fixes[key] ].compact.find { |answer| answer.match?(%r{\Ahttps?://\S+\z}i) }
-    return link if link
-
-    add_problem key, "Gallery link", "“#{text.truncate(40)}” should start with https://. It will be left blank.", options: nil, row: row
     nil
   end
 

@@ -2,8 +2,11 @@ class SaveLotsController < ApplicationController
   include SidebarLayout
 
   before_action :set_save_lot
-  before_action :require_editable, only: %i[edit owner confirm_reset reset]
-  before_action :require_modal, only: %i[edit owner confirm_reset]
+  before_action :require_editable, only: %i[edit owner build notes occupant move_in confirm_reset reset]
+  before_action :require_modal, only: %i[edit owner build notes occupant confirm_reset]
+
+  # The pop-ups that change one card on the lot's page, shown again if what's typed can't be saved
+  CARD_POPUPS = %w[owner build notes].freeze
 
   def show
   end
@@ -14,7 +17,40 @@ class SaveLotsController < ApplicationController
   def owner
   end
 
-  # Used by the Edit, Owner and Move out pop-ups, and the build status menu in the lot list.
+  def build
+  end
+
+  def notes
+  end
+
+  # Choose who lives on an ordinary home lot: a household without a home, or one moving from elsewhere
+  def occupant
+    @current = @save_lot.household
+    households = @save_lot.game_save.households.where.not(id: @current&.id).by_name.includes(:sims, :pets, :save_lot, :unit)
+    @homeless, @elsewhere = households.partition { |household| household.home_choice.nil? }
+  end
+
+  def move_in
+    current = @save_lot.household
+
+    if params[:move_out].present?
+      current&.update!(home_choice: nil)
+      return redirect_from_modal(save_lot_path(@save_lot), notice: current ? "#{current.name} moved out of #{@save_lot.name}." : "Nobody lives here.")
+    end
+
+    household = @save_lot.game_save.households.find_by(id: params[:household_id])
+    return redirect_from_modal(save_lot_path(@save_lot), notice: "No household was chosen.") unless household
+
+    Household.transaction do
+      current.update!(home_choice: nil) if current && current != household
+      household.update!(home_choice: "lot-#{@save_lot.id}")
+    end
+    redirect_from_modal save_lot_path(@save_lot), notice: "#{household.name} now lives at #{@save_lot.name}."
+  rescue ActiveRecord::RecordInvalid => error
+    redirect_from_modal save_lot_path(@save_lot), notice: error.record.errors.full_messages.to_sentence
+  end
+
+  # Used by the Edit, Move out and card pop-ups, and the build status menu in the lot list.
   def update
     @save_lot.assign_attributes(save_lot_params)
 
@@ -22,7 +58,7 @@ class SaveLotsController < ApplicationController
       if save_with_moves
         redirect_from_modal save_lot_path(@save_lot), notice: "Changes saved."
       else
-        popup = only_moves_needed? ? :move_out : :edit
+        popup = only_moves_needed? ? :move_out : (params[:popup].presence_in(CARD_POPUPS) || :edit)
         render popup, status: :unprocessable_content
       end
     elsif @save_lot.save

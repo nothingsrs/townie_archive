@@ -38,13 +38,6 @@ class HouseholdTest < ActiveSupport::TestCase
     assert_not @household.update(generation: 0)
   end
 
-  test "gallery link must be a web address" do
-    assert_not @household.update(gallery_url: "javascript:alert(1)")
-    assert @household.update(gallery_url: "https://www.ea.com/games/the-sims/the-sims-4/gallery")
-    assert @household.update(gallery_url: "")
-    assert_nil @household.gallery_url
-  end
-
   test "filters can be combined" do
     @household.update!(save_lot: @lot)
     all = game_saves(:one).households

@@ -1,6 +1,4 @@
 module SimsHelper
-  CAREER_KINDS = [ "Full-time", "Active", "Part-time", "Freelance", "School or university activity" ].freeze
-
   # "Young adult · She / her"
   def sim_summary(sim)
     [ sim.age.humanize, sim.pronouns ].compact.join(" · ")
@@ -28,11 +26,51 @@ module SimsHelper
       grouped_options_for_select({ "Occults" => occults, "Other" => Sim::OTHER_LIFE_STATES }, selected)
   end
 
+  # Each option says which ages can take it, so the form can offer only what fits the Sim's age
   def career_options(selected)
-    careers = Career.order(:position).group_by(&:kind)
-    groups = CAREER_KINDS.filter_map { |kind| [ kind, careers[kind].map { |career| [ career.name, career.id ] } ] if careers[kind] }
+    careers = Career.jobs.order(:position).group_by(&:kind)
+    groups = Career::JOB_KINDS.filter_map { |kind| [ kind, careers[kind].map { |career| career_option(career) } ] if careers[kind] }
 
     grouped_options_for_select(groups, selected)
+  end
+
+  # After-school activities for children and teens, or university activities for students.
+  # With no kind, it lists both, grouped, for the Sims list filter.
+  def activity_options(selected, kind = nil)
+    unless kind
+      groups = { "After-school activity" => "After-school (children and teens)", "University activity" => "University" }
+      activities = Career.activities.order(:position).group_by(&:kind)
+      return grouped_options_for_select(groups.filter_map { |name, label| [ label, activities[name].map { |activity| career_option(activity) } ] if activities[name] }, selected)
+    end
+
+    activities = Career.where(kind: kind).order(:position)
+    activities = activities.or(Career.where(id: selected)) if selected
+
+    options_for_select(activities.map { |activity| career_option(activity) }, selected)
+  end
+
+  def university_status_options = Sim.university_statuses.keys.map { |status| [ status.humanize, status ] }
+  def university_options = Sim::UNIVERSITIES.invert.to_a
+
+  # Each degree says where it's distinguished, so the checkbox only shows when it applies
+  def degree_options(selected)
+    options_for_select(Degree.order(:position).map { |degree| [ degree.name, degree.id, { data: { distinguished_at: degree.distinguished_at.join(" ") } } ] }, selected)
+  end
+
+  # "Enrolled · Foxbury Institute"
+  # "Distinguished · With honors"
+  def degree_note(sim)
+    notes = [ ("Distinguished" if sim.distinguished?), ("With honors" if sim.honors?) ].compact
+    notes.join(" · ").presence
+  end
+
+  def career_option(career)
+    [ career.name, career.id, { data: { ages: career.ages.join(" ") } } ]
+  end
+
+  # "Pip is a child, but Barista is for teens and older."
+  def misfit_sentence(sim, choice)
+    "#{sim.first_name} is #{sim.age.humanize.downcase.then { |age| age.match?(/\A[aeiou]/) ? "an #{age}" : "a #{age}" }}, but #{choice.name} is for #{choice.ages_label}."
   end
 
   # Grouped by category, with the ones for children and teens on their own at the end
@@ -44,5 +82,13 @@ module SimsHelper
       groups.map { |label, aspirations| [ label, aspirations.map { |aspiration| [ aspiration.name, aspiration.id ] } ] },
       selected
     )
+  end
+
+  CAS_GROUP_ORDER = %w[Emotional Hobby Lifestyle Social].freeze
+
+  # Traits for the picker, by heading: { "Emotional" => [traits], ... }
+  def trait_groups(scope)
+    groups = scope.order(:name).group_by(&:group)
+    groups.sort_by { |name, _| [ CAS_GROUP_ORDER.index(name) || CAS_GROUP_ORDER.size, name ] }.to_h
   end
 end

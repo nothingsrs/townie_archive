@@ -1,0 +1,22 @@
+<%= render "shared/modal", title: "Edit notes", subtitle: @save_lot.name_in_database do %>
+  <%= form_with model: @save_lot, class: "form" do |form| %>
+    <%= hidden_field_tag :popup, "notes", id: nil %>
+    <% if @save_lot.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @save_lot.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :notes, "Notes (optional)" %>
+      <%= form.text_area :notes, rows: 6, autofocus: true, placeholder: "Plans, stories, or anything you want to remember." %>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

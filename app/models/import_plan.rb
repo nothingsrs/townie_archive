@@ -65,7 +65,7 @@ class ImportPlan
       game_save: @save, name: name, funds: number(row, "funds", 0..Household::MAX_FUNDS, "Funds"),
       generation: number(row, "generation", 1..Household::MAX_GENERATION, "Generation", otherwise: "It will be 1.") || 1,
       roommates: yes?(row, "roommates", "Roommates"), ea_family: yes?(row, "ea_family", "EA family"),
-      gallery_url: gallery_link(row), notes: row["notes"]
+      notes: row["notes"]
     )
     return unless valid?(row, household)
 
@@ -135,13 +135,23 @@ class ImportPlan
     name = [ first_name, last_name ].compact.join(" ")
     return @repeated["sims"] << name if existing_sims.key?(key_for(name)) && !add_repeats?("sims")
 
+    # An activity typed in the Career column, as older spreadsheets and exports have it, goes where it belongs
+    job = choice(row, "career", "Career", careers) || nil
+    activity = choice(row, "school_activity", "School activity", activities)
+    activity, job = (activity || job), nil if job&.activity?
+
     sim = Sim.new(
       game_save: @save, first_name: first_name, last_name: last_name, pronouns: row["pronouns"],
       age: choice(row, "age", "Age", ages, otherwise: "It will be Young adult.") || "young_adult",
       life_state: choice(row, "life_state", "Life state", life_states, otherwise: "It will be Sim.") || "Sim",
       relationship_status: choice(row, "relationship_status", "Relationship status", relationships, otherwise: "It will be Single.") || "single",
-      career: choice(row, "career", "Career", careers) || nil, occupation: row["occupation"],
-      aspiration: choice(row, "aspiration", "Aspiration", aspirations), gallery_url: gallery_link(row), notes: row["notes"]
+      career: job, school_activity: activity, occupation: row["occupation"],
+      university_status: choice(row, "university_status", "University", university_statuses, otherwise: "It will be Not enrolled.") ||
+        (row["university"] || row["degree"] ? "enrolled" : "not_enrolled"),
+      university: choice(row, "university", "School", universities), degree: choice(row, "degree", "Degree", degrees),
+      distinguished: row["distinguished"] ? yes?(row, "distinguished", "Distinguished") : false,
+      honors: row["honors"] ? yes?(row, "honors", "Honors") : false,
+      aspiration: choice(row, "aspiration", "Aspiration", aspirations), notes: row["notes"]
     )
     return unless valid?(row, sim)
 

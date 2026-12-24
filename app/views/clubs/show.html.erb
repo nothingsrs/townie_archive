@@ -45,20 +45,30 @@
 
 <div class="card-row">
   <section class="card">
-    <h2>Description</h2>
+    <div class="card-heading">
+      <h2>Description</h2>
+      <% if @club.description.present? %>
+        <%= link_to "Change", edit_club_description_path(@club), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change description" } %>
+      <% end %>
+    </div>
     <% if @club.description.present? %>
       <p class="notes"><%= @club.description %></p>
     <% else %>
       <div class="empty-state">
         <strong>No description yet</strong>
         <p>Add a short description of what this club does and who it is for.</p>
-        <%= link_to "Add description", edit_club_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+        <%= link_to "Add description", edit_club_description_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
       </div>
     <% end %>
   </section>
 
   <section class="card">
-    <h2>Club leader</h2>
+    <div class="card-heading">
+      <h2>Club leader</h2>
+      <% if leader %>
+        <%= link_to "Change", edit_club_leader_path(@club), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change leader" } %>
+      <% end %>
+    </div>
     <% if leader %>
       <div class="home-summary">
         <h3><%= leader.name %></h3>
@@ -69,7 +79,7 @@
       <div class="empty-state">
         <strong>No leader yet</strong>
         <p>Choose the Sim who runs this club.</p>
-        <%= link_to "Choose leader", edit_club_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+        <%= link_to "Choose leader", edit_club_leader_path(@club), class: "button button-secondary", data: { turbo_frame: "modal" } %>
       </div>
     <% end %>
   </section>

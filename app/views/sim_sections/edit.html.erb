@@ -1,0 +1,19 @@
+<% controllers = { "career" => "age-options", "university" => "age-options", "household" => "new-household" }[@section] %>
+<%= render "shared/modal", title: SimSectionsController::TITLES[@section], subtitle: @sim.name_in_database do %>
+  <%= form_with model: @sim, url: sim_section_path(@sim, @section), method: :patch, class: "form form-wide", data: { controller: controllers } do |form| %>
+    <% if @sim.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @sim.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= render "sim_sections/#{@section}", form: form, sim: @sim %>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

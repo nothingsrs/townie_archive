@@ -72,6 +72,39 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "Fen Cottage", "Gym", 48_000 ], [ @lot.reload.name, @lot.lot_type.name, @lot.value ]
   end
 
+  test "the edit pop-up keeps to the name and lot type, and the cards change the rest" do
+    get edit_save_lot_url(@lot), headers: MODAL
+    assert_select "dialog select[name='save_lot[build_status]']", 0
+    assert_select "dialog textarea[name='save_lot[notes]']", 0
+
+    get save_lot_url(@lot)
+    assert_select ".card:has(h2:contains('Build and value')) a[href='#{build_save_lot_path(@lot)}']", "Change"
+    assert_select ".card:has(h2:contains('Notes')) a[href='#{notes_save_lot_path(@lot)}']", "Edit notes"
+
+    get build_save_lot_url(@lot), headers: MODAL
+    assert_select "dialog select[name='save_lot[build_status]']"
+    patch save_lot_url(@lot), headers: MODAL, as: :turbo_stream, params: { popup: "build", save_lot: { build_status: "completed", value: "52000" } }
+    assert_select "turbo-stream[action=redirect]"
+    assert_equal [ "completed", 52_000 ], [ @lot.reload.build_status, @lot.value ]
+
+    get notes_save_lot_url(@lot), headers: MODAL
+    patch save_lot_url(@lot), headers: MODAL, as: :turbo_stream, params: { popup: "notes", save_lot: { notes: "Beach shack" } }
+    assert_equal "Beach shack", @lot.reload.notes
+  end
+
+  test "a card pop-up stays open with its own fields when something can't be saved" do
+    patch save_lot_url(@lot), headers: MODAL, params: { popup: "build", save_lot: { value: "-5" } }
+    assert_response :unprocessable_content
+    assert_select "dialog h2", "Change build and value"
+  end
+
+  test "a locked lot's cards can't be changed" do
+    get build_save_lot_url(@locked), headers: MODAL
+    assert_redirected_to save_lot_url(@locked)
+    get save_lot_url(@locked)
+    assert_select "a", text: "Edit notes", count: 0
+  end
+
   test "keeps the pop-up open when the name is missing" do
     patch save_lot_url(@lot), headers: MODAL, params: { save_lot: { name: "" } }
 
@@ -183,5 +216,37 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
     get save_lot_url(@lot)
     assert_select "h3", "Willow Fen"
     assert_select "p", "Owner of this business"
+  end
+
+  test "an empty home's Add household lists households to move in, with a link to create one" do
+    home = save_lots(:crick_cabana)
+    home.households.each { |household| household.update!(home_choice: nil) }
+    pip = game_saves(:one).households.create!(name: "Pip Family")
+
+    get save_lot_url(home)
+    assert_select ".empty-state a[href='#{occupant_save_lot_path(home)}']", "Add household"
+
+    get occupant_save_lot_url(home), headers: MODAL
+    assert_select "dialog input[type=radio][value='#{pip.id}']"
+    assert_select "dialog a[href='#{new_household_path(lot: home.id)}']"
+
+    patch move_in_save_lot_url(home), params: { household_id: pip.id }
+    assert_equal home, pip.reload.save_lot
+
+    get save_lot_url(home)
+    assert_select ".card:has(h2:contains('Occupying household')) a[href='#{occupant_save_lot_path(home)}']", "Change"
+  end
+
+  test "changing who lives on a lot moves the old household out, and Move out leaves it empty" do
+    home = save_lots(:crick_cabana)
+    home.households.each { |household| household.update!(home_choice: nil) }
+    first, second = %w[First Second].map { |name| game_saves(:one).households.create!(name: name) }
+    first.update!(home_choice: "lot-#{home.id}")
+
+    patch move_in_save_lot_url(home), params: { household_id: second.id }
+    assert_equal [ nil, home ], [ first.reload.save_lot, second.reload.save_lot ]
+
+    patch move_in_save_lot_url(home), params: { move_out: "1" }
+    assert_nil second.reload.save_lot
   end
 end

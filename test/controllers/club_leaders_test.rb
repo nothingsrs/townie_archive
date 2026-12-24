@@ -85,4 +85,38 @@ class ClubLeadersTest < ActionDispatch::IntegrationTest
     get confirm_destroy_sim_url(sim), headers: { "Turbo-Frame" => "modal" }
     assert_select "dialog .size-warning", 0
   end
+
+  test "a club has a Change leader pop-up, like a dynasty's Change head" do
+    get club_url(@club)
+    assert_select ".card:has(h2:contains('Club leader')) a[href='#{edit_club_leader_path(@club)}']", "Change"
+
+    pip = game_saves(:one).sims.create!(first_name: "Pip")
+    get edit_club_leader_url(@club), headers: { "Turbo-Frame" => "modal" }
+    assert_select "dialog input[type=radio][value='#{pip.id}']", 1
+    assert_select "dialog input[type=radio][value='#{@odessa.id}']", 0, "the current leader isn't listed"
+
+    patch club_leader_url(@club), params: { sim_id: pip.id }
+    assert_equal pip, @club.reload.leader
+    assert_includes @club.sims, pip, "a leader who wasn't a member joins"
+    assert_includes @club.sims, @odessa, "the old leader stays a member"
+  end
+
+  test "a club's leader can be removed, and the empty card chooses one" do
+    patch club_leader_url(@club), params: { remove: "1" }
+    assert_nil @club.reload.leader
+    assert_includes @club.sims, @odessa
+
+    get club_url(@club)
+    assert_select ".card:has(h2:contains('Club leader')) .empty-state a[href='#{edit_club_leader_path(@club)}']", "Choose leader"
+  end
+
+  test "a club's description changes from its own pop-up" do
+    get edit_club_description_url(@club), headers: { "Turbo-Frame" => "modal" }
+    assert_select "dialog textarea[name='club[description]']"
+
+    patch club_description_url(@club), params: { club: { description: "We grow things." } }
+    assert_equal "We grow things.", @club.reload.description
+    get club_url(@club)
+    assert_select ".card:has(h2:contains('Description')) a[href='#{edit_club_description_path(@club)}']", "Change"
+  end
 end

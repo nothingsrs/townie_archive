@@ -46,12 +46,14 @@
 
 <div class="card-row">
   <section class="card">
-    <h2>Standing</h2>
+    <div class="card-heading">
+      <h2>Standing</h2>
+      <%= link_to "Change", edit_dynasty_standing_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change standing" } %>
+    </div>
     <dl class="stat-grid stat-grid-2 stat-grid-stack">
       <%= render "dynasties/level", name: "Prestige", level: @dynasty.prestige, color: "yellow" %>
       <%= render "dynasties/level", name: "Unity", level: @dynasty.unity, color: "green" %>
     </dl>
-    <p class="text-muted text-small">Change these with Edit.</p>
   </section>
 
   <section class="card">

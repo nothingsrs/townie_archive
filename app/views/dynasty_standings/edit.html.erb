@@ -1,0 +1,28 @@
+<%= render "shared/modal", title: "Change standing", subtitle: @dynasty.name_in_database do %>
+  <%= form_with model: @dynasty, url: dynasty_standing_path(@dynasty), method: :patch, class: "form" do |form| %>
+    <% if @dynasty.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @dynasty.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="form-row">
+      <% levels = Dynasty::LEVELS.map { |level| [ "Level #{level}", level ] } %>
+      <div class="field">
+        <%= form.label :prestige, "Prestige level" %>
+        <%= form.select :prestige, levels %>
+      </div>
+      <div class="field">
+        <%= form.label :unity, "Unity level" %>
+        <%= form.select :unity, levels %>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save standing", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

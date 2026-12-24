@@ -23,5 +23,21 @@
       <%= render "home/bar_list", title: "Sims by career track", note: "#{count}, including those without a career",
             rows: dashboard.sims_by_career, color: "teal" %>
     </div>
+
+    <% enrolled, graduated = dashboard.student_count("enrolled"), dashboard.student_count("graduated") %>
+    <div class="chart-grid chart-grid-3">
+      <dl class="stat-column">
+        <%= stat_card "Enrolled at university", enrolled, color: "blue",
+              note: "#{share(enrolled, grown_ups)} of #{grown_ups} young adults and older",
+              path: (sims_path(university: "enrolled", anchor: "list") if enrolled.positive?) %>
+        <%= stat_card "Graduated", graduated, color: "green",
+              note: "#{share(graduated, grown_ups)} of #{grown_ups} young adults and older",
+              path: (sims_path(university: "graduated", anchor: "list") if graduated.positive?) %>
+      </dl>
+      <%= render "home/bar_list", title: "Students by degree", note: "Enrolled and graduated Sims",
+            rows: dashboard.sims_by_degree, color: "blue", empty: "No Sims at university yet." %>
+      <%= render "home/bar_list", title: "Students by school", note: "Enrolled and graduated Sims",
+            rows: dashboard.sims_by_university, color: "purple", empty: "No Sims at university yet." %>
+    </div>
   <% end %>
 </section>

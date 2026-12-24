@@ -1,4 +1,5 @@
 <% career = %w[employed none].include?(filters[:career]) ? filters[:career] : filters[:career].to_i %>
+<% activity = %w[any none].include?(filters[:activity]) ? filters[:activity] : filters[:activity].to_i %>
 <% club = %w[any none].include?(filters[:club]) ? filters[:club] : filters[:club].to_i %>
 <% dynasty = %w[any none].include?(filters[:dynasty]) ? filters[:dynasty] : filters[:dynasty].to_i %>
 
@@ -27,6 +28,16 @@
   <div class="field">
     <%= form.label :career, "Career track" %>
     <%= form.select :career, options_for_select([ [ "Employed (young adult and older)", "employed" ], [ "No career", "none" ] ], career) + career_options(career), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :activity, "School activity" %>
+    <%= form.select :activity, options_for_select([ [ "In an activity", "any" ], [ "No activity", "none" ] ], activity) + activity_options(activity), include_blank: "All" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :university, "University" %>
+    <%= form.select :university, grouped_options_for_select({ "Status" => university_status_options, "School" => university_options }, filters[:university]), include_blank: "All" %>
   </div>
 
   <div class="field">

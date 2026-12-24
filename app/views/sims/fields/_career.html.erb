@@ -1,0 +1,23 @@
+<div class="form-row">
+  <div class="form" data-controller="career">
+    <div class="field">
+      <%= form.label :career_id, "Career track" %>
+      <%= form.select :career_id, career_options(sim.career_id), { include_blank: "No career" },
+            data: { career_target: "menu", age_options_target: "menu", hide_when_empty: true, action: "career#update" } %>
+    </div>
+    <div class="field" data-career-target="occupation">
+      <%= form.label :occupation, "What do they do? (optional)" %>
+      <%= form.text_field :occupation, maxlength: 100, placeholder: "e.g. Florist" %>
+    </div>
+    <div class="field" data-age-options-target="schoolAge">
+      <%= form.label :school_activity_id, "After-school activity", for: "sim_school_activity_id_after_school" %>
+      <%= form.select :school_activity_id, activity_options(sim.school_activity_id, "After-school activity"), { include_blank: "None" },
+            id: "sim_school_activity_id_after_school", data: { age_options_target: "menu" } %>
+    </div>
+    <p class="text-muted text-small" data-age-options-target="note" hidden>Only the jobs and activities this age can take in the game are listed.</p>
+  </div>
+  <div class="field">
+    <%= form.label :aspiration_id, "Aspiration" %>
+    <%= form.select :aspiration_id, aspiration_options(sim.aspiration_id), include_blank: "Not set" %>
+  </div>
+</div>

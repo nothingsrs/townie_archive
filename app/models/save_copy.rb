@@ -70,6 +70,9 @@ class SaveCopy
       { game_save_id: game_save.id, household_id: @households[sim.household_id] }
     end
 
+    copy(SimTrait.where(sim_id: sims.keys)) { |sim_trait| { sim_id: sims[sim_trait.sim_id] } }
+    copy(SimSkill.where(sim_id: sims.keys)) { |sim_skill| { sim_id: sims[sim_skill.sim_id] } }
+
     copy(SmallBusiness.where(game_save_id: original.id)) do |business|
       { game_save_id: game_save.id, owner_id: sims[business.owner_id], save_lot_id: @lots[business.save_lot_id] }
     end

@@ -1,4 +1,5 @@
 # Changing the email needs the current password, because the email is how you get back into an account.
+# An account made with Discord signs in with Discord, so it has no password to ask for.
 class AccountEmailsController < ApplicationController
   include SidebarLayout
 
@@ -12,8 +13,9 @@ class AccountEmailsController < ApplicationController
   end
 
   def update
-    # An empty challenge is still checked. A missing one wouldn't be.
-    if @user.update(params.expect(user: %i[email_address password_challenge]).with_defaults(password_challenge: ""))
+    # An empty challenge is still checked. A missing one wouldn't be. An account made with Discord has no password yet.
+    changes = @user.password_set? ? params.expect(user: %i[email_address password_challenge]).with_defaults(password_challenge: "") : params.expect(user: %i[email_address])
+    if @user.update(changes)
       redirect_from_modal account_path, notice: email_notice
     else
       render :edit, status: :unprocessable_content

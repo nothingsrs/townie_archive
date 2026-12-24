@@ -12,14 +12,15 @@ class AccountPasswordsController < ApplicationController
   end
 
   def update
-    @user.assign_attributes(
-      params.expect(user: %i[password password_confirmation password_challenge])
-            .with_defaults(password_confirmation: "", password_challenge: "")
-    )
+    # An account made with Discord has no password to check yet
+    fields = @user.password_set? ? %i[password password_confirmation password_challenge] : %i[password password_confirmation]
+    defaults = @user.password_set? ? { password_confirmation: "", password_challenge: "" } : { password_confirmation: "" }
+    @user.assign_attributes(params.expect(user: fields).with_defaults(defaults))
+    first_password = !@user.password_set?
 
     if new_password? && @user.save
       @user.sessions.where.not(id: Current.session.id).destroy_all
-      redirect_from_modal account_path, notice: "Password changed. Your other devices are signed out."
+      redirect_from_modal account_path, notice: first_password ? "Password set. You can sign in with your email too." : "Password changed. Your other devices are signed out."
     else
       render :edit, status: :unprocessable_content
     end

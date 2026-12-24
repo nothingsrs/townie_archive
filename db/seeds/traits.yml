@@ -1,237 +1,2871 @@
+# From the Sim traits tab of the static data sheet. kind: personality, toddler and infant are CAS traits;
+# reward and bonus are earned or come with an aspiration. A name can repeat across kinds, such as Clingy.
+# conflicts: Personality/CAS traits that can't be combined with this one.
 - name: Active
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Lazy]
+- name: Active Imagination
+  kind: personality
+  category: Lifestyle
+  ages: [child]
+  pack: Base Game
+  club_requirement: false
 - name: Adventurous
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Snowy Escape
+  club_requirement: true
 - name: Ambitious
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Lazy]
 - name: Animal Enthusiast
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Cottage Living
+  club_requirement: true
 - name: Art Lover
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Bookworm
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Bro
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Cat Lover
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Cats & Dogs
+  club_requirement: true
 - name: Chased by Death
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Life & Death
+  club_requirement: true
 - name: Cheerful
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Gloomy, Hot-Headed]
 - name: Childish
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Evil, Hates Children, Snob]
 - name: Child of the Islands
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Island Living
+  club_requirement: true
 - name: Child of the Ocean
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Island Living
+  club_requirement: true
 - name: Child of the Village
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: For Rent
+  club_requirement: true
 - name: Clumsy
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Competitive
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Adventure Awaits
+  club_requirement: true
 - name: Creative
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Cringe
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: For Rent
+  club_requirement: true
 - name: Dance Machine
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Get Together
+  club_requirement: true
 - name: Disruptive
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Enchanted by Nature
+  club_requirement: true
+  conflicts: [Mystical]
 - name: Dog Lover
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Cats & Dogs
+  club_requirement: true
 - name: Erratic
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Evil
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Childish, Good]
 - name: Family-Oriented
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Hates Children, Noncommittal]
 - name: Foodie
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Glutton]
 - name: Freegan
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Eco Lifestyle
+  club_requirement: true
+  conflicts: [Snob]
 - name: Geek
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Generous
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: For Rent
+  club_requirement: true
 - name: Genius
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Gloomy
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Cheerful, Hot-Headed]
 - name: Glutton
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Foodie, Squeamish]
 - name: Good
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Evil, Kleptomaniac, Mean]
 - name: Goofball
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Snob]
 - name: Green Fiend
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Eco Lifestyle
+  club_requirement: true
 - name: Hates Children
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Childish, Family-Oriented]
 - name: High Maintenance
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Spa Day
+  club_requirement: true
 - name: Hot-Headed
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Cheerful, Gloomy]
 - name: Horse Lover
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Horse Ranch
+  club_requirement: true
 - name: Insider
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Get Together
+  club_requirement: true
 - name: Infected
+  kind: personality
   category: Hidden
+  ages: [child, teen, young_adult, adult, elder]
   pack: StrangerVille
+  club_requirement: true
 - name: Jealous
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Kleptomaniac
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Good]
 - name: Lactose Intolerant
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Cottage Living
+  club_requirement: true
 - name: Lazy
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Active, Ambitious, Neat]
 - name: Loner
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Outgoing]
 - name: Lovebug
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Lovestruck
+  club_requirement: true
 - name: Loves Outdoors
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Squeamish]
 - name: Macabre
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Life & Death
+  club_requirement: true
 - name: Maker
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Eco Lifestyle
+  club_requirement: true
 - name: Materialistic
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Mean
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Good]
 - name: Music Lover
+  kind: personality
   category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Mystical
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Enchanted by Nature
+  club_requirement: true
+  conflicts: [Disruptive]
 - name: Neat
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Lazy, Slob]
 - name: Noncommittal
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Family-Oriented]
 - name: Nosy
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: For Rent
+  club_requirement: true
 - name: Outgoing
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Loner, Socially Awkward]
 - name: Overachiever
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: High School Years
+  club_requirement: true
 - name: Paranoid
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: StrangerVille
+  club_requirement: true
 - name: Party Animal
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: High School Years
+  club_requirement: true
+  conflicts: [Socially Awkward]
 - name: Perfectionist
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Plant Lover
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Enchanted by Nature
+  club_requirement: true
 - name: Practice Makes Perfect
+  kind: personality
   category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
 - name: Proper
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Snowy Escape
+  club_requirement: true
+  conflicts: [Slob]
 - name: Rancher
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Horse Ranch
-- name: Recycle Disciple
-  category: Hobby
-  pack: Eco Lifestyle
-- name: Romantic
-  category: Emotional
-  pack: Base Game
-- name: Romantically Reserved
-  category: Emotional
-  pack: Lovestruck
-- name: Self-Absorbed
-  category: Social
-  pack: Get Famous
-- name: Self-Assured
-  category: Emotional
-  pack: Base Game
-- name: Slob
-  category: Lifestyle
-  pack: Base Game
-- name: Skeptical
-  category: Lifestyle
+  club_requirement: true
+- name: Reborn
+  kind: personality
+  category: Reward
+  ages: [child, teen, young_adult, adult, elder]
   pack: Life & Death
-- name: Snob
-  category: Social
+  club_requirement: false
+- name: Recycle Disciple
+  kind: personality
+  category: Hobby
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: true
+- name: Romantic
+  kind: personality
+  category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
-- name: Socially Awkward
+  club_requirement: true
+- name: Romantically Reserved
+  kind: personality
+  category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Lovestruck
+  club_requirement: true
+- name: Seasoned Camp Counselor
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Seasoned Camp Director
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Seasoned Camper
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Seasoned Fitness Retreat Guest
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Seasoned Fitness Trainer
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Seasoned Romantic Host
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Seasoned Romantic Single
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Seasoned Retreat Leader
+  kind: reward
+  category: Getaway
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Self-Absorbed
+  kind: personality
   category: Social
-  pack: High School Years
-- name: Squeamish
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Get Famous
+  club_requirement: true
+- name: Self-Assured
+  kind: personality
   category: Emotional
-  pack: Outdoor Retreat
-- name: Unflirty
-  category: Emotional
-  pack: City Living
-- name: Vegetarian
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+- name: Slob
+  kind: personality
   category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
-- name: Wise
-  category: Emotional
-  pack: For Rent
-- name: Loyal
+  club_requirement: true
+  conflicts: [Neat, Proper, Squeamish]
+- name: Skeptical
+  kind: personality
+  category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: true
+- name: Snob
+  kind: personality
   category: Social
+  ages: [child, teen, young_adult, adult, elder]
   pack: Base Game
+  club_requirement: true
+  conflicts: [Childish, Freegan, Goofball]
+- name: Socially Awkward
+  kind: personality
+  category: Social
+  ages: [child, teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: true
+  conflicts: [Outgoing, Party Animal]
+- name: Squeamish
+  kind: personality
+  category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Outdoor Retreat
+  club_requirement: true
+  conflicts: [Glutton, Loves Outdoors, Slob]
+- name: Unflirty
+  kind: personality
+  category: Emotional
+  ages: [child, teen, young_adult, adult, elder]
+  pack: City Living
+  club_requirement: true
+- name: Vegetarian
+  kind: personality
+  category: Lifestyle
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+- name: Wise
+  kind: personality
+  category: Emotional
+  ages: [elder]
+  pack: For Rent
+  club_requirement: true
+- name: Loyal
+  kind: personality
+  category: Social
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: true
+- name: Angelic
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Charmer
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Clingy
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Fussy
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Independent
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Inquisitive
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Silly
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Wild
+  kind: toddler
+  category: null
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Cautious
+  kind: infant
+  category: null
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Sensitive
+  kind: infant
+  category: null
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Calm
+  kind: infant
+  category: null
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Intense
+  kind: infant
+  category: null
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Wiggly
+  kind: infant
+  category: null
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Sunny
+  kind: infant
+  category: null
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Animal Whisperer
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Cats & Dogs
+  club_requirement: false
+- name: Long Lived
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Survival Instinct
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Grand Champ Trainer
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Horse Ranch
+  club_requirement: false
+- name: Expressionistic
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Piper
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Poetic
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: World Renowned Actor/Actress
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Get Famous
+  club_requirement: false
+- name: Muse of the Maker
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Sacred Knitting Knowledge
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Nifty Knitting Stuff
+  club_requirement: false
+- name: Mastermind
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Tormentor
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Twisted Heart
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Pry of the Tiger
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Enhanced Kleptomaniac
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Merciless
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Ironclad Reputation
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Into the Everdew
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Delightfully Discordant
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Happily Harmonious
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Vicarious
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Matriach/Patriarch
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: I am the Master
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Vampires
+  club_requirement: false
+- name: Role Model
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Parenthood
+  club_requirement: false
+- name: Fresh Chef
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Potion Master
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Melt Master
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Nectar Know-It-All
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Horse Ranch
+  club_requirement: false
+- name: Batch Cook
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Home Chef Hustle Stuff
+  club_requirement: false
+- name: Shrewd
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Thrifty
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Booth Boss
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Home Chef Hustle Stuff
+  club_requirement: false
+- name: Home Manager Maven
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: A True Master
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Vampires
+  club_requirement: false
+- name: Ghost Whisperer
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Handy
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Higher Education
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Discover University
+  club_requirement: false
+- name: Motivational Speaker
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Museum Patron
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Jungle Adventure
+  club_requirement: false
+- name: Professional
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Slinger of Spells
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Webmaster
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Well Balanced Practitioner
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: In the Know
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: City Living
+  club_requirement: false
+- name: Hero of Strangerville
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: StrangerVille
+  club_requirement: false
+- name: Laid Back
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Island Living
+  club_requirement: false
+- name: Worldly Knowledge
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Fast & Fastidious
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Bust the Dust Kit
+  club_requirement: false
+- name: Filth Dweller
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Bust the Dust Kit
+  club_requirement: false
+- name: Tomarang Expert
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Player
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Companion
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Seasoned Romantic
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Lovestruck
+  club_requirement: false
+- name: Affection Aficionado
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Lovestruck
+  club_requirement: false
+- name: Naturalist
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Angler's Tranquility
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Appraiser
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Survivalist
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Outdoor Retreat
+  club_requirement: false
+- name: Treasure Hunter
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Jungle Adventure
+  club_requirement: false
+- name: Master Mixer
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Influentual Individual
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Nature Conservationalist
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Cottage Living
+  club_requirement: false
+- name: Attuned
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Crystal Creations Stuff
+  club_requirement: false
+- name: Nature's Best Bud
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Critter Enthusiast
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Hilarious
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Pefect Host
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Beloved
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Confidante
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Natural Leader
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Get Together
+  club_requirement: false
+- name: Regained Humanity
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Vampires
+  club_requirement: false
+- name: Unstoppable Fame
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Get Famous
+  club_requirement: false
+- name: Neighborly
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Beloved Brand
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Heroic Presence
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Journey to Batuu
+  club_requirement: false
+- name: Supreme Authority
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Journey to Batuu
+  club_requirement: false
+- name: Sleight of Hand
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Journey to Batuu
+  club_requirement: false
+- name: Untroubled
+  kind: reward
+  category: Teen aspiration reward
+  ages: [teen]
+  pack: High School Years
+  club_requirement: false
+- name: Highflier
+  kind: reward
+  category: Teen aspiration reward
+  ages: [teen]
+  pack: High School Years
+  club_requirement: false
+- name: Dauntless
+  kind: reward
+  category: Teen aspiration reward
+  ages: [teen]
+  pack: High School Years
+  club_requirement: false
+- name: Iconic
+  kind: reward
+  category: Teen aspiration reward
+  ages: [teen]
+  pack: High School Years
+  club_requirement: false
+- name: Calming Aura
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Spa Day
+  club_requirement: false
+- name: Self-Care Expertise
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Spa Day
+  club_requirement: false
+- name: Clear Perspective
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Spa Day
+  club_requirement: false
+- name: Fanged Friend
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Refined Lupine
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Chomp Champion
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Threatening Presence
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Lunar Link
+  kind: reward
+  category: Adult aspiration reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Creatively Gifted
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Base Game
+  club_requirement: false
+- name: Physically Gifted
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Base Game
+  club_requirement: false
+- name: Socially Gifted
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Base Game
+  club_requirement: false
+- name: Coolest Kid
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Mentally Gifted
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Base Game
+  club_requirement: false
+- name: Practiced Host
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Growing Together
+  club_requirement: false
+- name: Headstrong
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Growing Together
+  club_requirement: false
+- name: Pack Animal
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Growing Together
+  club_requirement: false
+- name: Idea Person
+  kind: reward
+  category: Child aspiration reward
+  ages: [child]
+  pack: Growing Together
+  club_requirement: false
+- name: Consumed by the Mother
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: StrangerVille
+  club_requirement: false
+- name: Death by Anger
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Beetles
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Death by Being Crushed by a Murphy Bed
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Tiny Living Stuff
+  club_requirement: false
+- name: Death by Being Swarmed by Flies
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Death by Cowplant
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Cuckoo Malfunction
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Death by Drowning
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Electrocution
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Embarrassment
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Falling from Heights
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Death by Fire
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Death by Flowers
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Death by Freezing
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Death by Heartbreak
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Lovestruck
+  club_requirement: false
+- name: Death by Hunger
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Killer Chicken
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Cottage Living
+  club_requirement: false
+- name: Death by Killer Rabbit
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Cottage Living
+  club_requirement: false
+- name: Death by Laughter
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Lightning
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Death by Meteorite
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Mold
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Death by Old Age
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Overexertion
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Death by Overheating
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Death by Poision
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Jungle Adventure
+  club_requirement: false
+- name: Death by Pufferfish
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: City Living
+  club_requirement: false
+- name: Death by Rabid Rodent Fever
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: My First Pet Stuff
+  club_requirement: false
+- name: Death by Spellcaster Overload
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Death by Steam
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Death by Stink Capsule
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Death by Sunlight
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Vampires
+  club_requirement: false
+- name: Death by Urban Myth
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Death by Vending Machine
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Ghastly Consequences
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Death by Murder of Crows
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Death by Emotional Starvation
+  kind: bonus
+  category: Death
+  ages: [teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Always Welcome
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Gym Rat
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Observant
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Speed Cleaner
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Great Storyteller
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Outdoor Retreat
+  club_requirement: false
+- name: Heat Acclimation
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Cold Acclimation
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Waterproof
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Inspired Explorer
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Super Mentor
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Morning Sim
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Night Owl
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Speed Reader
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Storm Chaser
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Free Services
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Marketable
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Stoves and Grills Master
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Outdoor Retreat
+  club_requirement: false
+- name: Creative Visionary
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Entrepeneural
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Frugal
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Independent
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Shameless
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Steel Bladder
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Incredibly Friendly
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Outdoor Retreat
+  club_requirement: false
+- name: Heatproof
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Ice Proof
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Beguiling
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Antiseptic
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Carefree
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Connections
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Fertile
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Great Kisser
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Paranormal Investigator
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Paranormal Stuff
+  club_requirement: false
+- name: Hardly Hungry
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Professional Slacker
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Savant
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Seldom Sleepy
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Super Green Thumb
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Needs No One
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Brave
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Forever Fresh
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Forever Full
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Never Weary
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Sincere
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Memorable
+  kind: reward
+  category: Satisfaction Reward
+  ages: [teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Happy Infant
+  kind: reward
+  category: Age Up
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Top Notch Infant
+  kind: reward
+  category: Age Up
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Unhappy Infant
+  kind: reward
+  category: Age Up
+  ages: [infant]
+  pack: Base Game
+  club_requirement: false
+- name: Happy Toddler
+  kind: reward
+  category: Age Up
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Top Notch Toddler
+  kind: reward
+  category: Age Up
+  ages: [toddler]
+  pack: Base Game
+  club_requirement: false
+- name: Romantic Sage
+  kind: reward
+  category: Age Up
+  ages: [child]
+  pack: Lovestruck
+  club_requirement: false
+- name: Responsible
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Irresponsible
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Good Manners
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Bad Manners
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Emotional Control
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Uncontrolled Emotions
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Mediator
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Argumentative
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Compassionate
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Insensitive
+  kind: reward
+  category: Character Value
+  ages: [young_adult]
+  pack: Parenthood
+  club_requirement: false
+- name: Clingy
+  kind: reward
+  category: Childhood Phase
+  ages: [child]
+  pack: Parenthood
+  club_requirement: false
+- name: Distant
+  kind: reward
+  category: Childhood Phase
+  ages: [teen]
+  pack: Parenthood
+  club_requirement: false
+- name: I'm a Bear
+  kind: reward
+  category: Childhood Phase
+  ages: [child]
+  pack: Parenthood
+  club_requirement: false
+- name: Loud
+  kind: reward
+  category: Childhood Phase
+  ages: [child, teen]
+  pack: Parenthood
+  club_requirement: false
+- name: Mean Streak
+  kind: reward
+  category: Childhood Phase
+  ages: [child, teen]
+  pack: Parenthood
+  club_requirement: false
+- name: Picky Eater
+  kind: reward
+  category: Childhood Phase
+  ages: [child, teen]
+  pack: Parenthood
+  club_requirement: false
+- name: Rebellious
+  kind: reward
+  category: Childhood Phase
+  ages: [child, teen]
+  pack: Parenthood
+  club_requirement: false
+- name: Neutral Confidence
+  kind: reward
+  category: Confidence
+  ages: [child]
+  pack: Growing Together
+  club_requirement: false
+- name: Low Confidence
+  kind: reward
+  category: Confidence
+  ages: [child]
+  pack: Growing Together
+  club_requirement: false
+- name: High Confidence
+  kind: reward
+  category: Confidence
+  ages: [child]
+  pack: Growing Together
+  club_requirement: false
+- name: High Self-Esteem
+  kind: reward
+  category: Confidence
+  ages: [teen, young_adult, adult, elder]
+  pack: Growing Together
+  club_requirement: false
+- name: Low Self-Esteem
+  kind: reward
+  category: Confidence
+  ages: [teen, young_adult, adult, elder]
+  pack: Growing Together
+  club_requirement: false
+- name: Valedictorian
+  kind: reward
+  category: High School
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Graduated with Honors
+  kind: reward
+  category: High School
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Graduated High School Early
+  kind: reward
+  category: High School
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Expelled from High School
+  kind: reward
+  category: High School
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: High School Dropout
+  kind: reward
+  category: High School
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Earned Online High School Diploma
+  kind: reward
+  category: High School
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Sickness Resistance
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Get to Work
+  club_requirement: false
+- name: Critically Acclaimed
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: City Living
+  club_requirement: false
+- name: Scouting Apitude
+  kind: reward
+  category: Career
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Master of the Sea
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Island Living
+  club_requirement: false
+- name: Natural Speaker
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Island Living
+  club_requirement: false
+- name: Seasoned Gamer
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Discover University
+  club_requirement: false
+- name: Mental Magister
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Discover University
+  club_requirement: false
+- name: Champion of the People
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Eco Engineer
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Legindary Stamina
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Charismatic Chrooner
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Cheer Champion
+  kind: reward
+  category: Career
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Chess Master
+  kind: reward
+  category: Career
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: L33T Hacker
+  kind: reward
+  category: Career
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Star Player
+  kind: reward
+  category: Career
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Resourceful Repairer
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Heart to Heart
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Lovestruck
+  club_requirement: false
+- name: Grim's Right Hand
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Holistic Healer
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Regal Romancer
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Blue Blood
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Former Noble Hustler
+  kind: reward
+  category: Career
+  ages: [young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Immortal
+  kind: reward
+  category: Occult
+  ages: [teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Werewolf Ally
+  kind: reward
+  category: Occult
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Friend of the Wildfangs
+  kind: reward
+  category: Occult
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Friend of the Moonwood Collective
+  kind: reward
+  category: Occult
+  ages: [teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Courage of Edith
+  kind: reward
+  category: Occult
+  ages: [teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Problem Fairy
+  kind: reward
+  category: Occult
+  ages: [teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Chopstick Savvy
+  kind: reward
+  category: Matriarch/Patriarch
+  ages: [teen, young_adult, adult, elder]
+  pack: City Living
+  club_requirement: false
+- name: Spice Hound
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Afizzionado
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Middling Mountaineer
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Capable Mountaineer
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Expert Mountaineer
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Snowy Escape
+  club_requirement: false
+- name: Authentic Prankster
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: The Knowledge
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Safe Keeper
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Public Menace
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Knowledgeable Leaser
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: For Rent
+  club_requirement: false
+- name: Perspectives on Death
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Reborn
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Supreme Trickster
+  kind: reward
+  category: Miscellaneous
+  ages: [young_adult, adult, elder]
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Utopian Advocate
+  kind: reward
+  category: Miscellaneous
+  ages: [young_adult, adult, elder]
+  pack: Businesses & Hobbies
+  club_requirement: false
+- name: Now You Gnome
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Budding Evil Persona
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Artfully Enriched
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Clever Rogue
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Growth Kindled
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Hobbyist
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Rooted Wanderer
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Suave Speaker
+  kind: reward
+  category: Miscellaneous
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Taste Refined
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Previously a Peculiar Plumbird
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Honorary Gibbi Point Local
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: 'Competive Spirit: Abysmal'
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: 'Competitive Spirit: Bad'
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: 'Competitive Spirit: Good'
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: 'Competitive Spirit: Excellent'
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Promised Noble Inheritance
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Threadshifter
+  kind: reward
+  category: Miscellaneous
+  ages: [teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Action Packed Childhood
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Annoyed Everyone and Everything
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Aspiring Author
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Aspiring Child Star
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Born for Politics
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Business-Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Center of Attention
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Child Caregiver
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Child Scientist
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Childhood Collector
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Childhood Environmentalist
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Childhood of Grief Survivor
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Childhood Naturalist
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Childhood Ocean Explorer
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Childhood of Crime
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Crafty Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Danger Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Establised Image as a Child
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Expanded Taste Buds
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Explorer Extraordinaire
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Fed Myself as a Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Fisher-kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Formed Bonds Away from Home
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Getaway Champion
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Good Student
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Had a Competitive Best Imaginary Friend
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Had a Creative Best Imaginary Friend
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Had a Goofball Best Imaginary Friend
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Had a Green Thumb as a Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Had an Evil Best Imaginary Friend
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Honorary Childhood Swim Team Member
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Honorary Childhood Touring Musician
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Horse Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Inspired Childhood Artist
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Into Archery as a Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Learned from the Past
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Lil' Techie
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Little Enthusiast
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Miniature Photographer
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Morbidly Curious as a Child
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Natural Survivalist
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Naturally Disciplined
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Pet Friend
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Played Doctor as a Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Practically a Fish
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Ran a Club as a Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Rebelled against Authority
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Rough'n Tumble Childhood
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Spy Kid
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Super Sibling
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Thoughtful Child
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Was a Best Friend
+  kind: bonus
+  category: Formative Moments
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Animal Affection
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Cats & Dogs
+  club_requirement: false
+- name: High Metabolism
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Muser
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Dastardly
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Fairy Influence
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Domestic
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Essence of Flavor
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Business Savvy
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Quick Learner
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Home Turf
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Multiple Packs
+  club_requirement: false
+- name: Alluring
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Collector
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Gregarious
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Prepared Voyager
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Journey to Batuu
+  club_requirement: false
+- name: Relatable
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: High School Years
+  club_requirement: false
+- name: Career-Minded
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Base Game
+  club_requirement: false
+- name: Spa Membership
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Spa Day
+  club_requirement: false
+- name: Lunar Confident
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Eco Master
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Entrepreneur
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Master Crafter
+  kind: bonus
+  category: Bonus aspiration
+  ages: [child, teen, young_adult, adult, elder]
+  pack: Eco Lifestyle
+  club_requirement: false
+- name: Father Winter's Baby
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Seasons
+  club_requirement: false
+- name: Sulani Mana
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Island Living
+  club_requirement: false
+- name: Weak Bloodline
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Strong Bloodline
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Ancient Bloodline
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Realm of Magic
+  club_requirement: false
+- name: Dormant Wolf
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Greater Wolf Blood
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Werewolves
+  club_requirement: false
+- name: Burning Soul
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Grimborn
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: Grim Descendant
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Life & Death
+  club_requirement: false
+- name: High Fae Lineage
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Enchanted by Nature
+  club_requirement: false
+- name: Peculiar Plumbird Baby
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Adventure Awaits
+  club_requirement: false
+- name: Mild Creative Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Mild Mental Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Mild Physical Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Moderate Cretive Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Moderate Mental Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Moderate Physical Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Moderate Social Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Strong Creative Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Strong Mental Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Strong Physcial Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false
+- name: Strong Social Affinity
+  kind: reward
+  category: Inherited
+  ages: [infant, toddler, child, teen, young_adult, adult, elder]
+  pack: Royalty & Legacy
+  club_requirement: false

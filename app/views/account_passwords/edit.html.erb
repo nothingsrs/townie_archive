@@ -1,13 +1,17 @@
-<%= render "shared/modal", title: "Change password", subtitle: "This signs you out on your other devices" do %>
+<% first = !@user.password_set? %>
+<%= render "shared/modal", title: first ? "Set a password" : "Change password",
+      subtitle: first ? "Then you can sign in with your email too" : "This signs you out on your other devices" do %>
   <%= form_with model: @user, url: account_password_path, method: :patch, class: "form" do |form| %>
     <%# Hidden, so password managers know which account this is for %>
     <%= email_field_tag :username, @user.email_address, autocomplete: "username", readonly: true, hidden: true %>
     <%= render "accounts/errors", user: @user %>
 
-    <div class="field">
-      <%= form.label :password_challenge, "Current password" %>
-      <%= form.password_field :password_challenge, required: true, autofocus: true, autocomplete: "current-password" %>
-    </div>
+    <% unless first %>
+      <div class="field">
+        <%= form.label :password_challenge, "Current password" %>
+        <%= form.password_field :password_challenge, required: true, autofocus: true, autocomplete: "current-password" %>
+      </div>
+    <% end %>
 
     <div class="field">
       <%= form.label :password, "New password" %>
@@ -23,7 +27,7 @@
 
     <div class="dialog-actions">
       <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
-      <%= form.submit "Change password", class: "button button-primary" %>
+      <%= form.submit first ? "Set password" : "Change password", class: "button button-primary" %>
     </div>
   <% end %>
 <% end %>

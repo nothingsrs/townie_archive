@@ -84,12 +84,21 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "dialog .form-errors"
   end
 
-  test "edits a dynasty" do
+  test "edits a dynasty's name and generation, and its standing from the page" do
     get edit_dynasty_url(@dynasty), headers: MODAL
+    assert_select "dialog select[name='dynasty[prestige]']", 0
+
+    patch dynasty_url(@dynasty), params: { dynasty: { name: "Hartwell Line", generation: 4 } }
+    assert_equal [ "Hartwell Line", 4 ], @dynasty.reload.then { |saved| [ saved.name, saved.generation ] }
+
+    get dynasty_url(@dynasty)
+    assert_select ".card:has(h2:contains('Standing')) a[href='#{edit_dynasty_standing_path(@dynasty)}']", "Change"
+    get edit_dynasty_standing_url(@dynasty), headers: MODAL
     assert_select "option[selected]", "Level 8"
 
-    patch dynasty_url(@dynasty), params: { dynasty: { name: "Hartwell Line", generation: 4, prestige: 7 } }
-    assert_equal [ "Hartwell Line", 4, 7, 8 ], @dynasty.reload.then { |saved| [ saved.name, saved.generation, saved.prestige, saved.unity ] }
+    patch dynasty_standing_url(@dynasty), params: { dynasty: { prestige: 7 } }
+    assert_equal [ 7, 8 ], @dynasty.reload.then { |saved| [ saved.prestige, saved.unity ] }
+    assert_redirected_to dynasty_url(@dynasty)
   end
 
   test "chooses ideals and skills" do

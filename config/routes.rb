@@ -10,6 +10,11 @@ Rails.application.routes.draw do
   resource :registration, only: %i[new create]
   resource :session
   resources :passwords, param: :token
+
+  get "auth/:provider/callback", to: "omniauth_callbacks#create"
+  get "auth/failure", to: "omniauth_callbacks#failure"
+  resource :social_signup, only: %i[new create]
+
   resources :game_saves, path: "saves", only: %i[index new create edit update] do
     patch :switch, on: :member
     resource :copy, only: %i[new create], controller: "game_save_copies"
@@ -28,6 +33,10 @@ Rails.application.routes.draw do
   resources :save_lots, path: "lots", only: %i[show edit update] do
     member do
       get :owner
+      get :build
+      get :occupant
+      patch :move_in
+      get :notes
       get :confirm_reset
       patch :reset
     end
@@ -37,13 +46,17 @@ Rails.application.routes.draw do
     get :confirm_destroy, on: :member
     resources :pets, only: %i[new create edit update destroy], shallow: true
     resources :members, only: %i[new create destroy], controller: "household_members"
+    resources :sections, only: %i[edit update], controller: "household_sections"
   end
 
   resources :sims do
     get :confirm_destroy, on: :member
     resources :clubs, only: %i[new create], controller: "sim_clubs"
     resource :dynasty, only: %i[new create], controller: "sim_dynasties"
+    resources :sections, only: %i[edit update], controller: "sim_sections"
   end
+
+  get "sims/:sim_id/skills", to: "sim_skills#index", as: :sim_skills
 
   resources :clubs do
     get :confirm_destroy, on: :member
@@ -51,12 +64,15 @@ Rails.application.routes.draw do
     resources :requirements, only: %i[new create destroy], controller: "club_requirements"
     resource :hangout, only: %i[edit update], controller: "club_hangouts"
     resource :activities, only: %i[edit update], controller: "club_activities"
+    resource :leader, only: %i[edit update], controller: "club_leaders"
+    resource :description, only: %i[edit update], controller: "club_descriptions"
   end
 
   resources :dynasties do
     get :confirm_destroy, on: :member
     resources :members, only: %i[new create edit update destroy], controller: "dynasty_memberships"
     resource :head, only: %i[edit update], controller: "dynasty_heads"
+    resource :standing, only: %i[edit update], controller: "dynasty_standings"
     resources :values, only: %i[edit update], controller: "dynasty_values"
     resources :relationships, only: %i[new create destroy], controller: "dynasty_relationships"
   end
@@ -77,6 +93,7 @@ Rails.application.routes.draw do
     get :confirm_destroy
     resource :email, only: %i[edit update], controller: "account_emails"
     resource :password, only: %i[edit update], controller: "account_passwords"
+    resources :logins, only: :destroy, controller: "account_logins"
   end
 
   resources :small_businesses, only: %i[new create edit update destroy]
@@ -86,6 +103,7 @@ Rails.application.routes.draw do
   resource :feedback, only: %i[new create]
 
   resource :theme, only: :update
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

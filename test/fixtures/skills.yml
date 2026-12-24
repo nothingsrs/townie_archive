@@ -1,9 +1,56 @@
+# Only Gardening is offered for club requirements, which club_details_test counts.
 gardening:
   name: Gardening
   pack: Base Game
   club_requirement: true
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
 
 pottery:
   name: Pottery
   pack: Businesses & Hobbies
   club_requirement: false
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+
+logic:
+  name: Logic
+  pack: Base Game
+  club_requirement: false
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+
+charisma:
+  name: Charisma
+  pack: Base Game
+  club_requirement: false
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+
+cooking:
+  name: Cooking
+  pack: Base Game
+  club_requirement: false
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+
+painting:
+  name: Painting
+  pack: Base Game
+  club_requirement: false
+  ages: [teen, young_adult, adult, elder]
+  max_level: 10
+
+potty:
+  name: Potty
+  pack: Base Game
+  club_requirement: false
+  ages: [toddler]
+  max_level: 3
+
+creativity:
+  name: Creativity
+  pack: Base Game
+  club_requirement: false
+  ages: [child]
+  max_level: 10

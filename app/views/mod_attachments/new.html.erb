@@ -1,9 +1,9 @@
 <% names = ModAttachment::KINDS.transform_values(&:pluralize) %>
 
 <%= render "shared/modal", title: "Attach to a record", subtitle: @mod.name do %>
-  <nav class="jump-links kind-links" aria-label="What to attach it to">
+  <nav class="tab-picker" aria-label="What to attach it to">
     <% names.each do |kind, name| %>
-      <%= link_to name, new_mod_attachment_path(@mod, kind: kind), class: "jump-link", aria: { current: ("true" if kind == @kind) } %>
+      <%= link_to name, new_mod_attachment_path(@mod, kind: kind), aria: { current: ("true" if kind == @kind) } %>
     <% end %>
   </nav>
 

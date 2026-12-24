@@ -1,0 +1,6 @@
+/* The University part of the Sim form */
+.university-fields { min-width: 0; margin: 0; padding: var(--space-4) 0 0; border: 0; border-top: 1px solid var(--border-default); }
+.university-fields legend { padding: 0; font-weight: var(--weight-bold); }
+.university-fields .checkbox-row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.university-fields[hidden], .university-fields [hidden] { display: none; }
+.university-fields.university-fields-alone { padding: 0; border-top: 0; }

@@ -1,177 +1,238 @@
+# Careers, part-time jobs and activities, from the "Careers" tab of the static data sheet.
+# ages lists the ages that can take each one in the game, without mods.
 - name: Self-Employed
   kind: Freelance
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Astronaut
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Athlete
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Business
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Criminal
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Culinary
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Entertainer
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Painter
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Secret Agent
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Style Influencer
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Tech Guru
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Writer
   kind: Full-time
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Critic
   kind: Full-time
   pack: City Living
+  ages: [young_adult, adult, elder]
 - name: Politician
   kind: Full-time
   pack: City Living
+  ages: [young_adult, adult, elder]
 - name: Social Media
   kind: Full-time
   pack: City Living
+  ages: [young_adult, adult, elder]
 - name: Gardener
   kind: Full-time
   pack: Seasons
+  ages: [young_adult, adult, elder]
 - name: Military
   kind: Full-time
   pack: StrangerVille
+  ages: [young_adult, adult, elder]
 - name: Conservationist
   kind: Full-time
   pack: Island Living
+  ages: [young_adult, adult, elder]
 - name: Education
   kind: Full-time
   pack: Discover University
+  ages: [young_adult, adult, elder]
 - name: Engineer
   kind: Full-time
   pack: Discover University
+  ages: [young_adult, adult, elder]
 - name: Law
   kind: Full-time
   pack: Discover University
+  ages: [young_adult, adult, elder]
 - name: Civil Designer
   kind: Full-time
   pack: Eco Lifestyle
+  ages: [young_adult, adult, elder]
 - name: Salaryperson
   kind: Full-time
   pack: Snowy Escape
+  ages: [young_adult, adult, elder]
 - name: Romance Consultant
   kind: Full-time
   pack: Lovestruck
+  ages: [young_adult, adult, elder]
 - name: Undertaker
   kind: Full-time
   pack: Life & Death
+  ages: [young_adult, adult, elder]
 - name: Park Worker
   kind: Full-time
   pack: Adventure Awaits
+  ages: [teen, young_adult, adult, elder]
 - name: Detective
   kind: Active
   pack: Get to Work
+  ages: [young_adult, adult, elder]
 - name: Doctor
   kind: Active
   pack: Get to Work
+  ages: [young_adult, adult, elder]
 - name: Scientist
   kind: Active
   pack: Get to Work
+  ages: [young_adult, adult, elder]
 - name: Actor
   kind: Active
   pack: Get Famous
+  ages: [young_adult, adult, elder]
 - name: Interior Decorator
   kind: Active
   pack: Dream Home Decorator
+  ages: [young_adult, adult, elder]
 - name: Reaper
   kind: Active
   pack: Life & Death
+  ages: [young_adult, adult, elder]
 - name: Naturopath
   kind: Active
   pack: Enchanted by Nature
+  ages: [young_adult, adult, elder]
 - name: Noble
   kind: Active
   pack: Royalty & Legacy
+  ages: [young_adult, adult, elder]
 - name: Babysitter
   kind: Part-time
   pack: Base Game
+  ages: [teen, young_adult, adult, elder]
 - name: Barista
   kind: Part-time
   pack: Base Game
+  ages: [teen, young_adult, adult, elder]
 - name: Fast Food Employee
   kind: Part-time
   pack: Base Game
+  ages: [teen, young_adult, adult, elder]
 - name: Manual Laborer
   kind: Part-time
   pack: Base Game
+  ages: [teen, young_adult, adult, elder]
 - name: Retail Employee
   kind: Part-time
   pack: Base Game
+  ages: [teen, young_adult, adult, elder]
 - name: Diver
   kind: Part-time
   pack: Island Living
+  ages: [teen, young_adult, adult, elder]
 - name: Fisherman
   kind: Part-time
   pack: Island Living
+  ages: [teen, young_adult, adult, elder]
 - name: Lifeguard
   kind: Part-time
   pack: Island Living
+  ages: [teen, young_adult, adult, elder]
 - name: Simfluencer
   kind: Part-time
   pack: High School Years
+  ages: [teen, young_adult, adult, elder]
 - name: Video Game Streamer
   kind: Part-time
   pack: High School Years
+  ages: [teen, young_adult, adult, elder]
 - name: Handyperson
   kind: Part-time
   pack: For Rent
+  ages: [teen, young_adult, adult, elder]
 - name: Freelance Artist
   kind: Freelance
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Freelance Programmer
   kind: Freelance
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Freelance Writer
   kind: Freelance
   pack: Base Game
+  ages: [young_adult, adult, elder]
 - name: Freelance Fashion Photographer
   kind: Freelance
   pack: Moschino Stuff
+  ages: [young_adult, adult, elder]
 - name: Freelance Crafter
   kind: Freelance
   pack: Eco Lifestyle
+  ages: [young_adult, adult, elder]
 - name: Paranormal Investigator
   kind: Freelance
   pack: Paranormal Stuff
+  ages: [young_adult, adult, elder]
 - name: Cheer Team Member
-  kind: School or university activity
+  kind: After-school activity
   pack: High School Years
+  ages: [teen]
 - name: Chess Team Member
-  kind: School or university activity
+  kind: After-school activity
   pack: High School Years
+  ages: [teen]
 - name: Computer Team Member
-  kind: School or university activity
+  kind: After-school activity
   pack: High School Years
+  ages: [teen]
 - name: Football Team Member
-  kind: School or university activity
+  kind: After-school activity
   pack: High School Years
+  ages: [teen]
 - name: Drama Club
-  kind: School or university activity
+  kind: After-school activity
   pack: Get Famous
+  ages: [child, teen]
 - name: Scout
-  kind: School or university activity
+  kind: After-school activity
   pack: Seasons
+  ages: [child, teen]
 - name: E-Sports Competitor
-  kind: School or university activity
+  kind: University activity
   pack: Discover University
+  ages: [young_adult, adult, elder]
 - name: Soccer Team Player
-  kind: School or university activity
+  kind: University activity
   pack: Discover University
+  ages: [young_adult, adult, elder]

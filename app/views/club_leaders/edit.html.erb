@@ -1,0 +1,30 @@
+<%= render "shared/modal", title: @club.leader ? "Change leader" : "Choose leader", subtitle: @club.name do %>
+  <% if @members.any? || @others.any? %>
+    <%= form_with url: club_leader_path(@club), method: :patch, class: "form" do |form| %>
+      <% row = ->(sim) { [ sim.id, sim.name, [ sim_summary(sim), sim.household&.name ].compact.join(" · ") ] } %>
+      <% if @members.any? %>
+        <%= render "shared/checkbox_list", legend: "Members", field: "sim_id", single: true, rows: @members.map(&row) %>
+      <% end %>
+      <% if @others.any? %>
+        <%= render "shared/checkbox_list", legend: "Other Sims", field: "sim_id", single: true, rows: @others.map(&row) %>
+      <% end %>
+      <p class="dialog-hint">
+        A Sim who isn't a member joins the club as its leader.<%= " #{@club.leader.name} stays in the club as a member." if @club.leader %>
+      </p>
+
+      <div class="dialog-actions">
+        <% if @club.leader %>
+          <%= form.button "Remove leader", name: "remove", value: "1", formnovalidate: true, class: "button button-danger" %>
+        <% end %>
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Make leader", class: "button button-primary" %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <strong>No Sims to choose</strong>
+      <p>There aren't any other Sims in this save yet.</p>
+      <%= link_to "Create a Sim", new_sim_path, class: "button button-secondary" %>
+    </div>
+  <% end %>
+<% end %>

@@ -2,8 +2,28 @@ education:
   name: Education
   kind: Full-time
   pack: Discover University
+  ages: [young_adult, adult, elder]
 
 self_employed:
   name: Self-Employed
   kind: Freelance
   pack: Base Game
+  ages: [young_adult, adult, elder]
+
+barista:
+  name: Barista
+  kind: Part-time
+  pack: Base Game
+  ages: [teen, young_adult, adult, elder]
+
+drama_club:
+  name: Drama Club
+  kind: After-school activity
+  pack: Get Famous
+  ages: [child, teen]
+
+chess_team:
+  name: Chess Team Member
+  kind: After-school activity
+  pack: High School Years
+  ages: [teen]

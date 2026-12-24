@@ -18,7 +18,7 @@ class ClubRequirement < ApplicationRecord
   SKILL_LEVELS = 2..10
 
   # Sims don't have these yet, so nobody can be checked against them
-  NOT_TRACKED = %w[trait skill celebrity].freeze
+  NOT_TRACKED = %w[celebrity].freeze
 
   belongs_to :club
 
@@ -31,11 +31,11 @@ class ClubRequirement < ApplicationRecord
   def self.values_for(kind)
     case kind
     when "age" then AGES.keys
-    when "career" then [ ANY_CAREER, *Career.order(:name).pluck(:name) ]
+    when "career" then [ ANY_CAREER, *Career.jobs.order(:name).pluck(:name) ]
     when "relationship" then RELATIONSHIPS
     when "wealth" then WEALTH.keys
     when "life_state" then LIFE_STATES
-    when "trait" then Trait.order(:name).pluck(:name)
+    when "trait" then Trait.where(club_requirement: true).order(:name).pluck(:name)
     when "skill" then Skill.where(club_requirement: true).order(:name).pluck(:name)
     when "celebrity" then CELEBRITY_LEVELS
     else []
@@ -57,6 +57,8 @@ class ClubRequirement < ApplicationRecord
     when "age" then sim.age == AGES.fetch(value)
     when "career" then value == ANY_CAREER ? sim.career.present? : sim.career&.name == value
     when "relationship" then sim.married? == (value == "Married")
+    when "trait" then sim.traits.any? { |trait| trait.name == value }
+    when "skill" then sim.sim_skills.any? { |sim_skill| sim_skill.skill.name == value && sim_skill.level >= level.to_i }
     when "life_state" then value == NON_OCCULT ? Sim::OCCULTS.exclude?(sim.life_state) : sim.life_state == value
     when "wealth"
       funds = sim.household&.funds

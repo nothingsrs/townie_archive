@@ -13,6 +13,8 @@
       <p role="status" class="form-notice"><%= notice %></p>
     <% end %>
 
+    <%= render "shared/social_logins" %>
+
     <%= form_with url: session_path, class: "form" do |form| %>
       <div class="field">
         <%= form.label :email_address, "Email" %>

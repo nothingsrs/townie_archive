@@ -33,9 +33,33 @@
   <%= render "households/size_warning", household: household %>
 <% end %>
 
+<% if (trait_warnings = @sim.trait_warnings).any? %>
+  <%= dismissible_warning :trait_fit, @sim, situation: [ @sim.age, @sim.trait_ids.sort ] do %>
+    <strong><%= trait_warnings.join(" ") %></strong>
+    It still saves, for players with mods. Change the traits with Change, or dismiss this if you use a mod.
+  <% end %>
+<% end %>
+
+<% if (skill_warnings = @sim.skill_warnings).any? %>
+  <%= dismissible_warning :skill_fit, @sim, situation: [ @sim.age, @sim.sim_skills.map(&:skill_id).sort ] do %>
+    <strong><%= skill_warnings.join(" ") %></strong>
+    It still saves, for players with mods. Change the skills with Change, or dismiss this if you use a mod.
+  <% end %>
+<% end %>
+
+<% if @sim.misfits.any? %>
+  <%= dismissible_warning :age_fit, @sim, situation: [ @sim.age, @sim.career_id, @sim.school_activity_id ] do %>
+    <strong><%= @sim.misfits.map { |choice| misfit_sentence(@sim, choice) }.join(" ") %></strong>
+    The game doesn't allow this without mods. Change the age with Edit or the choice with Change, or dismiss this if you use a mod.
+  <% end %>
+<% end %>
+
 <div class="card-row">
   <section class="card">
-    <h2>Career and aspiration</h2>
+    <div class="card-heading">
+      <h2>Career and aspiration</h2>
+      <%= link_to "Change", edit_sim_section_path(@sim, "career"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change career and aspiration" } %>
+    </div>
     <dl class="stat-grid stat-grid-2 stat-grid-stack">
       <div class="stat">
         <dt><i style="background: var(--accent-teal)"></i>Career track</dt>
@@ -49,11 +73,22 @@
         <dd><%= @sim.aspiration&.name || "Not set" %></dd>
         <% if @sim.aspiration %><dd class="stat-note"><%= @sim.aspiration.category %></dd><% end %>
       </div>
+      <% if @sim.child? || @sim.teen? %>
+        <div class="stat">
+          <dt><i style="background: var(--accent-purple)"></i>After-school activity</dt>
+          <dd><%= @sim.school_activity&.name || "None" %></dd>
+        </div>
+      <% end %>
     </dl>
   </section>
 
   <section class="card">
-    <h2>Household</h2>
+    <div class="card-heading">
+      <h2>Household</h2>
+      <% if household %>
+        <%= link_to "Change", edit_sim_section_path(@sim, "household"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change household" } %>
+      <% end %>
+    </div>
     <% if household %>
       <div class="home-summary">
         <h3><%= household.name %></h3>
@@ -63,12 +98,74 @@
     <% else %>
       <div class="empty-state">
         <strong>No household</strong>
-        <p>Choose one for <%= @sim.first_name %> with Edit.</p>
-        <%= link_to "Choose household", edit_sim_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+        <p>Add <%= @sim.first_name %> to a household, or start a new one.</p>
+        <%= link_to "Choose household", edit_sim_section_path(@sim, "household"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
       </div>
     <% end %>
   </section>
 </div>
+
+<%# Infants have no skills in the game, so their Traits card has the row to itself %>
+<div class="<%= "card-row" unless @sim.age == "infant" %>">
+  <% unless @sim.age == "infant" %>
+    <%= render "sims/skills_card", sim: @sim %>
+  <% end %>
+  <section class="card">
+    <div class="card-heading">
+      <h2>Traits</h2>
+      <% if @sim.traits.any? %>
+        <%= link_to "Change", edit_sim_section_path(@sim, "traits"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change traits" } %>
+      <% end %>
+    </div>
+    <% if @sim.traits.any? %>
+      <% [ [ "Personality/CAS · #{@sim.cas_traits.size} of #{@sim.cas_limit}", @sim.cas_traits, "chip-teal" ],
+           [ "Reward and other traits", @sim.earned_traits, "chip-yellow" ] ].each do |heading, traits, tone| %>
+        <% next if traits.empty? %>
+        <div class="trait-list">
+          <h3><%= heading %></h3>
+          <ul class="chip-row">
+            <% traits.each do |trait| %><li class="chip <%= tone %>"><%= trait.name %></li><% end %>
+          </ul>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="empty-state">
+        <strong>No traits yet</strong>
+        <p>Choose <%= @sim.first_name %>'s Personality/CAS traits, and any they've earned.</p>
+        <%= link_to "Choose traits", edit_sim_section_path(@sim, "traits"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+</div>
+
+<% if @sim.grown_up? %>
+  <section class="card">
+    <div class="card-heading">
+      <h2>University</h2>
+      <%= link_to "Change", edit_sim_section_path(@sim, "university"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change university" } %>
+    </div>
+    <dl class="stat-grid">
+      <div class="stat">
+        <dt><i style="background: var(--accent-blue)"></i>Status</dt>
+        <dd><%= @sim.university_status.humanize %></dd>
+      </div>
+      <div class="stat">
+        <dt><i style="background: var(--accent-teal)"></i>School</dt>
+        <dd><%= @sim.university_name || "Not set" %></dd>
+      </div>
+      <div class="stat">
+        <dt><i style="background: var(--accent-pink)"></i>Degree</dt>
+        <dd><%= @sim.degree&.name || "Not set" %></dd>
+        <% if (note = degree_note(@sim)) %><dd class="stat-note"><%= note %></dd><% end %>
+      </div>
+      <div class="stat">
+        <dt><i style="background: var(--accent-purple)"></i>University activity</dt>
+        <dd><%= @sim.school_activity&.kind == "University activity" ? @sim.school_activity.name : "None" %></dd>
+        <% unless @sim.enrolled? %><dd class="stat-note">Only while enrolled</dd><% end %>
+      </div>
+    </dl>
+  </section>
+<% end %>
 
 <% clubs = @sim.clubs.sorted("name").includes(:club_memberships) %>
 <% membership = @sim.dynasty_membership %>
@@ -166,10 +263,11 @@
 
 <%= render "shared/record_mods", record: @sim %>
 
-<%= render "shared/gallery", url: @sim.gallery_url %>
-
 <section class="card">
-  <h2>Notes</h2>
+  <div class="card-heading">
+    <h2>Notes</h2>
+    <%= link_to "Edit notes", edit_sim_section_path(@sim, "notes"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Edit notes" } %>
+  </div>
   <% if @sim.notes.present? %>
     <p class="notes"><%= @sim.notes %></p>
   <% else %>

@@ -1,0 +1,10 @@
+<% skill = sim_skill.skill %>
+<li class="skill-row">
+  <div class="skill-row-top">
+    <strong><%= skill.name %></strong>
+    <span class="text-muted text-small">Level <%= sim_skill.level %> of <%= skill.max_level %></span>
+  </div>
+  <div class="level-bar" aria-hidden="true">
+    <% skill.levels.each do |step| %><i class="<%= "filled" if step <= sim_skill.level %>"></i><% end %>
+  </div>
+</li>

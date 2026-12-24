@@ -29,7 +29,7 @@ class SaveExport
 
   # Loaded once each, because several tabs use them
   def households = @households ||= @game_save.households.by_name.includes(:pets, :unit).to_a
-  def sims = @sims ||= @game_save.sims.by_name.includes(:career, :aspiration).to_a
+  def sims = @sims ||= @game_save.sims.by_name.includes(:career, :school_activity, :degree, :aspiration).to_a
   def clubs = @clubs ||= @game_save.clubs.sorted("name").includes(:requirements, :activities, :club_memberships, :hangout_lot_type).to_a
   def dynasties = @dynasties ||= @game_save.dynasties.sorted("name").includes(:dynasty_memberships).to_a
 
@@ -76,21 +76,23 @@ class SaveExport
   def household_rows
     rows = households.map do |household|
       [ household.name, *place(household.save_lot_id), household.unit&.name, household.funds, household.generation,
-        yes_no(household.roommates?), yes_no(household.ea_family?), household.gallery_url, household.notes, household.id ]
+        yes_no(household.roommates?), yes_no(household.ea_family?), household.notes, household.id ]
     end
 
-    [ [ "Household name", "World", "Lot", "Unit", "Funds", "Generation", "Roommates", "EA family", "Gallery link", "Notes", "ID" ], *rows ]
+    [ [ "Household name", "World", "Lot", "Unit", "Funds", "Generation", "Roommates", "EA family", "Notes", "ID" ], *rows ]
   end
 
   def sim_rows
     rows = sims.map do |sim|
       [ sim.first_name, sim.last_name, sim.pronouns, sim.relationship_status.humanize, sim.age.humanize, sim.life_state,
         sim.career&.name || "No career", sim.aspiration&.name, household_names[sim.household_id], sim.notes,
-        sim.occupation, sim.gallery_url, sim.id ]
+        sim.occupation, sim.school_activity&.name, sim.university_status.humanize, sim.university_name,
+        sim.degree&.name, yes_no(sim.distinguished?), yes_no(sim.honors?), sim.id ]
     end
 
     [ [ "First name", "Last name", "Pronouns", "Relationship status", "Age", "Life state", "Career", "Aspiration",
-        "Household", "Notes", "Occupation", "Gallery link", "ID" ], *rows ]
+        "Household", "Notes", "Occupation", "School activity", "University", "School", "Degree", "Distinguished", "Honors",
+        "ID" ], *rows ]
   end
 
   def pet_rows

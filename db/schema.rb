@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_001400) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "ages", default: [], null: false, array: true
     t.index ["name"], name: "index_careers_on_name", unique: true
   end
 
@@ -85,6 +86,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.index ["hangout_lot_id"], name: "index_clubs_on_hangout_lot_id"
     t.index ["hangout_lot_type_id"], name: "index_clubs_on_hangout_lot_type_id"
     t.index ["leader_id"], name: "index_clubs_on_leader_id"
+  end
+
+  create_table "degrees", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "distinguished_at", default: [], null: false, array: true
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_degrees_on_name", unique: true
   end
 
   create_table "dismissed_warnings", force: :cascade do |t|
@@ -161,7 +171,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.integer "generation", default: 1, null: false
     t.boolean "ea_family", default: false, null: false
     t.boolean "roommates", default: false, null: false
-    t.string "gallery_url"
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -169,6 +178,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.index ["game_save_id"], name: "index_households_on_game_save_id"
     t.index ["save_lot_id"], name: "index_households_on_save_lot_id", unique: true, where: "(unit_id IS NULL)"
     t.index ["unit_id"], name: "index_households_on_unit_id", unique: true
+  end
+
+  create_table "identities", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "provider", null: false
+    t.string "uid", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["provider", "uid"], name: "index_identities_on_provider_and_uid", unique: true
+    t.index ["user_id", "provider"], name: "index_identities_on_user_id_and_provider", unique: true
+    t.index ["user_id"], name: "index_identities_on_user_id"
   end
 
   create_table "imports", force: :cascade do |t|
@@ -293,6 +313,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "sim_skills", force: :cascade do |t|
+    t.bigint "sim_id", null: false
+    t.bigint "skill_id", null: false
+    t.integer "level", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sim_id", "skill_id"], name: "index_sim_skills_on_sim_id_and_skill_id", unique: true
+    t.index ["skill_id"], name: "index_sim_skills_on_skill_id"
+  end
+
+  create_table "sim_traits", force: :cascade do |t|
+    t.bigint "sim_id", null: false
+    t.bigint "trait_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sim_id", "trait_id"], name: "index_sim_traits_on_sim_id_and_trait_id", unique: true
+    t.index ["trait_id"], name: "index_sim_traits_on_trait_id"
+  end
+
   create_table "sims", force: :cascade do |t|
     t.bigint "game_save_id", null: false
     t.bigint "household_id"
@@ -305,14 +344,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.string "life_state", default: "Sim", null: false
     t.string "relationship_status", default: "single", null: false
     t.string "occupation"
-    t.string "gallery_url"
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "school_activity_id"
+    t.string "university_status", default: "not_enrolled", null: false
+    t.string "university"
+    t.bigint "degree_id"
+    t.boolean "distinguished", default: false, null: false
+    t.boolean "honors", default: false, null: false
     t.index ["aspiration_id"], name: "index_sims_on_aspiration_id"
     t.index ["career_id"], name: "index_sims_on_career_id"
+    t.index ["degree_id"], name: "index_sims_on_degree_id"
     t.index ["game_save_id"], name: "index_sims_on_game_save_id"
     t.index ["household_id"], name: "index_sims_on_household_id"
+    t.index ["school_activity_id"], name: "index_sims_on_school_activity_id"
   end
 
   create_table "skills", force: :cascade do |t|
@@ -321,6 +367,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.boolean "club_requirement", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "ages", default: [], null: false, array: true
+    t.integer "max_level", default: 10, null: false
     t.index ["name"], name: "index_skills_on_name", unique: true
   end
 
@@ -340,11 +388,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
 
   create_table "traits", force: :cascade do |t|
     t.string "name", null: false
-    t.string "category", null: false
+    t.string "category"
     t.string "pack", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["name"], name: "index_traits_on_name", unique: true
+    t.string "kind", default: "personality", null: false
+    t.string "ages", default: [], null: false, array: true
+    t.boolean "club_requirement", default: false, null: false
+    t.string "conflicts", default: [], null: false, array: true
+    t.index ["name", "kind"], name: "index_traits_on_name_and_kind", unique: true
   end
 
   create_table "units", force: :cascade do |t|
@@ -370,6 +422,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
     t.bigint "current_game_save_id"
     t.datetime "password_changed_at"
     t.datetime "email_confirmed_at"
+    t.boolean "password_set", default: true, null: false
     t.index ["current_game_save_id"], name: "index_users_on_current_game_save_id"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
@@ -407,6 +460,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
   add_foreign_key "households", "game_saves"
   add_foreign_key "households", "save_lots", on_delete: :nullify
   add_foreign_key "households", "units", on_delete: :nullify
+  add_foreign_key "identities", "users"
   add_foreign_key "imports", "game_saves", on_delete: :cascade
   add_foreign_key "imports", "users", on_delete: :cascade
   add_foreign_key "lots", "lot_types"
@@ -426,8 +480,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_000600) do
   add_foreign_key "save_lots", "lot_types"
   add_foreign_key "save_lots", "lots"
   add_foreign_key "sessions", "users"
+  add_foreign_key "sim_skills", "sims", on_delete: :cascade
+  add_foreign_key "sim_skills", "skills"
+  add_foreign_key "sim_traits", "sims", on_delete: :cascade
+  add_foreign_key "sim_traits", "traits"
   add_foreign_key "sims", "aspirations"
   add_foreign_key "sims", "careers"
+  add_foreign_key "sims", "careers", column: "school_activity_id"
+  add_foreign_key "sims", "degrees"
   add_foreign_key "sims", "game_saves"
   add_foreign_key "sims", "households", on_delete: :nullify
   add_foreign_key "small_businesses", "game_saves"

@@ -1,5 +1,4 @@
 class Sim < ApplicationRecord
-  include GalleryLink
 
   OCCULTS = [
     "Alien", "Fairy", "Ghost", "Imaginary Friend", "Mermaid",
@@ -14,6 +13,8 @@ class Sim < ApplicationRecord
   belongs_to :game_save
   belongs_to :household, optional: true
   belongs_to :career, optional: true
+  belongs_to :school_activity, class_name: "Career", optional: true
+  belongs_to :degree, optional: true
   belongs_to :aspiration, optional: true
   has_many :club_memberships
   has_many :clubs, through: :club_memberships
@@ -21,18 +22,31 @@ class Sim < ApplicationRecord
   has_one :dynasty_membership
   has_one :dynasty, through: :dynasty_membership
   has_many :small_businesses, foreign_key: :owner_id, inverse_of: :owner
+  has_many :sim_traits, dependent: :delete_all
+  has_many :traits, -> { order(:name) }, through: :sim_traits
+  # Highest level first, then by name. Removed with the Sim by the database.
+  has_many :sim_skills, -> { includes(:skill).order(level: :desc).order(Skill.arel_table[:name].asc).references(:skill) }, inverse_of: :sim
 
   enum :age,
        { infant: "infant", toddler: "toddler", child: "child", teen: "teen",
          young_adult: "young_adult", adult: "adult", elder: "elder" },
        validate: true
 
+  UNIVERSITIES = { "britechester" => "University of Britechester", "foxbury" => "Foxbury Institute" }.freeze
+  GROWN_UP = %w[young_adult adult elder].freeze
+
+  # How many Personality/CAS traits the game allows at each age. More only gets a reminder, for players with mods.
+  CAS_LIMITS = { "infant" => 1, "toddler" => 1, "child" => 1, "teen" => 2, "young_adult" => 3, "adult" => 3, "elder" => 3 }.freeze
+
+  enum :university_status, { not_enrolled: "not_enrolled", enrolled: "enrolled", graduated: "graduated" }, validate: true
+  enum :university, UNIVERSITIES.keys.index_by(&:itself), prefix: :at, validate: { allow_nil: true }
+
   enum :relationship_status,
        { single: "single", partnered: "partnered", married: "married", not_applicable: "not_applicable" },
        validate: true
 
   scope :by_name, -> { order(arel_table[:first_name].lower, arel_table[:last_name].lower, :id) }
-  scope :grown_up, -> { where(age: %w[young_adult adult elder]) }
+  scope :grown_up, -> { where(age: GROWN_UP) }
   scope :occult, -> { where(life_state: OCCULTS) }
   scope :without_household, -> { where(household_id: nil) }
   scope :without_dynasty, -> { where.not(id: DynastyMembership.select(:sim_id)) }
@@ -42,11 +56,14 @@ class Sim < ApplicationRecord
   # Relationship status doesn't apply to children, and a typed-in job is only for the self-employed.
   before_validation { self.relationship_status = "not_applicable" if infant? || toddler? || child? }
   before_validation { self.occupation = nil unless career&.self_employed? }
+  before_validation :tidy_university
 
   validates :first_name, presence: true
   validates :first_name, :last_name, :pronouns, :occupation, length: { maximum: 100 }
   validates :life_state, inclusion: { in: LIFE_STATES }
   validates :career, presence: true, if: :career_id
+  validates :school_activity, presence: true, if: :school_activity_id
+  validate :jobs_and_activities_in_their_place
   validates :aspiration, presence: true, if: :aspiration_id
   validate :household_is_in_the_same_save, if: -> { household_id && household_id_changed? }
 
@@ -104,6 +121,20 @@ class Sim < ApplicationRecord
       sims = sims.where(relationship_status: filters[:relationship])
     end
 
+    sims = case filters[:university].presence
+           when nil then sims
+           when *university_statuses.keys then sims.where(university_status: filters[:university])
+           when *UNIVERSITIES.keys then sims.where.not(university_status: "not_enrolled").where(university: filters[:university])
+           else sims
+           end
+
+    sims = case filters[:activity].presence
+           when nil then sims
+           when "any" then sims.where.not(school_activity_id: nil)
+           when "none" then sims.where(school_activity_id: nil)
+           else sims.where(school_activity_id: filters[:activity])
+           end
+
     case filters[:career].presence
     when nil then sims
     when "employed" then sims.grown_up.where.not(career_id: nil)
@@ -111,6 +142,60 @@ class Sim < ApplicationRecord
     else sims.where(career_id: filters[:career])
     end
   end
+
+  # The job and activity the game wouldn't allow at this age, for a warning. Mods can allow them, so they still save.
+  def misfits
+    [ career, school_activity ].compact.reject { |choice| choice.fits?(age) }
+  end
+
+  validate :traits_go_together, on: :create
+
+  def cas_traits = traits.select(&:cas?)
+  def earned_traits = traits.reject(&:cas?)
+  def cas_limit = CAS_LIMITS.fetch(age)
+
+  # Traits the game wouldn't allow without mods: too many CAS traits, or ones for another age
+  def trait_warnings
+    warnings = []
+    if cas_traits.size > cas_limit
+      warnings << "#{first_name} has #{cas_traits.size} Personality/CAS traits, and the game allows #{cas_limit} for #{age_plural}."
+    end
+    misfits = traits.reject { |trait| trait.fits?(age) }.map(&:name)
+    warnings << "#{misfits.to_sentence} #{misfits.one? ? "isn't" : "aren't"} available to #{age_plural} in the game." if misfits.any?
+    warnings
+  end
+
+  # Skills a Sim's age couldn't learn in the game, such as Logic for a child
+  def skill_warnings
+    misfits = sim_skills.map(&:skill).reject { |skill| skill.fits?(age) }.map(&:name)
+    return [] if misfits.empty?
+
+    [ "#{misfits.to_sentence} #{misfits.one? ? "isn't a skill" : "aren't skills"} #{age_plural} can learn in the game." ]
+  end
+
+  # From Change skills: { skill_id => level }, where a blank level means the Sim doesn't have that skill
+  def set_skill_levels(levels)
+    transaction do
+      levels.each do |skill_id, level|
+        sim_skill = SimSkill.find_or_initialize_by(sim: self, skill_id: skill_id)
+        level.present? ? sim_skill.update!(level: level) : (sim_skill.destroy! if sim_skill.persisted?)
+      end
+    end
+    sim_skills.reset
+    true
+  rescue ActiveRecord::RecordInvalid => error
+    errors.add(:base, error.record.errors.full_messages.to_sentence)
+    false
+  end
+
+  def age_plural
+    { "child" => "children" }.fetch(age) { age.humanize.downcase.pluralize }
+  end
+
+  def grown_up? = age.in?(GROWN_UP)
+  def studying? = enrolled? || graduated?
+  def university_name = UNIVERSITIES[university]
+
 
   def name
     [ first_name, last_name ].compact.join(" ")
@@ -127,6 +212,27 @@ class Sim < ApplicationRecord
   end
 
   private
+
+  # As in the game, which won't let these be picked together. Changing an existing Sim's traits is checked in SimSectionsController.
+  def traits_go_together
+    clashes = Trait.clashes(traits.to_a)
+    errors.add(:base, Trait.clash_sentence(clashes)) if clashes.any?
+  end
+
+  # Not enrolled means no school or degree. Distinguished only where the school specializes in the degree.
+  # University is for young adults and older, and its activities only while enrolled
+  def tidy_university
+    self.university_status = "not_enrolled" unless grown_up?
+    self.university = self.degree = nil if not_enrolled?
+    self.distinguished = false unless degree&.distinguished_at?(university)
+    self.honors = false unless graduated?
+    self.school_activity = nil if school_activity&.kind == "University activity" && !enrolled?
+  end
+
+  def jobs_and_activities_in_their_place
+    errors.add(:career, "must be a job. Choose activities under School activity.") if career&.activity?
+    errors.add(:school_activity, "must be an after-school or university activity") if school_activity && !school_activity.activity?
+  end
 
   # Left blank, it's named after the Sim, like the game does
   def add_new_household

@@ -1,5 +1,4 @@
 class Household < ApplicationRecord
-  include GalleryLink
 
   MAX_FUNDS = 999_999_999
   MAX_GENERATION = 999

@@ -1,0 +1,9 @@
+/* Continue with Discord, and the "or" line below it */
+.social-login { margin: 0; }
+.social-login .button { width: 100%; }
+
+.button-discord { background: #5865f2; border-color: #5865f2; color: #fff; }
+.button-discord:hover, .button-discord:focus-visible { background: #4752c4; border-color: #4752c4; color: #fff; }
+
+.auth-divider { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--text-muted); font-size: var(--size-small); }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; border-top: 1px solid var(--border-default); }

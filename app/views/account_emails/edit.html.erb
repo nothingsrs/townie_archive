@@ -9,10 +9,12 @@
       <small id="email-hint">You'll use this to sign in, so check it's right.</small>
     </div>
 
-    <div class="field">
-      <%= form.label :password_challenge, "Current password" %>
-      <%= form.password_field :password_challenge, required: true, autocomplete: "current-password" %>
-    </div>
+    <% if @user.password_set? %>
+      <div class="field">
+        <%= form.label :password_challenge, "Current password" %>
+        <%= form.password_field :password_challenge, required: true, autocomplete: "current-password" %>
+      </div>
+    <% end %>
 
     <div class="dialog-actions">
       <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>

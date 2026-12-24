@@ -12,7 +12,7 @@ class RegistrationsController < ApplicationController
 
     if @user.save
       start_new_session_for @user
-      redirect_to root_path, notice: "Welcome to Plumbob Archive!"
+      redirect_to root_path, notice: "Welcome to #{Site::NAME}!"
     else
       render :new, status: :unprocessable_content
     end

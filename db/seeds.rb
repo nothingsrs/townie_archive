@@ -33,7 +33,13 @@ ActiveRecord::Base.transaction do
     Career.find_or_initialize_by(name: row["name"]).update!(row.merge("position" => position))
   end
 
-  { "aspirations" => Aspiration, "activities" => Activity, "skills" => Skill, "traits" => Trait }.each do |file, model|
+  # A trait's name can repeat across kinds, so it's found by both. Traits taken off the list go, unless a Sim has them.
+  traits = read.call("traits").map do |row|
+    Trait.find_or_initialize_by(name: row["name"], kind: row["kind"]).tap { |trait| trait.update!(row.reverse_merge("conflicts" => [])) }
+  end
+  Trait.where.not(id: traits.map(&:id)).where.missing(:sim_traits).delete_all
+
+  { "aspirations" => Aspiration, "activities" => Activity, "skills" => Skill, "degrees" => Degree }.each do |file, model|
     read.call(file).each { |row| model.find_or_initialize_by(name: row["name"]).update!(row) }
   end
 

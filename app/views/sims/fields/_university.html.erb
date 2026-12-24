@@ -1,0 +1,33 @@
+<fieldset class="form university-fields<%= " university-fields-alone" if local_assigns[:alone] %>" data-age-options-target="grownUp" data-controller="university"
+          data-action="age-options:changed->university#update">
+  <% unless local_assigns[:alone] %><legend>University</legend><% end %>
+  <div class="form-row">
+    <div class="field">
+      <%= form.label :university_status, "Status" %>
+      <%= form.select :university_status, university_status_options, {}, data: { university_target: "status", action: "university#update" } %>
+    </div>
+    <div class="field" data-university-target="details">
+      <%= form.label :university, "School" %>
+      <%= form.select :university, university_options, { include_blank: "Not set" }, data: { university_target: "school", action: "university#update" } %>
+    </div>
+  </div>
+  <div class="field" data-university-target="details">
+    <%= form.label :degree_id, "Degree" %>
+    <%= form.select :degree_id, degree_options(sim.degree_id), { include_blank: "Not set" }, data: { university_target: "degree", action: "university#update" } %>
+  </div>
+  <div class="checkbox-row" data-university-target="details">
+    <div class="checkbox" data-university-target="distinguished">
+      <%= form.check_box :distinguished %>
+      <%= form.label :distinguished, "Distinguished degree" %>
+    </div>
+    <div class="checkbox" data-university-target="honors">
+      <%= form.check_box :honors %>
+      <%= form.label :honors, "Graduated with honors" %>
+    </div>
+  </div>
+  <div class="field" data-university-target="activity">
+    <%= form.label :school_activity_id, "University activity", for: "sim_school_activity_id_university" %>
+    <%= form.select :school_activity_id, activity_options(sim.school_activity_id, "University activity"), { include_blank: "None" },
+          id: "sim_school_activity_id_university", data: { age_options_target: "menu" } %>
+  </div>
+</fieldset>

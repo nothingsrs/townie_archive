@@ -13,13 +13,14 @@ class Import < ApplicationRecord
     "sims" => {
       "first_name" => "First name", "last_name" => "Last name", "full_name" => "First and last name", "pronouns" => "Pronouns",
       "relationship_status" => "Relationship status", "age" => "Age", "life_state" => "Life state", "career" => "Career",
-      "occupation" => "Occupation", "aspiration" => "Aspiration", "household" => "Household",
-      "gallery_url" => "Gallery link", "notes" => "Notes", "id" => "ID from an export"
+      "occupation" => "Occupation", "school_activity" => "School activity", "aspiration" => "Aspiration",
+      "university_status" => "University", "university" => "School", "degree" => "Degree", "distinguished" => "Distinguished", "honors" => "Honors", "household" => "Household",
+      "notes" => "Notes", "id" => "ID from an export"
     },
     "households" => {
       "name" => "Household name", "world" => "World", "lot" => "Lot", "unit" => "Unit", "funds" => "Funds",
       "generation" => "Generation", "roommates" => "Roommates", "ea_family" => "EA family",
-      "gallery_url" => "Gallery link", "notes" => "Notes", "id" => "ID from an export"
+      "notes" => "Notes", "id" => "ID from an export"
     },
     "pets" => { "name" => "Pet name", "species" => "Species", "household" => "Household", "breed" => "Breed" }
   }.freeze
@@ -28,13 +29,14 @@ class Import < ApplicationRecord
   ALSO_KNOWN_AS = {
     "sims" => {
       "full_name" => %w[name sim simname fullname], "last_name" => %w[surname familyname], "relationship_status" => %w[relationship status],
-      "age" => %w[lifestage agegroup], "life_state" => %w[type occult occulttype], "career" => %w[job careertrack],
-      "household" => %w[family householdname], "gallery_url" => %w[gallery], "notes" => %w[note comments comment description],
+      "age" => %w[lifestage agegroup], "life_state" => %w[type occult occulttype], "career" => %w[job careertrack], "school_activity" => %w[activity afterschoolactivity universityactivity extracurricular],
+      "university_status" => %w[universitystatus enrolled college], "university" => %w[universityname collegename schoolname], "degree" => %w[major],
+      "household" => %w[family householdname], "notes" => %w[note comments comment description],
       "id" => %w[id]
     },
     "households" => {
       "name" => %w[name household family familyname], "lot" => %w[home house lotname], "funds" => %w[money simoleons householdfunds],
-      "gallery_url" => %w[gallery], "notes" => %w[note comments comment description], "id" => %w[id]
+      "notes" => %w[note comments comment description], "id" => %w[id]
     },
     "pets" => { "name" => %w[name pet], "species" => %w[type animal], "household" => %w[family owner householdname] }
   }.freeze

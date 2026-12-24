@@ -11,8 +11,8 @@ class SeedsTest < ActiveSupport::TestCase
     assert_equal 59, Career.count
     assert_equal 98, Aspiration.count
     assert_equal 189, Activity.count
-    assert_equal 65, Skill.count
-    assert_equal 79, Trait.count
+    assert_equal YAML.load_file(Rails.root.join("db/seeds/skills.yml")).size, Skill.count
+    assert_equal YAML.load_file(Rails.root.join("db/seeds/traits.yml")).size, Trait.count
     assert_equal 402, game_saves(:one).save_lots.count
   end
 end

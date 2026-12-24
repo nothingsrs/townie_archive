@@ -72,12 +72,14 @@ class ClubsControllerTest < ActionDispatch::IntegrationTest
     assert_select "dialog .form-errors"
   end
 
-  test "edits a club" do
+  test "edits a club's name and joining, with the leader and description on the page" do
     get edit_club_url(@club), headers: MODAL
-    assert_select "optgroup[label=Members] option[selected]", "Odessa Hartwell"
+    assert_select "dialog input[name='club[name]']"
+    assert_select "dialog select[name='club[leader_id]']", 0
+    assert_select "dialog textarea[name='club[description]']", 0
 
-    patch club_url(@club), headers: MODAL, as: :turbo_stream, params: { club: { leader_id: @mira.id } }
-    assert_equal @mira, @club.reload.leader
+    patch club_url(@club), headers: MODAL, as: :turbo_stream, params: { club: { name: "Garden Guild", joining: "invite" } }
+    assert_equal [ "Garden Guild", "invite" ], @club.reload.then { |saved| [ saved.name, saved.joining ] }
   end
 
   test "adds and removes members" do

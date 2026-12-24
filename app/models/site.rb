@@ -6,7 +6,7 @@ module Site
   MAKER_URL = "https://nothingserious.software"
 
   # Fill these in before launch. Until then, the pages show a placeholder.
-  EMAIL = nil # such as "hello@example.com"
+  EMAIL = "hello@towniearchive.com"
   HOST = nil  # the company that runs the server and database
 
   # EA's content policy asks for this wording
