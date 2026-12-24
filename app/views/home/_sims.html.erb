@@ -2,7 +2,7 @@
 <% count = pluralize(dashboard.sim_count, "Sim") %>
 
 <section id="sims" class="section">
-  <header class="section-heading"><h2>Sims</h2><span>Relationships, pronouns and careers</span></header>
+  <header class="section-heading"><h2>Sims</h2><span>Relationships, careers, traits and skills</span></header>
 
   <% if dashboard.sim_count.zero? %>
     <%= render "home/no_sims" %>
@@ -21,7 +21,7 @@
       <%= render "home/bar_list", title: "Sims by pronouns", note: "#{count} by listed pronouns",
             rows: dashboard.sims_by_pronouns, color: "purple" %>
       <%= render "home/bar_list", title: "Sims by career track", note: "#{count}, including those without a career",
-            rows: dashboard.sims_by_career, color: "teal" %>
+            rows: dashboard.sims_by_career, color: "teal", more: show_all_link(dashboard, "careers") %>
     </div>
 
     <% enrolled, graduated = dashboard.student_count("enrolled"), dashboard.student_count("graduated") %>
@@ -35,9 +35,50 @@
               path: (sims_path(university: "graduated", anchor: "list") if graduated.positive?) %>
       </dl>
       <%= render "home/bar_list", title: "Students by degree", note: "Enrolled and graduated Sims",
-            rows: dashboard.sims_by_degree, color: "blue", empty: "No Sims at university yet." %>
+            rows: dashboard.sims_by_degree, color: "blue", empty: "No Sims at university yet.",
+            more: show_all_link(dashboard, "degrees") %>
       <%= render "home/bar_list", title: "Students by school", note: "Enrolled and graduated Sims",
             rows: dashboard.sims_by_university, color: "purple", empty: "No Sims at university yet." %>
+    </div>
+
+    <% traits, all_traits = dashboard.sims_by_trait, dashboard.full("traits") %>
+    <% skills, all_skills = dashboard.sims_by_skill, dashboard.full("skills") %>
+    <% maxed, young = dashboard.maxed_skill_count, dashboard.young_count %>
+    <div class="chart-grid chart-grid-3">
+      <%= render "home/bar_list", title: "Most common traits",
+            note: traits.size < all_traits.size ? "Top #{traits.size} of #{all_traits.size} Personality/CAS traits" : "Personality/CAS traits",
+            rows: traits, color: "pink", empty: "Add traits to a Sim to see them here.", more: show_all_link(dashboard, "traits") %>
+      <%= render "home/bar_list", title: "Most-learned skills",
+            note: [ ("Top #{skills.size} of #{all_skills.size}" if skills.size < all_skills.size), "#{pluralize(maxed, "Sim")} #{maxed == 1 ? "has" : "have"} maxed a skill" ].compact.join(" · "),
+            rows: skills, color: "blue", empty: "Add skills to a Sim to see them here.", more: show_all_link(dashboard, "skills") %>
+      <%= render "home/bar_list", title: "Kids and teens by activity", note: young == 1 ? "1 child or teen" : "#{young} children and teens",
+            rows: dashboard.young_sims_by_activity, color: "orange", empty: "No children or teens yet." %>
+    </div>
+
+    <div class="chart-grid">
+      <%= render "home/bar_list", title: "Most connected Sims", note: "By number of relationships",
+            rows: dashboard.most_connected_sims.map { |sim, count| [ link_to(sim.name, sim_path(sim)), count, pluralize(count, "relationship") ] },
+            color: "green", empty: "Add relationships to a Sim to see them here." %>
+
+      <% businesses = dashboard.small_businesses.to_a %>
+      <section class="card">
+        <div>
+          <h3>Small businesses</h3>
+          <p class="text-muted text-small"><%= pluralize(businesses.size, "business", "businesses") %> in this save</p>
+        </div>
+        <% if businesses.any? %>
+          <ul class="row-list business-list">
+            <% businesses.each do |business| %>
+              <li>
+                <div><strong><%= business.name %></strong><% if business.kind %><span class="text-muted"> · <%= business.kind %></span><% end %></div>
+                <%= link_to business.owner.name, sim_path(business.owner), class: "text-link" %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="chart-empty">Add a small business from its owner's page.</p>
+        <% end %>
+      </section>
     </div>
   <% end %>
 </section>

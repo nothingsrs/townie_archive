@@ -8,7 +8,8 @@
       <%= render "home/stacked_chart", title: "Sims by age", rows: dashboard.sims_by_age,
             total: dashboard.sim_count, colors: DashboardHelper::AGE_COLORS %>
       <%= render "home/stacked_chart", title: "Sims by life state", rows: dashboard.sims_by_life_state,
-            total: dashboard.sim_count, colors: DashboardHelper::LIFE_STATE_COLORS %>
+            total: dashboard.sim_count, colors: DashboardHelper::LIFE_STATE_COLORS,
+            more: show_all_link(dashboard, "life-states") %>
     </div>
   <% end %>
 </section>

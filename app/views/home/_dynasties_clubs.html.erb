@@ -1,7 +1,7 @@
 <% dynasties = dashboard.largest_dynasties.to_a %>
 <% clubs = dashboard.largest_clubs.to_a %>
-<% ideals = dashboard.dynasties_by_ideal %>
-<% shown = ideals.first(Dashboard::MAX_ROWS) %>
+<% ideals = dashboard.full("ideals") %>
+<% shown = dashboard.dynasties_by_ideal %>
 
 <section id="dynasties-clubs" class="section">
   <header class="section-heading"><h2>Dynasties &amp; clubs</h2><span>The largest first</span></header>
@@ -31,7 +31,8 @@
 
     <%= render "home/bar_list", title: "Dynasties by ideal",
           note: shown.size < ideals.size ? "Top #{shown.size} of #{ideals.size} ideals" : "Each one can have up to #{Dynasty::MAX_CHOICES}",
-          rows: shown, color: "purple", empty: "Choose a dynasty's ideals to see them here." %>
+          rows: shown, color: "purple", empty: "Choose a dynasty's ideals to see them here.",
+          more: show_all_link(dashboard, "ideals") %>
 
     <section class="card">
       <div class="card-heading">

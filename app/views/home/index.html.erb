@@ -73,7 +73,7 @@
     </div>
   </section>
 <% else %>
-  <nav class="jump-links" aria-label="Dashboard sections">
+  <nav class="jump-links dashboard-jumps" aria-label="Dashboard sections">
     <% DashboardHelper::DASHBOARD_SECTIONS.each do |id, label| %>
       <a href="#<%= id %>" class="jump-link"><%= label %></a>
     <% end %>

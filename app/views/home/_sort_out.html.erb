@@ -1,7 +1,9 @@
 <% game_save = dashboard.game_save %>
 <% labels = {
      sims: [ "Sim doesn't have a household", "Sims don't have a household", sims_path(household: "none", anchor: "list") ],
-     mods: [ "required mod or CC isn't installed", "required mods or CC aren't installed", mods_path(status: "missing", importance: "required", anchor: "list") ]
+     mods: [ "required mod or CC isn't installed", "required mods or CC aren't installed", mods_path(status: "missing", importance: "required", anchor: "list") ],
+     clubs: [ "club doesn't have a leader", "clubs don't have a leader", clubs_path ],
+     dynasties: [ "dynasty doesn't have a head", "dynasties don't have a head", dynasties_path ]
    } %>
 <% rows = dashboard.to_sort_out.filter_map do |kind, count|
      warning = warning_params("to_sort_out_#{kind}", game_save, count)

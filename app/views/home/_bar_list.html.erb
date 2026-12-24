@@ -1,4 +1,4 @@
-<%# Rows are [ label, bar size, text shown on the right ] %>
+<%# Rows are [ label, bar size, text shown on the right ]. more is an optional "Show all" link. %>
 <section class="card">
   <div>
     <h3><%= title %></h3>
@@ -6,16 +6,8 @@
   </div>
 
   <% if rows.any? %>
-    <% largest = local_assigns[:largest] || rows.map(&:second).max %>
-    <ul class="bar-list">
-      <% rows.each do |label, size, value| %>
-        <li>
-          <span><%= label %></span>
-          <strong><%= value || size %></strong>
-          <div class="bar" aria-hidden="true"><i style="width: <%= bar_width(size, largest) %>; background: var(--accent-<%= color %>)"></i></div>
-        </li>
-      <% end %>
-    </ul>
+    <%= render "home/bars", rows: rows, largest: local_assigns[:largest], color: color %>
+    <%= local_assigns[:more] %>
   <% else %>
     <p class="chart-empty"><%= empty %></p>
   <% end %>

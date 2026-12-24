@@ -102,6 +102,8 @@ Rails.application.routes.draw do
 
   resources :small_businesses, only: %i[new create edit update destroy]
 
+  get "dashboard/:list", to: "dashboard_breakdowns#show", as: :dashboard_breakdown
+
   resources :email_confirmations, only: %i[show create], param: :token
 
   resource :feedback, only: %i[new create]
