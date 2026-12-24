@@ -177,7 +177,7 @@
       <div class="stat">
         <dt><i style="background: var(--accent-purple)"></i>University activity</dt>
         <dd><%= @sim.school_activity&.kind == "University activity" ? @sim.school_activity.name : "None" %></dd>
-        <% unless @sim.enrolled? %><dd class="stat-note">Only while enrolled</dd><% end %>
+        <% unless @sim.university_enrolled? %><dd class="stat-note">Only while enrolled</dd><% end %>
       </div>
     </dl>
   </section>

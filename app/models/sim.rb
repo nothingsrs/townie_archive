@@ -41,7 +41,8 @@ class Sim < ApplicationRecord
   # How many Personality/CAS traits the game allows at each age. More only gets a reminder, for players with mods.
   CAS_LIMITS = { "infant" => 1, "toddler" => 1, "child" => 1, "teen" => 2, "young_adult" => 3, "adult" => 3, "elder" => 3 }.freeze
 
-  enum :university_status, { not_enrolled: "not_enrolled", enrolled: "enrolled", graduated: "graduated" }, validate: true
+  # Prefixed, so "not_enrolled" doesn't clash with the not_ shortcuts Rails makes for each option
+  enum :university_status, { not_enrolled: "not_enrolled", enrolled: "enrolled", graduated: "graduated" }, prefix: :university, validate: true
   enum :university, UNIVERSITIES.keys.index_by(&:itself), prefix: :at, validate: { allow_nil: true }
 
   scope :by_name, -> { order(arel_table[:first_name].lower, arel_table[:last_name].lower, :id) }
@@ -249,7 +250,7 @@ class Sim < ApplicationRecord
   end
 
   def grown_up? = age.in?(GROWN_UP)
-  def studying? = enrolled? || graduated?
+  def studying? = university_enrolled? || university_graduated?
   def university_name = UNIVERSITIES[university]
 
 
@@ -279,10 +280,10 @@ class Sim < ApplicationRecord
   # University is for young adults and older, and its activities only while enrolled
   def tidy_university
     self.university_status = "not_enrolled" unless grown_up?
-    self.university = self.degree = nil if not_enrolled?
+    self.university = self.degree = nil if university_not_enrolled?
     self.distinguished = false unless degree&.distinguished_at?(university)
-    self.honors = false unless graduated?
-    self.school_activity = nil if school_activity&.kind == "University activity" && !enrolled?
+    self.honors = false unless university_graduated?
+    self.school_activity = nil if school_activity&.kind == "University activity" && !university_enrolled?
   end
 
   def jobs_and_activities_in_their_place
