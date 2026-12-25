@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   get "about", to: "pages#about"
   get "help", to: "pages#help"
+  get "updates", to: "pages#updates"
 
   root "home#index"
 

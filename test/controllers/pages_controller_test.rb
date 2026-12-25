@@ -22,7 +22,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
   test "every footer links to the pages, with EA's wording" do
     get new_session_url
-    assert_select ".footer-links a", 4
+    assert_select ".footer-links a", 5
     assert_select ".page-footer p", Site::DISCLAIMER
   end
 
