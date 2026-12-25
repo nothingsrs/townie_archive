@@ -1,1 +1,6 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+# Search engines and AI tools are welcome to read the public pages.
+# Everything else needs an account, so it just leads to the sign-in page.
+User-agent: *
+Allow: /
+
+Sitemap: https://towniearchive.com/sitemap.xml

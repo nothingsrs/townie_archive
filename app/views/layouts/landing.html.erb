@@ -1,0 +1,24 @@
+<%# The public landing page: no sidebar, plus what search engines and link previews read %>
+<% content_for :title, LandingHelper::LANDING_TITLE %>
+<% content_for :head do %>
+  <meta name="description" content="<%= LandingHelper::LANDING_DESCRIPTION %>">
+  <link rel="canonical" href="<%= root_url %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= Site::NAME %>">
+  <meta property="og:title" content="<%= LandingHelper::LANDING_TITLE %>">
+  <meta property="og:description" content="<%= LandingHelper::LANDING_DESCRIPTION %>">
+  <meta property="og:url" content="<%= root_url %>">
+  <% if Rails.application.assets.load_path.find("landing/og-image.png") %>
+    <meta property="og:image" content="<%= image_url("landing/og-image.png") %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+  <% end %>
+  <script type="application/ld+json"><%= landing_structured_data.html_safe %></script>
+<% end %>
+
+<% content_for :body do %>
+  <%= yield %>
+<% end %>
+
+<%= render template: "layouts/application" %>

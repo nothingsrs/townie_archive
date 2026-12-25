@@ -1,0 +1,106 @@
+/* The public landing page for signed-out visitors */
+.landing {
+  max-width: 1280px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+}
+.landing main { display: flex; flex-direction: column; gap: 96px; }
+
+.landing-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.landing-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text-heading); font-family: var(--font-heading); font-size: 1.375rem; font-weight: var(--weight-semibold); text-decoration: none; }
+.landing-nav { display: flex; align-items: center; gap: var(--space-3); }
+
+.landing h1, .landing h2, .landing h3 { margin: 0; color: var(--text-heading); font-family: var(--font-heading); }
+.landing h1 { font-size: clamp(2.25rem, 4vw, 2.875rem); line-height: 1.15; font-weight: var(--weight-semibold); }
+.landing h2 { font-size: clamp(1.5rem, 2.6vw, 1.875rem); font-weight: 500; }
+.landing h3 { font-size: 1.125rem; font-weight: 500; }
+.landing p { margin: 0; }
+
+/* Hero */
+.landing-hero { display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); align-items: center; gap: var(--space-8); }
+.landing-hero-words { display: grid; gap: var(--space-5); }
+.landing-overline { color: var(--accent-green-text); font-size: var(--size-caption); font-weight: var(--weight-bold); letter-spacing: 0.04em; text-transform: uppercase; }
+.landing-lede { color: var(--text-muted); font-size: 1.0625rem; line-height: 1.55; }
+.landing-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.landing .button { transition: transform 220ms ease, box-shadow 240ms ease; }
+.landing .button:hover { transform: translateY(-1px); }
+.landing .button:active { transform: translateY(1px) scale(0.98); }
+
+/* The snapshot pile: positions are percentages of the pile, so it scales with the screen */
+.snapshot-pile { position: relative; aspect-ratio: 5 / 4; }
+.snapshot {
+  position: absolute;
+  margin: 0;
+  padding: 10px 10px 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgb(64 51 26 / 14%);
+  rotate: var(--tilt);
+  transition: rotate 450ms ease, translate 450ms ease, box-shadow 450ms ease;
+  animation: snapshot-drop 1300ms cubic-bezier(0.22, 0.9, 0.3, 1.1) backwards;
+  animation-delay: var(--delay);
+}
+.snapshot img, .snapshot .snapshot-missing { display: block; width: 100%; height: auto; border-radius: 4px; }
+.snapshot .snapshot-missing { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: var(--space-4); background: var(--surface-track); color: var(--text-muted); font-size: var(--size-small); text-align: center; }
+.snapshot figcaption { padding: 12px 6px 14px; color: var(--text-muted); font-weight: var(--weight-bold); font-size: var(--size-small); }
+.snapshot:hover { z-index: 3; rotate: calc(var(--tilt) * 0.3); translate: 0 -8px; box-shadow: 0 18px 40px rgb(64 51 26 / 20%); }
+
+.snapshot-dashboard { --tilt: 4deg; --delay: 200ms; top: 0; right: 0; width: 56%; }
+.snapshot-sim { --tilt: -5deg; --delay: 750ms; top: 6%; left: 2%; width: 60%; z-index: 1; }
+.snapshot-relationships { --tilt: 2.5deg; --delay: 1300ms; bottom: 2%; right: 4%; width: 64%; z-index: 2; }
+
+@keyframes snapshot-drop {
+  from { opacity: 0; translate: 0 -40px; rotate: calc(var(--tilt) * -2); }
+}
+
+/* Sections */
+.landing-section { display: grid; gap: var(--space-5); }
+.landing-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+
+.landing-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.landing-index-card { margin: 0; padding: var(--space-2); list-style: none; }
+.landing-index-card li { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); }
+.landing-index-card li + li { border-top: 1px solid var(--border-default); }
+.landing-index-card .identity-tile { flex: none; width: 56px; height: 56px; border-radius: 14px; font-size: 1.25rem; }
+.landing-index-card p { margin-top: 2px; }
+
+.landing-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.landing-pair .card { display: grid; align-content: start; gap: var(--space-5); padding: var(--space-6); }
+.landing-does { background: color-mix(in srgb, var(--accent-green) 12%, var(--surface-card)); }
+.landing-pair dl { display: grid; gap: var(--space-4); margin: 0; }
+.landing-pair dt, .landing-questions dt { color: var(--text-heading); font-weight: var(--weight-bold); }
+.landing-pair dd, .landing-questions dd { margin: 4px 0 0; color: var(--text-muted); line-height: 1.5; }
+
+.landing-questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: 0; }
+
+.landing-closing { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+.landing-closing p { max-width: 38rem; line-height: 1.55; }
+.landing .page-footer { width: 100%; max-width: none; margin-top: auto; }
+
+/* Fade up on scroll, only once the reveal controller is running */
+.reveal-ready [data-reveal] { opacity: 0; translate: 0 18px; transition: opacity 1800ms ease, translate 1800ms ease; transition-delay: calc(var(--reveal-order, 0) * 360ms); }
+.reveal-ready [data-reveal].is-visible { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snapshot { animation: none; transition: none; }
+  .snapshot:hover { translate: none; }
+  .landing .button { transition: none; }
+  .landing .button:hover, .landing .button:active { transform: none; }
+}
+
+@media (max-width: 960px) {
+  .landing { padding: var(--space-4); gap: var(--space-8); }
+  .landing main { gap: 72px; }
+  .landing-hero, .landing-index, .landing-pair, .landing-questions { grid-template-columns: minmax(0, 1fr); }
+  .snapshot-pile { max-width: 36rem; width: 100%; margin: 0 auto; }
+}
+
+@media (max-width: 560px) {
+  .landing-nav .text-link { display: none; }
+  .landing-brand span { display: none; }
+}

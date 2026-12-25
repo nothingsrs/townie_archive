@@ -1,0 +1,137 @@
+<div class="landing" data-controller="reveal">
+  <header class="landing-bar">
+    <%= link_to root_path, class: "landing-brand" do %>
+      <%= render "shared/logo", size: 36 %>
+      <span><%= Site::NAME %></span>
+    <% end %>
+    <nav class="landing-nav" aria-label="Account">
+      <%= link_to "Help", help_path, class: "text-link" %>
+      <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
+      <%= link_to "Start a save", new_registration_path, class: "button button-primary" %>
+    </nav>
+  </header>
+
+  <main>
+    <section class="landing-hero" aria-labelledby="landing-title">
+      <div class="landing-hero-words">
+        <p class="landing-overline">Free · For Sims 4 saves and forever worlds</p>
+        <h1 id="landing-title">Your save has a lot going on. Keep it somewhere nicer than a spreadsheet.</h1>
+        <p class="landing-lede">
+          Who lives in the house on the hill? Which lots have you rebuilt? Which mods does this save need again?
+          <%= Site::NAME %> keeps track of all of it, for every save, so you can get back to creating lore and playing.
+        </p>
+        <div class="landing-actions">
+          <%= link_to "Start your first save", new_registration_path, class: "button button-primary" %>
+          <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
+        </div>
+        <p class="text-muted text-small">Free · No ads · Nothing to install · Never touches your game files</p>
+      </div>
+
+      <%# Like the logo: snapshots tossed onto a pile. They drop in one after another, and lift when you point at one. %>
+      <div class="snapshot-pile" aria-label="Pages from Townie Archive">
+        <figure class="snapshot snapshot-dashboard">
+          <%= landing_snapshot "landing-dashboard.png", "A save's dashboard, with its most common traits and skills" %>
+          <figcaption>The whole town at a glance</figcaption>
+        </figure>
+        <figure class="snapshot snapshot-sim">
+          <%= landing_snapshot "landing-sim-page.png", "A Sim's page, with her career, aspiration, skills and traits" %>
+          <figcaption>Odessa's page</figcaption>
+        </figure>
+        <figure class="snapshot snapshot-relationships">
+          <%= landing_snapshot "landing-relationships.png", "Her family, friends and romances" %>
+          <figcaption>Who she loves, and who she doesn't</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="landing-index">
+      <div class="landing-section-heading">
+        <h2 id="landing-index">A page for everyone in your town</h2>
+        <p class="text-muted">Every world and lot in the game is already there. You fill in the rest.</p>
+      </div>
+      <% entries = [
+           [ "S", "pink", "Sims", "Traits, skills, careers, and who's married, feuding or best friends." ],
+           [ "H", "yellow", "Households", "Who lives where, funds, pets and generations." ],
+           [ "W", nil, "Worlds & lots", "Which lots you've rebuilt, what they're worth, and who rents the units." ],
+           [ "C", "purple", "Clubs", "Leaders, members, rules and hangouts." ],
+           [ "D", "orange", "Dynasties", "Heads, heirs and outcasts, ideals and rivalries." ],
+           [ "M", "blue", "Mods & CC", "What each save needs, and what isn't installed yet." ]
+         ] %>
+      <div class="landing-index">
+        <% entries.each_slice(3) do |column| %>
+          <ul class="card landing-index-card">
+            <% column.each do |letter, color, title, line| %>
+              <li data-reveal>
+                <span class="identity-tile <%= "identity-tile-#{color}" if color %>" aria-hidden="true"><%= letter %></span>
+                <div>
+                  <h3><%= title %></h3>
+                  <p class="text-muted"><%= line %></p>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="landing-section landing-pair">
+      <div class="card landing-does" data-reveal>
+        <h2>Made for how you actually play</h2>
+        <dl>
+          <dt>Gameplay reminders</dt>
+          <dd>Eight to a household, three traits? Those show as reminders you can dismiss, because most of us use mods.</dd>
+          <dt>Bring your spreadsheet</dt>
+          <dd>Import households, Sims and pets from the tracker you already have, or start from the template.</dd>
+          <dt>Your save archive, backed up</dt>
+          <dd>Export a whole save whenever you like, and import it back into a new one.</dd>
+        </dl>
+      </div>
+      <div class="card landing-wont" data-reveal>
+        <h2>Things it won't do</h2>
+        <dl>
+          <dt>Touch your game</dt>
+          <dd>It doesn't read or change your save files. You add what you want to keep track of.</dd>
+          <dt>Show ads or sell your data</dt>
+          <dd>There aren't any ads, and your saves are yours.</dd>
+          <dt>Charge you</dt>
+          <dd>It's free. <%= kofi_url ? "Support on Ko-fi is welcome, never required." : "Always." %></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-labelledby="landing-questions">
+      <h2 id="landing-questions">Questions people ask</h2>
+      <dl class="landing-questions">
+        <div data-reveal>
+          <dt>Can I track if I use mods?</dt>
+          <dd>Yes. The tracker is built with the game's limits in mind, but it's open-ended with a few reminders that pop-up, so you can shape it to match your save.</dd>
+        </div>
+        <div data-reveal>
+          <dt>Can I track more than one save?</dt>
+          <dd>Yes, as many as you like. You can also duplicate a save as many times as you want, to track challenges.</dd>
+        </div>
+        <div data-reveal>
+          <dt>Do I need to install anything?</dt>
+          <dd>No. It runs in your browser, on any computer, tablet or phone.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="landing-closing" aria-labelledby="landing-closing">
+      <h2 id="landing-closing">Got a save you love? Start its archive.</h2>
+      <div class="landing-actions">
+        <%= link_to "Start your first save", new_registration_path, class: "button button-primary" %>
+        <%= link_to "Support on Ko-fi", kofi_url, class: "button button-secondary", rel: "noopener" if kofi_url %>
+      </div>
+      <p class="text-muted">
+        <%= Site::NAME %> is made by <%= maker_link %>, a tiny studio run by a single developer who's started and restarted way too many forever saves.
+        It's free, with no ads, and it'll stay that way.
+        <% if kofi_url %>
+          If it's earned a spot in your Sims gameplay, support on Ko-fi helps cover hosting costs and buys time for new, upcoming features.
+        <% end %>
+      </p>
+    </section>
+  </main>
+
+  <%= render "shared/footer" %>
+</div>
