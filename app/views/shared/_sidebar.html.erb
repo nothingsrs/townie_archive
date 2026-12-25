@@ -27,6 +27,12 @@
       <span class="nav-icon" style="background: var(--accent-pink)"></span>
       <span class="sidebar-label">Send feedback</span>
     <% end %>
+    <% if kofi_url %>
+      <a href="<%= kofi_url %>" class="nav-link" target="_blank" rel="noopener" title="Support on Ko-fi (opens in a new tab)">
+        <span class="nav-icon" style="background: var(--accent-orange)"></span>
+        <span class="sidebar-label">Support on Ko-fi ↗</span>
+      </a>
+    <% end %>
   </nav>
 
   <button type="button" class="save-card" popovertarget="save-menu">
