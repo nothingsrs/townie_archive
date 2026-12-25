@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_001600) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_000100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -447,6 +447,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_001600) do
     t.datetime "password_changed_at"
     t.datetime "email_confirmed_at"
     t.boolean "password_set", default: true, null: false
+    t.boolean "admin", default: false, null: false
     t.index ["current_game_save_id"], name: "index_users_on_current_game_save_id"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end

@@ -1,13 +1,8 @@
-/* Stats cards that open a list */
-.stat-clickable { position: relative; }
-.stat-clickable:hover { border-color: var(--border-strong); }
-.stat-clickable dt::after { content: "→"; content: "→" / ""; margin-left: auto; }
-.stat-link { color: inherit; text-decoration: none; }
-.stat-link::after { content: ""; position: absolute; inset: 0; border-radius: 18px; } /* makes the whole card clickable */
-.stat-link:focus-visible { outline: none; }
-.stat-link:focus-visible::after { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
-#list { scroll-margin-top: var(--space-4); }
-
-/* A name from the form above matches a household that's already there */
-.household-match { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-2); color: var(--accent-yellow-text); font-size: var(--size-small); }
-.household-match[hidden] { display: none; }
+/* The private stats page */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-5); align-items: start; }
+.stats-card { display: grid; gap: var(--space-3); }
+.stats-card h2 { margin: 0; font-size: var(--size-card-title); color: var(--text-heading); }
+.stats-card dl { margin: 0; display: grid; }
+.stats-row { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--border-default); }
+.stats-row dt { color: var(--text-muted); }
+.stats-row dd { margin: 0; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }

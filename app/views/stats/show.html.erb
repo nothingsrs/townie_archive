@@ -1,0 +1,25 @@
+<% content_for :title, "Stats" %>
+
+<p class="text-muted">Only you can see this page. Admin accounts are left out of every number.</p>
+
+<div class="stats-grid">
+  <% { "Players" => @accounts, "Activity" => @activity, "What's in the saves" => @contents }.each do |heading, numbers| %>
+    <section class="card stats-card">
+      <h2><%= heading %></h2>
+      <dl>
+        <% numbers.each do |label, number| %>
+          <div class="stats-row"><dt><%= label %></dt><dd><%= number_with_delimiter(number) %></dd></div>
+        <% end %>
+      </dl>
+    </section>
+  <% end %>
+
+  <section class="card stats-card">
+    <h2>Sign-ups by week</h2>
+    <dl>
+      <% @signups_by_week.each do |week, number| %>
+        <div class="stats-row"><dt>Week of <%= week.strftime("%b %-d") %></dt><dd><%= number %></dd></div>
+      <% end %>
+    </dl>
+  </section>
+</div>

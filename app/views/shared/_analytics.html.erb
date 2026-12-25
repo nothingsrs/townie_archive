@@ -1,0 +1,4 @@
+<%# Umami analytics: no cookies. Only on the live site, and never for admin accounts, so your own visits don't count. %>
+<% if Rails.env.production? && Site.const_defined?(:UMAMI_WEBSITE_ID) && !(authenticated? && Current.user.admin?) %>
+  <script defer src="<%= Site::UMAMI_SCRIPT %>" data-website-id="<%= Site::UMAMI_WEBSITE_ID %>"></script>
+<% end %>
