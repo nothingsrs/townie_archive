@@ -3,11 +3,11 @@ module Site
   NAME = "Townie Archive"
   TAGLINE = "Your tracker for saves and forever worlds"
   MAKER = "Nothing Serious"
-  MAKER_URL = "https://nothingserious.software"
+  MAKER_URL = "https://nothingserious.online"
 
   # Fill these in before launch. Until then, the pages show a placeholder.
   EMAIL = "hello@towniearchive.com"
-  HOST = nil  # the company that runs the server and database
+  HOST = "Render"
 
   # EA's content policy asks for this wording
   DISCLAIMER = "This website is not endorsed by or affiliated with EA or its licensors."
