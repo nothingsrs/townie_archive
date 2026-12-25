@@ -3,12 +3,15 @@
 class Feedback < ApplicationRecord
   MAX_LENGTH = 5000
   KINDS = { "problem" => "A problem", "idea" => "An idea", "other" => "Other" }.freeze
+  STATUSES = { "open" => "Open", "planned" => "Planned", "done" => "Done", "wont_do" => "Won't do" }.freeze
 
   belongs_to :user
 
   enum :kind, KINDS.keys.index_by(&:to_sym), prefix: true, validate: true
+  enum :status, STATUSES.keys.index_by(&:to_sym), prefix: true, validate: true
 
   validates :message, presence: true, length: { maximum: MAX_LENGTH }
+  validates :note, length: { maximum: MAX_LENGTH }
 
   after_create_commit -> { FeedbacksMailer.received(self).deliver_later if Site::EMAIL }
 

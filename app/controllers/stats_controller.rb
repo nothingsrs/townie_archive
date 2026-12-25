@@ -2,7 +2,7 @@
 # and admin accounts are left out of every count.
 class StatsController < ApplicationController
   include SidebarLayout
-  before_action :admins_only
+  include AdminOnly
 
   def show
     players = User.where(admin: false)
@@ -30,13 +30,10 @@ class StatsController < ApplicationController
       "Mods & CC" => Mod.where(user: players).count
     }
     @signups_by_week = weekly_signups(players)
+    @open_feedback = Feedback.status_open.count
   end
 
   private
-
-  def admins_only
-    head :not_found unless Current.user&.admin?
-  end
 
   def signed_in_since(players, time)
     Session.where(user: players).where(created_at: time..).distinct.count(:user_id)

@@ -3,6 +3,6 @@ class FeedbacksMailer < ApplicationMailer
   def received(feedback)
     mail to: Site::EMAIL, reply_to: feedback.user.email_address,
          subject: "#{Site::NAME} feedback: #{Feedback::KINDS[feedback.kind].downcase}",
-         body: feedback.summary, content_type: "text/plain"
+         body: "#{feedback.summary}Open it: #{feedback_reviews_url(anchor: "feedback-#{feedback.id}")}\n", content_type: "text/plain"
   end
 end

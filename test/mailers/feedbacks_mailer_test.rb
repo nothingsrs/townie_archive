@@ -9,6 +9,7 @@ class FeedbacksMailerTest < ActionMailer::TestCase
     assert_match "a problem", email.subject
     assert_match "The lot picker is empty", email.body.to_s
     assert_match "/households", email.body.to_s
+    assert_match "/stats/feedback#feedback-#{feedback.id}", email.body.to_s
   end
 
   test "it's only sent once there's an address to send it to" do

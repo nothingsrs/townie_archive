@@ -113,6 +113,9 @@ Rails.application.routes.draw do
 
   get "stats", to: "stats#show"
 
+  get "stats/feedback", to: "feedback_reviews#index", as: :feedback_reviews
+  patch "stats/feedback/:id", to: "feedback_reviews#update", as: :feedback_review
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
