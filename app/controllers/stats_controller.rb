@@ -18,7 +18,8 @@ class StatsController < ApplicationController
       "Signed in, last 7 days" => signed_in_since(players, 7.days.ago),
       "Signed in, last 30 days" => signed_in_since(players, 30.days.ago),
       "Imported a spreadsheet" => Import.where(user: players).distinct.count(:user_id),
-      "Feedback messages" => Feedback.where(user: players).count
+      "Feedback messages" => Feedback.where(user: players).count,
+      "Landing page visits" => VisitorCount.current.visits
     }
     @contents = {
       "Saves" => saves.count,
@@ -30,7 +31,6 @@ class StatsController < ApplicationController
       "Mods & CC" => Mod.where(user: players).count
     }
     @signups_by_week = weekly_signups(players)
-    @open_feedback = Feedback.status_open.count
   end
 
   private

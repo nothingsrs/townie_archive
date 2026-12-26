@@ -20,6 +20,6 @@ class StatsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h2", "Players"
     assert_select ".stats-row", text: /Accounts\s*#{User.where(admin: false).count}/
-    assert_select ".stats-row", 8 + 4 + 4 + 7
+    assert_select ".stats-row", 8 + 4 + 5 + 7
   end
 end

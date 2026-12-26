@@ -1,9 +1,6 @@
-<% content_for :title, "Feedback" %>
+<%= render "stats/tabs" %>
 
-<%= render "shared/crumbs", trail: [ [ "Stats", stats_path ] ], name: "Feedback" %>
-<p class="text-muted">Only you can see this page.</p>
-
-<nav class="joined-tabs feedback-tabs" aria-label="Feedback by status">
+<nav class="status-links" aria-label="Feedback by status">
   <% Feedback::STATUSES.each do |key, label| %>
     <%= link_to "#{label} (#{@counts.fetch(key, 0)})", feedback_reviews_path(status: key), aria: { current: ("page" if key == @status) } %>
   <% end %>

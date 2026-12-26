@@ -22,8 +22,8 @@ class FeedbackReviewsTest < ActionDispatch::IntegrationTest
     get feedback_reviews_url
     assert_response :success
     assert_select "#feedback-#{@feedback.id} .feedback-message", "Add a family tree"
-    assert_select ".feedback-tabs a", 4
-    assert_select ".feedback-tabs a[aria-current=page]", /Open \(1\)/
+    assert_select ".status-links a", 4
+    assert_select ".status-links a[aria-current=page]", /Open \(1\)/
   end
 
   test "moving it to another status takes it off the tab" do
@@ -39,9 +39,9 @@ class FeedbackReviewsTest < ActionDispatch::IntegrationTest
     assert_select "#feedback-#{@feedback.id}", 0
   end
 
-  test "Stats links to the open feedback" do
+  test "the tabs say how much feedback is open" do
     sign_in_as @admin
     get stats_url
-    assert_select ".stats-feedback-link a[href='#{feedback_reviews_path}']", /1 open message/
+    assert_select ".private-tabs a[href='#{feedback_reviews_path}']", "Feedback (1)"
   end
 end

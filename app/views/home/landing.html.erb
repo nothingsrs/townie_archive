@@ -48,6 +48,7 @@
       <nav class="side-box" aria-label="Links">
         <h2 class="side-title">Links</h2>
         <div class="side-body">
+          <%= link_to "Guestbook", guestbook_notes_path %>
           <%= link_to "Updates", updates_path %>
           <%= link_to "Help", help_path %>
           <%= link_to "About", about_path %>
@@ -175,8 +176,19 @@
           </div>
         </section>
       <% end %>
+
+      <section class="side-box visitors-box">
+        <h2 class="side-title">Visitors</h2>
+        <div class="side-body">
+          <% count = VisitorCount.current %>
+          <p><%= visitor_digits(count.visits) %></p>
+          <p class="text-muted">since <%= count.started_on.strftime("%B %-d, %Y") %></p>
+        </div>
+      </section>
     </aside>
   </div>
+
+  <%= render "shared/guestbook_strip" %>
 
   <%= render "shared/footer" %>
 </div>

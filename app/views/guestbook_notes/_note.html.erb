@@ -1,0 +1,12 @@
+<article class="guestbook-note paper-<%= note.color %>" id="note-<%= note.id %>">
+  <span class="tape"></span>
+  <p class="guestbook-message"><%= note.message %></p>
+  <footer>
+    <strong><%= note.name %></strong>
+    <time datetime="<%= note.created_at.iso8601 %>"><%= note.created_at.strftime("%b %-d, %Y") %></time>
+  </footer>
+  <% if authenticated? && note.user_id == Current.user.id %>
+    <%= button_to "Take it down", guestbook_note_path(note), method: :delete, class: "text-link",
+          form: { data: { turbo_confirm: "Take your note down? This can't be undone." } } %>
+  <% end %>
+</article>

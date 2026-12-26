@@ -1,0 +1,29 @@
+<% content_for :title, "Guestbook" %>
+
+<div class="guestbook-top">
+  <p class="text-muted">You stopped by! Leave a note for whoever comes next.<%= " You need an account to sign it." unless authenticated? %></p>
+  <%= link_to "Sign the guestbook", new_guestbook_note_path, class: "button button-primary", data: { turbo_frame: ("modal" if authenticated?) } %>
+</div>
+
+<% if @waiting.any? %>
+  <section class="torn-paper paper-sky">
+    <p><strong>Thanks for signing!</strong> Your note shows here once it's been approved. Only you can see it until then.</p>
+  </section>
+<% end %>
+
+<% if @waiting.any? || @notes.any? %>
+  <div class="guestbook-notes">
+    <%= render partial: "guestbook_notes/note", collection: @waiting, as: :note if @page == 1 %>
+    <%= render partial: "guestbook_notes/note", collection: @notes, as: :note %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <strong>Nobody has signed yet</strong>
+    <p>Yours could be the first.</p>
+  </div>
+<% end %>
+
+<%= render "shared/short_pages", noun: "note", path: ->(page) { guestbook_notes_path(page: page) } %>
+
+<% words, number = visitor_line %>
+<p class="visitor-line"><span><%= words %></span> <%= visitor_digits(number) %></p>

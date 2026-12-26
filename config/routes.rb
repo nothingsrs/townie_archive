@@ -114,12 +114,16 @@ Rails.application.routes.draw do
 
   resource :feedback, only: %i[new create]
 
+  resources :guestbook_notes, path: "guestbook", only: %i[index new create destroy]
+
   resource :theme, only: :update
 
   get "stats", to: "stats#show"
 
   get "stats/feedback", to: "feedback_reviews#index", as: :feedback_reviews
   patch "stats/feedback/:id", to: "feedback_reviews#update", as: :feedback_review
+
+  resources :guestbook_reviews, path: "stats/guestbook", only: %i[index update destroy]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

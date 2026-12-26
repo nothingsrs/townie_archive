@@ -1,0 +1,36 @@
+<%= render "stats/tabs" %>
+
+<nav class="status-links" aria-label="Notes by status">
+  <% GuestbookNote::STATUSES.each do |key, label| %>
+    <%= link_to "#{label} (#{@counts.fetch(key, 0)})", guestbook_reviews_path(status: key), aria: { current: ("page" if key == @status) } %>
+  <% end %>
+</nav>
+
+<% if @notes.empty? %>
+  <p class="text-muted">Nothing here.</p>
+<% else %>
+  <div class="feedback-list">
+    <% @notes.each do |note| %>
+      <article class="card guestbook-review" id="note-<%= note.id %>">
+        <p class="guestbook-message"><%= note.message %></p>
+        <p class="text-muted text-small">
+          Signed as <strong><%= note.name %></strong>, from the account <%= note.user.name %> (<%= mail_to note.user.email_address %>), <%= note.created_at.to_fs(:long) %>
+        </p>
+        <div class="review-actions">
+          <% unless note.status_showing? %>
+            <%= button_to "Show it", guestbook_review_path(note), method: :patch, params: { guestbook_note: { status: "showing" } }, class: "button button-green" %>
+          <% end %>
+          <% unless note.status_hidden? %>
+            <%= button_to "Hide it", guestbook_review_path(note), method: :patch, params: { guestbook_note: { status: "hidden" } }, class: "button button-secondary" %>
+          <% end %>
+          <%= button_to "Delete", guestbook_review_path(note), method: :delete, class: "text-link text-link-danger",
+                form: { data: { turbo_confirm: "Delete this note from #{note.name}? This can't be undone." } } %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% end %>
+
+<%= render "shared/short_pages", noun: "note", path: ->(page) { guestbook_reviews_path(status: @status, page: page) } %>
+
+<p class="text-muted text-small">Hidden notes stay here in case you change your mind. Deleted ones are gone for good.</p>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_000200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_000400) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -164,6 +164,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000200) do
     t.bigint "default_rental_owner_id"
     t.index ["default_rental_owner_id"], name: "index_game_saves_on_default_rental_owner_id"
     t.index ["user_id"], name: "index_game_saves_on_user_id"
+  end
+
+  create_table "guestbook_notes", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.text "message", null: false
+    t.string "color", default: "yellow", null: false
+    t.string "status", default: "waiting", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status", "created_at"], name: "index_guestbook_notes_on_status_and_created_at"
+    t.index ["user_id"], name: "index_guestbook_notes_on_user_id"
   end
 
   create_table "households", force: :cascade do |t|
@@ -461,6 +473,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000200) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  create_table "visitor_counts", force: :cascade do |t|
+    t.bigint "visits", default: 0, null: false
+    t.date "started_on", default: -> { "CURRENT_DATE" }, null: false
+  end
+
   create_table "worlds", force: :cascade do |t|
     t.string "name", null: false
     t.string "pack", null: false
@@ -491,6 +508,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000200) do
   add_foreign_key "feedbacks", "users", on_delete: :cascade
   add_foreign_key "game_saves", "households", column: "default_rental_owner_id", on_delete: :nullify
   add_foreign_key "game_saves", "users"
+  add_foreign_key "guestbook_notes", "users", on_delete: :cascade
   add_foreign_key "households", "game_saves"
   add_foreign_key "households", "save_lots", on_delete: :nullify
   add_foreign_key "households", "units", on_delete: :nullify

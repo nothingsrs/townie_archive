@@ -1,11 +1,6 @@
-<% content_for :title, "Stats" %>
+<%= render "stats/tabs" %>
 
-<p class="text-muted">Only you can see this page. Admin accounts are left out of every number.</p>
-
-<section class="torn-paper paper-sky stats-feedback-link">
-  <h2>Feedback</h2>
-  <p><%= link_to pluralize(@open_feedback, "open message"), feedback_reviews_path %></p>
-</section>
+<p class="text-muted text-small">Admin accounts are left out of every number, except landing page visits.</p>
 
 <div class="stats-grid">
   <% { "Players" => @accounts, "Activity" => @activity, "What's in the saves" => @contents }.each do |heading, numbers| %>
