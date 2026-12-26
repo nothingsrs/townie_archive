@@ -15,9 +15,12 @@ Townie Archive is made by [Naïka @ Nothing Serious](https://nothingserious.onli
 - **Clubs and dynasties:** keep track of members, leaders and heads, requirements, ideals, alliances and rivalries
 - **Mods & CC:** you can have one library per account, and decide what each save needs, and whether it's installed
 - **Dashboard:** see totals, breakdowns, and progress bars.  And see a list of things to sort out.
-- **Import and export:** bring in Households, Sims, and Pets from a spreadsheet, and export all your save data as a backup
+- **Photos:** add a photo to Sims, households, lots, clubs, dynasties, and pets, and download them all as a zip
+- **Themes:** pick from 12 colors, 12 backgrounds, and 9 kinds of header styles, in light or dark mode
+- **Guestbook:** sing it for everyone to see
+- **Import and export:** bring in Households, Sims, and Pets from a spreadsheet, and export all your save data as a backup. Photos export separately
   
-Additionally: this website follows the game's rules when it comes to limits such as household sizes adn number of traits. But, we'll show you a reminder instead of blocking you if you want to extend those limits because of your use of mods.
+This website follows the game's rules when it comes to limits such as household sizes adn number of traits. But, we'll show you a reminder instead of blocking you if you want to extend those limits because of your use of mods.
 
 ## Built with 
 - Ruby 4.0.10 and Rails 8.1
@@ -25,6 +28,7 @@ Additionally: this website follows the game's rules when it comes to limits such
 - Hotwire (Turbo and Stimulus) with import maps
 - Plain CSS
 - Solid Queue, Solid Cache, and Solid Cable
+- Active Storage and Cloudflare R2 for photos
 - Resend for email, and Discord for social login
 
 ## Running it locally
@@ -53,8 +57,24 @@ The app expects:
   
 Without them the app will run locally, but those features won't work. Don't commit `config/master.key`
 
+### Photos 
+Photos you add locally are saved in /storage so there's nothing to set up. The live website keeps them in a private Cloudflare R2 bucket.
+
+Browsers shrink each photo and upload it straight to the bucket. The bucket's CORS policy has to allow GET and PUT from the website. To test a bucket and its keys before using them:
+
+```bash in/rails photos:check ```
+
 ## Tests 
 ```bash/rails test```
+
+GitHub also runs these on every push to main and every pull request. You can run them yourself first:
+```
+bin/rubocop         # code style (add -a to fix it)
+bin/brakeman        # security problems in the code
+bin/bundler-audit   # gems with known security problems
+bin/importmap audit # JavaScript packages with known security problems
+```
+Brakeman warnings that were checked and are safe are in ```config/brakeman.ignore```, each with the reason. Dependabot opens pull requests every week when there are updates.
 
 ### Deployment 
 Production runs on [Render](https://render.com), using the Dockerfile that comes with Rails, with one Render Postgres instance:
@@ -71,6 +91,10 @@ Environment variables on the web service:
 | `RAILS_MASTER_KEY` | The contents of `config/master.key` |
 | `SOLID_QUEUE_IN_PUMA` | `true` |
 | `SOLID_QUEUE_SUPERVISOR_MODE` | `async` |
+| `R2_BUCKET` | The bucket's name. Adding photos is off until this is set. |
+| `R2_ENDPOINT` | The bucket's S3 address, ending in `r2.cloudflarestorage.com` |
+| `R2_ACCESS_KEY_ID` | From an R2 token that can read and write the bucket |
+| `R2_SECRET_ACCESS_KEY` | From the same token |
 
 ## Feedback
 Found a bug or have an idea? Use the feedback form on the website, or email [hello@towniearchive.com](mailto:hello@towniearchive.com)
