@@ -13,13 +13,13 @@ module SearchesHelper
   # The short line under each name
   def search_note(record)
     case record
-    when Sim then record_note(record)
-    when Household then "#{record_note(record)} · #{member_summary(record)}"
-    when SaveLot then [ record.world.name, record.lot_type&.name ].compact.join(" · ")
+    when Sim then [ record.age.humanize, record.household&.name ].compact.join(", ")
+    when Household then "#{record_note(record)}, #{member_summary(record)}"
+    when SaveLot then [ record.world.name, record.lot_type&.name ].compact.join(", ")
     when Club then pluralize(record.club_memberships.size, "member")
     when Dynasty then dynasty_summary(record)
-    when SmallBusiness then [ record.kind, "Owned by #{record.owner.name}" ].compact.join(" · ")
-    when Mod then [ kind_name(record), record.category, record.source ].compact.join(" · ")
+    when SmallBusiness then [ record.kind, "owned by #{record.owner.name}" ].compact.join(", ").upcase_first
+    when Mod then [ kind_name(record), record.category, record.source ].compact.join(", ")
     when World then record.pack
     end
   end

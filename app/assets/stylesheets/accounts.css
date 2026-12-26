@@ -1,15 +1,22 @@
 /* Account settings */
 .card-stack { min-width: 0; display: grid; align-content: start; gap: 14px; }
-.card.card-danger { border-color: var(--danger-border); }
 .title-row .button { white-space: nowrap; }
 
-.field-with-button { display: flex; gap: var(--space-2); }
+.field-with-button { padding-right: 3px; display: flex; gap: 12px; }
 .field-with-button input:first-child { flex: 1; min-width: 0; }
 .field-with-button .button { flex: none; width: auto; }
+.field .field-with-button .button { min-height: 0; border: 2px solid var(--border-strong); }
+.field .field-with-button .button-primary { background: var(--pink); }
 
-.status-row.account-email { padding-bottom: 0; border-top: 1px solid var(--border-default); }
-.account-email div { min-width: 0; overflow-wrap: anywhere; }
-.account-email .button { flex: none; }
+/* A setting with its link beside it */
+.setting-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.setting-row > div { min-width: 0; display: grid; overflow-wrap: anywhere; }
+.setting-row small { color: var(--text-muted); font-size: var(--size-small); }
+.setting-row > :not(div) { flex: none; }
+
+.data-buttons { padding: 0 3px 3px 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.delete-paper { display: grid; justify-items: start; gap: 8px; font-size: var(--size-small); }
 
 @media (max-width: 599px) {
   .card-stack { gap: var(--space-4); }

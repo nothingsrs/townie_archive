@@ -11,7 +11,7 @@ class FeedbacksControllerTest < ActionDispatch::IntegrationTest
   test "the sidebar and Help open the form, which says which page you're on" do
     [ root_url, help_url ].each do |address|
       get address
-      assert_select "a[data-turbo-frame=modal][href='#{new_feedback_path}']", 1
+      assert_select "a[data-turbo-frame=modal][href='#{new_feedback_path}']", minimum: 1
       assert_select "turbo-frame#modal", 1
     end
 

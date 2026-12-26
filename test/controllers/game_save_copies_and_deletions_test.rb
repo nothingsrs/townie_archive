@@ -12,7 +12,7 @@ class GameSaveCopiesAndDeletionsTest < ActionDispatch::IntegrationTest
   test "duplicates a save and opens the copy" do
     get new_game_save_copy_url(@save), headers: MODAL
     assert_select "input[name=name][value='Copy of Oakmere Legacy']"
-    assert_select ".switch-box[checked]", 6
+    assert_select ".copy-parts input[checked]", 6
 
     post game_save_copy_url(@save), params: { name: "What if", parts: %w[sims households] }
     assert_redirected_to root_url
@@ -27,7 +27,7 @@ class GameSaveCopiesAndDeletionsTest < ActionDispatch::IntegrationTest
     post game_save_copy_url(@save), headers: MODAL, params: { name: "", parts: %w[sims] }
     assert_response :unprocessable_content
     assert_select "dialog .form-errors"
-    assert_select ".switch-box[checked]", 1
+    assert_select ".copy-parts input[checked]", 1
   end
 
   test "the only save cannot be deleted" do

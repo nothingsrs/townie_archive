@@ -1,8 +1,9 @@
 <% content_for :title, "Feedback" %>
 
-<p class="text-muted"><%= link_to "← Stats", stats_path %> · Only you can see this page.</p>
+<%= render "shared/crumbs", trail: [ [ "Stats", stats_path ] ], name: "Feedback" %>
+<p class="text-muted">Only you can see this page.</p>
 
-<nav class="feedback-tabs" aria-label="Feedback by status">
+<nav class="joined-tabs feedback-tabs" aria-label="Feedback by status">
   <% Feedback::STATUSES.each do |key, label| %>
     <%= link_to "#{label} (#{@counts.fetch(key, 0)})", feedback_reviews_path(status: key), aria: { current: ("page" if key == @status) } %>
   <% end %>
@@ -14,21 +15,24 @@
   <div class="feedback-list">
     <% @feedbacks.each do |feedback| %>
       <article class="card feedback-item" id="feedback-<%= feedback.id %>">
-        <div class="feedback-meta">
-          <span class="chip"><%= Feedback::KINDS[feedback.kind] %></span>
+        <div class="card-heading">
+          <h2><%= Feedback::KINDS[feedback.kind] %></h2>
           <span><%= feedback.created_at.to_fs(:long) %></span>
-          <span>on <%= feedback.page || "an unknown page" %></span>
-          <span>from <%= feedback.user.name %> (<%= mail_to feedback.user.email_address, subject: "Re: your #{Site::NAME} feedback" %>)</span>
         </div>
+
+        <p class="text-muted text-small">
+          On <%= feedback.page || "an unknown page" %>, from <%= feedback.user.name %>
+          (<%= mail_to feedback.user.email_address, subject: "Re: your #{Site::NAME} feedback" %>)
+        </p>
 
         <p class="feedback-message"><%= feedback.message %></p>
 
         <%= form_with model: feedback, url: feedback_review_path(feedback), method: :patch, class: "feedback-form" do |form| %>
-          <div>
+          <div class="field">
             <%= form.label :status, "Status", class: "sr-only" %>
             <%= form.select :status, Feedback::STATUSES.invert %>
           </div>
-          <div>
+          <div class="field">
             <%= form.label :note, "Private note", class: "sr-only" %>
             <%= form.text_area :note, rows: 1, placeholder: "Private note" %>
           </div>

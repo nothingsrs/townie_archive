@@ -1,141 +1,148 @@
 <% content_for :title, "Help" %>
 
-<h1>Help</h1>
-
-<nav class="info-contents" aria-label="On this page">
-  <a href="#start">Getting started</a>
-  <a href="#changing">Changing things</a>
-  <a href="#search">Finding things</a>
-  <a href="#import">Importing a spreadsheet</a>
-  <a href="#backup">Exports and backups</a>
-  <a href="#questions">Common questions</a>
-  <a href="#support">Supporting Townie Archive</a>
+<nav class="torn-paper info-contents" aria-labelledby="on-this-page">
+  <h2 id="on-this-page">On this page</h2>
+  <div>
+    <a href="#start">Getting started</a>
+    <a href="#changing">Changing things</a>
+    <a href="#search">Finding things</a>
+    <a href="#import">Importing a spreadsheet</a>
+    <a href="#backup">Exports and backups</a>
+    <a href="#questions">Common questions</a>
+    <a href="#support">Supporting Townie Archive</a>
+  </div>
 </nav>
 
-<section id="start">
-  <h2>Getting started</h2>
-  <p>You start with one empty save. Every world and lot is already in it, so you only need to add the people.</p>
-  <ol>
-    <li><strong>Add your households.</strong> Choose the lot each one lives on, or leave it blank if they don't have a home.</li>
-    <li><strong>Add your Sims and pets</strong>, and put them in their households.</li>
-    <li><strong>Add the rest whenever you like:</strong> clubs, dynasties, small businesses, and your mods and CC.</li>
-  </ol>
-  <p>Already have a spreadsheet? <a href="#import">Import it</a> instead of typing everything in.</p>
-</section>
+<div class="card info-text">
+  <section id="start">
+    <h2>Getting started</h2>
+    <p>You start with one empty save. Every world and lot is already in it, so you only need to add the people.</p>
+    <ol>
+      <li><strong>Add your households.</strong> Choose the lot each one lives on, or leave it blank if they don't have a home.</li>
+      <li><strong>Add your Sims and pets</strong>, and put them in their households.</li>
+      <li><strong>Add the rest whenever you like:</strong> clubs, dynasties, small businesses, and your mods and CC.</li>
+    </ol>
+    <p>Already have a spreadsheet? <a href="#import">Import it</a> instead of typing everything in.</p>
+  </section>
 
-<section id="changing">
-  <h2>Changing things</h2>
-  <p>Every page works the same way:</p>
-  <ul>
-    <li><strong>Edit</strong>, at the top, changes the name. On some pages it changes a few details too.</li>
-    <li><strong>Each card changes on its own.</strong> Use the link in its top corner, such as <strong>Change</strong> or <strong>Add unit</strong>. An empty card has a button that does the same.</li>
-    <li><strong>Lists</strong> like members, Sims and pets have an add link on the card, and a way to change or remove each one beside its name or under its photo.</li>
-  </ul>
-  <p>
-    Every Sim's page can have its own look. <strong>Change this page's look</strong>, at the top, has colors, backgrounds and title letters,
-    and <strong>Surprise me</strong> picks for you. The page changes as you try things, and nothing is kept until you save.
-  </p>
-  <p>Adding something new is the exception: you fill in everything in one form.</p>
-</section>
+  <section id="changing">
+    <h2>Changing things</h2>
+    <p>Every page works the same way:</p>
+    <ul>
+      <li><strong>Edit</strong>, at the top, changes the name. On some pages it changes a few details too.</li>
+      <li><strong>Each card changes on its own.</strong> Use the link in its top corner, such as <strong>Change</strong> or <strong>Add unit</strong>. An empty card has a button that does the same.</li>
+      <li><strong>Lists</strong> like members, Sims and pets have an add link on the card, and a way to change or remove each one beside its name or under its photo.</li>
+    </ul>
+    <p>
+      Every Sim's page can have its own look. <strong>Change this page's look</strong>, at the top, has colors, backgrounds and title letters,
+      and <strong>Surprise me</strong> picks for you. The page changes as you try things, and nothing is kept until you save.
+    </p>
+    <p>Adding something new is the exception: you fill in everything in one form.</p>
+  </section>
 
-<section id="search">
-  <h2>Finding things</h2>
-  <p>
-    Press <kbd>⌘</kbd> <kbd>K</kbd> on a Mac, or <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows, to search your save from any page.
-    You can also choose <strong>Search everything</strong> above the menu, or <strong>Search</strong> at the top of the page on a phone or tablet.
-  </p>
-</section>
+  <section id="search">
+    <h2>Finding things</h2>
+    <p>
+      Press <kbd>⌘</kbd> <kbd>K</kbd> on a Mac, or <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows, to search your save from any page.
+      You can also choose <strong>Search everything</strong> above the menu, or <strong>Search</strong> at the top of the page on a phone or tablet.
+    </p>
+  </section>
 
-<section id="import">
-  <h2>Importing a spreadsheet</h2>
-  <p>You can import Sims, households and pets. They go into the save you have open, so check that first. Then go to <strong>Settings</strong> and choose <strong>Import</strong>.</p>
+  <section id="import">
+    <h2>Importing a spreadsheet</h2>
+    <p>You can import Sims, households and pets. They go into the save you have open, so check that first. Then go to <strong>Account settings</strong> and choose <strong>Import</strong>.</p>
 
-  <h3>1. Upload your file, or paste your cells</h3>
-  <ul>
-    <li>
-      <strong>With our template:</strong>
-      <%= link_to "copy it in Google Sheets", ImportsHelper::TEMPLATE_COPY_URL, target: "_blank", rel: "noopener" %> or
-      <%= link_to "download it", ImportsHelper::TEMPLATE_FILE, download: "" %>.
-      It has a tab for each kind of thing, and its columns match by themselves.
-    </li>
-    <li><strong>With your own spreadsheet:</strong> save it as .xlsx or .csv. Put your headings in the first row, and one Sim, household or pet in each row below.</li>
-    <li><strong>By pasting:</strong> choose <strong>Paste cells instead</strong>, and include your row of headings. Paste households first, then Sims and pets, so each one finds its household.</li>
-  </ul>
-  <p>A file can be up to 5 MB, with up to <%= number_with_delimiter(Import::MAX_ROWS) %> rows. If yours is bigger, split it up.</p>
+    <h3>1. Upload your file, or paste your cells</h3>
+    <ul>
+      <li>
+        <strong>With our template:</strong>
+        <%= link_to "copy it in Google Sheets", ImportsHelper::TEMPLATE_COPY_URL, target: "_blank", rel: "noopener" %> or
+        <%= link_to "download it", ImportsHelper::TEMPLATE_FILE, download: "" %>.
+        It has a tab for each kind of thing, and its columns match by themselves.
+      </li>
+      <li><strong>With your own spreadsheet:</strong> save it as .xlsx or .csv. Put your headings in the first row, and one Sim, household or pet in each row below.</li>
+      <li><strong>By pasting:</strong> choose <strong>Paste cells instead</strong>, and include your row of headings. Paste households first, then Sims and pets, so each one finds its household.</li>
+    </ul>
+    <p>A file can be up to 5 MB, with up to <%= number_with_delimiter(Import::MAX_ROWS) %> rows. If yours is bigger, split it up.</p>
 
-  <h3>2. Match your columns</h3>
-  <p>Check what each tab holds and what each column means. We guess from your headings, and show you an example from each column. Skip anything you don't want.</p>
-  <p>Each kind needs a few columns:</p>
-  <ul>
-    <li><strong>Sims:</strong> a name</li>
-    <li><strong>Households:</strong> a name</li>
-    <li><strong>Pets:</strong> a name, a species and a household</li>
-  </ul>
+    <h3>2. Match your columns</h3>
+    <p>Check what each tab holds and what each column means. We guess from your headings, and show you an example from each column. Skip anything you don't want.</p>
+    <p>Each kind needs a few columns:</p>
+    <ul>
+      <li><strong>Sims:</strong> a name</li>
+      <li><strong>Households:</strong> a name</li>
+      <li><strong>Pets:</strong> a name, a species and a household</li>
+    </ul>
 
-  <h3>3. Review and import</h3>
-  <p>You'll see how much will be added, and a list of anything that doesn't fit, such as a lot we can't find. Choose <strong>Fix</strong> to correct it, or leave it. Each one says what will happen if you do.</p>
-  <p>Nothing is added to your save until you press the import button at the end.</p>
-</section>
+    <h3>3. Review and import</h3>
+    <p>You'll see how much will be added, and a list of anything that doesn't fit, such as a lot we can't find. Choose <strong>Fix</strong> to correct it, or leave it. Each one says what will happen if you do.</p>
+    <p>Nothing is added to your save until you press the import button at the end.</p>
+  </section>
 
-<section id="backup">
-  <h2>Exports and backups</h2>
-  <p>In <strong>Settings</strong>, choose <strong>Export (.xlsx)</strong> to download everything in the save you have open. For another save, go to <strong>Manage saves</strong>.</p>
-  <p>To bring an export back:</p>
-  <ol>
-    <li>Choose <strong>Manage saves</strong>, then <strong>New blank save</strong>.</li>
-    <li>Import the file. We recognize it, so its columns are already matched.</li>
-    <li>Check the review, then import everything.</li>
-  </ol>
-  <p>You can also import it into a save that already has things in it. We'll point out anything that's there already, and leave it as it is unless you say otherwise.</p>
-</section>
+  <section id="backup">
+    <h2>Exports and backups</h2>
+    <p>In <strong>Account settings</strong>, choose <strong>Export (.xlsx)</strong> to download everything in the save you have open. For another save, use its <strong>Export</strong> link under <strong>Your saves</strong>.</p>
+    <p>To bring an export back:</p>
+    <ol>
+      <li>Choose <strong>Manage saves</strong>, then <strong>New blank save</strong>.</li>
+      <li>Import the file. We recognize it, so its columns are already matched.</li>
+      <li>Check the review, then import everything.</li>
+    </ol>
+    <p>You can also import it into a save that already has things in it. We'll point out anything that's there already, and leave it as it is unless you say otherwise.</p>
+  </section>
 
-<section id="questions">
-  <h2>Common questions</h2>
+  <section id="questions">
+    <h2>Common questions</h2>
 
-  <details>
-    <summary>I forgot my password</summary>
-    <p>Choose <strong>Forgot your password?</strong> on the <%= link_to "sign-in page", new_session_path %>, and we'll email you a link to pick a new one.</p>
-  </details>
-  <details>
-    <summary>I didn't get an email from you</summary>
-    <p>Check your spam folder first. If it's a confirmation email, choose <strong>Send it again</strong> at the top of the page, and check that your address is spelled correctly.</p>
-  </details>
-  <details>
-    <summary>Does it connect to my game?</summary>
-    <p>No. It only knows what you type in or import, and it never touches your game files.</p>
-  </details>
-  <details>
-    <summary>Why are some careers or activities missing from the list?</summary>
-    <p>The lists only show what a Sim's age can take in the game. A child can't be a barista, and only young adults and older go to university. Change their age on <strong>The basics</strong> card, and the lists change with it.</p>
-  </details>
-  <details>
-    <summary>It warns me about something my mods allow</summary>
-    <p>That's fine. Warnings, like more than eight Sims in a household or a club without a leader, point out what the game doesn't allow without mods. They never stop you from saving. If you don't need one, dismiss it. You can bring dismissed warnings back in <strong>Settings</strong>.</p>
-  </details>
-  <details>
-    <summary>Where do I note where a Sim, household or lot came from?</summary>
-    <p>Write the creator, their gallery ID or the website in <strong>Notes</strong>. If you downloaded a tray file, add its link to the <strong>Mods &amp; CC</strong> card on that page, with the Sim, Household or Lot build tray file category.</p>
-  </details>
-  <details>
-    <summary>Can I try something without changing my save?</summary>
-    <p>Yes. Choose <strong>Manage saves</strong>, then <strong>Duplicate save</strong>, and experiment in the copy.</p>
-  </details>
-  <details>
-    <summary>How do I delete my account?</summary>
-    <p>It's at the bottom of <strong>Settings</strong>. It deletes your saves too and can't be undone, so export anything you want to keep first.</p>
-  </details>
+    <details>
+      <summary>I forgot my password</summary>
+      <p>Choose <strong>Forgot your password?</strong> on the <%= link_to "sign-in page", new_session_path %>, and we'll email you a link to pick a new one.</p>
+    </details>
+    <details>
+      <summary>I didn't get an email from you</summary>
+      <p>Check your spam folder first. If it's a confirmation email, choose <strong>Send it again</strong> at the top of the page, and check that your address is spelled correctly.</p>
+    </details>
+    <details>
+      <summary>Does it connect to my game?</summary>
+      <p>No. It only knows what you type in or import, and it never touches your game files.</p>
+    </details>
+    <details>
+      <summary>Why are some careers or activities missing from the list?</summary>
+      <p>The lists only show what a Sim's age can take in the game. A child can't be a barista, and only young adults and older go to university. Change their age on <strong>The basics</strong> card, and the lists change with it.</p>
+    </details>
+    <details>
+      <summary>It warns me about something my mods allow</summary>
+      <p>That's fine. Warnings, like more than eight Sims in a household or a club without a leader, point out what the game doesn't allow without mods. They never stop you from saving. If you don't need one, dismiss it. You can bring dismissed warnings back in <strong>Account settings</strong>.</p>
+    </details>
+    <details>
+      <summary>Where do I note where a Sim, household or lot came from?</summary>
+      <p>Write the creator, their gallery ID or the website in <strong>Notes</strong>. If you downloaded a tray file, add its link to the <strong>Mods &amp; CC</strong> card on that page, with the Sim, Household or Lot build tray file category.</p>
+    </details>
+    <details>
+      <summary>Can I try something without changing my save?</summary>
+      <p>Yes. Choose <strong>Manage saves</strong>, then <strong>Duplicate save</strong>, and experiment in the copy.</p>
+    </details>
+    <details>
+      <summary>How do I delete my account?</summary>
+      <p>It's in <strong>Account settings</strong>. It deletes your saves too and can't be undone, so export anything you want to keep first.</p>
+    </details>
+  </section>
+</div>
 
+<section class="torn-paper paper-sky">
+  <h2>Still stuck?</h2>
   <% if authenticated? %>
-    <p>Still stuck, or found a problem? <%= link_to "Send us a message", new_feedback_path, data: { turbo_frame: "modal" } %>.</p>
+    <p>Tell us what happened, and what you were doing.</p>
+    <%= link_to "Send feedback", new_feedback_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
   <% else %>
-    <p>Still stuck? Write to <%= contact_email %>.</p>
+    <p>Write to <%= contact_email %>, and tell us what happened.</p>
   <% end %>
 </section>
 
-<section id="support">
+<section id="support" class="torn-paper paper-light-pink">
   <h2>Supporting Townie Archive</h2>
   <p><%= Site::NAME %> is free and made by one developer at <%= maker_link %>.</p>
-  <p>If it's earned a spot in your Sims gameplay, support on Ko-fi helps cover hosting costs and tips me as I keep working on improvemnts for this tool and others.</p>
-  <p class="kofi-row"><%= kofi_button %></p>
+  <p>If it's earned a spot in your Sims gameplay, support on Ko-fi helps cover hosting costs and tips me as I keep working on improvements for this tool and others.</p>
+  <%= kofi_button %>
   <p>See what's coming on the <%= link_to "Updates", updates_path %> page.</p>
 </section>

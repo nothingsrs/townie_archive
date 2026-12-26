@@ -1,7 +1,7 @@
 require "test_helper"
 
 class PagesControllerTest < ActionDispatch::IntegrationTest
-  setup { @pages = { about_url => "About #{Site::NAME}", help_url => "Help", terms_url => "Terms", privacy_url => "Privacy Policy" } }
+  setup { @pages = { about_url => "About", updates_url => "Updates", help_url => "Help", terms_url => "Terms", privacy_url => "Privacy" } }
 
   test "anyone can read every page" do
     @pages.each do |address, heading|
@@ -9,14 +9,20 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_response :success
       assert_select "h1", heading
       assert_select "a[href='#{new_session_path}']", "Sign in"
+      assert_select ".info-tabs a", 5
+      assert_select ".info-tabs a[aria-current=page]", heading
+      assert_select "#sidebar", 0
     end
   end
 
-  test "signed-in players get a way back to their save" do
+  test "signed-in players keep the menu, and one title" do
     sign_in_as users(:one)
     @pages.each_key do |address|
       get address
-      assert_select "a[href='#{root_path}']", "Back to your save"
+      assert_response :success
+      assert_select ".side-menu .nav-link", 7
+      assert_select "h1", 1
+      assert_select ".info-tabs a[aria-current=page]", 1
     end
   end
 

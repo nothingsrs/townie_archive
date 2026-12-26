@@ -14,7 +14,9 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
     get account_url
     assert_response :success
     assert_select "input[name='user[name]'][value=?]", @user.name
-    assert_select ".row-list strong", "Oakmere Legacy"
+    assert_select ".save-rows strong", "Oakmere Legacy"
+    assert_select ".save-rows a[href='#{edit_game_save_path(game_saves(:one))}']", "Edit"
+    assert_select ".save-rows .chip", "Current"
 
     [ edit_account_email_url, edit_account_password_url, confirm_destroy_account_url ].each do |address|
       get address, headers: MODAL

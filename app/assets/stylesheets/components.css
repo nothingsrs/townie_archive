@@ -112,9 +112,6 @@ ul.form-errors { padding-left: var(--space-8); }
 
 .forgot-link { justify-self: start; font-size: var(--size-small); }
 
-.save-row { display: flex; align-items: center; gap: var(--space-3); }
-.save-row > :first-child { flex: 1; }
-
 /* Phones */
 @media (max-width: 480px) {
   .field :is(input, select, textarea) { font-size: 1rem; } /* stops iPhones zooming in on focus */

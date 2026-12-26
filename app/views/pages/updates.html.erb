@@ -1,15 +1,11 @@
 <% content_for :title, "Updates" %>
 
-<h1>Updates</h1>
-
-<p>What's been added to <%= Site::NAME %>, and what's coming next.</p>
-
-<section id="next">
+<section id="next" class="torn-paper info-paper">
   <h2>What's next</h2>
   <p>These are on the list. Plans can change, and there are no dates.</p>
   <ul>
     <li><strong>Story progression:</strong> track and visualize how your Sims, households and lots change over time, with a diary to write about your gameplay as you go</li>
-    <li><strong>A second part-time job:</strong> to mirror vanilla gameplay where sims can have more than one part-time job at a time</li>
+    <li><strong>A second part-time job:</strong> to mirror vanilla gameplay where Sims can have more than one part-time job at a time</li>
     <li><strong>A second degree:</strong> sometimes I like for my Sims to have multiple degrees</li>
     <li><strong>Sign in with Google:</strong> alongside email and Discord</li>
   </ul>
@@ -20,29 +16,32 @@
   <% end %>
 </section>
 
-<section id="new">
+<section id="new" class="card updates-card">
   <h2>What's new</h2>
 
   <article class="update-entry">
-    <h3><mark>2026/12/24</mark> · Bigger dashboard</h3>
+    <p class="text-muted text-small">Dec 24, 2026</p>
+    <h3>Bigger dashboard</h3>
     <p>New cards for traits, skills, small businesses and rentals, "Show all" lists, and jump links to each section.</p>
   </article>
 
   <article class="update-entry">
-    <h3><mark>2026/12/24</mark> · Traits, skills and relationships</h3>
+    <p class="text-muted text-small">Dec 24, 2026</p>
+    <h3>Traits, skills and relationships</h3>
     <p>Sims now have traits, skill levels and relationships. All three come along in imports and exports.</p>
   </article>
 
   <article class="update-entry">
-    <h3><mark>2026/12/24</mark> · <%= Site::NAME %> is live</h3>
+    <p class="text-muted text-small">Dec 24, 2026</p>
+    <h3><%= Site::NAME %> is live</h3>
     <p>Track households, Sims, lots, clubs, dynasties, and the mods and CC each save needs. Import from a spreadsheet, and export a backup any time.</p>
   </article>
 </section>
 
 <% if kofi_url %>
-  <section id="support">
+  <section id="support" class="torn-paper paper-light-pink">
     <h2>Help keep it going</h2>
-    <p><%= Site::NAME %> is free and made by one developer at <%= maker_link %>. If it's earned a spot in your Sims gameplay, support on Ko-fi helps cover hosting costs and tips me as I keep working on improvemnts for this tool and others. :)</p>
-    <p class="kofi-row"><%= kofi_button %></p>
+    <p><%= Site::NAME %> is free and made by one developer at <%= maker_link %>. If it's earned a spot in your Sims gameplay, support on Ko-fi helps cover hosting costs and tips me as I keep working on improvements for this tool and others. :)</p>
+    <%= kofi_button %>
   </section>
 <% end %>

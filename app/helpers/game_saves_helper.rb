@@ -1,4 +1,10 @@
 module GameSavesHelper
+  # "Started in Spring, 142 Sims"
+  def save_note(game_save)
+    season = "Started in #{season_name(game_save.starting_season)}" if game_save.starting_season.present?
+    [ season, pluralize(game_save.sims.count, "Sim") ].compact.join(", ")
+  end
+
   # [ part, name, what's in it ] for the Duplicate pop-up
   def copy_options(game_save)
     [

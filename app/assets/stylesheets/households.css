@@ -108,7 +108,7 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 
 .move-household { margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); border: 1px solid var(--border-default); border-radius: 0; }
 .move-household legend { padding: 0 6px; font-weight: var(--weight-bold); }
-.dialog:has(.form-wide) { width: 640px; }
+.dialog:has(.form-wide) { width: min(640px, 100%); }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-4); }
 .form-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dialog-remove { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-default); }

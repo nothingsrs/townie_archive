@@ -1,27 +1,34 @@
-<% content_for :body do %>
-  <div class="page-table">
-    <%= render "shared/banner" %>
-
-    <div class="info-page">
-      <header class="info-header">
-        <% if authenticated? %>
-          <%= link_to "Back to your save", root_path, class: "button button-secondary" %>
-        <% else %>
-          <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
-        <% end %>
-      </header>
-
-      <%= render "shared/notice" if notice %>
-
-      <main class="card info-text">
-        <%= yield %>
-      </main>
-    </div>
-
-    <%= render "shared/footer" %>
-  </div>
-
-  <%= turbo_frame_tag "modal" if authenticated? %>
+<%# About, Updates, Help, Terms and Privacy. Signed-in players keep the left column, and visitors get a Sign in button. %>
+<% content_for :heading do %>
+  <nav class="joined-tabs info-tabs" aria-label="Information pages">
+    <% info_pages.each do |name, path| %>
+      <%= link_to name, path, aria: { current: ("page" if current_page?(path)) } %>
+    <% end %>
+  </nav>
 <% end %>
 
-<%= render template: "layouts/application" %>
+<% if authenticated? %>
+  <%= render template: "layouts/sidebar" %>
+<% else %>
+  <% content_for :body do %>
+    <div class="page-table">
+      <%= render "shared/banner" %>
+
+      <main class="info-page">
+        <header class="title-row">
+          <%= cutout_heading content_for(:title) %>
+          <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
+        </header>
+
+        <%= yield :heading %>
+        <%= render "shared/notice" if notice %>
+
+        <%= yield %>
+      </main>
+
+      <%= render "shared/footer" %>
+    </div>
+  <% end %>
+
+  <%= render template: "layouts/application" %>
+<% end %>

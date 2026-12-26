@@ -304,5 +304,4 @@
   .dialog { max-height: 92dvh; padding: 0 16px max(20px, env(safe-area-inset-bottom)); }
   .dialog-header { margin-inline: -16px; }
   .save-menu { max-height: 85dvh; padding-bottom: env(safe-area-inset-bottom); }
-  .save-row { flex-wrap: wrap; }
 }

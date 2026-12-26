@@ -10,7 +10,9 @@
 
 .confirm-email { --paper: var(--sky); }
 .form-notice { --paper: var(--mint); }
-.torn-paper { --paper: var(--yellow); }
+.torn-paper { --paper: var(--yellow); --shadow-button: 3px 3px 0 var(--ink); }
+.torn-paper .button { border-color: var(--ink); }
+.torn-paper .button-secondary { background: #fff; color: var(--ink); }
 .torn-paper > h2 { color: var(--handwriting-on-paper); font-family: var(--font-hand); font-size: 1.75rem; line-height: 1.1; }
 
 :is(.size-warning, .confirm-email, .form-notice, .torn-paper)::before,

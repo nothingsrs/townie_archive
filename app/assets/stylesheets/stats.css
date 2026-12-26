@@ -1,21 +1,18 @@
 /* The private stats page */
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-5); align-items: start; }
-.stats-card { display: grid; gap: var(--space-3); }
-.stats-card h2 { margin: 0; font-size: var(--size-card-title); color: var(--text-heading); }
-.stats-card dl { margin: 0; display: grid; }
-.stats-row { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--border-default); }
-.stats-row dt { color: var(--text-muted); }
-.stats-row dd { margin: 0; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
-.stats-feedback-link { margin: 0 0 var(--space-4); }
+.stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.card.stats-card { padding-bottom: 0; gap: 0; }
+.stats-card dl { margin: 0 calc(var(--card-space) * -1); }
+.stats-row { padding: 6px var(--card-space); display: flex; justify-content: space-between; gap: var(--space-4); }
+.stats-row:nth-child(odd) { background: var(--surface-field-raised); }
+.stats-row dd { margin: 0; font-family: var(--font-heading); font-size: var(--size-card-title); }
 
 /* The feedback inbox */
-.feedback-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
-.feedback-tabs a { padding: 6px 14px; border: 1px solid var(--border-default); border-radius: 0; background: var(--surface-card); color: var(--text-muted); font-weight: var(--weight-semibold); text-decoration: none; }
-.feedback-tabs a[aria-current="page"] { border-color: var(--border-strong); color: var(--text-heading); }
-.feedback-list { display: grid; gap: var(--space-4); }
-.feedback-item { display: grid; gap: var(--space-3); scroll-margin-top: var(--space-4); }
-.feedback-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); color: var(--text-muted); font-size: var(--size-small); }
-.feedback-message { margin: 0; white-space: pre-line; }
-.feedback-form { display: grid; grid-template-columns: 10rem 1fr auto; align-items: start; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-default); }
-.feedback-form textarea { min-height: 2.75rem; resize: vertical; }
-@media (max-width: 640px) { .feedback-form { grid-template-columns: 1fr; } }
+.feedback-list { display: grid; gap: 14px; }
+.feedback-item { scroll-margin-top: var(--space-4); }
+.feedback-message { white-space: pre-line; overflow-wrap: anywhere; }
+.feedback-form { padding-right: 3px; display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); }
+.feedback-form textarea { resize: vertical; }
+
+@media (max-width: 599px) {
+  .stats-grid, .feedback-form { grid-template-columns: minmax(0, 1fr); }
+}

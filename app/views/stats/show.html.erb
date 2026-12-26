@@ -2,9 +2,10 @@
 
 <p class="text-muted">Only you can see this page. Admin accounts are left out of every number.</p>
 
-<p class="stats-feedback-link">
-  <%= link_to feedback_reviews_path do %>Feedback: <strong><%= pluralize(@open_feedback, "open message") %></strong> →<% end %>
-</p>
+<section class="torn-paper paper-sky stats-feedback-link">
+  <h2>Feedback</h2>
+  <p><%= link_to pluralize(@open_feedback, "open message"), feedback_reviews_path %></p>
+</section>
 
 <div class="stats-grid">
   <% { "Players" => @accounts, "Activity" => @activity, "What's in the saves" => @contents }.each do |heading, numbers| %>
