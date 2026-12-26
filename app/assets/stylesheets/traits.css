@@ -1,7 +1,7 @@
 /* Tabs, like the import pop-up's: a track with the open tab raised */
-.tab-picker { padding: 4px; display: flex; gap: 4px; background: var(--surface-track); border-radius: 14px; }
-.tab-picker > * { flex: 1; padding: 8px 12px; background: none; border: 0; border-radius: 10px; color: var(--text-muted); font: inherit; font-size: var(--size-small); font-weight: var(--weight-bold); text-align: center; text-decoration: none; cursor: pointer; }
-.tab-picker > [aria-selected="true"], .tab-picker > [aria-current] { background: var(--surface-card); color: var(--text-heading); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.tab-picker { padding: 4px; display: flex; gap: 4px; background: var(--surface-card); border: 1.5px solid var(--border-strong); border-radius: 0; }
+.tab-picker > * { flex: 1; padding: 8px 12px; background: none; border: 0; border-radius: 0; color: var(--text-muted); font: inherit; font-size: var(--size-small); font-weight: var(--weight-bold); text-align: center; text-decoration: none; cursor: pointer; }
+.tab-picker > [aria-selected="true"], .tab-picker > [aria-current] { background: var(--yellow); color: var(--ink); }
 .tab-picker > :focus-visible { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
 
 /* The trait picker */

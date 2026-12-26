@@ -1,0 +1,32 @@
+/* Torn paper, for reminders and messages. The torn edges are masks, so the paper can be any color and any width. */
+.size-warning, .confirm-email, .form-notice {
+  --paper: var(--light-pink);
+  position: relative;
+  isolation: isolate;
+  padding: 15px var(--space-4) 14px;
+  background: none;
+  color: var(--ink);
+}
+
+.confirm-email { --paper: var(--sky); }
+.form-notice { --paper: var(--mint); }
+
+:is(.size-warning, .confirm-email, .form-notice)::before,
+:is(.size-warning, .confirm-email, .form-notice)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  mask:
+    url("torn-top.svg") top left / 360px 9px repeat-x,
+    url("torn-bottom.svg") bottom left / 360px 9px repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 17px) no-repeat;
+}
+
+/* The shadow is the same torn shape, a little lower */
+:is(.size-warning, .confirm-email, .form-notice)::after { z-index: -2; translate: 4px 4px; background: var(--shadow-paper); }
+
+/* Always on light paper, so links stay dark blue in dark mode */
+:is(.size-warning, .confirm-email, .form-notice) :is(a, .text-link) { color: var(--blue); }
+:is(.size-warning, .confirm-email, .form-notice) :focus-visible { outline-color: var(--blue); }

@@ -1,19 +1,22 @@
 <% content_for :body do %>
-  <div class="info-page">
-    <header class="info-header">
-      <%= render "shared/brand" %>
-      <% if authenticated? %>
-        <%= link_to "Back to your save", root_path, class: "button button-secondary" %>
-      <% else %>
-        <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
-      <% end %>
-    </header>
+  <div class="page-table">
+    <%= render "shared/banner" %>
 
-    <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+    <div class="info-page">
+      <header class="info-header">
+        <% if authenticated? %>
+          <%= link_to "Back to your save", root_path, class: "button button-secondary" %>
+        <% else %>
+          <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
+        <% end %>
+      </header>
 
-    <main class="card info-text">
-      <%= yield %>
-    </main>
+      <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+
+      <main class="card info-text">
+        <%= yield %>
+      </main>
+    </div>
 
     <%= render "shared/footer" %>
   </div>

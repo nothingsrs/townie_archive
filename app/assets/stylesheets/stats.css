@@ -10,7 +10,7 @@
 
 /* The feedback inbox */
 .feedback-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
-.feedback-tabs a { padding: 6px 14px; border: 1px solid var(--border-default); border-radius: 999px; background: var(--surface-card); color: var(--text-muted); font-weight: var(--weight-semibold); text-decoration: none; }
+.feedback-tabs a { padding: 6px 14px; border: 1px solid var(--border-default); border-radius: 0; background: var(--surface-card); color: var(--text-muted); font-weight: var(--weight-semibold); text-decoration: none; }
 .feedback-tabs a[aria-current="page"] { border-color: var(--border-strong); color: var(--text-heading); }
 .feedback-list { display: grid; gap: var(--space-4); }
 .feedback-item { display: grid; gap: var(--space-3); scroll-margin-top: var(--space-4); }

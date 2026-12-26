@@ -3,7 +3,7 @@
 
 <header class="title-row">
   <div>
-    <h1>Account</h1>
+    <%= cutout_heading "Account" %>
     <p class="text-muted">Manage your profile, password and preferences.</p>
   </div>
   <%= button_to "Sign out", session_path, method: :delete, class: "button button-secondary" %>

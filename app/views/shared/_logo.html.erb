@@ -1,7 +1,11 @@
-<%# The Album mark: two snapshots, the front one showing a home. Colours come from logo.css, so it follows light and dark mode. %>
-<svg class="logo" width="<%= size %>" height="<%= size %>" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect x="8" y="12" width="34" height="40" rx="5" transform="rotate(-10 25 32)" fill="#f5c451" />
-  <rect class="logo-paper" x="20" y="10" width="36" height="44" rx="5" transform="rotate(6 38 32)" stroke-width="3" />
-  <rect x="25" y="15" width="26" height="24" rx="3" transform="rotate(6 38 27)" fill="#5bc27a" />
-  <path class="logo-ink" d="M2 9 L10 2 L18 9 V18 H2 Z" transform="translate(31 22) scale(0.75)" stroke-width="2.5" stroke-linejoin="round" />
+<%# The Album mark: two snapshots, the front one showing a home. A sticker, so it looks the same in light and dark mode. %>
+<svg class="logo" width="<%= size %>" height="<%= size %>" viewBox="0 0 84 84" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="#fff" stroke-width="10" stroke-linejoin="round">
+    <rect x="10.5" y="15.75" width="44.6" height="52.5" rx="6.5" transform="rotate(-10 32.8 42)" />
+    <rect x="26.25" y="13.1" width="47.25" height="57.75" rx="6.5" transform="rotate(6 49.9 42)" />
+  </g>
+  <rect x="10.5" y="15.75" width="44.6" height="52.5" rx="6.5" transform="rotate(-10 32.8 42)" fill="#5c8df0" />
+  <rect x="26.25" y="13.1" width="47.25" height="57.75" rx="6.5" transform="rotate(6 49.9 42)" fill="#fff" stroke="#1a1a1a" stroke-width="4" />
+  <rect x="32.8" y="19.7" width="34.1" height="31.5" rx="4" transform="rotate(6 49.9 35.4)" fill="#ff4f8b" />
+  <path d="M42.7 37.7 50.5 30.8l7.9 6.9v8.9H42.7Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round" />
 </svg>

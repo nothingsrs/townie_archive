@@ -4,7 +4,7 @@
 .relationship-rows { margin: 0; padding: 0; list-style: none; }
 .relationship-row { padding: var(--space-3) 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); }
 .relationship-row + .relationship-row { border-top: 1px solid var(--border-default); }
-.identity-tile.relationship-tile { width: 32px; height: 32px; border-radius: 10px; font-family: inherit; font-size: var(--size-caption); }
+.identity-tile.relationship-tile { width: 32px; height: 32px; border-radius: 0; font-family: inherit; font-size: var(--size-caption); }
 .relationship-who { min-width: 0; display: grid; }
 .relationship-name { overflow: hidden; color: var(--text-heading); font-weight: var(--weight-bold); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .relationship-name:hover { text-decoration: underline; }

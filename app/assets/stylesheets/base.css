@@ -2,30 +2,42 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html { background: var(--backdrop); }
+
 body {
   margin: 0;
-  background: var(--surface-page);
   color: var(--text-primary);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-body);
   font-size: var(--size-body);
+  font-synthesis: style; /* no made-up bold for fonts that don't have one */
   line-height: 1.4;
+}
+
+/* The dots behind the page. They stay still while the page scrolls, and grow towards the bottom of the window. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--backdrop-dots);
+  mask: url("dots.svg") center bottom / 26px 1300px repeat-x;
 }
 
 h1, h2, h3, p, ul { margin: 0; }
 
 h1, h2, h3 {
-  font-family: var(--font-heading), sans-serif;
-  font-weight: var(--weight-semibold);
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
 }
 
 h1 { font-size: var(--size-page-title); }
 
 input, button, select, textarea { font: inherit; color: inherit; }
 
-a { color: var(--accent-green-text); }
+a { color: var(--link); }
 
 :focus-visible {
-  outline: 2px solid var(--accent-green-text);
+  outline: 3px solid var(--link);
   outline-offset: 2px;
 }

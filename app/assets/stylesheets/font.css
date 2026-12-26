@@ -1,18 +1,19 @@
-/* Google Fonts import of
-   Lexend for titles, numbers, the wordmark, and card headers.
-   Atkinson Hyperlegible Next for body text, labels, tags, tables, forms, and navigation.
- */
+/* Every font is served from app/assets/Fonts, so nothing loads from Google. Licences are beside them. */
 
-@font-face {
-    font-family: "Lexend";
-    src: url("Lexend-VariableFont_wght.ttf") format("truetype");
-    font-weight: 100 900;
-    font-display: swap;
-}
+/* Reading */
+@font-face { font-family: "PT Sans"; src: url("PTSans-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PT Sans"; src: url("PTSans-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
 
-@font-face {
-    font-family: "Atkinson Hyperlegible Next";
-    src: url("AtkinsonHyperlegibleNext-VariableFont_wght.ttf") format("truetype");
-    font-weight: 200 800;
-    font-display: swap;
-}
+/* Card titles, numbers and handwritten notes */
+@font-face { font-family: "Lilita One"; src: url("LilitaOne-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Gochi Hand"; src: url("GochiHand-Regular.ttf") format("truetype"); font-display: swap; }
+
+/* Cut-out page titles. Browsers only download the ones a title uses. */
+@font-face { font-family: "Anton"; src: url("Anton-Regular.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Alfa Slab One"; src: url("AlfaSlabOne-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Abril Fatface"; src: url("AbrilFatface-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Mouse Memoirs"; src: url("MouseMemoirs-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Bowlby One"; src: url("BowlbyOne-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("Tinos-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Special Elite"; src: url("SpecialElite-Regular.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Arimo"; src: url("Arimo-Variable.woff") format("woff"); font-weight: 400 700; font-display: swap; }

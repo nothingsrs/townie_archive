@@ -3,31 +3,24 @@
 .title-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .title-row .button { flex: none; }
 
-.text-link { color: var(--accent-green-text); font-size: var(--size-small); font-weight: var(--weight-bold); text-decoration: none; }
-.text-link:hover { text-decoration: underline; }
-button.text-link { padding: 0; background: none; border: 0; cursor: pointer; }
+.text-link { color: var(--link); font-size: var(--size-small); }
+.text-link:hover { text-decoration-thickness: 2px; }
+button.text-link { padding: 0; background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .text-link-danger { color: var(--danger-default); }
 
-.size-warning {
-  padding: var(--space-3) var(--space-4);
-  background: var(--accent-yellow-bg);
-  border-radius: var(--radius-control);
-  color: var(--accent-yellow-text);
-}
 /* Stylesheets load from A to Z, so these name both classes to win over .chip in layout.css */
-.chip.chip-green, .lot-hero .chip.chip-green { background: var(--accent-green-bg); border-color: transparent; }
-.lot-hero .chip.chip-green { color: var(--accent-green-text); }
-.chip.chip-teal, .lot-hero .chip.chip-teal { background: var(--accent-teal-bg); border-color: transparent; color: var(--accent-teal-text); }
-.chip.chip-purple, .lot-hero .chip.chip-purple { background: var(--accent-purple-bg); border-color: transparent; color: var(--accent-purple-text); }
-.chip.chip-yellow, .lot-hero .chip.chip-yellow { background: var(--accent-yellow-bg); border-color: transparent; color: var(--accent-yellow-text); }
-.chip.chip-pink, .lot-hero .chip.chip-pink { background: var(--accent-pink-bg); border-color: transparent; color: var(--accent-pink-text); }
+.chip.chip-green, .lot-hero .chip.chip-green { background: var(--mint); border-color: var(--ink); color: var(--ink); }
+.chip.chip-teal, .lot-hero .chip.chip-teal { background: var(--sky); border-color: var(--ink); color: var(--ink); }
+.chip.chip-purple, .lot-hero .chip.chip-purple { background: var(--lilac); border-color: var(--ink); color: var(--ink); }
+.chip.chip-yellow, .lot-hero .chip.chip-yellow { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+.chip.chip-pink, .lot-hero .chip.chip-pink { background: var(--light-pink); border-color: var(--ink); color: var(--ink); }
 .identity-tile.identity-tile-purple { background: var(--accent-purple-bg); color: var(--accent-purple-text); }
 .identity-tile.identity-tile-pink { background: var(--accent-pink-bg); color: var(--accent-pink-text); }
 .identity-tile.identity-tile-orange { background: var(--accent-orange-bg); color: var(--accent-orange-text); }
 .identity-tile.identity-tile-yellow { background: var(--accent-yellow-bg); color: var(--accent-yellow-text); }
 
 /* Two cards side by side, the first one wider */
-.card-row { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--space-6); }
+.card-row { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; }
 .card-row-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card-row .card { align-content: start; }
 .card-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
@@ -38,11 +31,12 @@ button.text-link { padding: 0; background: none; border: 0; cursor: pointer; }
   justify-items: center;
   gap: var(--space-2);
   background: var(--surface-field);
-  border: 1px dashed var(--border-strong);
-  border-radius: 14px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 0;
   text-align: center;
 }
 
+.empty-state strong { color: var(--handwriting); font-family: var(--font-hand); font-size: 1.625rem; font-weight: var(--weight-regular); line-height: 1.1; }
 .empty-state p { color: var(--text-muted); font-size: var(--size-small); }
 .empty-state .button { margin-top: var(--space-1); }
 
@@ -103,7 +97,7 @@ button.text-link { padding: 0; background: none; border: 0; cursor: pointer; }
 
 /* Dynasties */
 .stat .level-bar { margin: var(--space-2) 0 0; display: flex; gap: 4px; }
-.level-bar i { flex: 1; height: 8px; border-radius: 3px; background: var(--surface-track); }
+.level-bar i { flex: 1; height: 8px; border-radius: 0; background: var(--surface-track); }
 .dynasty-values { display: grid; gap: var(--space-2); }
 .dynasty-values + .dynasty-values { padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
 .dynasty-values h3 { color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
@@ -111,7 +105,7 @@ button.text-link { padding: 0; background: none; border: 0; cursor: pointer; }
 .choice-chips { min-width: 0; max-height: 320px; margin: 0; padding: 4px; display: flex; flex-wrap: wrap; gap: var(--space-2); overflow-y: auto; border: 0; }
 .choice-chip { position: relative; }
 .choice-chip[hidden] { display: none; }
-.choice-chip label { padding: 6px 14px; display: block; background: var(--surface-field); border: 1px solid var(--border-default); border-radius: 999px; font-size: var(--size-small); font-weight: var(--weight-bold); cursor: pointer; }
+.choice-chip label { padding: 6px 14px; display: block; background: var(--surface-field); border: 1px solid var(--border-default); border-radius: 0; font-size: var(--size-small); font-weight: var(--weight-bold); cursor: pointer; }
 .choice-chip :checked + label { background: var(--accent-green-bg); border-color: var(--accent-green-text); color: var(--accent-green-text); }
 .choice-chip :checked + label::before { content: "✓ "; }
 .choice-chip :disabled + label { color: var(--text-muted); border-style: dashed; cursor: not-allowed; }
@@ -121,7 +115,7 @@ button.text-link { padding: 0; background: none; border: 0; cursor: pointer; }
 
 /* Pop-ups */
 .field[hidden] { display: none; }
-.sim-choices { max-height: 320px; margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); overflow-y: auto; border: 1px solid var(--border-default); border-radius: 14px; }
+.sim-choices { max-height: 320px; margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); overflow-y: auto; border: 1px solid var(--border-default); border-radius: 0; }
 .sim-choices .checkbox[hidden] { display: none; }
 .sim-choices legend { padding: 0 6px; font-weight: var(--weight-bold); }
 .sim-choices strong { color: var(--text-primary); }
@@ -138,46 +132,44 @@ button.text-link { padding: 0; background: none; border: 0; cursor: pointer; }
 .skill-level { display: none; }
 .form:has(option[value="skill"]:checked) .skill-level { display: grid; }
 
-.move-household { margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); border: 1px solid var(--border-default); border-radius: 14px; }
+.move-household { margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); border: 1px solid var(--border-default); border-radius: 0; }
 .move-household legend { padding: 0 6px; font-weight: var(--weight-bold); }
 .dialog:has(.form-wide) { width: 640px; }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-4); }
 .dialog-remove { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
 
-@media (max-width: 1199px) {
-  .stat-grid.stat-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .filters-5, .filters-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .filters-5 .button { justify-self: start; }
-}
+.filters-5, .filters-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.filters-5 .button { justify-self: start; }
 
 @media (max-width: 899px) {
-  .card-row, .card-row-even { grid-template-columns: minmax(0, 1fr); }
   .stat-grid-7 .stat, .stat-grid-7 .stat:nth-child(n + 5) { grid-column: span 6; }
   .stat-grid-7 .stat:last-child { grid-column: 1 / -1; }
   .filters, .filters-3, .filters-5, .filters-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .filters .button { justify-self: start; }
 }
 
-@media (max-width: 1199px) {
-  /* Each row becomes a small block, with its labels written out */
-  .household-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .household-table, .household-table tbody { display: block; }
+/* Each row becomes a small block, with its labels written out */
+.household-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.household-table, .household-table tbody { display: block; }
 
-  .household-table tbody tr {
-    position: relative;
-    padding: 12px 92px 12px 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 14px;
-  }
+.household-table tbody tr {
+  position: relative;
+  padding: 12px 92px 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
 
-  .household-table tbody :is(th, td) { padding: 0; overflow-wrap: anywhere; }
-  .household-table tbody :is(th, .cell-home) { flex-basis: 100%; }
-  .cell-home :is(strong, small) { display: inline; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-regular); }
-  .cell-home small::before { content: "· "; }
-  .household-table td { color: var(--text-muted); font-size: var(--size-small); }
-  .household-table td[data-label]::before { content: attr(data-label) ": "; }
-  .household-table .cell-details { position: absolute; top: 12px; right: 0; }
+.household-table tbody :is(th, td) { padding: 0; overflow-wrap: anywhere; }
+.household-table tbody :is(th, .cell-home) { flex-basis: 100%; }
+.cell-home :is(strong, small) { display: inline; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-regular); }
+.cell-home small::before { content: "· "; }
+.household-table td { color: var(--text-muted); font-size: var(--size-small); }
+.household-table td[data-label]::before { content: attr(data-label) ": "; }
+.household-table .cell-details { position: absolute; top: 12px; right: 0; }
+
+@media (max-width: 699px) {
+  .card-row, .card-row-even { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 599px) {

@@ -3,7 +3,7 @@
 
 <header class="title-row">
   <div>
-    <h1>Clubs</h1>
+    <%= cutout_heading "Clubs" %>
     <p class="text-muted">Browse the clubs in <%= Current.user.open_save.name %>, their leaders and their members.</p>
   </div>
   <%= link_to "Add club", new_club_path, class: "button button-primary", data: { turbo_frame: "modal" } %>

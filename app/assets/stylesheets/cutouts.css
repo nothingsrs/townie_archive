@@ -1,0 +1,41 @@
+/* Page titles in cut-out letters, made by CutoutsHelper */
+.cutout { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 2.125rem; line-height: 1; }
+.cutout + p { margin-top: 10px; }
+.cutout-word { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 3px; }
+
+.cut {
+  min-width: 0.7em;
+  padding: 0.1em 0.14em;
+  box-shadow: 3px 3px 0 var(--shadow-paper);
+  text-align: center;
+}
+
+/* Black paper turns cream in dark mode, so it still stands out */
+.cut-colour-0 { background: var(--bar); color: var(--bar-text); }
+.cut-colour-1 { background: var(--pink); color: var(--ink); }
+.cut-colour-2 { background: var(--yellow); color: var(--ink); }
+.cut-colour-3 { background: #fff; color: var(--blue); }
+.cut-colour-4 { background: var(--blue); color: #fff; }
+.cut-colour-5 { background: #fff; color: var(--ink); }
+
+.cut-font-0 { font-family: "Anton", sans-serif; }
+.cut-font-1 { font-family: "Alfa Slab One", serif; font-size: 0.9em; }
+.cut-font-2 { font-family: "Abril Fatface", serif; }
+.cut-font-3 { font-family: "Mouse Memoirs", sans-serif; font-size: 1.12em; }
+.cut-font-4 { font-family: "Bowlby One", sans-serif; font-size: 0.86em; }
+.cut-font-5 { font-family: "Tinos", serif; font-weight: 700; }
+.cut-font-6 { font-family: "Special Elite", monospace; }
+.cut-font-7 { font-family: "Arimo", sans-serif; font-weight: 700; }
+
+.cut-tilt-0 { rotate: -4deg; }
+.cut-tilt-1 { rotate: 3deg; translate: 0 2px; }
+.cut-tilt-2 { rotate: -1.5deg; translate: 0 -2px; }
+.cut-tilt-3 { rotate: 4.5deg; }
+.cut-tilt-4 { rotate: -3deg; translate: 0 2px; }
+.cut-tilt-5 { rotate: 1.5deg; translate: 0 -1px; }
+.cut-tilt-6 { rotate: -5deg; translate: 0 1px; }
+
+@media (max-width: 599px) {
+  .cutout { gap: 4px 10px; font-size: 1.625rem; }
+  .cut { box-shadow: 2px 2px 0 var(--shadow-paper); }
+}

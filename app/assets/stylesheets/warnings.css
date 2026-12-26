@@ -2,4 +2,3 @@
 .dismissible { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
 .dismissible p { min-width: 0; overflow-wrap: anywhere; }
 .dismissible form { flex: none; }
-.dismissible button.text-link { color: inherit; text-decoration: underline; }

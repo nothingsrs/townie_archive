@@ -2,7 +2,7 @@
 .title-actions { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3) var(--space-4); }
 
 .batch-rows { max-height: 46vh; padding: 2px; display: grid; gap: var(--space-3); overflow-y: auto; }
-.batch-row { min-width: 0; margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); border: 1px solid var(--border-default); border-radius: 14px; }
+.batch-row { min-width: 0; margin: 0; padding: var(--space-4); display: grid; gap: var(--space-3); border: 1px solid var(--border-default); border-radius: 0; }
 .batch-row small { min-width: 0; color: var(--text-muted); overflow-wrap: anywhere; }
 .batch-row .text-link { flex: none; }
 
@@ -11,7 +11,7 @@
 
 .identity-tile.identity-tile-blue { background: var(--accent-blue-bg); color: var(--accent-blue-text); }
 
-.banner { padding: var(--space-5); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); background: var(--surface-hero); border-radius: var(--radius-card); }
+.banner { padding: var(--space-5); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); background: var(--surface-hero); border: 2px solid var(--border-strong); border-radius: var(--radius-card); }
 .banner h2 { font-size: var(--size-card-title); font-weight: var(--weight-medium); }
 .banner p { color: var(--text-muted); font-size: var(--size-small); }
 .banner .button { flex: none; }
@@ -30,7 +30,7 @@
 .status-row + .status-row { border-top: 1px solid var(--border-default); }
 .status-row small { display: block; color: var(--text-muted); font-size: var(--size-small); }
 
-.switch { flex: none; width: 44px; height: 26px; padding: 3px; display: block; background: var(--border-strong); border: 0; border-radius: 999px; cursor: pointer; }
+.switch { flex: none; width: 44px; height: 26px; padding: 3px; display: block; background: var(--border-strong); border: 0; border-radius: 0; cursor: pointer; }
 .switch span { display: block; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: translate 150ms; }
 .switch[aria-checked="true"] { background: var(--accent-green); }
 .switch[aria-checked="true"] span { translate: 18px; }

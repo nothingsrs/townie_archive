@@ -1,0 +1,28 @@
+<%# The menu behind every Add entry button. Only use it once on a page. %>
+<div id="add-menu" class="save-menu add-menu" popover>
+  <p class="sidebar-heading">Add entry</p>
+  <%= link_to new_sim_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <%= image_tag "nav/sims.png", alt: "", width: 28, height: 28 %>
+    <span class="menu-text"><strong>Add a Sim</strong><small>Create a Sim profile</small></span>
+  <% end %>
+  <%= link_to new_household_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <%= image_tag "nav/households.png", alt: "", width: 28, height: 28 %>
+    <span class="menu-text"><strong>Add a household</strong><small>Group Sims and pets</small></span>
+  <% end %>
+  <%= link_to new_club_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <%= image_tag "nav/clubs.png", alt: "", width: 28, height: 28 %>
+    <span class="menu-text"><strong>Add a club</strong><small>Name, leader and members</small></span>
+  <% end %>
+  <%= link_to new_dynasty_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <%= image_tag "nav/dynasties.png", alt: "", width: 28, height: 28 %>
+    <span class="menu-text"><strong>Add a dynasty</strong><small>Head, heir and members</small></span>
+  <% end %>
+  <%= link_to new_mod_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <%= image_tag "nav/mods.png", alt: "", width: 28, height: 28 %>
+    <span class="menu-text"><strong>Add a mod or CC</strong><small>Name, link and category</small></span>
+  <% end %>
+  <%= link_to new_import_path, class: "menu-item", data: { turbo_frame: "modal" } do %>
+    <span class="plus-icon" aria-hidden="true">+</span>
+    <span class="menu-text"><strong>Import from a spreadsheet</strong><small>Bring in Sims, households and pets</small></span>
+  <% end %>
+</div>

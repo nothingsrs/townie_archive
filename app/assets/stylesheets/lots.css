@@ -13,7 +13,7 @@
   width: 96px;
   height: 96px;
   background: var(--accent-teal-bg);
-  border-radius: 24px;
+  border-radius: 0;
   color: var(--accent-teal-text);
   font-family: var(--font-heading);
   font-size: var(--size-stat);
@@ -29,7 +29,7 @@
 .stat-grid-2 .stat dd { font-size: var(--size-modal-title); overflow-wrap: anywhere; }
 
 .build-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; color: var(--text-muted); font-size: var(--size-small); }
-.build-steps span::before { content: ""; display: block; height: 8px; margin-bottom: 6px; border-radius: 3px; background: var(--surface-track); }
+.build-steps span::before { content: ""; display: block; height: 8px; margin-bottom: 6px; border-radius: 0; background: var(--surface-track); }
 .build-steps .reached { color: var(--text-primary); font-weight: var(--weight-bold); }
 .build-steps .reached::before { background: var(--border-strong); }
 .build-steps-in-progress .reached::before { background: var(--accent-yellow); }
@@ -39,9 +39,8 @@
 .dialog > p { margin-bottom: var(--space-5); }
 
 .button-danger {
-  padding: 10px 18px;
   background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
+  border-color: var(--danger-border);
   border-radius: var(--radius-control);
   color: var(--danger-default);
 }
@@ -55,5 +54,5 @@
 
 @media (max-width: 599px) {
   .hero.lot-hero { align-items: start; gap: var(--space-4); }
-  .identity-tile { width: 56px; height: 56px; border-radius: 16px; font-size: var(--size-heading); }
+  .identity-tile { width: 56px; height: 56px; border-radius: 0; font-size: var(--size-heading); }
 }

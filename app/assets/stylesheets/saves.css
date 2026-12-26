@@ -1,5 +1,5 @@
 /* Duplicate save */
-.copy-parts { min-width: 0; margin: 0; padding: 0 var(--space-4); border: 1px solid var(--border-default); border-radius: 14px; }
+.copy-parts { min-width: 0; margin: 0; padding: 0 var(--space-4); border: 1px solid var(--border-default); border-radius: 0; }
 .copy-parts legend { padding: 0 6px; font-weight: var(--weight-bold); }
 .copy-parts label { flex: 1; min-width: 0; cursor: pointer; }
 .copy-parts small { display: block; }
@@ -13,7 +13,7 @@
   margin: 0;
   padding: 3px;
   background: var(--border-strong);
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
 }
 .switch-box::before { content: ""; display: block; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: translate 150ms; }

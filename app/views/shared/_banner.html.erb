@@ -1,0 +1,8 @@
+<%# The title art at the top of every page. Phones get a smaller picture with two townies. %>
+<%= link_to root_path, class: "site-banner", aria: { label: "#{Site::NAME} home" } do %>
+  <picture>
+    <source srcset="<%= image_path("banner/banner-small.webp") %>" media="(max-width: 599px)" width="370" height="136">
+    <img src="<%= image_path("banner/banner-wide.webp") %>" alt="" width="960" height="220">
+  </picture>
+  <span class="site-tagline"><%= Site::TAGLINE %></span>
+<% end %>

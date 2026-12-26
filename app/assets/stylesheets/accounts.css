@@ -1,5 +1,5 @@
 /* Account settings */
-.card-stack { min-width: 0; display: grid; align-content: start; gap: var(--space-6); }
+.card-stack { min-width: 0; display: grid; align-content: start; gap: 14px; }
 .card.card-danger { border-color: var(--danger-border); }
 .title-row .button { white-space: nowrap; }
 
@@ -10,16 +10,6 @@
 .status-row.account-email { padding-bottom: 0; border-top: 1px solid var(--border-default); }
 .account-email div { min-width: 0; overflow-wrap: anywhere; }
 .account-email .button { flex: none; }
-
-/* In the sidebar */
-.account-links { display: flex; align-items: center; gap: var(--space-3); }
-.account-links a.plain-button { text-decoration: none; }
-.account-links a.plain-button:hover { text-decoration: underline; }
-.account-links a.plain-button[aria-current] { color: var(--accent-green-text); font-weight: var(--weight-bold); }
-
-@media (min-width: 600px) and (max-width: 1099px) {
-  .account-links { flex-direction: column; gap: 4px; }
-}
 
 @media (max-width: 599px) {
   .card-stack { gap: var(--space-4); }
