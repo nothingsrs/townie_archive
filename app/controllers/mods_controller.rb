@@ -40,10 +40,9 @@ class ModsController < ApplicationController
     end
   end
 
+  # Just the name. Each card on the page has its own Change, in ModSectionsController.
   def edit
-    return redirect_to @mod unless turbo_frame_request?
-
-    @mod.required_here = @mod.required_in?(open_save)
+    redirect_to @mod unless turbo_frame_request?
   end
 
   # Also used by the switches on the entry's page, which send one change each

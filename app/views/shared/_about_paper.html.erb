@@ -1,0 +1,6 @@
+<%# Notes at the top of a page, beside its picture. While there aren't any, shared/record_notes shows at the bottom instead. %>
+<section class="torn-paper about-paper">
+  <h2 class="sr-only">Notes</h2>
+  <p class="notes"><%= notes %></p>
+  <%= link_to "Change", path, class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change notes" } if path %>
+</section>

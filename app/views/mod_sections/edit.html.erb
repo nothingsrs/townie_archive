@@ -1,0 +1,18 @@
+<%= render "shared/modal", title: ModSectionsController::TITLES[@section], subtitle: @mod.name_in_database do %>
+  <%= form_with model: @mod, url: mod_section_path(@mod, @section), method: :patch, class: "form form-wide" do |form| %>
+    <% if @mod.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @mod.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <%= render "mods/fields/#{@section}", form: form %>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save", class: "button button-primary" %>
+    </div>
+  <% end %>
+<% end %>

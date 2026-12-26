@@ -35,6 +35,7 @@
     <% unless editable %><span class="chip">Can't be edited</span><% end %>
     <% if @save_lot.size %><span class="chip chip-teal"><%= @save_lot.size %></span><% end %>
   </p>
+  <%= render "shared/about_paper", notes: @save_lot.notes, path: (notes_save_lot_path(@save_lot) if editable) if @save_lot.notes.present? %>
 <% end %>
 
 <% unless editable %>
@@ -98,6 +99,4 @@
 
 <%= render "shared/record_mods", record: @save_lot if editable %>
 
-<% if editable || @save_lot.notes.present? %>
-  <%= render "shared/record_notes", notes: @save_lot.notes, path: (notes_save_lot_path(@save_lot) if editable) %>
-<% end %>
+<%= render "shared/record_notes", notes: nil, path: notes_save_lot_path(@save_lot) if editable && @save_lot.notes.blank? %>

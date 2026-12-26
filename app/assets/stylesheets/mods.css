@@ -28,3 +28,6 @@
   .title-row:has(.title-actions) { flex-wrap: wrap; }
   .title-actions { justify-content: flex-start; }
 }
+
+/* Beside another card there is only room for one switch in a row */
+.card-row .status-rows { grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,6 @@
+<div class="field">
+  <%= form.label :url, "Link (optional)" %>
+  <%# A text box, so links pasted without https:// work too %>
+  <%= form.text_field :url, inputmode: "url", autocomplete: "off", placeholder: "https://…", aria: { describedby: "url-hint" } %>
+  <small id="url-hint">The source, such as Patreon or CurseForge, is filled in from the link.</small>
+</div>

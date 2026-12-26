@@ -35,6 +35,35 @@
 
 .checkbox { display: flex; align-items: center; gap: 10px; font-size: var(--size-small); }
 
+/* The open menu, in browsers that let websites style it. Older ones show their own. */
+@supports (appearance: base-select) {
+  select:not([multiple]), select:not([multiple])::picker(select) { appearance: base-select; }
+  select:not([multiple]) { display: flex; align-items: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+  select::picker-icon { display: none; }
+  select::picker(select) {
+    min-width: anchor-size(width);
+    max-width: min(440px, calc(100vw - 24px));
+    max-height: min(340px, 60dvh);
+    margin: 4px 0;
+    padding: 0;
+    overflow-y: auto;
+    background: var(--surface-card);
+    border: 2px solid var(--border-strong);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--shadow-paper);
+    color: var(--text-primary);
+  }
+  select option { min-height: 36px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; background: none; color: var(--text-primary); font-size: var(--size-small); font-weight: var(--weight-regular); white-space: normal; cursor: pointer; }
+  select option:nth-of-type(even) { background: var(--surface-field-raised); }
+  select option:is(:hover, :focus-visible) { background: var(--sky); color: var(--ink); outline: none; }
+  select option:checked { background: var(--yellow); color: var(--ink); font-weight: var(--weight-bold); }
+  select option:disabled { opacity: 0.55; cursor: not-allowed; }
+  select option::checkmark { content: "\2713"; order: 1; margin-left: auto; }
+  select optgroup { padding: 0; color: var(--text-primary); font-family: var(--font-heading); font-size: 1rem; font-weight: var(--weight-regular); }
+  select optgroup option { font-family: var(--font-body); }
+  select :is(option, optgroup)[hidden] { display: none; }
+}
+
 /* Tick boxes get a hand-drawn X, and round ones get a dot */
 .checkbox input {
   appearance: none;

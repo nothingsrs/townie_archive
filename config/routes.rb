@@ -89,6 +89,7 @@ Rails.application.routes.draw do
   resources :mods do
     get :confirm_destroy, on: :member
     resources :attachments, only: %i[new create destroy], controller: "mod_attachments"
+    resources :sections, only: %i[edit update], controller: "mod_sections"
   end
   resources :record_mods, only: %i[new create]
   resource :mod_batch, only: %i[new create] do

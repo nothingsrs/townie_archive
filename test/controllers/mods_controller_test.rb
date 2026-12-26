@@ -82,13 +82,35 @@ class ModsControllerTest < ActionDispatch::IntegrationTest
     assert_select "dialog .form-errors li", 2
   end
 
-  test "edits an entry, and the form knows what the save needs" do
+  test "Edit only changes the name, and each card has a pop-up of its own" do
     get edit_mod_url(@clutter), headers: MODAL
-    assert_select "input[type=checkbox][name='mod[required_here]'][checked]", 1
+    assert_equal [ "mod[name]" ], css_select("dialog [name^='mod[']").map { |field| field["name"] }
 
-    patch mod_url(@clutter), params: { mod: { name: "Clutter", required_here: "0" } }
-    assert_equal "Clutter", @clutter.reload.name
-    assert_not @clutter.required_in?(@save)
+    fields = { "basics" => %w[creator kind category], "link" => %w[url], "notes" => %w[notes] }
+    get mod_url(@clutter)
+    links = css_select("a[data-turbo-frame=modal]").map { |link| link["href"] }
+    fields.each do |section, names|
+      assert_includes links, edit_mod_section_path(@clutter, section)
+      get edit_mod_section_url(@clutter, section), headers: MODAL
+      assert_equal names.map { |name| "mod[#{name}]" }, css_select("dialog [name^='mod[']").map { |field| field["name"] }
+    end
+  end
+
+  test "changes one card at a time" do
+    patch mod_section_url(@clutter, "basics"), params: { mod: { creator: "Willow Crafts", kind: "cc", category: "CAS", name: "Ignored" } }
+    assert_redirected_to mod_url(@clutter)
+    assert_equal [ "Willow Crafts", "CAS" ], [ @clutter.reload.creator, @clutter.category ]
+    assert_not_equal "Ignored", @clutter.name
+
+    patch mod_section_url(@clutter, "link"), headers: MODAL, params: { mod: { url: "nope nope" } }
+    assert_response :unprocessable_content
+    assert_select "dialog h2", "Change link"
+
+    get edit_mod_section_url(@clutter, "everything"), headers: MODAL
+    assert_response :not_found
+    other = users(:two).mods.create!(name: "Not yours", kind: "cc", category: "CAS")
+    patch mod_section_url(other, "notes"), params: { mod: { notes: "Mine" } }
+    assert_response :not_found
   end
 
   test "each switch changes one thing" do

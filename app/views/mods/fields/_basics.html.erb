@@ -1,0 +1,15 @@
+<div class="field">
+  <%= form.label :creator, "Creator (optional)" %>
+  <%= form.text_field :creator, maxlength: 100, autocomplete: "off", placeholder: "Who made it" %>
+</div>
+
+<div class="form-row">
+  <div class="field">
+    <%= form.label :kind, "Type" %>
+    <%= form.select :kind, Mod::KINDS.invert.to_a %>
+  </div>
+  <div class="field">
+    <%= form.label :category, "Category" %>
+    <%= form.select :category, Mod::CATEGORIES %>
+  </div>
+</div>
