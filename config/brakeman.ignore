@@ -1,0 +1,107 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "226d29df7722119e150b3d11c24224da06670256750e3fe1a8bec867642c9824",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/mods/show.html.erb",
+      "line": 65,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"Open link\", Current.user.mods.find(params[:id]).url, :class => \"button button-yellow\", :target => \"_blank\", :rel => \"noopener noreferrer\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "ModsController",
+          "method": "show",
+          "line": 25,
+          "file": "app/controllers/mods_controller.rb",
+          "rendered": {
+            "name": "mods/show",
+            "file": "app/views/mods/show.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "mods/show"
+      },
+      "user_input": "Current.user.mods.find(params[:id]).url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Mod only accepts http and https links"
+    },
+    {
+      "warning_type": "Dynamic Render Path",
+      "warning_code": 15,
+      "fingerprint": "46cc1e7402ddce11e99a7c0e50ef71d231d5b99041565b2934250826582e5640",
+      "check_name": "Render",
+      "message": "Render path contains parameter value",
+      "file": "app/views/mod_sections/edit.html.erb",
+      "line": 11,
+      "link": "https://brakemanscanner.org/docs/warning_types/dynamic_render_path/",
+      "code": "render(action => \"mods/fields/#{params[:id].presence_in({ \"basics\" => ([:generation, :ea_family, :roommates]), \"finances\" => ([:funds]), \"home\" => ([:home_choice]), \"notes\" => ([:notes]) }.keys)}\", { :form => form })",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "ModSectionsController",
+          "method": "edit",
+          "line": 13,
+          "file": "app/controllers/mod_sections_controller.rb",
+          "rendered": {
+            "name": "mod_sections/edit",
+            "file": "app/views/mod_sections/edit.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "mod_sections/edit"
+      },
+      "user_input": "params[:id].presence_in({ \"basics\" => ([:generation, :ea_family, :roommates]), \"finances\" => ([:funds]), \"home\" => ([:home_choice]), \"notes\" => ([:notes]) }.keys)",
+      "confidence": "Medium",
+      "cwe_id": [
+        22
+      ],
+      "note": "The section has to be on the SECTIONS list."
+    },
+    {
+      "warning_type": "Dynamic Render Path",
+      "warning_code": 15,
+      "fingerprint": "928e903ea87f504f528b69980fe7f233951b26b273604d0e1502cd6a11182047",
+      "check_name": "Render",
+      "message": "Render path contains parameter value",
+      "file": "app/views/sim_sections/edit.html.erb",
+      "line": 23,
+      "link": "https://brakemanscanner.org/docs/warning_types/dynamic_render_path/",
+      "code": "render(action => \"sim_sections/#{params[:id].presence_in({ \"basics\" => ([:generation, :ea_family, :roommates]), \"finances\" => ([:funds]), \"home\" => ([:home_choice]), \"notes\" => ([:notes]) }.keys)}\", { :form => form, :sim => Sim.where(:game_save => Current.user.game_saves).find(params[:sim_id]) })",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "SimSectionsController",
+          "method": "edit",
+          "line": 24,
+          "file": "app/controllers/sim_sections_controller.rb",
+          "rendered": {
+            "name": "sim_sections/edit",
+            "file": "app/views/sim_sections/edit.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "sim_sections/edit"
+      },
+      "user_input": "params[:id].presence_in({ \"basics\" => ([:generation, :ea_family, :roommates]), \"finances\" => ([:funds]), \"home\" => ([:home_choice]), \"notes\" => ([:notes]) }.keys)",
+      "confidence": "Medium",
+      "cwe_id": [
+        22
+      ],
+      "note": "The section has to be on the SECTIONS list."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}

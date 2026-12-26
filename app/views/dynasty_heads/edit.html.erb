@@ -1,4 +1,4 @@
-<% current = @dynasty.public_send(@role) %>
+<% current = @role == "heir" ? @dynasty.heir : @dynasty.head %>
 
 <%= render "shared/modal", title: "Choose #{@role}", subtitle: @dynasty.name do %>
   <% if @members.any? || @others.any? %>
