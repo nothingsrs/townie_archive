@@ -1,12 +1,12 @@
 import { Controller } from "@hotwired/stimulus"
 
-// "Change this page's look": shows each choice on the Sim's page straight away.
+// "Change this page's look": shows each choice on the Sim's or household's page straight away.
 // Closing the pop-up without saving puts the page back how it was.
 export default class extends Controller {
   static targets = [ "choice", "tab" ]
 
   connect() {
-    this.page = document.querySelector(".sim-page")
+    this.page = document.querySelector(".look-page")
     this.before = this.look
   }
 

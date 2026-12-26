@@ -1,18 +1,18 @@
-/* Each Sim's page can have its own look: colors, a background and title letters. The choices are in Sim::LOOKS.
-   They're attributes on .sim-page, so "Change this page's look" can try them on without loading anything.
+/* Each Sim's and household's page can have its own look: colors, a background and title letters. The choices are in PageLook::LOOKS.
+   They're attributes on .look-page, so "Change this page's look" can try them on without loading anything.
    The colors go on the whole page too, because the background is behind everything. */
 
-[data-colors="standard"], :root:has(.sim-page[data-colors="standard"]) { --main: #0a3fa8; --second: #b0124f; --light-one: #9be0f2; --light-two: #ffe14a; }
-[data-colors="grape"], :root:has(.sim-page[data-colors="grape"]) { --main: #5b2a9d; --second: #1f7a4d; --light-one: #8fe3b0; --light-two: #cdb8ff; }
-[data-colors="cherry"], :root:has(.sim-page[data-colors="cherry"]) { --main: #a3123a; --second: #0b5a6b; --light-one: #ffb0cb; --light-two: #9be0f2; }
-[data-colors="forest"], :root:has(.sim-page[data-colors="forest"]) { --main: #1b5e3a; --second: #8a3b12; --light-one: #b9e59a; --light-two: #ffe14a; }
-[data-colors="ocean"], :root:has(.sim-page[data-colors="ocean"]) { --main: #0b5a6b; --second: #3b3aa8; --light-one: #9be0f2; --light-two: #8fe3b0; }
-[data-colors="sunset"], :root:has(.sim-page[data-colors="sunset"]) { --main: #8f3208; --second: #7a1f5c; --light-one: #ffc78a; --light-two: #ffb0cb; }
-[data-colors="midnight"], :root:has(.sim-page[data-colors="midnight"]) { --main: #23235b; --second: #9a1458; --light-one: #cdb8ff; --light-two: #9be0f2; }
-[data-colors="cocoa"], :root:has(.sim-page[data-colors="cocoa"]) { --main: #5b3423; --second: #1f5f5b; --light-one: #f2cfa0; --light-two: #bfe3d0; }
+[data-colors="standard"], :root:has(.look-page[data-colors="standard"]) { --main: #0a3fa8; --second: #b0124f; --light-one: #9be0f2; --light-two: #ffe14a; }
+[data-colors="grape"], :root:has(.look-page[data-colors="grape"]) { --main: #5b2a9d; --second: #1f7a4d; --light-one: #8fe3b0; --light-two: #cdb8ff; }
+[data-colors="cherry"], :root:has(.look-page[data-colors="cherry"]) { --main: #a3123a; --second: #0b5a6b; --light-one: #ffb0cb; --light-two: #9be0f2; }
+[data-colors="forest"], :root:has(.look-page[data-colors="forest"]) { --main: #1b5e3a; --second: #8a3b12; --light-one: #b9e59a; --light-two: #ffe14a; }
+[data-colors="ocean"], :root:has(.look-page[data-colors="ocean"]) { --main: #0b5a6b; --second: #3b3aa8; --light-one: #9be0f2; --light-two: #8fe3b0; }
+[data-colors="sunset"], :root:has(.look-page[data-colors="sunset"]) { --main: #8f3208; --second: #7a1f5c; --light-one: #ffc78a; --light-two: #ffb0cb; }
+[data-colors="midnight"], :root:has(.look-page[data-colors="midnight"]) { --main: #23235b; --second: #9a1458; --light-one: #cdb8ff; --light-two: #9be0f2; }
+[data-colors="cocoa"], :root:has(.look-page[data-colors="cocoa"]) { --main: #5b3423; --second: #1f5f5b; --light-one: #f2cfa0; --light-two: #bfe3d0; }
 
 /* The background. Standard keeps the website's own blue. */
-:root:has(.sim-page:not([data-colors="standard"])) {
+:root:has(.look-page:not([data-colors="standard"])) {
   --backdrop: light-dark(var(--main), color-mix(in srgb, var(--main) 32%, #0b0b10));
   --backdrop-dots: light-dark(color-mix(in srgb, var(--main) 80%, #fff), color-mix(in srgb, var(--main) 72%, #0b0b10));
 }
@@ -24,37 +24,38 @@
 [data-background="hearts"] { --pattern: url("patterns/hearts.svg") 0 0 / 64px 64px; }
 [data-background="diamonds"] { --pattern: url("patterns/diamonds.svg") 0 0 / 48px 64px; }
 [data-background="bricks"] { --pattern: url("patterns/bricks.svg") 0 0 / 80px 48px; }
-:root:has(.sim-page[data-background="checks"]) { --pattern: url("patterns/checks.svg") 0 0 / 64px 64px; }
-:root:has(.sim-page[data-background="stripes"]) { --pattern: url("patterns/stripes.svg") 0 0 / 48px 48px; }
-:root:has(.sim-page[data-background="stars"]) { --pattern: url("patterns/stars.svg") 0 0 / 64px 64px; }
-:root:has(.sim-page[data-background="hearts"]) { --pattern: url("patterns/hearts.svg") 0 0 / 64px 64px; }
-:root:has(.sim-page[data-background="diamonds"]) { --pattern: url("patterns/diamonds.svg") 0 0 / 48px 64px; }
-:root:has(.sim-page[data-background="bricks"]) { --pattern: url("patterns/bricks.svg") 0 0 / 80px 48px; }
-:root:has(.sim-page:not([data-background="dots"], [data-background="plain"])) body::before { mask: var(--pattern); }
-:root:has(.sim-page[data-background="plain"]) body::before { display: none; }
+:root:has(.look-page[data-background="checks"]) { --pattern: url("patterns/checks.svg") 0 0 / 64px 64px; }
+:root:has(.look-page[data-background="stripes"]) { --pattern: url("patterns/stripes.svg") 0 0 / 48px 48px; }
+:root:has(.look-page[data-background="stars"]) { --pattern: url("patterns/stars.svg") 0 0 / 64px 64px; }
+:root:has(.look-page[data-background="hearts"]) { --pattern: url("patterns/hearts.svg") 0 0 / 64px 64px; }
+:root:has(.look-page[data-background="diamonds"]) { --pattern: url("patterns/diamonds.svg") 0 0 / 48px 64px; }
+:root:has(.look-page[data-background="bricks"]) { --pattern: url("patterns/bricks.svg") 0 0 / 80px 48px; }
+:root:has(.look-page:not([data-background="dots"], [data-background="plain"])) body::before { mask: var(--pattern); }
+:root:has(.look-page[data-background="plain"]) body::before { display: none; }
 
 /* The page. "contents" lets its cards sit in the page's own column. */
-.sim-page { display: contents; }
+.look-page { display: contents; }
 
 /* Everything below changes the website's colors, so standard pages skip it */
-.sim-page:not([data-colors="standard"]) {
+.look-page:not([data-colors="standard"]) {
   --blue: var(--main);
   --link: light-dark(var(--main), var(--light-two));
   --handwriting: light-dark(var(--second), var(--light-one));
   --handwriting-on-paper: var(--main);
   --surface-field-raised: light-dark(color-mix(in srgb, var(--main) 10%, #fff), #303038);
+  --highlighter: light-dark(var(--light-one), color-mix(in srgb, var(--main) 80%, #fff));
 }
-.sim-page:not([data-colors="standard"]) .card { --bar: var(--main); --bar-text: #fff; }
-.sim-page:not([data-colors="standard"]) .card-second { --bar: var(--second); }
-.sim-page:not([data-colors="standard"]) :is(.polaroid figcaption, .photo-note:not(.photo-note-enemy), .webring > p) { color: var(--second); }
-.sim-page:not([data-colors="standard"]) .about-paper { --paper: var(--light-one); }
-.sim-page:not([data-colors="standard"]) :is(.traits-paper, .record-notes) { --paper: var(--light-two); }
-.sim-page:not([data-colors="standard"]) .chip:is(.chip-green, .chip-teal) { background: var(--light-one); }
-.sim-page:not([data-colors="standard"]) .chip:is(.chip-purple, .chip-yellow) { background: var(--light-two); }
-.sim-page:not([data-colors="standard"]) .tape { background-color: color-mix(in srgb, var(--light-two) 88%, transparent); }
-.sim-page:not([data-colors="standard"]) :is(.tape-right, .photo:nth-child(odd) > .tape) { background-color: color-mix(in srgb, var(--light-one) 88%, transparent); }
-.sim-page:not([data-colors="standard"]) :is(.initials-picture, .record-picture) { --paper: var(--light-one); }
-.sim-page:not([data-colors="standard"]) .photo:nth-child(odd) .initials-picture { --paper: var(--light-two); }
+.look-page:not([data-colors="standard"]) .card { --bar: var(--main); --bar-text: #fff; }
+.look-page:not([data-colors="standard"]) .card-second { --bar: var(--second); }
+.look-page:not([data-colors="standard"]) :is(.polaroid figcaption, .photo-note:not(.photo-note-enemy), .webring > p) { color: var(--second); }
+.look-page:not([data-colors="standard"]) :is(.about-paper, .money.paper-mint) { --paper: var(--light-one); }
+.look-page:not([data-colors="standard"]) :is(.traits-paper, .record-notes, .money.paper-yellow) { --paper: var(--light-two); }
+.look-page:not([data-colors="standard"]) .chip:is(.chip-green, .chip-teal) { background: var(--light-one); }
+.look-page:not([data-colors="standard"]) .chip:is(.chip-purple, .chip-yellow) { background: var(--light-two); }
+.look-page:not([data-colors="standard"]) .tape { background-color: color-mix(in srgb, var(--light-two) 88%, transparent); }
+.look-page:not([data-colors="standard"]) :is(.tape-right, .photo:nth-child(odd) > .tape) { background-color: color-mix(in srgb, var(--light-one) 88%, transparent); }
+.look-page:not([data-colors="standard"]) :is(.initials-picture, .record-picture) { --paper: var(--light-one); }
+.look-page:not([data-colors="standard"]) .photo:nth-child(odd) .initials-picture { --paper: var(--light-two); }
 
 /* Title letters in the page's colors, there and in the pop-up's examples */
 .look:not([data-colors="standard"]) .cut-colour-1 { background: var(--second); color: #fff; }
@@ -64,28 +65,32 @@
 .look:not([data-colors="standard"]) .cut-colour-5 { background: var(--light-two); }
 
 /* The other title letters use the same letters without their scraps. Initials in photos stay cut-outs. */
-:is(.sim-page, .look-swatch)[data-letters]:not([data-letters="cutout"]) .cutout .cut { min-width: 0; padding: 0; background: none; box-shadow: none; color: inherit; font-family: inherit; font-size: 1em; font-weight: inherit; rotate: none; translate: none; }
-:is(.sim-page, .look-swatch)[data-letters]:not([data-letters="cutout"]) .cutout .cutout-word { gap: 0; }
+:is(.look-page, .look-swatch)[data-letters]:not([data-letters="cutout"]) .cutout .cut { min-width: 0; padding: 0; background: none; box-shadow: none; color: inherit; font-family: inherit; font-size: 1em; font-weight: inherit; rotate: none; translate: none; }
+:is(.look-page, .look-swatch)[data-letters]:not([data-letters="cutout"]) .cutout .cutout-word { gap: 0; }
 
-:is(.sim-page, .look-swatch)[data-letters="typewriter"] .cutout .cutout-word { padding: 0.16em 0.32em 0.06em; background: var(--bar); box-shadow: 4px 4px 0 var(--shadow-paper); color: var(--bar-text); font-family: "Special Elite", monospace; rotate: 0.8deg; }
-:is(.sim-page, .look-swatch)[data-letters="typewriter"] .cutout .cutout-word:nth-child(even) { rotate: -0.8deg; }
+/* Highlighter matches the other pages' titles, in titles.css */
+:is(.look-page, .look-swatch)[data-letters="highlighter"] .cutout { gap: 0; font-family: var(--font-heading); }
+:is(.look-page, .look-swatch)[data-letters="highlighter"] .cutout .cutout-word { font-size: 1.09em; padding: 0.08em 0.12em; background: linear-gradient(var(--highlighter) 0 0) 0 78% / 100% 34% no-repeat; }
 
-:is(.sim-page, .look-swatch)[data-letters="bubble"] .cutout { font-family: var(--font-heading); }
-:is(.sim-page, .look-swatch)[data-letters="bubble"] .cutout .cutout-word { padding: 0.06em 0.1em; gap: 0 0.05em; color: var(--light-one); }
-:is(.sim-page, .look-swatch)[data-letters="bubble"] .cutout .cut { font-size: 1.3em; -webkit-text-stroke: 0.15em var(--ink); paint-order: stroke fill; text-shadow: 0.07em 0.08em 0 light-dark(var(--ink), color-mix(in srgb, var(--main) 75%, #fff)); }
+:is(.look-page, .look-swatch)[data-letters="typewriter"] .cutout .cutout-word { padding: 0.16em 0.32em 0.06em; background: var(--bar); box-shadow: 4px 4px 0 var(--shadow-paper); color: var(--bar-text); font-family: "Special Elite", monospace; rotate: 0.8deg; }
+:is(.look-page, .look-swatch)[data-letters="typewriter"] .cutout .cutout-word:nth-child(even) { rotate: -0.8deg; }
 
-:is(.sim-page, .look-swatch)[data-letters="handwritten"] .cutout { color: var(--link); font-family: var(--font-hand); }
-:is(.sim-page, .look-swatch)[data-letters="handwritten"] .cutout .cut { font-size: 1.22em; }
+:is(.look-page, .look-swatch)[data-letters="bubble"] .cutout { font-family: var(--font-heading); }
+:is(.look-page, .look-swatch)[data-letters="bubble"] .cutout .cutout-word { padding: 0.06em 0.1em; gap: 0 0.05em; color: var(--light-one); }
+:is(.look-page, .look-swatch)[data-letters="bubble"] .cutout .cut { font-size: 1.3em; -webkit-text-stroke: 0.15em var(--ink); paint-order: stroke fill; text-shadow: 0.07em 0.08em 0 light-dark(var(--ink), color-mix(in srgb, var(--main) 75%, #fff)); }
+
+:is(.look-page, .look-swatch)[data-letters="handwritten"] .cutout { color: var(--link); font-family: var(--font-hand); }
+:is(.look-page, .look-swatch)[data-letters="handwritten"] .cutout .cut { font-size: 1.22em; }
 .look-swatch[data-letters="handwritten"] .cutout { color: var(--main); }
 
 /* The pop-up sits at the bottom, with the page still in view above it */
 .dialog.look-dialog { width: min(1010px, calc(100vw - 32px)); max-height: 62dvh; margin-bottom: 16px; }
 .dialog.look-dialog::backdrop { background: none; }
-.look-form { display: grid; grid-template-columns: repeat(2, minmax(0, 4fr)) minmax(0, 3.4fr); gap: 16px 28px; }
+.look-form { display: grid; grid-template-columns: minmax(0, 3.6fr) minmax(0, 3.6fr) minmax(0, 4.4fr); gap: 16px 26px; }
 .tab-picker.look-tabs { display: none; }
 .look-group { min-width: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: start; gap: 12px 10px; border: 0; }
 .look-group legend { padding: 0 0 8px; font-family: var(--font-heading); font-size: var(--size-card-title); }
-.look-group-letters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.look-group-letters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .look-choice { position: relative; min-width: 0; display: grid; gap: 4px; font-size: var(--size-caption); text-align: center; cursor: pointer; }
 .look-choice:has(:checked) { font-weight: var(--weight-bold); }
 .look-swatch { position: relative; height: 56px; display: block; border: 2px solid var(--border-strong); }
@@ -106,9 +111,9 @@
 .look-swatch[data-background="bricks"]::before { mask-size: 40px 24px; }
 .look-swatch[data-background="plain"]::before { display: none; }
 
-.look-swatch[data-letters] { --bar: var(--ink); --bar-text: #fff; display: grid; place-items: center; overflow: hidden; background: #fff; }
+.look-swatch[data-letters] { --highlighter: var(--light-two); --bar: var(--ink); color: var(--ink); --bar-text: #fff; display: grid; place-items: center; overflow: hidden; background: #fff; }
 .look-choice :checked + .look-swatch[data-letters] { overflow: visible; }
-.look-swatch .cutout { flex-wrap: nowrap; font-size: 1.25rem; }
+.look-swatch .cutout { flex-wrap: nowrap; font-size: 1.0625rem; }
 .look-swatch .cutout-word { flex-wrap: nowrap; }
 
 .look-actions { grid-column: 1 / -1; padding: 0 3px 3px 0; display: flex; align-items: center; gap: 12px 18px; }

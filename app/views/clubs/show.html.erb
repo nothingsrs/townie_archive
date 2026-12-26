@@ -163,7 +163,7 @@
 
 <section class="photo-section">
   <div class="photos-heading">
-    <%= cutout_subheading "Members" %>
+    <%= page_subtitle "Members" %>
     <%= link_to "Add members", new_club_member_path(@club), class: "text-link", data: { turbo_frame: "modal" } if @members.any? %>
   </div>
   <% if @members.any? %>

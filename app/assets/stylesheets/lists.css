@@ -166,5 +166,5 @@
 @media (max-width: 599px) {
   .world-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .title-row { gap: var(--space-3); }
-  .title-row .cutout { font-size: 1.25rem; }
+  .title-row .page-title { font-size: 1.625rem; }
 }

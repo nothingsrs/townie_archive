@@ -2,15 +2,18 @@
 <% content_for :own_heading, "yes" %>
 <% home, sims, pets = @household.save_lot, @household.sims.to_a, @household.pets.to_a %>
 
+<%# The look's attributes also change the background behind the whole page. See looks.css. %>
+<%= tag.div class: "look-page look", data: look_data(@household) do %>
 <div class="record-top">
   <%= render "shared/crumbs", trail: [ [ "Households", households_path ] ], name: @household.name %>
-  <div class="record-actions">
+  <div class="record-actions record-actions-3">
+    <%= link_to "Change this page's look", edit_household_look_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
     <%= link_to "Edit", edit_household_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
     <%= link_to "Delete", confirm_destroy_household_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
   </div>
 </div>
 
-<%= render "shared/record_heading", name: @household.name, color: photo_color(@household),
+<%= render "shared/record_heading", name: @household.name, letters: true, color: photo_color(@household),
       picture: group_picture(@household, sims), caption: home ? "at home in #{home.world.name}" : "no home yet" do %>
   <p class="chips">
     <span class="chip <%= household_type_chip(@household) %>"><%= household_type_name(@household) %></span>
@@ -145,3 +148,4 @@
 <%= render "shared/record_mods", record: @household %>
 
 <%= render "shared/record_notes", notes: @household.notes, path: edit_household_section_path(@household, "notes") %>
+<% end %>

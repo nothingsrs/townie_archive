@@ -21,7 +21,7 @@ class Import < ApplicationRecord
     "households" => {
       "name" => "Household name", "world" => "World", "lot" => "Lot", "unit" => "Unit", "funds" => "Funds",
       "generation" => "Generation", "roommates" => "Roommates", "ea_family" => "EA family",
-      "notes" => "Notes", "id" => "ID from an export"
+      "look" => "Page look", "notes" => "Notes", "id" => "ID from an export"
     },
     "pets" => { "name" => "Pet name", "species" => "Species", "household" => "Household", "breed" => "Breed" }
   }.freeze

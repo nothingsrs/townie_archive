@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_000200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -178,6 +178,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000100) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "unit_id"
+    t.string "look_colors", default: "standard", null: false
+    t.string "look_background", default: "dots", null: false
+    t.string "look_letters", default: "highlighter", null: false
     t.index ["game_save_id"], name: "index_households_on_game_save_id"
     t.index ["save_lot_id"], name: "index_households_on_save_lot_id", unique: true, where: "(unit_id IS NULL)"
     t.index ["unit_id"], name: "index_households_on_unit_id", unique: true
@@ -382,7 +385,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_000100) do
     t.boolean "honors", default: false, null: false
     t.string "look_colors", default: "standard", null: false
     t.string "look_background", default: "dots", null: false
-    t.string "look_letters", default: "cutout", null: false
+    t.string "look_letters", default: "highlighter", null: false
     t.index ["aspiration_id"], name: "index_sims_on_aspiration_id"
     t.index ["career_id"], name: "index_sims_on_career_id"
     t.index ["degree_id"], name: "index_sims_on_degree_id"

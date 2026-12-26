@@ -3,7 +3,7 @@
 <% worlds = @worlds_by_pack.values.flatten %>
 
 <header>
-  <%= cutout_heading "Worlds & Lots" %>
+  <%= page_title "Worlds & Lots" %>
   <p class="text-muted">
     Browse the <%= worlds.count { |world| !world.destination? } %> residential and
     <%= pluralize(worlds.count(&:destination?), "vacation world") %> in The Sims 4.

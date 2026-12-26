@@ -1,11 +1,11 @@
-# Page titles in letters cut from magazines. Each letter's colour, font and tilt come from its place in the
+# Titles in letters cut from magazines, for Sims' and households' pages. Other pages use TitlesHelper. Each letter's colour, font and tilt come from its place in the
 # title, so a title always looks the same. The classes are in cutouts.css.
 module CutoutsHelper
   COLOURS = 6
   FONTS = 8
   TILTS = 7
 
-  # The page's main heading: <%= cutout_heading "Clubs" %>
+  # The page's main heading: <%= cutout_heading @sim.name %>
   # The label has screen readers say the whole title, not one letter at a time.
   def cutout_heading(text)
     tag.h1 cutout_letters(text), class: "cutout", aria: { label: plain_title(text) }

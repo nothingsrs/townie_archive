@@ -1,4 +1,5 @@
 class Household < ApplicationRecord
+  include PageLook
 
   MAX_FUNDS = 999_999_999
   MAX_GENERATION = 999

@@ -15,7 +15,7 @@ class DashboardPageTest < ActionDispatch::IntegrationTest
 
   test "is headed by the save's name, with a search that opens in the pop-up" do
     get root_url
-    assert_select "h1[aria-label='Oakmere Legacy']", 1
+    assert_select "h1", "Oakmere Legacy"
     assert_select "form.dashboard-search[action='#{search_path}'][data-turbo-frame=modal] input[type=search][name=q]", 1
 
     get search_url, params: { q: "odessa" }, headers: { "Turbo-Frame" => "modal" }

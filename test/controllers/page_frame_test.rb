@@ -10,7 +10,7 @@ class PageFrameTest < ActionDispatch::IntegrationTest
       assert_select "a.site-banner[href='#{root_path}'] img", 1
       assert_select ".side-menu .nav-link", 7
       assert_select "#add-menu a[href='#{new_sim_path}']", 1
-      assert_select "h1.cutout[aria-label]", 1
+      assert_select "h1.page-title", 1
     end
   end
 

@@ -16,7 +16,7 @@
 
       <main class="app-main">
         <% unless content_for?(:own_heading) %>
-          <header class="page-header"><%= cutout_heading content_for(:title) %></header>
+          <header class="page-header"><%= page_title content_for(:title) %></header>
         <% end %>
 
         <%= yield :heading %>

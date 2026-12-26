@@ -5,7 +5,7 @@
 <% notes_path = edit_sim_section_path(@sim, "notes") %>
 
 <%# The look's attributes also change the background behind the whole page. See looks.css. %>
-<%= tag.div class: "sim-page look", data: look_data(@sim) do %>
+<%= tag.div class: "look-page look", data: look_data(@sim) do %>
 <div class="record-top">
   <%= render "shared/crumbs", trail: [ [ "Sims", sims_path ] ], name: @sim.name %>
   <div class="record-actions record-actions-3">
@@ -15,7 +15,7 @@
   </div>
 </div>
 
-<%= render "shared/record_heading", name: @sim.name, color: photo_color(@sim), picture: initials_picture(@sim),
+<%= render "shared/record_heading", name: @sim.name, letters: true, color: photo_color(@sim), picture: initials_picture(@sim),
       caption: home ? "at home in #{home.world.name}" : "no home yet" do %>
   <% if @sim.notes.present? %>
     <section class="torn-paper about-paper">
@@ -89,11 +89,11 @@
   </div>
 </div>
 
+<%= render "sims/relationships", sim: @sim %>
+
 <%= render "sims/groups", sim: @sim %>
 
 <%= render "shared/record_mods", record: @sim %>
-
-<%= render "sims/relationships", sim: @sim %>
 
 <%= render "shared/record_notes", notes: nil, path: notes_path if @sim.notes.blank? %>
 

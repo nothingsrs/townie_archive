@@ -49,12 +49,13 @@ Rails.application.routes.draw do
     resources :pets, only: %i[new create edit update destroy], shallow: true
     resources :members, only: %i[new create destroy], controller: "household_members"
     resources :sections, only: %i[edit update], controller: "household_sections"
+    resource :look, only: %i[edit update], controller: "looks"
   end
 
   resources :sims do
     get :confirm_destroy, on: :member
     get :random, on: :member
-    resource :look, only: %i[edit update], controller: "sim_looks"
+    resource :look, only: %i[edit update], controller: "looks"
     resources :clubs, only: %i[new create], controller: "sim_clubs"
     resource :dynasty, only: %i[new create], controller: "sim_dynasties"
     resources :sections, only: %i[edit update], controller: "sim_sections"

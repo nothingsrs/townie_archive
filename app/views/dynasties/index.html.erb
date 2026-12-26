@@ -3,7 +3,7 @@
 
 <header class="title-row">
   <div>
-    <%= cutout_heading "Dynasties" %>
+    <%= page_title "Dynasties" %>
     <p class="text-muted">Browse the dynasties in <%= Current.user.open_save.name %>, their standing and what they stand for.</p>
   </div>
   <%= link_to "Add dynasty", new_dynasty_path, class: "button button-primary", data: { turbo_frame: "modal" } %>

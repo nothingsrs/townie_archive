@@ -9,7 +9,7 @@
       <p>Fill it in or paste your columns into it, and they'll match automatically.</p>
       <div>
         <%= link_to "Copy in Google Sheets", ImportsHelper::TEMPLATE_COPY_URL, class: "button button-secondary", target: "_blank", rel: "noopener" %>
-        <%= link_to "Download .xlsx", ImportsHelper::TEMPLATE_FILE, class: "text-link", download: "", data: { turbo: false } %>
+        <%= link_to "Download .xlsx", ImportsHelper::TEMPLATE_FILE, class: "button button-secondary", download: "", data: { turbo: false } %>
       </div>
     </div>
 

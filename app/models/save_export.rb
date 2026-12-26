@@ -77,10 +77,10 @@ class SaveExport
   def household_rows
     rows = households.map do |household|
       [ household.name, *place(household.save_lot_id), household.unit&.name, household.funds, household.generation,
-        yes_no(household.roommates?), yes_no(household.ea_family?), household.notes, household.id ]
+        yes_no(household.roommates?), yes_no(household.ea_family?), household.notes, household.look_summary, household.id ]
     end
 
-    [ [ "Household name", "World", "Lot", "Unit", "Funds", "Generation", "Roommates", "EA family", "Notes", "ID" ], *rows ]
+    [ [ "Household name", "World", "Lot", "Unit", "Funds", "Generation", "Roommates", "EA family", "Notes", "Page look", "ID" ], *rows ]
   end
 
   def sim_rows

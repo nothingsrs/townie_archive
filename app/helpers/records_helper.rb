@@ -27,7 +27,7 @@ module RecordsHelper
     picture ? image_tag(picture, alt: "", width: 316, height: 316, class: "pet-picture") : initials_picture(pet)
   end
 
-  # A page's smaller titles in cut-out letters, such as "Members"
+  # A smaller title in cut-out letters, for pages with a look, such as "Relationships"
   def cutout_subheading(text)
     tag.h2 cutout_letters(text), class: "cutout cutout-small", aria: { label: text }
   end

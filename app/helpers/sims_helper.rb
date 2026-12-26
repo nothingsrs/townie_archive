@@ -43,11 +43,6 @@ module SimsHelper
     sim.household ? safe_join([ link_to(sim.household.name, sim.household), " ", change ]) : change
   end
 
-  # What's behind the page, and what the picker shows: data-colors, data-background and data-letters for looks.css
-  def look_data(sim)
-    { colors: sim.look_colors, background: sim.look_background, letters: sim.look_letters }
-  end
-
   def age_options
     Sim.ages.keys.map { |age| [ age.humanize, age ] }
   end

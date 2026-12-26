@@ -46,6 +46,7 @@
   --text-heading: light-dark(#1a1a1a, #ece9dd);
   --text-on-accent: #1a1a1a;
   --link: light-dark(#0a3fa8, #9be0f2);
+  --highlighter: light-dark(#ffe14a, #7a5c00); /* behind page titles */
   --handwriting: light-dark(#b0124f, #ffb0cb);
   --handwriting-on-paper: #b0124f; /* on colored paper, which stays light in dark mode */
 

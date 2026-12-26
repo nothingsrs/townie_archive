@@ -56,12 +56,9 @@
 .fact-add { color: var(--handwriting); }
 .fact-link { margin-left: 6px; font-size: var(--size-caption); }
 
-/* Amounts of money on cut paper */
+/* Amounts of money on paper */
 .money-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.money { position: relative; isolation: isolate; padding: 9px 14px 13px; color: var(--ink); }
-.money::before, .money::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: polygon(0 0, 99% 4%, 100% 97%, 1% 100%); }
-.money::after { z-index: -2; translate: 4px 4px; background: var(--shadow-paper); }
-.money-row .money:nth-child(even)::before, .money-row .money:nth-child(even)::after { clip-path: polygon(1% 4%, 100% 0, 98% 100%, 0 95%); }
+.money { position: relative; padding: 9px 14px 13px; background: var(--paper); box-shadow: 4px 4px 0 var(--shadow-paper); color: var(--ink); }
 .money dl { margin: 0; }
 .money dt { padding-right: 60px; font-size: var(--size-small); font-weight: var(--weight-bold); }
 .money dd { margin: 0; font-family: var(--font-heading); font-size: 2.25rem; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }

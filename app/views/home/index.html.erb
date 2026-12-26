@@ -3,7 +3,7 @@
 <% content_for :own_heading, "yes" %>
 <% content_for :heading do %>
   <header>
-    <%= cutout_heading game_save.name %>
+    <%= page_title game_save.name %>
     <p class="text-muted">
       <%= @dashboard.blank? ? "This save is blank. Add your first entries and your stats will appear here." : "Everything in #{game_save.name} at a glance." %>
     </p>

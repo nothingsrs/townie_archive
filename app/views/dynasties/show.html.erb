@@ -100,7 +100,7 @@
 
 <section class="photo-section" id="members">
   <div class="photos-heading">
-    <%= cutout_subheading "Members" %>
+    <%= page_subtitle "Members" %>
     <%= link_to "Add members", new_dynasty_member_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" } if @memberships.any? %>
   </div>
   <% if @memberships.any? %>

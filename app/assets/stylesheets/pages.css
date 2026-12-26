@@ -37,7 +37,7 @@
 }
 
 /* Notes on torn paper around them */
-:is(.info-page, .app-main) > .torn-paper:not(.record-notes) { display: grid; justify-items: start; gap: 8px; scroll-margin-top: var(--space-4); }
+.info-tabs ~ .torn-paper, .stats-feedback-link { display: grid; justify-items: start; gap: 8px; scroll-margin-top: var(--space-4); }
 .info-contents > div { display: flex; flex-wrap: wrap; gap: 6px 17px; }
 
 .info-text details { padding-bottom: var(--space-3); border-bottom: 1px solid var(--border-default); }

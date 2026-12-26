@@ -43,7 +43,7 @@
 .paper-light-pink { --paper: var(--light-pink); }
 .paper-lilac { --paper: var(--lilac); }
 
-/* Numbers on cut paper, made by the scrap helper. Each one is cut a little differently. */
+/* Numbers on paper squares, made by the scrap helper */
 .scraps { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .scraps-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .scraps-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -54,22 +54,15 @@
 .scraps-7 .scrap:nth-child(n + 5) { grid-column: span 4; }
 
 .stat.scrap {
-  --cut: polygon(0 5%, 98% 0, 100% 96%, 2% 100%);
   position: relative;
-  isolation: isolate;
   min-width: 0;
   padding: 11px 6px 13px;
-  background: none;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--shadow-paper);
   border: 0;
   color: var(--ink);
   text-align: center;
 }
-.scrap:nth-child(4n + 2) { --cut: polygon(1% 0, 100% 4%, 98% 100%, 0 95%); }
-.scrap:nth-child(4n + 3) { --cut: polygon(0 2%, 100% 0, 98% 95%, 1% 100%); }
-.scrap:nth-child(4n) { --cut: polygon(2% 3%, 99% 0, 100% 100%, 0 97%); }
-
-.scrap::before, .scrap::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: var(--cut); }
-.scrap::after { z-index: -2; translate: 4px 4px; background: var(--shadow-paper); }
 
 .stat.scrap dt { display: block; color: inherit; font-size: var(--size-small); font-weight: var(--weight-bold); }
 .stat.scrap dd { margin: 0; font-family: var(--font-heading); font-size: 1.75rem; font-weight: var(--weight-regular); line-height: 1.1; overflow-wrap: anywhere; }
