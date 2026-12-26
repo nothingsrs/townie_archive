@@ -127,25 +127,25 @@ class Sim < ApplicationRecord
 
     # "couple" and "employed" match the stats cards, which only count young adults and older
     sims = case filters[:relationship]
-           when "couple" then sims.grown_up.with_partner(COUPLE_TYPES)
-           when "single" then sims.single
-           when *STATUS_FILTERS.keys then sims.with_partner(STATUS_FILTERS[filters[:relationship]])
-           else sims
-           end
+    when "couple" then sims.grown_up.with_partner(COUPLE_TYPES)
+    when "single" then sims.single
+    when *STATUS_FILTERS.keys then sims.with_partner(STATUS_FILTERS[filters[:relationship]])
+    else sims
+    end
 
     sims = case filters[:university].presence
-           when nil then sims
-           when *university_statuses.keys then sims.where(university_status: filters[:university])
-           when *UNIVERSITIES.keys then sims.where.not(university_status: "not_enrolled").where(university: filters[:university])
-           else sims
-           end
+    when nil then sims
+    when *university_statuses.keys then sims.where(university_status: filters[:university])
+    when *UNIVERSITIES.keys then sims.where.not(university_status: "not_enrolled").where(university: filters[:university])
+    else sims
+    end
 
     sims = case filters[:activity].presence
-           when nil then sims
-           when "any" then sims.where.not(school_activity_id: nil)
-           when "none" then sims.where(school_activity_id: nil)
-           else sims.where(school_activity_id: filters[:activity])
-           end
+    when nil then sims
+    when "any" then sims.where.not(school_activity_id: nil)
+    when "none" then sims.where(school_activity_id: nil)
+    else sims.where(school_activity_id: filters[:activity])
+    end
 
     case filters[:career].presence
     when nil then sims

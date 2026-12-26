@@ -16,7 +16,7 @@ class GameSave < ApplicationRecord
 
   enum :starting_season,
        { spring: "spring", summer: "summer", fall: "fall", winter: "winter" },
-       validate: {allow_nil: true}
+       validate: { allow_nil: true }
 
   normalizes :name, with: ->(name) { name.squish }
   validates :name, presence: true, length: { maximum: 100 }
