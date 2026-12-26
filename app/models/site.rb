@@ -1,6 +1,7 @@
 # The app's details, so a new name only has to change here. Not a database table.
 module Site
   NAME = "Townie Archive"
+  URL = "https://towniearchive.com"
   TAGLINE = "Your tracker for saves and forever worlds"
   MAKER = "Nothing Serious"
   MAKER_URL = "https://nothingserious.online"

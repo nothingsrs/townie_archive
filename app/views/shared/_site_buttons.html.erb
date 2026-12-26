@@ -1,12 +1,30 @@
-<%# Small buttons players can save for their own pages. The pictures are in app/assets/images/buttons. %>
+<%# Small buttons players can put on their own pages, with the code that links back here. %>
 <section class="side-box site-buttons" aria-label="Buttons for your own page">
   <p class="side-title">Buttons</p>
   <div class="side-body">
-    <p>Take one for your own page. Click it to download.</p>
-    <% { "townie-archive" => Site::NAME, "mods-welcome" => "Mods welcome", "forever-save" => "Forever save", "nothing-serious" => Site::MAKER }.each do |file, words| %>
-      <%= link_to image_path("buttons/#{file}.png"), download: "#{file}-button.png", title: "Download this button", data: { turbo: false } do %>
-        <%= image_tag "buttons/#{file}.png", alt: "Download the #{words} button", width: 88, height: 31 %>
+    <p>Put one on your own page to link back here. Click a button to download it.</p>
+    <% site_buttons.each do |button| %>
+      <%= link_to button[:picture], download: "#{button[:file]}-button.png", title: "Download this button", data: { turbo: false } do %>
+        <%= tag.img src: button[:picture], alt: "Download the #{button[:words]} button", width: 88, height: 31 %>
       <% end %>
     <% end %>
+    <button type="button" class="text-button" popovertarget="button-codes">Get the code</button>
+  </div>
+
+  <div id="button-codes" class="save-menu button-codes" popover aria-labelledby="button-codes-title">
+    <div class="sidebar-heading">
+      <h2 id="button-codes-title">Link back to <%= Site::NAME %></h2>
+      <button type="button" class="dialog-close" popovertarget="button-codes" popovertargetaction="hide">Close</button>
+    </div>
+    <p>Copy the code for the button you like, and paste it into your page's HTML.</p>
+    <ul>
+      <% site_buttons.each do |button| %>
+        <li data-controller="clipboard" data-clipboard-text-value="<%= button[:code] %>">
+          <%= tag.img src: button[:picture], alt: button[:words], width: 88, height: 31 %>
+          <button type="button" class="button button-secondary" data-action="clipboard#copy" aria-live="polite">Copy code</button>
+          <code><%= button[:code] %></code>
+        </li>
+      <% end %>
+    </ul>
   </div>
 </section>

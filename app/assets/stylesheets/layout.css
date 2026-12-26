@@ -233,6 +233,16 @@
 .site-buttons a { display: block; }
 .site-buttons img { display: block; }
 
+/* The code for each button */
+.save-menu.button-codes { width: min(560px, calc(100vw - 32px)); padding-bottom: 18px; }
+.button-codes .sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.button-codes h2 { min-width: 0; font-size: 1.25rem; }
+.button-codes > :is(p, ul) { width: auto; margin: 14px 18px 0; padding: 0; }
+.button-codes ul { display: grid; gap: 18px; list-style: none; }
+.button-codes li { padding-right: 3px; display: grid; grid-template-columns: 88px auto; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.button-codes li .button { justify-self: end; }
+.button-codes code { grid-column: 1 / -1; padding: 8px 10px; background: var(--surface-field); border: 1px solid var(--border-field); font-size: var(--size-caption); line-height: 1.45; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
 /* Tablets and phones: the left column moves behind a Menu button in a black bar */
 @media (max-width: 999px) {
   .app-shell { padding: var(--space-4); grid-template-columns: minmax(0, 1fr); }
@@ -294,7 +304,7 @@
   .sidebar > .appearance-card + .sidebar-nav { grid-area: 4 / 2 / span 2; margin: 0 10px 10px 0; }
   .sidebar > .site-buttons { grid-row: 6; margin-bottom: 10px; }
   .site-buttons .side-body { display: flex; flex-wrap: wrap; }
-  .site-buttons p { width: 100%; }
+  .site-buttons .side-body p { width: 100%; }
   .side-menu .side-title { display: none; }
   .nav-link { min-height: 44px; padding: 6px 12px; gap: 12px; font-size: 1.0625rem; }
   .side-body { gap: 14px; font-size: var(--size-body); }
@@ -320,4 +330,5 @@
   .dialog-footer { margin-inline: -16px; padding: 10px 16px max(20px, env(safe-area-inset-bottom)); }
   .dialog-footer.dialog-actions { padding-right: 19px; }
   .save-menu { max-height: 85dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .save-menu.button-codes { width: 100%; padding-bottom: max(18px, env(safe-area-inset-bottom)); }
 }

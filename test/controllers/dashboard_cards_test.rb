@@ -80,4 +80,14 @@ class DashboardCardsTest < ActionDispatch::IntegrationTest
     get root_url
     assert_select ".scrap[style='--chars: 8'] dd", "§730,325"
   end
+
+  test "each button comes with code that links back" do
+    get root_url
+    assert_select "#button-codes li", 4
+    codes = css_select("#button-codes code").map(&:text)
+    assert_equal %(<a href="https://towniearchive.com"><img src="https://towniearchive.com/buttons/townie-archive.png" alt="Townie Archive" width="88" height="31"></a>), codes.first
+    assert_includes codes.last, %(href="#{Site::MAKER_URL}")
+    assert_equal codes, css_select("#button-codes li").map { |row| row["data-clipboard-text-value"] }
+    codes.each { |code| assert_path_exists Rails.public_path.join(code[%r{/(buttons/[a-z-]+\.png)}, 1]) }
+  end
 end
