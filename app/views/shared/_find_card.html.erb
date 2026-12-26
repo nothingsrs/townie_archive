@@ -1,0 +1,24 @@
+<%# The search box and filters above a list. The menus go in the block, and change the list as soon as one is picked.
+    On phones the menus open from the bottom with the Filter button. %>
+<section id="list" class="card find-card">
+  <div class="card-heading">
+    <h2><%= title %></h2>
+    <%= link_to "Clear filters", path, class: "text-link" %>
+  </div>
+
+  <%= form_with url: path, method: :get, class: "find-form",
+        data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: frame, turbo_action: "advance" } do |form| %>
+    <%= form.label :q, search, class: "sr-only" %>
+    <%= form.search_field :q, value: filters[:q], placeholder: "#{search}…", autocomplete: "off" %>
+    <button type="submit" class="button button-secondary find-button">Search</button>
+    <button type="button" class="button button-secondary filter-button" popovertarget="filter-menus">Filter</button>
+
+    <div id="filter-menus" class="filters filters-<%= columns %>" popover>
+      <p class="filters-heading">
+        <span>Filter the list</span>
+        <button type="button" class="dialog-close" popovertarget="filter-menus" popovertargetaction="hide">Show the list</button>
+      </p>
+      <%= yield form %>
+    </div>
+  <% end %>
+</section>

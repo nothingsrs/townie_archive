@@ -1,23 +1,19 @@
 <tr>
-  <th scope="row"><%= household.name %></th>
-  <td class="cell-home">
+  <th scope="row"><%= link_to household.name, household %></th>
+  <td class="cell-wide">
     <% if household.save_lot %>
-      <strong><%= household.save_lot.world.name %></strong>
-      <small><%= home_name(household) %></small>
+      <%= link_to home_name(household), household.save_lot %>
+      <small><%= household.save_lot.world.name %></small>
     <% else %>
-      <strong>Townie</strong>
-      <small>No lot</small>
+      <span class="text-muted">Townie, no lot</span>
     <% end %>
   </td>
-  <td><span class="chip"><%= household_type_name(household) %></span></td>
-  <td class="cell-home">
-    <strong><%= household.sims.any? ? pluralize(household.sims.size, "Sim") : "No Sims" %></strong>
+  <td class="cell-tag"><span class="chip <%= household_type_chip(household) %>"><%= household_type_name(household) %></span></td>
+  <td class="cell-wide cell-members">
+    <span><%= household.sims.any? ? pluralize(household.sims.size, "Sim") : "No Sims" %></span>
     <small><%= pet_count(household) %></small>
   </td>
-  <td data-label="Funds"><%= household.funds ? simoleons(household.funds) : "—" %></td>
+  <td class="cell-number cell-corner"><strong><%= household.funds ? simoleons(household.funds) : "—" %></strong></td>
   <td data-label="Generation"><%= household.generation %></td>
-  <td data-label="EA family"><%= household.ea_family? ? "Yes" : "No" %></td>
-  <td class="cell-details">
-    <%= link_to "Details", household, class: "jump-link", aria: { label: "Details for #{household.name}" } %>
-  </td>
+  <td data-label="EA family"><%= household.ea_family? ? tag.strong("Yes") : "No" %></td>
 </tr>

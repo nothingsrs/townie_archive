@@ -5,11 +5,12 @@
 .dashboard-search input::placeholder { color: var(--text-muted); opacity: 1; }
 
 /* The jump links stay at the top while scrolling, and sections stop below them */
-.jump-links.dashboard-jumps { position: sticky; top: 0; z-index: 5; margin: 0; padding: 7px 11px; gap: 2px 0; background: var(--surface-card); border: 2px solid var(--border-strong); font-size: var(--size-small); }
-.dashboard-jumps strong { margin-right: 10px; }
-.dashboard-jumps .jump-link { padding: 0; background: none; border: 0; color: var(--link); font-weight: var(--weight-regular); text-decoration: underline; white-space: nowrap; }
-.dashboard-jumps .jump-link + .jump-link::before { content: "|"; margin: 0 9px; display: inline-block; color: var(--text-muted); font-weight: var(--weight-regular); text-decoration: none; }
-.dashboard-jumps .jump-link[aria-current="true"] { color: var(--text-primary); font-weight: var(--weight-bold); text-decoration: none; }
+.jump-links.dashboard-jumps { position: sticky; top: 0; z-index: 5; }
+.jump-links.jump-bar { margin: 0; padding: 7px 11px; gap: 2px 0; background: var(--surface-card); border: 2px solid var(--border-strong); font-size: var(--size-small); }
+.jump-bar strong { margin-right: 10px; }
+.jump-bar .jump-link { padding: 0; background: none; border: 0; color: var(--link); font-weight: var(--weight-regular); text-decoration: underline; white-space: nowrap; }
+.jump-bar .jump-link + .jump-link::before { content: "|"; margin: 0 9px; display: inline-block; color: var(--text-muted); font-weight: var(--weight-regular); text-decoration: none; }
+.jump-bar .jump-link[aria-current="true"] { color: var(--text-primary); font-weight: var(--weight-bold); text-decoration: none; }
 .app-main .section[id] { scroll-margin-top: 56px; }
 
 /* To sort out */
@@ -78,6 +79,6 @@
 
 @media (max-width: 699px) {
   .chart-grid, .chart-grid-3, .welcome-cards { grid-template-columns: minmax(0, 1fr); }
-  .jump-links.dashboard-jumps { flex-wrap: nowrap; overflow-x: auto; }
-  .dashboard-jumps strong { flex: none; }
+  .jump-links.jump-bar { flex-wrap: nowrap; overflow-x: auto; }
+  .jump-bar strong { flex: none; }
 }

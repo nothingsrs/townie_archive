@@ -15,7 +15,7 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "tbody th", 1
     assert_select ".stat-note", "50% of all Sims"
     assert_select ".stat-note", "Hartwell Legacy"
-    assert_select ".stat-note", "Of 1 dynasty"
+    assert_select ".stat-note", "of 1 dynasty"
 
     get dynasties_url, params: { q: "marlowe", sort: "largest" }
     assert_select ".empty-state strong", "No matching dynasties"
@@ -183,8 +183,8 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
 
   test "the Sim list shows and filters by dynasty" do
     get sims_url
-    assert_select "td strong", "Hartwell Legacy · Head"
-    assert_select "td strong", "No dynasty"
+    assert_select "td span", "Hartwell Legacy, head"
+    assert_select "td span", "No dynasty"
 
     { "any" => "Odessa Hartwell", "none" => "Mira", @dynasty.id => "Odessa Hartwell" }.each do |dynasty, name|
       get sims_url, params: { dynasty: dynasty }

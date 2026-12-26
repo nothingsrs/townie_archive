@@ -78,28 +78,6 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 .stat-grid-7 .stat { grid-column: span 3; }
 .stat-grid-7 .stat:nth-child(n + 5) { grid-column: span 4; }
 
-/* Household and Sim lists */
-.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: end; gap: var(--space-3); }
-.filters-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
-.filters-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) auto; }
-.filters-6 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.filter-search { grid-column: 1 / -1; }
-.filters .button { min-height: 40px; }
-.filters-6 .button { justify-self: start; }
-
-.household-table { width: 100%; border-collapse: collapse; text-align: left; }
-.household-table thead th { padding: 10px 12px; background: var(--surface-field-raised); color: var(--text-muted); font-size: var(--size-caption); }
-.household-table tbody tr { border-top: 1px solid var(--border-default); }
-.household-table tbody :is(th, td) { padding: 10px 12px; }
-.household-table tbody :is(th, .cell-home) { overflow-wrap: break-word; }
-.household-table :is(.chip, .jump-link, .cell-note, [data-label]) { white-space: nowrap; }
-.cell-home :is(strong, small) { display: block; }
-.cell-note { display: block; color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-regular); }
-.cell-home small { color: var(--text-muted); font-size: var(--size-caption); }
-.household-table .cell-details { text-align: right; }
-.cell-details .jump-link { padding: 6px 12px; }
-.list-footer { margin-top: var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-
 /* Clubs */
 .row-list .requirement { grid-template-columns: 160px minmax(0, 1fr); gap: 2px var(--space-3); }
 .row-list .requirement-or { padding-top: 0; border-top: 0; }
@@ -149,35 +127,11 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-4); }
 .dialog-remove { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
 
-.filters-5, .filters-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.filters-5 .button { justify-self: start; }
 
 @media (max-width: 899px) {
   .stat-grid-7 .stat, .stat-grid-7 .stat:nth-child(n + 5) { grid-column: span 6; }
   .stat-grid-7 .stat:last-child { grid-column: 1 / -1; }
-  .filters, .filters-3, .filters-5, .filters-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .filters .button { justify-self: start; }
 }
-
-/* Each row becomes a small block, with its labels written out */
-.household-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.household-table, .household-table tbody { display: block; }
-
-.household-table tbody tr {
-  position: relative;
-  padding: 12px 92px 12px 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-}
-
-.household-table tbody :is(th, td) { padding: 0; overflow-wrap: anywhere; }
-.household-table tbody :is(th, .cell-home) { flex-basis: 100%; }
-.cell-home :is(strong, small) { display: inline; color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-regular); }
-.cell-home small::before { content: "· "; }
-.household-table td { color: var(--text-muted); font-size: var(--size-small); }
-.household-table td[data-label]::before { content: attr(data-label) ": "; }
-.household-table .cell-details { position: absolute; top: 12px; right: 0; }
 
 @media (max-width: 699px) {
   .card-row, .card-row-even { grid-template-columns: minmax(0, 1fr); }

@@ -43,7 +43,13 @@
 
 /* Numbers on cut paper, made by the scrap helper. Each one is cut a little differently. */
 .scraps { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.scraps-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .scraps-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+/* Four, then three */
+.scraps-7 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.scraps-7 .scrap { grid-column: span 3; }
+.scraps-7 .scrap:nth-child(n + 5) { grid-column: span 4; }
 
 .stat.scrap {
   --cut: polygon(0 5%, 98% 0, 100% 96%, 2% 100%);
@@ -95,7 +101,12 @@
 @media (max-width: 599px) {
   .scraps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scraps-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .scraps-6 .scrap dd:not(.stat-note) { font-size: 1.5rem; }
+
+  /* Three, then pairs */
+  .scraps-5, .scraps-7 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  :is(.scraps-5, .scraps-7) .scrap:nth-child(n) { grid-column: span 2; }
+  :is(.scraps-5, .scraps-7) .scrap:nth-child(n + 4) { grid-column: span 3; }
+  :is(.scraps-5, .scraps-6, .scraps-7) .scrap dd:not(.stat-note) { font-size: 1.5rem; }
   .tape-left { left: -10px; }
   .tape-right { right: -10px; }
 }

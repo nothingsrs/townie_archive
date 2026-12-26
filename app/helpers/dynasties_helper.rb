@@ -24,19 +24,9 @@ module DynastiesHelper
     "Generation #{dynasty.generation} · #{pluralize(dynasty.dynasty_memberships.size, "member")}"
   end
 
-  # "Hartwell Legacy · Heir"
-  def sim_dynasty_label(sim)
-    membership = sim.dynasty_membership
-    return "No dynasty" unless membership
-
-    membership.role_member? ? membership.dynasty.name : "#{membership.dynasty.name} · #{membership.role.humanize}"
-  end
-
-  # "Garden Society +1"
-  def sim_clubs_label(sim)
-    first, *others = sim.clubs.map(&:name).sort_by(&:downcase)
-    return "No clubs" unless first
-
-    others.any? ? "#{first} +#{others.size}" : first
+  # Each ideal keeps the same color everywhere
+  def ideal_chip(ideal)
+    colors = %w[teal yellow green purple pink]
+    tag.span ideal, class: "chip chip-#{colors[Dynasty::IDEALS.index(ideal).to_i % colors.size]}"
   end
 end

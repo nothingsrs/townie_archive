@@ -46,53 +46,6 @@
 
 .pack-badge-base { background: var(--accent-green-bg); }
 
-/* World cards */
-.world-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-  gap: var(--space-4);
-}
-
-.world-card {
-  position: relative;
-  padding: 18px;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  gap: var(--space-2);
-  background: var(--surface-card);
-  border: 2px solid var(--border-strong);
-  border-radius: 0;
-}
-
-.world-card:hover { border-color: var(--border-strong); }
-.world-card h3 { font-size: var(--size-heading); font-weight: var(--weight-medium); }
-
-.world-stats {
-  margin: 4px 0 0;
-  padding-top: 11px;
-  display: flex;
-  gap: var(--space-8);
-  border-top: 1px solid var(--border-default);
-}
-
-.world-stats div { display: flex; flex-direction: column-reverse; }
-.world-stats dt { color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); }
-.world-stats dd { margin: 0; font-family: var(--font-heading); font-size: 1.1875rem; font-weight: var(--weight-semibold); }
-
-.world-link {
-  display: flex;
-  justify-content: space-between;
-  color: var(--text-heading);
-  font-size: var(--size-small);
-  font-weight: var(--weight-bold);
-  text-decoration: none;
-}
-
-.world-link::before { content: ""; position: absolute; inset: 0; border-radius: 0; } /* makes the whole card clickable */
-.world-link::after { content: "→"; content: "→" / ""; }
-.world-link:focus-visible { outline: none; }
-.world-link:focus-visible::before { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
-
 /* One world */
 .hero {
   padding: 20px 22px;

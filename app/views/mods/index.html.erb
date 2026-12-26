@@ -1,77 +1,59 @@
 <% content_for :title, "Mods & CC" %>
 <% content_for :own_heading, "yes" %>
-<% save_name = Current.user.open_save.name %>
 
 <header class="title-row">
   <div>
     <%= cutout_heading "Mods & CC" %>
     <p class="text-muted">Every mod, CC and file you use, in one place. All your saves share this library.</p>
   </div>
-  <div class="title-actions">
-    <%= link_to "Add several at once", new_mod_batch_path, class: "text-link", data: { turbo_frame: "modal" } %>
-    <%= link_to "Add mod or CC", new_mod_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
-  </div>
+  <%= link_to "Add mod or CC", new_mod_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
 </header>
 
 <% if @mods.none? %>
-  <section class="card">
-    <div class="empty-state">
-      <strong>No mods or CC yet</strong>
-      <p>Add the mods, custom content and files you use, with a link so you can find them again.</p>
-      <%= link_to "Add mod or CC", new_mod_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      <%= link_to "Add several at once", new_mod_batch_path, class: "text-link", data: { turbo_frame: "modal" } %>
-    </div>
-  </section>
+  <%= render "shared/first_entry", title: "Library", picture: "mods", nothing: "No mods or CC yet",
+        hint: "Add the mods, custom content and files you use, with a link so you can find them again." do %>
+    <%= link_to "Add mod or CC", new_mod_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Add several at once", new_mod_batch_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+  <% end %>
 
-  <section class="section">
+  <section class="card">
     <h2>What you can add</h2>
-    <div class="mod-kinds">
-      <div class="card"><h3>CC</h3><p class="text-muted">Hair, clothing, and build and buy items made by the community.</p></div>
-      <div class="card"><h3>Mods</h3><p class="text-muted">Script and gameplay mods that change how the game plays.</p></div>
-      <div class="card"><h3>Files</h3><p class="text-muted">Tray files, presets and Gallery builds.</p></div>
-    </div>
+    <ul class="row-list striped mod-kinds">
+      <li><strong>CC</strong><div>Hair, clothing, and build and buy items made by the community.</div></li>
+      <li><strong>Mods</strong><div>Script and gameplay mods that change how the game plays.</div></li>
+      <li><strong>Files</strong><div>Tray files, presets and Gallery builds.</div></li>
+    </ul>
   </section>
 <% else %>
   <%= render "mods/stats", mods: @mods, required_ids: @required_ids %>
 
-  <section class="banner">
-    <div>
-      <h2>What does <%= save_name %> need?</h2>
-      <p>Go through your library and mark what this save can't do without.</p>
+  <section class="torn-paper mod-tools">
+    <h2>What does <%= Current.user.open_save.name %> need?</h2>
+    <p>Go through your library and mark what this save can't do without.</p>
+    <div class="mod-tools-links">
+      <%= link_to "Choose required", edit_required_mods_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      <%= link_to "Add several at once", new_mod_batch_path, data: { turbo_frame: "modal" } %>
     </div>
-    <%= link_to "Choose required", edit_required_mods_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
   </section>
 
-  <section id="list" class="card">
-    <h2>Library</h2>
-    <%= render "mods/filters", mods: @mods, filters: @filters %>
+  <%= render "mods/filters", mods: @mods, filters: @filters %>
 
-    <%= turbo_frame_tag "mod-list", target: "_top" do %>
-      <% if @results.any? %>
-        <table class="household-table">
-          <thead>
-            <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Type</th>
-              <th scope="col">Category</th>
-              <th scope="col">Source</th>
-              <th scope="col">Used by</th>
-              <th scope="col">Status</th>
-              <th scope="col"><span class="sr-only">Details</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <%= render partial: "mods/row", collection: @results, as: :mod, locals: { required_ids: @required_ids } %>
-          </tbody>
-        </table>
-      <% else %>
-        <div class="empty-state">
-          <strong>No entries match these filters</strong>
-          <p>Try fewer filters, or clear them to see your whole library.</p>
-        </div>
-      <% end %>
-
-      <%= render "shared/list_footer", noun: "entry", path: ->(page) { mods_path(@filters.merge(page: page)) } %>
-    <% end %>
-  </section>
+  <%= render "shared/list_card", frame: "mod-list", title: "Library", noun: "entry",
+        path: ->(page) { mods_path(@filters.merge(page: page)) }, clear_path: mods_path,
+        nothing: "No entries match these filters", hint: "Try fewer filters, or clear them to see your whole library." do %>
+    <table class="list-table mod-list">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Type</th>
+          <th scope="col">Category</th>
+          <th scope="col">Source</th>
+          <th scope="col">Used by</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "mods/row", collection: @results, as: :mod, locals: { required_ids: @required_ids } %>
+      </tbody>
+    </table>
+  <% end %>
 <% end %>

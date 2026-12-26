@@ -1,0 +1,44 @@
+<%# A list with its count, pages and "nothing matches" message. The table goes in the block.
+    It's a Turbo frame, so choosing a filter only changes this card. Needs the Pagination concern. %>
+<%= turbo_frame_tag frame, target: "_top" do %>
+  <section class="card list-card">
+    <div class="card-heading">
+      <h2><%= title %></h2>
+      <span role="status"><%= showing(noun) %></span>
+    </div>
+
+    <% if @match_count.positive? %>
+      <%= yield %>
+    <% else %>
+      <div class="empty-state list-empty">
+        <strong><%= nothing %></strong>
+        <p><%= hint %></p>
+        <%= link_to "Clear filters", clear_path, class: "button button-yellow" %>
+      </div>
+    <% end %>
+
+    <% if @page_count > 1 %>
+      <nav class="page-numbers" aria-label="Pages">
+        <% if @page > 1 %>
+          <%= link_to "Previous", path.call(@page - 1), rel: "prev" %>
+        <% else %>
+          <span class="text-muted">Previous</span>
+        <% end %>
+        <% page_numbers.each do |number| %>
+          <% if number.nil? %>
+            <span aria-hidden="true">…</span>
+          <% elsif number == @page %>
+            <strong aria-current="page" aria-label="Page <%= number %>"><%= number %></strong>
+          <% else %>
+            <%= link_to number, path.call(number), aria: { label: "Page #{number}" } %>
+          <% end %>
+        <% end %>
+        <% if @page < @page_count %>
+          <%= link_to "Next", path.call(@page + 1), rel: "next" %>
+        <% else %>
+          <span class="text-muted">Next</span>
+        <% end %>
+      </nav>
+    <% end %>
+  </section>
+<% end %>

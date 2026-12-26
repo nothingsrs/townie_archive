@@ -5,7 +5,7 @@ module ClubsHelper
   }.freeze
 
   def joining_chip(club)
-    tag.span JOINING_LABELS.fetch(club.joining), class: "chip #{club.joining_open? ? "chip-green" : "chip-yellow"}"
+    tag.span JOINING_LABELS.fetch(club.joining), class: "chip #{club.joining_open? ? "chip-green" : "chip-pink"}"
   end
 
   # "Elder · She / her", plus a warning if they don't meet the club's requirements

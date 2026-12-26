@@ -1,10 +1,4 @@
-<%= form_with url: dynasties_path, method: :get, class: "filters filters-3",
-      data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: "dynasty-list", turbo_action: "advance" } do |form| %>
-  <div class="field filter-search">
-    <%= form.label :q, "Search by name" %>
-    <%= form.search_field :q, value: filters[:q], placeholder: "e.g. Hartwell Legacy", autocomplete: "off" %>
-  </div>
-
+<%= render layout: "shared/find_card", locals: { title: "Find a dynasty", search: "Search dynasties", path: dynasties_path, frame: "dynasty-list", filters: filters, columns: 3 } do |form| %>
   <div class="field">
     <%= form.label :sort, "Sort by" %>
     <%= form.select :sort, options_for_select(Dynasty::SORTS.invert.to_a, filters[:sort]) %>
@@ -19,6 +13,4 @@
     <%= form.label :skill, "Skill" %>
     <%= form.select :skill, options_for_select(Skill.order(:name).pluck(:name), filters[:skill]), include_blank: "All" %>
   </div>
-
-  <%= link_to "Clear filters", dynasties_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
 <% end %>

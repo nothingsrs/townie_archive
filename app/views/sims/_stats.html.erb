@@ -3,13 +3,18 @@
 <% couples = sims.matching(relationship: "couple").count %>
 <% occult = sims.occult.count %>
 <% employed = sims.matching(career: "employed").count %>
+<% of_adults = "of #{pluralize(grown_ups, "adult")}" %>
 
-<dl class="stat-grid">
-  <%= stat_card "Total Sims", total, color: "green", note: "#{grown_ups} young adults and older" %>
-  <%= stat_card "Married or partnered", couples, color: "pink", note: "#{sims.grown_up.single.count} are single",
-        path: (sims_path(relationship: "couple", anchor: "list") if couples.positive?) %>
-  <%= stat_card "Occult", occult, color: "yellow", note: "#{share(occult, total)} of all Sims",
-        path: (sims_path(life_state: "occult", anchor: "list") if occult.positive?) %>
-  <%= stat_card "Employed", employed, color: "teal", note: "Of #{grown_ups} young adults and older",
-        path: (sims_path(career: "employed", anchor: "list") if employed.positive?) %>
-</dl>
+<div>
+  <dl class="scraps scraps-5">
+    <%= scrap "Total Sims", total, paper: "pink", note: "all ages" %>
+    <%= scrap "Partnered", couples, paper: "yellow", note: of_adults,
+          path: (sims_path(relationship: "couple", anchor: "list") if couples.positive?) %>
+    <%= scrap "Single", sims.grown_up.single.count, paper: "sky", note: of_adults %>
+    <%= scrap "Occult", occult, paper: "lilac", note: "#{share(occult, total)} of all Sims",
+          path: (sims_path(life_state: "occult", anchor: "list") if occult.positive?) %>
+    <%= scrap "Employed", employed, paper: "mint", note: of_adults,
+          path: (sims_path(career: "employed", anchor: "list") if employed.positive?) %>
+  </dl>
+  <p class="scraps-note">Adults here means young adults, adults and elders.</p>
+</div>

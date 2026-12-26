@@ -34,7 +34,7 @@ class SimsControllerTest < ActionDispatch::IntegrationTest
     Relationship.create!(sim: sims(:odessa), other_sim: alden, relationship_type: relationship_types(:spouse))
     get sims_url
 
-    get css_select(".stat-link[aria-label^='Married or partnered: 2']").first["href"]
+    get css_select(".stat-link[aria-label^='Partnered: 2']").first["href"]
     assert_select "tbody th", 2
     get sims_url
 

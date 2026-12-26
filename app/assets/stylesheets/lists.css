@@ -1,0 +1,170 @@
+/* The list pages: Worlds & Lots, Households, Sims, Clubs, Dynasties, and Mods & CC */
+
+/* Find a …: a search box, then the menus */
+.find-form { min-width: 0; padding-right: 3px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.find-form > input[type="search"] { min-width: 0; min-height: 40px; padding: 9px 11px; background: var(--surface-field); border: 1.5px solid var(--border-field); border-radius: 0; }
+.find-form > input[type="search"]::placeholder { color: var(--text-muted); opacity: 1; }
+.find-form .filter-button { display: none; }
+
+/* A popover, but only on phones. Here it's part of the card. */
+.filters {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 -3px 0 0;
+  padding: 0;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  overflow: visible;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+.filters-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.filters .field label { font-size: var(--size-small); }
+.filters-heading { display: none; }
+
+/* Tables that fill their card */
+.list-card > .list-table, .world-tables { margin: calc(var(--space-3) * -1) calc(var(--card-space) * -1) calc(var(--card-space) * -1); }
+.list-table { width: calc(100% + var(--card-space) * 2); border-collapse: collapse; font-size: var(--size-small); text-align: left; }
+.list-table thead th { padding: 6px 8px; background: var(--sky); color: var(--ink); vertical-align: top; }
+.list-table tbody tr:nth-child(even) { background: var(--surface-field-raised); }
+.list-table tbody :is(th, td) { padding: 9px 8px; overflow-wrap: break-word; }
+.list-table :is(th, td):first-child { padding-left: var(--card-space); }
+.list-table :is(th, td):last-child { padding-right: var(--card-space); }
+.list-table tbody th { font-size: var(--size-body); line-height: 1.25; }
+.list-table small { display: block; color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-regular); }
+.list-table .chips { gap: 5px; }
+.list-table th .chips { margin-top: 5px; }
+.list-table .chip { display: inline-block; white-space: nowrap; }
+.list-table .cell-number { text-align: right; }
+.cell-big { font-family: var(--font-heading); font-size: var(--size-card-title); }
+.hand-note { color: var(--handwriting); font-family: var(--font-hand); font-size: 1.1875rem; line-height: 1.1; }
+.cell-photo { display: flex; align-items: center; gap: 9px; }
+.cell-photo > div { min-width: 0; }
+
+/* A Sim's initials, as a tiny photo */
+.mini-photo { flex: none; width: 42px; height: 42px; padding: 3px; display: block; background: #fff; border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--shadow-paper); rotate: -2deg; }
+.list-table tr:nth-child(even) .mini-photo { rotate: 1.5deg; }
+.mini-photo-picture { height: 100%; display: grid; place-items: center; background: radial-gradient(rgb(255 255 255 / 55%) 1.4px, transparent 1.6px) 0 0 / 7px 7px, var(--paper); }
+.mini-photo .cutout-word { flex-wrap: nowrap; gap: 1px; font-size: 0.875rem; line-height: 1; }
+.mini-photo .cut { padding: 0.12em 0.16em; box-shadow: 1px 1px 0 var(--shadow-paper); }
+
+/* Pages */
+.list-card > .list-table + .page-numbers { margin-top: calc(var(--card-space) + 2px); padding-top: 2px; }
+.page-numbers { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 14px; }
+.page-numbers strong { font-family: var(--font-heading); font-size: 1.1875rem; font-weight: var(--weight-regular); }
+
+/* Nothing here yet, or nothing matches */
+.list-empty { padding: 26px var(--space-4) 30px; background: none; border: 0; }
+.list-empty strong { font-size: 1.75rem; }
+.list-empty p { max-width: 380px; }
+.empty-buttons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
+.empty-state .empty-buttons .button { margin: 0; }
+
+.scraps-note { margin-top: 12px; color: var(--text-muted); font-size: var(--size-small); }
+
+/* Mods & CC */
+.mod-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 20px; }
+.mod-tools-links { grid-area: 1 / 2 / 3 / 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.mod-tools .button { border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); background: #fff; color: var(--ink); }
+.mod-kinds li strong { flex: none; width: 56px; }
+
+/* Worlds */
+.world-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.world-grid, .list-card, #expansion, #game-pack { scroll-margin-top: var(--space-4); }
+.polaroid.world-card { padding: 0 0 14px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; text-align: left; }
+.world-card > :not(.polaroid-picture, .tape) { margin-inline: 12px; }
+.world-card .polaroid-picture { padding: 14px 10px 6px; }
+.world-card:nth-child(3n + 1) { --paper: var(--mint); }
+.world-card:nth-child(3n + 2) { --paper: var(--yellow); }
+.world-card:nth-child(3n) { --paper: var(--sky); }
+.world-card .tape { top: -10px; left: calc(50% - 39px); rotate: -2deg; }
+.world-card:nth-child(3n + 2) .tape { background-color: rgb(205 184 255 / 88%); rotate: 3deg; }
+.world-card:nth-child(3n) .tape { background-color: rgb(143 227 176 / 88%); }
+.world-card h3 { font-size: 1.375rem; }
+.world-card h3 a { color: var(--blue); }
+.world-card h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole card can be clicked */
+.world-card h3 a:focus-visible { outline: none; }
+.world-card:has(h3 a:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+.world-card p { font-size: var(--size-small); }
+.world-stats { margin-block: 4px 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.world-stats div { display: flex; flex-direction: column-reverse; }
+.world-stats dt { color: #5a5a52; font-size: 0.75rem; }
+.world-stats dd { margin: 0; font-family: var(--font-heading); font-size: 1.1875rem; line-height: 1.1; }
+
+.world-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.world-tables .list-table { width: 100%; table-layout: fixed; }
+.world-tables .cell-number { width: 54px; }
+.world-tables .cell-number:last-child { width: 104px; }
+.world-tables .list-table:not(:last-child) { border-right: 2px solid var(--border-strong); }
+
+@media (max-width: 799px) {
+  .filters-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .world-tables { grid-template-columns: minmax(0, 1fr); }
+  .world-tables .list-table:not(:last-child) { border-right: 0; }
+  .world-tables .list-table + .list-table thead th { height: 0; padding-block: 0; line-height: 0; visibility: hidden; }
+  .world-tables .list-table:has(tr:nth-child(odd):last-child) + .list-table tbody tr { background: none; }
+  .world-tables .list-table:has(tbody tr:nth-child(odd):last-child) + .list-table tbody tr:nth-child(odd) { background: var(--surface-field-raised); }
+  .mod-tools { grid-template-columns: minmax(0, 1fr); }
+  .mod-tools-links { grid-area: auto; margin-top: 10px; }
+}
+
+@media (max-width: 699px) {
+  /* Each row becomes a small block: the name, its details, then its tags */
+  .list-table:not(.world-list), .list-table:not(.world-list) tbody { display: block; }
+  .list-table:not(.world-list) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .list-table:not(.world-list) tbody tr { position: relative; padding: 11px var(--card-space); display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+  .list-table:not(.world-list) tbody :is(th, td) { padding: 0; }
+  .list-table:not(.world-list) tbody :is(th, .cell-wide) { flex-basis: 100%; }
+  .list-table tbody th { font-size: 1.0625rem; }
+  .list-table td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); font-family: var(--font-body); font-size: var(--size-small); }
+  .list-table .cell-big { font-size: var(--size-body); }
+
+  /* A place and its world, or a relationship and a career, share a line */
+  .list-table .cell-wide small { display: inline; }
+  .list-table .cell-wide small::before { content: ", "; margin-left: -0.25em; }
+  .mod-list .cell-wide small::before { content: " · "; margin: 0; }
+  .list-table .hand-note + small::before { content: "\00a0\00a0"; }
+
+  .household-list tbody th { padding-right: 90px; }
+  .list-table .cell-corner { position: absolute; top: 12px; right: var(--card-space); }
+  .list-table .cell-tag { order: 1; }
+  .household-list .cell-tag ~ td[data-label] { order: 2; }
+
+  .list-table.sim-list:not(.world-list) tbody tr { padding-left: 84px; min-height: 84px; }
+  .sim-list .cell-photo { display: block; }
+  .sim-list .mini-photo { position: absolute; top: 12px; left: 14px; width: 58px; height: 58px; }
+  .sim-list .mini-photo .cutout-word { font-size: 1.25rem; }
+
+  /* The menus open from the bottom */
+  .find-card { --card-space: 12px; }
+  .find-form .find-button { display: none; }
+  .find-form .filter-button { display: inline-block; }
+  .filters {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    margin: 0;
+    padding: 0 16px max(20px, env(safe-area-inset-bottom));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    overflow-y: auto;
+    background: var(--surface-page);
+    border-top: 3px solid var(--border-strong);
+  }
+  .filters:not(:popover-open) { display: none; }
+  .filters::backdrop { background: rgb(0 0 0 / 55%); }
+  .filters-heading { position: sticky; top: 0; z-index: 1; grid-column: 1 / -1; margin-inline: -16px; padding: 7px 8px 7px 14px; display: flex; align-items: center; justify-content: space-between; background: var(--bar); color: var(--bar-text); font-family: var(--font-heading); font-size: 1.25rem; }
+  .filters-heading .dialog-close { font-family: var(--font-body); }
+}
+
+@media (max-width: 599px) {
+  .world-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .title-row { gap: var(--space-3); }
+  .title-row .cutout { font-size: 1.25rem; }
+}

@@ -10,45 +10,29 @@
 </header>
 
 <% if @clubs.none? %>
-  <section class="card">
-    <div class="empty-state">
-      <strong>No clubs yet</strong>
-      <p>Add your first club, then choose its leader and members.</p>
-      <%= link_to "Add club", new_club_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
-    </div>
-  </section>
+  <%= render "shared/first_entry", title: "Club directory", picture: "clubs", nothing: "No clubs yet",
+        hint: "Add your first club, then choose its leader and members." do %>
+    <%= link_to "Add club", new_club_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
+  <% end %>
 <% else %>
   <%= render "clubs/stats", clubs: @clubs %>
+  <%= render "clubs/filters", filters: @filters %>
 
-  <section id="list" class="card">
-    <h2>Club directory</h2>
-    <%= render "clubs/filters", filters: @filters %>
-
-    <%= turbo_frame_tag "club-list", target: "_top" do %>
-      <% if @results.any? %>
-        <table class="household-table">
-          <thead>
-            <tr>
-              <th scope="col">Club</th>
-              <th scope="col">Leader</th>
-              <th scope="col">Members</th>
-              <th scope="col">Joining</th>
-              <th scope="col">Description</th>
-              <th scope="col"><span class="sr-only">Details</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <%= render partial: "clubs/row", collection: @results, as: :club %>
-          </tbody>
-        </table>
-      <% else %>
-        <div class="empty-state">
-          <strong>No matching clubs</strong>
-          <p>Clear the filters to see more clubs.</p>
-        </div>
-      <% end %>
-
-      <%= render "shared/list_footer", noun: "club", path: ->(page) { clubs_path(@filters.merge(page: page)) } %>
-    <% end %>
-  </section>
+  <%= render "shared/list_card", frame: "club-list", title: "Club directory", noun: "club",
+        path: ->(page) { clubs_path(@filters.merge(page: page)) }, clear_path: clubs_path,
+        nothing: "No matching clubs", hint: "Clear the filters to see more clubs." do %>
+    <table class="list-table club-list">
+      <thead>
+        <tr>
+          <th scope="col">Club</th>
+          <th scope="col">Leader</th>
+          <th scope="col">Members</th>
+          <th scope="col">Joining</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "clubs/row", collection: @results, as: :club %>
+      </tbody>
+    </table>
+  <% end %>
 <% end %>

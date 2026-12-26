@@ -7,8 +7,8 @@ class WorldsControllerTest < ActionDispatch::IntegrationTest
     save_lots(:crick_cabana).units.create!(name: "Unit 1")
     get worlds_url
 
-    assert_select ".stat-note", "Of 1 you can build on"
-    assert_select ".stat-note", "Of 1 unit"
+    assert_select ".stat-note", "of 1 you can build on"
+    assert_select ".stat-note", "of 1 unit"
     assert_select ".stat dd", "§48,000"
   end
 
@@ -40,7 +40,7 @@ class WorldsControllerTest < ActionDispatch::IntegrationTest
     get worlds_url
     assert_response :success
     assert_select "#base-game h3", "Willow Creek"
-    assert_select "#expansion h3", "Del Sol Valley"
+    assert_select "#expansion th a", "Del Sol Valley"
   end
 
   test "shows the lots from the open save" do

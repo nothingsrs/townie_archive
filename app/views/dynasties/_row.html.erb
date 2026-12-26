@@ -1,14 +1,21 @@
 <tr>
-  <th scope="row"><%= dynasty.name %></th>
-  <td class="cell-home">
-    <strong><%= dynasty.head&.name || "No head" %></strong>
-    <small><%= dynasty.heir ? "Heir: #{dynasty.heir.name}" : "No heir" %></small>
+  <th scope="row"><%= link_to dynasty.name, dynasty %></th>
+  <td class="cell-wide" <%= tag.attributes(data: { label: "Head" }) if dynasty.head %>>
+    <% if dynasty.head %>
+      <%= link_to dynasty.head.name, dynasty.head %>
+    <% else %>
+      <span class="hand-note">No head yet</span>
+    <% end %>
+    <small><%= dynasty.heir ? safe_join([ "Heir: ", link_to(dynasty.heir.name, dynasty.heir) ]) : "No heir" %></small>
   </td>
   <td data-label="Members"><%= dynasty.dynasty_memberships.size %></td>
-  <td data-label="Prestige">Level <%= dynasty.prestige %></td>
-  <td data-label="Unity">Level <%= dynasty.unity %></td>
-  <td><%= dynasty.ideals.any? ? dynasty.ideals.join(", ") : "No ideals" %></td>
-  <td class="cell-details">
-    <%= link_to "Details", dynasty, class: "jump-link", aria: { label: "Details for #{dynasty.name}" } %>
+  <td class="cell-big" data-label="Prestige"><%= dynasty.prestige %></td>
+  <td class="cell-big" data-label="Unity"><%= dynasty.unity %></td>
+  <td class="cell-wide">
+    <% if dynasty.ideals.any? %>
+      <span class="chips"><% dynasty.ideals.each do |ideal| %><%= ideal_chip(ideal) %><% end %></span>
+    <% else %>
+      <span class="text-muted">No ideals</span>
+    <% end %>
   </td>
 </tr>

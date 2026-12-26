@@ -7,16 +7,16 @@
 <% generation = households.maximum(:generation) %>
 <% newest = households.where(generation: generation).pluck(:name) %>
 
-<dl class="stat-grid stat-grid-5">
-  <%= stat_card "Households", total, color: "green",
+<dl class="scraps scraps-5">
+  <%= scrap "Households", total, paper: "yellow",
         note: "#{pluralize(ea_families, "EA family")}, #{total - ea_families} of your own" %>
-  <%= stat_card "Townies", townies, color: "orange",
-        note: townies.zero? ? "Everyone has a lot" : "Not on a lot",
+  <%= scrap "Townies", townies, paper: "sky",
+        note: townies.zero? ? "everyone has a lot" : "not on a lot",
         path: (households_path(home: "no", anchor: "list") if townies.positive?) %>
-  <%= stat_card "Members", sims + pets, color: "pink", note: "#{pluralize(sims, "Sim")}, #{pluralize(pets, "pet")}" %>
-  <%= stat_card "Total funds", short_simoleons(households.sum(:funds)), color: "yellow",
-        note: average ? "#{short_simoleons(average)} on average" : "None set yet" %>
-  <%= stat_card "Highest generation", generation, color: "purple",
+  <%= scrap "Members", sims + pets, paper: "pink", note: "#{pluralize(sims, "Sim")}, #{pluralize(pets, "pet")}" %>
+  <%= scrap "Total funds", short_simoleons(households.sum(:funds)), paper: "lilac",
+        note: average ? "#{short_simoleons(average)} on average" : "none set yet" %>
+  <%= scrap "Highest generation", generation, paper: "mint",
         note: newest.one? ? newest.first : pluralize(newest.size, "household"),
         path: households_path(generation: generation, anchor: "list") %>
 </dl>

@@ -1,45 +1,87 @@
 <% content_for :title, "Worlds & Lots" %>
-
+<% content_for :own_heading, "yes" %>
 <% worlds = @worlds_by_pack.values.flatten %>
-<p class="text-muted">
-  Browse the <%= worlds.count { |world| !world.destination? } %> residential and
-  <%= pluralize(worlds.count(&:destination?), "vacation world") %> in The Sims 4.
-</p>
+
+<header>
+  <%= cutout_heading "Worlds & Lots" %>
+  <p class="text-muted">
+    Browse the <%= worlds.count { |world| !world.destination? } %> residential and
+    <%= pluralize(worlds.count(&:destination?), "vacation world") %> in The Sims 4.
+  </p>
+</header>
+
+<%# Opens the search pop-up, which looks through worlds and lots along with everything else %>
+<%= form_with url: search_path, method: :get, class: "find-form world-search", data: { turbo_frame: "modal" } do |form| %>
+  <%= form.label :q, "Search worlds and lots", class: "sr-only" %>
+  <%= form.search_field :q, placeholder: "Search worlds and lots…", autocomplete: "off", maxlength: 100 %>
+  <button type="submit" class="button button-secondary">Search</button>
+<% end %>
 
 <%= render "worlds/totals", game_save: Current.user.open_save %>
 
-<nav class="jump-links" aria-label="World groups">
+<nav class="jump-links jump-bar" aria-label="World groups">
+  <strong aria-hidden="true">Jump to:</strong>
   <% WorldsHelper::PACK_GROUPS.each do |type, label| %>
     <% if @worlds_by_pack[type] %>
-      <a href="#<%= type.dasherize %>" class="jump-link"><%= label %> · <%= @worlds_by_pack[type].size %></a>
+      <a href="#<%= type.dasherize %>" class="jump-link"><%= label %> (<%= @worlds_by_pack[type].size %>)</a>
     <% end %>
   <% end %>
 </nav>
 
-<% WorldsHelper::PACK_GROUPS.each do |type, label| %>
-  <% next unless @worlds_by_pack[type] %>
+<% if @worlds_by_pack["base_game"] %>
+  <section id="base-game" class="world-grid" aria-label="Base game">
+    <% @worlds_by_pack["base_game"].each do |world| %>
+      <article class="polaroid world-card">
+        <span class="tape"></span>
+        <span class="polaroid-picture"><%= image_tag world_picture(world), alt: "", width: 208, height: 160 %></span>
+        <h3><%= link_to world.name, world %></h3>
+        <p><%= world.description %></p>
 
-  <section id="<%= type.dasherize %>" class="section">
-    <header class="section-heading">
+        <dl class="world-stats">
+          <div><dt>Neighborhoods</dt><dd><%= @neighbourhood_counts.fetch(world.id, 0) %></dd></div>
+          <div><dt>Lots</dt><dd><%= @lot_counts.fetch(world.id, 0) %></dd></div>
+          <div><dt>Households</dt><dd><%= @household_counts.fetch(world.id, 0) %></dd></div>
+        </dl>
+      </article>
+    <% end %>
+  </section>
+<% end %>
+
+<% WorldsHelper::PACK_GROUPS.except("base_game").each do |type, label| %>
+  <% group = @worlds_by_pack[type] %>
+  <% next unless group %>
+
+  <section id="<%= type.dasherize %>" class="card">
+    <div class="card-heading">
       <h2><%= label %></h2>
-      <span><%= pluralize(@worlds_by_pack[type].size, "world") %></span>
-    </header>
+      <span><%= pluralize(group.size, "world") %></span>
+    </div>
 
-    <div class="world-grid">
-      <% @worlds_by_pack[type].each do |world| %>
-        <article class="world-card">
-          <span class="pack-badge <%= "pack-badge-base" if world.base_game? %>"><%= world.pack %></span>
-          <h3><%= world.name %></h3>
-          <p class="text-muted"><%= world.description %></p>
-
-          <dl class="world-stats">
-            <div><dt>Neighborhoods</dt><dd><%= @neighbourhood_counts.fetch(world.id, 0) %></dd></div>
-            <div><dt>Lots</dt><dd><%= @lot_counts.fetch(world.id, 0) %></dd></div>
-            <div><dt>Households</dt><dd><%= @household_counts.fetch(world.id, 0) %></dd></div>
-          </dl>
-
-          <%= link_to "View world", world, class: "world-link", aria: { label: "View #{world.name}" } %>
-        </article>
+    <%# Two tables side by side, so a long list isn't twice as tall %>
+    <div class="world-tables">
+      <% group.each_slice(group.size.fdiv(2).ceil) do |half| %>
+        <table class="list-table world-list">
+          <thead>
+            <tr>
+              <th scope="col">World</th>
+              <th scope="col" class="cell-number">Lots</th>
+              <th scope="col" class="cell-number">Households</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% half.each do |world| %>
+              <% households = @household_counts.fetch(world.id, 0) %>
+              <tr>
+                <th scope="row">
+                  <%= link_to world.name, world %>
+                  <small><%= world.pack %><%= ", vacation world" if world.destination? %></small>
+                </th>
+                <td class="cell-number"><%= @lot_counts.fetch(world.id, 0) %></td>
+                <td class="cell-number"><%= households.positive? ? tag.strong(households) : households %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
       <% end %>
     </div>
   </section>

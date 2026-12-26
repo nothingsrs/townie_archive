@@ -24,7 +24,7 @@ class ModAttachmentsControllerTest < ActionDispatch::IntegrationTest
     get save_lot_url(@lot)
     assert_select ".row-list a", "Cottage Clutter Pack"
     get mods_url
-    assert_select "td strong", "Crick Cabana"
+    assert_select "td a", "Crick Cabana"
     get mods_url, params: { used_by: "general" }
     assert_select "tbody th", 1
 
@@ -53,7 +53,7 @@ class ModAttachmentsControllerTest < ActionDispatch::IntegrationTest
     end
 
     get mods_url
-    assert_select "td strong", "Crick Cabana +2"
+    assert_select "td a", "Crick Cabana +2"
   end
 
   test "adds something new and attaches it in one go" do
@@ -82,7 +82,7 @@ class ModAttachmentsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".empty-state strong", "Not used in #{game_saves(:one).name}"
     assert_select ".dialog-hint", "Also attached to 1 record in your other saves."
     get mods_url
-    assert_select "td strong", "Not in this save"
+    assert_select "td span", "Not in this save"
   end
 
   test "cannot use another player's entries or records" do

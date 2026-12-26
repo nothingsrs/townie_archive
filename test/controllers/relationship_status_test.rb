@@ -30,7 +30,7 @@ class RelationshipStatusTest < ActionDispatch::IntegrationTest
     Relationship.create!(sim: @odessa, other_sim: @alden, relationship_type: relationship_types(:spouse))
     get sims_url(relationship: "married")
     assert_select "tbody th", 2
-    assert_select "td[data-label=Relationship]", "Married"
+    assert_select "td span", "Married"
 
     get sims_url(relationship: "single")
     assert_select "tbody th", /Mira/

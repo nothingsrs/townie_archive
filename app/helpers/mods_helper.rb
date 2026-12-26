@@ -16,10 +16,10 @@ module ModsHelper
   end
 
   def required_chip(required)
-    required ? tag.span("Required", class: "chip chip-purple") : tag.span("Optional", class: "chip")
+    required ? tag.span("Required", class: "chip chip-yellow") : tag.span("Optional", class: "chip")
   end
 
-  # What uses an entry in the open save, such as [ "Crick Cabana +1", "Lot" ]
+  # What uses an entry in the open save, such as [ "Crick Cabana +1", "Lot", the first lot ]
   def used_by(mod, game_save)
     return [ "General", "Whole game" ] if mod.mod_attachments.empty?
 
@@ -28,7 +28,7 @@ module ModsHelper
 
     first, *others = here.sort_by { |attachment| attachment.record.name.downcase }
     [ others.any? ? "#{first.record.name} +#{others.size}" : first.record.name,
-      here.map { |attachment| ModAttachment::KINDS[attachment.kind] }.uniq.to_sentence.capitalize ]
+      here.map { |attachment| ModAttachment::KINDS[attachment.kind] }.uniq.to_sentence.capitalize, first.record ]
   end
 
   # "Elder · Willow Fen" for a Sim, or the world for a household or lot

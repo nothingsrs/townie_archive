@@ -1,13 +1,16 @@
 <tr>
-  <th scope="row"><%= club.name %></th>
-  <td class="cell-home">
-    <strong><%= club.leader&.name || "No leader" %></strong>
-    <% if club.leader %><small>Club leader</small><% end %>
+  <th scope="row">
+    <%= link_to club.name, club %>
+    <% if club.description.present? %><small><%= truncate(club.description, length: 80, separator: " ") %></small><% end %>
+  </th>
+  <td class="cell-wide" <%= tag.attributes(data: { label: "Leader" }) if club.leader %>>
+    <% if club.leader %>
+      <%= link_to club.leader.name, club.leader %>
+    <% else %>
+      <span class="hand-note">No leader yet</span>
+      <small><%= link_to "Choose a leader", edit_club_leader_path(club), data: { turbo_frame: "modal" }, aria: { label: "Choose a leader for #{club.name}" } %></small>
+    <% end %>
   </td>
-  <td data-label="Members"><%= club.club_memberships.size %></td>
-  <td><%= joining_chip(club) %></td>
-  <td><%= truncate(club.description.presence, length: 60, separator: " ") || "—" %></td>
-  <td class="cell-details">
-    <%= link_to "Details", club, class: "jump-link", aria: { label: "Details for #{club.name}" } %>
-  </td>
+  <td class="cell-big" data-label="Members"><%= club.club_memberships.size %></td>
+  <td class="cell-tag"><%= joining_chip(club) %></td>
 </tr>

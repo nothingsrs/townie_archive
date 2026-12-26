@@ -23,7 +23,7 @@
 <% if @dashboard.blank? %>
   <%= render "home/welcome", game_save: game_save %>
 <% else %>
-  <nav class="jump-links dashboard-jumps" aria-label="Dashboard sections" data-controller="jump-links">
+  <nav class="jump-links jump-bar dashboard-jumps" aria-label="Dashboard sections" data-controller="jump-links">
     <strong aria-hidden="true">Jump to:</strong>
     <% DashboardHelper::DASHBOARD_SECTIONS.each do |id, label| %>
       <a href="#<%= id %>" class="jump-link" data-jump-links-target="link"><%= label %></a>

@@ -139,7 +139,7 @@ class HouseholdsControllerTest < ActionDispatch::IntegrationTest
   test "filters by type" do
     get households_url, params: { type: "small" }
     assert_select "tbody th", 1
-    assert_select "td strong", "1 Sim"
+    assert_select ".cell-members span", "1 Sim"
     assert_select "td small", "1 pet"
   end
 end

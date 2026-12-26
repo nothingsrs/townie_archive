@@ -46,6 +46,7 @@
 }
 .card > .card-heading:first-child :is(h2, h3) { color: inherit; font-size: inherit; }
 .card > .card-heading:first-child :is(.text-link, .text-muted, small, p) { color: var(--bar-text); }
+.card > .card-heading:first-child > span { font-size: var(--size-small); }
 .card > .card-heading:first-child .text-link { font-weight: var(--weight-regular); }
 
 /* Left column */
