@@ -1,5 +1,5 @@
 <%= render "shared/modal", title: "Edit small business", subtitle: @business.name_in_database do %>
-  <%= render "small_businesses/form", business: @business %>
+  <%= render "small_businesses/form", business: @business, place: @place, owners: @owners %>
 
   <div class="dialog-remove">
     <%= button_to "Delete business", small_business_path(@business), method: :delete, class: "button button-danger",

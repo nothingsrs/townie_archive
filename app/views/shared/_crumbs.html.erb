@@ -1,0 +1,7 @@
+<%# Where this page is: Worlds & Lots > Willow Creek > Crick Cabana. "trail" is a list of [ name, path ]. %>
+<nav class="crumbs" aria-label="Breadcrumbs">
+  <ol>
+    <% trail.each do |place, path| %><li><%= link_to place, path %></li><% end %>
+    <li aria-current="page"><%= name %></li>
+  </ol>
+</nav>

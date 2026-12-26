@@ -6,29 +6,25 @@
 .batch-row small { min-width: 0; color: var(--text-muted); overflow-wrap: anywhere; }
 .batch-row .text-link { flex: none; }
 
-.kind-links { margin-bottom: var(--space-4); }
-.kind-links [aria-current] { background: var(--accent-green-bg); border-color: var(--accent-green-text); color: var(--accent-green-text); }
+.link-box { padding: 0 3px 3px 0; display: flex; align-items: center; gap: 12px; }
+.link-box span { flex: 1; min-width: 0; padding: 8px 11px; background: var(--surface-field); border: 1.5px solid var(--border-field); overflow-wrap: anywhere; }
+.link-box .button { flex: none; }
+.link-box button { min-width: 84px; }
 
-.identity-tile.identity-tile-blue { background: var(--accent-blue-bg); color: var(--accent-blue-text); }
-
-.link-box { padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); display: flex; align-items: center; gap: var(--space-3); background: var(--surface-field); border: 1px solid var(--border-field); border-radius: var(--radius-control); }
-.link-box span { flex: 1; min-width: 0; color: var(--accent-green-text); font-weight: var(--weight-bold); overflow-wrap: anywhere; }
-.link-box .button { flex: none; min-width: 84px; }
-
-.status-row { padding: var(--space-3) 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
-.status-row + .status-row { border-top: 1px solid var(--border-default); }
+.status-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.status-row { display: flex; align-items: flex-start; gap: 11px; }
 .status-row small { display: block; color: var(--text-muted); font-size: var(--size-small); }
 
-.switch { flex: none; width: 44px; height: 26px; padding: 3px; display: block; background: var(--border-strong); border: 0; border-radius: 0; cursor: pointer; }
-.switch span { display: block; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: translate 150ms; }
-.switch[aria-checked="true"] { background: var(--accent-green); }
-.switch[aria-checked="true"] span { translate: 18px; }
+/* A tick box that's really a button, because it saves straight away */
+.switch { position: relative; flex: none; width: 22px; height: 22px; padding: 0; display: block; background: var(--surface-field); border: 1.5px solid var(--border-field); cursor: pointer; }
+.switch::after { content: ""; position: absolute; inset: -9px; } /* easier to tap */
+.switch[aria-checked="true"] span { position: absolute; inset: -4px -5px -3px -3px; background: var(--link); mask: url("tick-x.svg") center / contain no-repeat; }
 
 @media (max-width: 599px) {
+  .status-rows { grid-template-columns: minmax(0, 1fr); }
+  .link-box { flex-wrap: wrap; }
+  .link-box span { flex-basis: 100%; }
+  .link-box .button { flex: 1; }
   .title-row:has(.title-actions) { flex-wrap: wrap; }
   .title-actions { justify-content: flex-start; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .switch span { transition: none; }
 }

@@ -60,8 +60,8 @@ class HouseholdsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "dd", "§98,000"
     assert_select "dd", "§48,000"
-    assert_select "dd a", "Crick Cabana"
-    assert_select ".row-list strong", "Clover"
+    assert_select "h3 a", "Crick Cabana"
+    assert_select ".photo strong", "Clover"
   end
 
   test "cannot see, change or delete another player's household" do
@@ -99,7 +99,7 @@ class HouseholdsControllerTest < ActionDispatch::IntegrationTest
   test "edits a household from the pop-up" do
     get edit_household_url(@household), headers: MODAL
     assert_select "dialog input[name='household[name]']"
-    assert_select "dialog input[name='household[funds]']", 0, "funds change from the Finances card"
+    assert_select "dialog input[name='household[funds]']", 0, "funds change from their own card"
 
     patch household_url(@household), headers: MODAL, as: :turbo_stream, params: { household: { roommates: "1" } }
     assert @household.reload.roommates?
@@ -120,15 +120,15 @@ class HouseholdsControllerTest < ActionDispatch::IntegrationTest
     patch household_url(@household), params: { household: { home_choice: "unit-#{unit.id}" } }
     get household_url(@household)
 
-    assert_select "dd a", "Crick Cabana, Unit 1"
+    assert_select "h3 a", "Crick Cabana, Unit 1"
     assert_select "h2", "Lots owned"
   end
 
   test "shows the type, Sims and a warning when there are too many" do
     get household_url(@household)
     assert_select ".chip", "Small family"
-    assert_select ".key-details dd", "1 Sim, 1 pet"
-    assert_select ".row-list a", "Odessa Hartwell"
+    assert_select ".facts dd", "1 Sim, 1 pet"
+    assert_select ".photo a", "Odessa Hartwell"
     assert_select ".size-warning", 0
 
     7.times { |n| game_saves(:one).sims.create!(first_name: "Sim #{n}", household: @household) }

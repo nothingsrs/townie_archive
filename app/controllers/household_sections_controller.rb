@@ -1,10 +1,10 @@
-# Changes one card of a household's page from its own pop-up: funds, home or notes.
+# Changes one card of a household's page from its own pop-up: the basics, funds, home or notes.
 class HouseholdSectionsController < ApplicationController
   include SidebarLayout
 
-  SECTIONS = { "finances" => %i[funds], "home" => %i[home_choice], "notes" => %i[notes] }.freeze
-  TITLES = { "finances" => "Change funds", "home" => "Change home", "notes" => "Edit notes" }.freeze
-  NOTICES = { "finances" => "Funds saved.", "home" => "Home saved.", "notes" => "Notes saved." }.freeze
+  SECTIONS = { "basics" => %i[generation ea_family roommates], "finances" => %i[funds], "home" => %i[home_choice], "notes" => %i[notes] }.freeze
+  TITLES = { "basics" => "Change the basics", "finances" => "Change funds", "home" => "Change home", "notes" => "Change notes" }.freeze
+  NOTICES = { "basics" => "Changes saved.", "finances" => "Funds saved.", "home" => "Home saved.", "notes" => "Notes saved." }.freeze
 
   before_action :set_household
   before_action -> { redirect_to @household unless turbo_frame_request? }, only: :edit

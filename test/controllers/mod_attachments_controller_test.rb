@@ -94,4 +94,12 @@ class ModAttachmentsControllerTest < ActionDispatch::IntegrationTest
     post mod_attachments_url(@clutter), params: { kind: "sim", record_ids: [ sims(:other_player).id ] }
     assert_empty ModAttachment.all
   end
+
+  test "lots that can't be edited can't have mods or CC" do
+    get new_mod_attachment_url(@clutter, kind: "lot"), headers: MODAL
+    assert_select "label strong", text: "Movie Studio", count: 0
+
+    get new_record_mod_url(record: "lot-#{save_lots(:studio).id}"), headers: MODAL
+    assert_response :not_found
+  end
 end

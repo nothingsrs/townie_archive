@@ -62,6 +62,7 @@ module ImportPlan::Backup
 
   def imported_lot(row, save_lot)
     lot_type = row["Lot type"] && (choice(row, "Lot type", "Lot type", lot_types, otherwise: "It will stay the same.") || save_lot.lot_type)
+    lot_type = save_lot.lot.lot_type if save_lot.fixed_type? # so an old backup's name, value and notes still come in
 
     { name: row["Your name for it"] || save_lot.lot.name, lot_type_id: lot_type&.id,
       build_status: choice(row, "Build status", "Build status", labels(SaveLot.build_statuses.keys), otherwise: "It will be Not started.") || "not_started",

@@ -1,4 +1,4 @@
-/* Lot page */
+/* The top of a Sim's page, and the lot page */
 
 .hero.lot-hero { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); }
 .lot-heading { display: grid; gap: 6px; overflow-wrap: anywhere; }
@@ -28,12 +28,16 @@
 .stat-grid-2 .stat { box-shadow: none; }
 .stat-grid-2 .stat dd { font-size: var(--size-modal-title); overflow-wrap: anywhere; }
 
-.build-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; color: var(--text-muted); font-size: var(--size-small); }
-.build-steps span::before { content: ""; display: block; height: 8px; margin-bottom: 6px; border-radius: 0; background: var(--surface-track); }
-.build-steps .reached { color: var(--text-primary); font-weight: var(--weight-bold); }
-.build-steps .reached::before { background: var(--border-strong); }
-.build-steps-in-progress .reached::before { background: var(--accent-yellow); }
-.build-steps-completed .reached::before { background: var(--accent-green); }
+/* Two columns: the basics, then who's here */
+.lot-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.44fr); gap: 16px; }
+.lot-column { min-width: 0; display: grid; align-content: start; gap: 18px; }
+.build-choices { margin: 0; padding: 4px 0; display: flex; flex-wrap: wrap; gap: 12px 20px; border: 0; }
+.build-choices .checkbox { gap: 8px; }
+.build-choices .checkbox:has(:checked) label { font-weight: var(--weight-bold); }
+
+/* Only one can be ticked, but they look like the site's tick boxes */
+.build-choices .checkbox input[type="radio"] { border-radius: 0; }
+.build-choices .checkbox input[type="radio"]:checked::before { inset: -4px -5px -3px -3px; border-radius: 0; mask: url("tick-x.svg") center / contain no-repeat; }
 
 .notes { white-space: pre-wrap; overflow-wrap: anywhere; }
 .dialog > p { margin-bottom: var(--space-5); }
@@ -50,6 +54,10 @@
 @media (max-width: 899px) {
   .hero.lot-hero { grid-template-columns: auto minmax(0, 1fr); }
   .hero-actions { grid-column: 1 / -1; }
+}
+
+@media (max-width: 699px) {
+  .lot-columns { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 599px) {

@@ -9,25 +9,25 @@
   </div>
 
   <% if units.any? %>
-    <ul class="row-list">
+    <ul class="row-list striped unit-list">
       <% units.each do |unit| %>
         <li>
           <div>
             <div class="unit-heading">
-              <strong><%= unit.name %></strong>
+              <h3><%= unit.name %></h3>
               <%= unit_rating(unit) %>
-              <% if unit.rules.any? %>
-                <span class="chips" role="list" aria-label="Unit rules">
-                  <% unit.rules.each do |rule| %><span class="chip" role="listitem"><%= rule %></span><% end %>
-                </span>
-              <% end %>
             </div>
             <% if unit.household %>
-              <span class="row-note"><%= link_to unit.household.name, unit.household %> · <%= member_summary(unit.household) %></span>
+              <p><strong><%= link_to unit.household.name, unit.household %></strong> <span class="text-muted"><%= member_summary(unit.household) %></span></p>
             <% else %>
-              <span class="row-note">Vacant</span>
+              <p class="hand-note">Nobody here yet</p>
             <% end %>
             <% if unit_terms(unit) %><span class="row-note"><%= unit_terms(unit) %></span><% end %>
+            <% if unit.rules.any? %>
+              <span class="chips" role="list" aria-label="Unit rules">
+                <% unit.rules.each do |rule| %><span class="chip chip-pink" role="listitem"><%= rule %></span><% end %>
+              </span>
+            <% end %>
           </div>
           <%= link_to unit.household ? "Edit" : "Edit or move in", edit_unit_path(unit), class: "text-link",
                 data: { turbo_frame: "modal" }, aria: { label: "Edit #{unit.name}" } %>

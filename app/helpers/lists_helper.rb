@@ -16,9 +16,8 @@ module ListsHelper
 
   # A Sim's initials as a small photo, until they have a real one. The color stays the same for each Sim.
   def initials_photo(sim)
-    color = %w[yellow sky lilac light-pink mint][sim.id % 5]
     letters = initials(sim.name).presence || "?"
-    tag.span class: "mini-photo paper-#{color}", aria: { hidden: true } do
+    tag.span class: "mini-photo paper-#{photo_color(sim)}", aria: { hidden: true } do
       tag.span cutout_letters(letters), class: "mini-photo-picture"
     end
   end

@@ -1,0 +1,10 @@
+<%# Notes on torn paper. "path" opens the pop-up that changes them, and is nil when they can't be changed. %>
+<section class="torn-paper record-notes">
+  <div class="paper-heading">
+    <h2>Notes</h2>
+    <% if path %>
+      <%= link_to notes.present? ? "Change" : "Write a note", path, class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change notes" } %>
+    <% end %>
+  </div>
+  <p class="notes"><%= notes.presence || "Nothing written yet." %></p>
+</section>

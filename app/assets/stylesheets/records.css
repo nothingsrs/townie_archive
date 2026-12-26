@@ -1,0 +1,127 @@
+/* The page for one world, lot, household, club, dynasty or mod */
+
+/* Where you are, with Edit and Delete beside it */
+.record-top { padding-right: 3px; display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.record-actions { flex: none; display: flex; gap: 11px; }
+.record-actions .button { padding: 6px 14px; }
+.crumbs { min-width: 0; font-size: var(--size-small); overflow-wrap: anywhere; }
+.crumbs ol { margin: 0; padding: 0; display: flex; flex-wrap: wrap; list-style: none; }
+.crumbs li + li::before { content: ">"; margin: 0 8px; }
+.crumbs [aria-current] { font-weight: var(--weight-bold); }
+
+/* A big photo beside the name */
+.record-heading { padding: 10px 0 4px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 28px; }
+.record-photo { rotate: 1deg; }
+.record-photo .tape { width: 72px; }
+.record-picture { position: relative; aspect-ratio: 5 / 4; display: grid; place-items: center; background: var(--paper); }
+.record-picture > img { max-width: 88%; }
+.record-title { min-width: 0; display: grid; justify-items: start; gap: 12px; overflow-wrap: anywhere; }
+.record-title .cutout { gap: 8px 14px; font-size: 2.75rem; }
+.record-title .cutout + p { margin-top: 0; }
+.world-about { width: 100%; }
+.world-about .hand-note { margin-top: 4px; color: var(--handwriting-on-paper); }
+
+/* Initials on dotted paper, until there's a photo */
+.initials-picture {
+  --size: 2.75rem;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(rgb(255 255 255 / 55%) 2px, transparent 2.3px) 0 0 / 11px 11px, var(--paper);
+}
+.initials-picture .cutout-word { flex-wrap: nowrap; gap: 3px; font-size: var(--size); line-height: 1; }
+.record-picture > .initials-picture { --size: 4.5rem; height: 100%; aspect-ratio: auto; }
+
+/* Up to three overlapping snapshots, the middle one on top */
+.snapshot { padding: 5px; display: block; background: #fff; border: 1.5px solid var(--ink); box-shadow: 3px 3px 0 var(--shadow-paper); }
+.snapshots { width: 100%; padding: 0 8px; display: flex; align-items: center; justify-content: center; }
+.snapshots .snapshot { flex: 0 1 44%; min-width: 0; rotate: -4deg; }
+.snapshots .snapshot + .snapshot { margin-left: -8%; }
+.snapshots .snapshot:nth-child(2) { z-index: 1; rotate: 2deg; }
+.snapshots .snapshot:nth-child(3) { rotate: 5deg; }
+.snapshots .initials-picture { --size: 1.875rem; }
+.record-picture > .crown { position: absolute; z-index: 2; top: -34px; left: calc(50% - 38px); width: 76px; }
+
+/* Rows of details */
+.facts { margin: 0 calc(var(--card-space) * -1) calc(var(--card-space) * -1); }
+.card > :is(h2, .card-heading):first-child + .facts { margin-top: calc(var(--space-3) * -1); }
+.facts div { padding: 5px 10px; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; }
+.facts div:nth-child(odd) { background: var(--surface-field-raised); }
+.facts dt { font-weight: var(--weight-bold); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Amounts of money on cut paper */
+.money-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.money { position: relative; isolation: isolate; padding: 9px 14px 13px; color: var(--ink); }
+.money::before, .money::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: polygon(0 0, 99% 4%, 100% 97%, 1% 100%); }
+.money::after { z-index: -2; translate: 4px 4px; background: var(--shadow-paper); }
+.money-row .money:nth-child(even)::before, .money-row .money:nth-child(even)::after { clip-path: polygon(1% 4%, 100% 0, 98% 100%, 0 95%); }
+.money dl { margin: 0; }
+.money dt { padding-right: 60px; font-size: var(--size-small); font-weight: var(--weight-bold); }
+.money dd { margin: 0; font-family: var(--font-heading); font-size: 2.25rem; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.money .money-blank { font-family: var(--font-hand); font-size: 1.75rem; line-height: 1.48; }
+.money .text-link { position: absolute; top: 9px; right: 14px; color: var(--blue); }
+.money :focus-visible { outline-color: var(--blue); }
+
+/* A person or a place, with a small picture */
+.person { display: flex; align-items: center; gap: 14px; }
+.person > div, .place { min-width: 0; display: grid; justify-items: start; gap: 2px; font-size: var(--size-small); overflow-wrap: anywhere; }
+.person .snapshot { flex: none; width: 82px; rotate: -2deg; }
+.person .initials-picture { --size: 1.625rem; }
+.person > img { flex: none; }
+.person h3, .place h3 { font-size: 1.25rem; }
+.person h3 a, .place h3 a { color: var(--link); }
+.hand-line { color: var(--link); font-family: var(--font-hand); font-size: 1.25rem; line-height: 1.1; }
+
+/* Sims and pets as taped photos */
+.photo-section { display: grid; gap: 18px; }
+.photos-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.photos-heading .text-link { flex: none; font-weight: var(--weight-bold); }
+.cutout.cutout-small { font-size: 1.5rem; }
+.photos { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; list-style: none; }
+.photo { --tape: 255 225 74; padding: 9px 9px 12px; display: grid; justify-items: center; align-content: start; gap: 3px; rotate: -1deg; }
+.photo:nth-child(even) { --tape: 205 184 255; rotate: 0.8deg; }
+.photo:nth-child(3n) { --tape: 255 79 139; }
+.photo:nth-child(4n) { --tape: 143 227 176; rotate: 1.4deg; }
+.photo > .tape { top: -10px; left: calc(50% - 32px); width: 64px; background-color: rgb(var(--tape) / 85%); rotate: 3deg; }
+.photo:nth-child(even) > .tape { rotate: -4deg; }
+.photo .pet-picture { width: 100%; display: block; }
+.photo strong { margin-top: 5px; font-size: var(--size-small); line-height: 1.25; overflow-wrap: anywhere; }
+.photo :is(a, .text-link) { color: var(--blue); }
+.photo :focus-visible { outline-color: var(--blue); }
+.photo .text-link { font-size: var(--size-caption); }
+.photo-note { color: var(--blue); font-family: var(--font-hand); font-size: 1.1875rem; line-height: 1.1; }
+.photo-note-main, .photo .unmet { color: var(--handwriting-on-paper); }
+.photo .unmet { font-size: var(--size-caption); }
+.photo small { color: #5a5a52; font-size: var(--size-caption); }
+
+/* Notes and descriptions on torn paper */
+.paper-heading { margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.paper-heading h2 { color: var(--handwriting-on-paper); font-family: var(--font-hand); font-size: 1.75rem; line-height: 1.1; }
+.paper-heading .text-link { flex: none; }
+
+@media (max-width: 799px) {
+  .record-heading { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 22px; }
+  .record-title .cutout { font-size: 2.25rem; }
+}
+
+@media (max-width: 599px) {
+  .record-top { display: grid; justify-content: stretch; }
+  .record-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-actions .button { padding-block: 9px; }
+  .record-heading { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .record-photo { width: min(290px, calc(100% - 24px)); margin-inline: auto; }
+  .record-title { justify-items: center; text-align: center; }
+  .record-title :is(.cutout, .chips) { justify-content: center; }
+  .record-title .cutout { font-size: 2.375rem; }
+  .record-title .cutout-word { justify-content: center; }
+  .world-about { text-align: left; }
+  .money-row { gap: 10px; }
+  .money-row .money { padding-inline: 10px; }
+  .money-row .money .text-link { right: 10px; }
+  .money-row dd { font-size: 1.625rem; }
+  .money-row .money-blank { font-size: 1.375rem; line-height: 1.36; }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+}

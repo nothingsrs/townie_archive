@@ -18,7 +18,7 @@ class ModsControllerTest < ActionDispatch::IntegrationTest
     get mods_url(q: "willow crafts")
     assert_select "th", /Cottage Clutter Pack\s+By Willow Crafts/
     get mod_url(mods(:clutter))
-    assert_select "dd", "Willow Crafts"
+    assert_select ".record-title p", "By Willow Crafts, from Patreon"
   end
 
   test "lists and filters the library" do

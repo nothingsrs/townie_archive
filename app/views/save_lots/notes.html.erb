@@ -1,4 +1,4 @@
-<%= render "shared/modal", title: "Edit notes", subtitle: @save_lot.name_in_database do %>
+<%= render "shared/modal", title: "Change notes", subtitle: @save_lot.name_in_database do %>
   <%= form_with model: @save_lot, class: "form" do |form| %>
     <%= hidden_field_tag :popup, "notes", id: nil %>
     <% if @save_lot.errors.any? %>

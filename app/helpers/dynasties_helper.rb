@@ -5,9 +5,12 @@ module DynastiesHelper
     tag.span membership.role.humanize, class: [ "chip", ROLE_CHIPS[membership.role] ].compact.join(" ")
   end
 
-  # "Head: Odessa Hartwell · Generation 3"
+  # What's handwritten under a member's photo
+  ROLE_NOTES = { "head" => "Dynasty head", "heir" => "Heir", "member" => "Member", "outcast" => "Outcast!" }.freeze
+
+  # "Head: Odessa Hartwell, generation 3"
   def head_note(dynasty)
-    "#{dynasty.head ? "Head: #{dynasty.head.name}" : "No head"} · Generation #{dynasty.generation}"
+    "#{dynasty.head ? "Head: #{dynasty.head.name}" : "No head"}, generation #{dynasty.generation}"
   end
 
   # Names the two dynasties when there's only one pair

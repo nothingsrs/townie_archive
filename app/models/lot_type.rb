@@ -1,5 +1,6 @@
 class LotType < ApplicationRecord
   RENTAL = "Residential Rental"
+  APARTMENT = "Apartment"
   BUSINESSES = [ "Restaurant", "Retail", "Vet Clinic" ].freeze
   HOME_BUSINESS = "Small Business Residential"
   NO_HOME_BUSINESS = [ RENTAL, "University Housing" ].freeze # the game doesn't allow one here
@@ -12,6 +13,10 @@ class LotType < ApplicationRecord
 
   def rental?
     name == RENTAL
+  end
+
+  def apartment?
+    name == APARTMENT
   end
 
   # Types a household can own without living there

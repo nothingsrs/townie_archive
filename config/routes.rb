@@ -33,8 +33,9 @@ Rails.application.routes.draw do
   resources :worlds, only: %i[index show]
   resources :save_lots, path: "lots", only: %i[show edit update] do
     member do
+      get :basics
       get :owner
-      get :build
+      get :value
       get :occupant
       patch :move_in
       get :notes
@@ -76,7 +77,8 @@ Rails.application.routes.draw do
   resources :dynasties do
     get :confirm_destroy, on: :member
     resources :members, only: %i[new create edit update destroy], controller: "dynasty_memberships"
-    resource :head, only: %i[edit update], controller: "dynasty_heads"
+    resource :head, only: %i[edit update], controller: "dynasty_heads", defaults: { role: "head" }
+    resource :heir, only: %i[edit update], controller: "dynasty_heads", defaults: { role: "heir" }
     resource :standing, only: %i[edit update], controller: "dynasty_standings"
     resources :values, only: %i[edit update], controller: "dynasty_values"
     resources :relationships, only: %i[new create destroy], controller: "dynasty_relationships"

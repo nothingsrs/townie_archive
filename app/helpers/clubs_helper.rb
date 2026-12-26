@@ -8,12 +8,15 @@ module ClubsHelper
     tag.span JOINING_LABELS.fetch(club.joining), class: "chip #{club.joining_open? ? "chip-green" : "chip-pink"}"
   end
 
-  # "Elder · She / her", plus a warning if they don't meet the club's requirements
+  # For the Add members pop-up: "Elder, she / her", plus a warning if they don't meet the club's requirements
   def member_note(club, sim)
-    unmet = club.unmet_kinds(sim).map { |kind| ClubRequirement::KINDS[kind].downcase }
-    warning = tag.span("Doesn't meet: #{unmet.to_sentence}", class: "unmet") if unmet.any?
+    safe_join([ sim_note(sim), unmet_note(club, sim) ].compact, ". ")
+  end
 
-    safe_join([ sim_summary(sim), warning ].compact, " · ")
+  # "Doesn't meet: age", or nothing if they meet all of the club's requirements
+  def unmet_note(club, sim)
+    unmet = club.unmet_kinds(sim).map { |kind| ClubRequirement::KINDS[kind].downcase }
+    tag.span("Doesn't meet: #{unmet.to_sentence}", class: "unmet") if unmet.any?
   end
 
   # "Gardening level 2 or higher", "Poor (under §10,000)"

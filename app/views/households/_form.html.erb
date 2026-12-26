@@ -15,35 +15,9 @@
 
   <% if adding %>
     <%= render "shared/home_picker", household: household, field_name: "household[home_choice]", except: nil %>
-  <% end %>
-
-  <div class="form-row">
-    <% if adding %>
-      <%= render "households/fields/funds", form: form %>
-    <% end %>
-
-    <div class="field">
-      <%= form.label :generation, "Generation" %>
-      <%= form.number_field :generation, required: true, min: 1, max: Household::MAX_GENERATION, step: 1 %>
-    </div>
-  </div>
-
-  <div class="form-row">
-    <div class="checkbox">
-      <%= form.check_box :ea_family %>
-      <%= form.label :ea_family, "EA family, premade with the game" %>
-    </div>
-    <div class="checkbox">
-      <%= form.check_box :roommates %>
-      <%= form.label :roommates, "Roommates, not a family" %>
-    </div>
-  </div>
-  <p class="dialog-hint">Other household types are worked out from Sims and pets. Small pets don't count.</p>
-
-  <% if adding %>
+    <%= render "households/fields/funds", form: form %>
+    <%= render "households/fields/basics", form: form %>
     <%= render "households/fields/notes", form: form %>
-  <% else %>
-    <p class="dialog-hint">Change funds, home and notes from the household's page.</p>
   <% end %>
 
   <div class="dialog-actions">

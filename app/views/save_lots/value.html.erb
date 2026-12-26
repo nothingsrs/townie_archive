@@ -1,6 +1,7 @@
-<%= render "shared/modal", title: "Change build and value", subtitle: @save_lot.name_in_database do %>
+<%= render "shared/modal", title: "Change lot value", subtitle: @save_lot.name_in_database do %>
   <%= form_with model: @save_lot, class: "form" do |form| %>
-    <%= hidden_field_tag :popup, "build", id: nil %>
+    <%= hidden_field_tag :popup, "value", id: nil %>
+    <%= hidden_field_tag :household_id, params[:household_id], id: nil if params[:household_id].present? %>
     <% if @save_lot.errors.any? %>
       <ul role="alert" class="form-errors">
         <% @save_lot.errors.full_messages.each do |message| %>
@@ -10,13 +11,8 @@
     <% end %>
 
     <div class="field">
-      <%= form.label :build_status, "Build status" %>
-      <%= form.select :build_status, build_status_options %>
-    </div>
-
-    <div class="field">
       <%= form.label :value, "Lot value (optional)" %>
-      <%= form.number_field :value, min: 0, max: SaveLot::MAX_VALUE, step: 1, placeholder: "e.g. 48000",
+      <%= form.number_field :value, min: 0, max: SaveLot::MAX_VALUE, step: 1, autofocus: true, placeholder: "e.g. 48000",
                             aria: { describedby: "value-hint" } %>
       <small id="value-hint">Amount in Simoleons, numbers only.</small>
     </div>

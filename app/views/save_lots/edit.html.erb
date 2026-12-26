@@ -13,18 +13,6 @@
       <%= form.text_field :name, required: true, maxlength: 100, autofocus: true %>
     </div>
 
-    <div class="field">
-      <%= form.label :lot_type_id, "Lot type" %>
-      <%= form.select :lot_type_id, lot_type_options(@save_lot.lot_type_id), include_blank: "Not set" %>
-      <% if @save_lot.units.any? || @save_lot.owner_id_in_database %>
-        <small>Choosing another type permanently removes this lot's <%= @save_lot.units.any? ? "units and owner" : "owner" %>.</small>
-      <% elsif @save_lot.small_business %>
-        <small>Choosing another type leaves <%= @save_lot.small_business.name %> without a lot.</small>
-      <% end %>
-    </div>
-
-    <p class="dialog-hint">Change the build status, lot value and notes from the lot's page.</p>
-
     <div class="dialog-actions">
       <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
       <%= form.submit "Save changes", class: "button button-primary" %>

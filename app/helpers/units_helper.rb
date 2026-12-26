@@ -24,12 +24,12 @@ module UnitsHelper
     tag.span safe_join([ "★" * unit.rating, empty ]), class: "stars", role: "img", aria: { label: "Rated #{unit.rating} out of #{Unit::RATINGS.max} stars" }
   end
 
-  # "Worth §48,000 · §65 rent a day · 7-day lease", leaving out what isn't filled in
+  # "Worth §48,000, §65 rent a day, 7-day lease", leaving out what isn't filled in
   def unit_terms(unit)
     [
       ("Worth #{simoleons(unit.value)}" if unit.value),
       ("#{simoleons(unit.rent_per_day)} rent a day" if unit.rent_per_day),
       ("#{unit.lease_days}-day lease" if unit.lease_days)
-    ].compact.join(" · ").presence
+    ].compact.join(", ").presence
   end
 end

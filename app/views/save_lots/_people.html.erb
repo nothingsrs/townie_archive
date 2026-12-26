@@ -1,0 +1,98 @@
+<%# Who a lot belongs to: its owner, its small business, or the household that lives there %>
+<% type, owner, business = save_lot.lot_type, save_lot.current_owner, (save_lot.small_business if save_lot.lot_type&.venue?) %>
+
+<% if type&.ownable? %>
+  <section class="card">
+    <div class="card-heading">
+      <h2>Owner</h2>
+      <% if owner %>
+        <%= link_to "Change", owner_save_lot_path(save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change owner" } %>
+      <% end %>
+    </div>
+    <% if owner %>
+      <div class="place">
+        <h3><%= link_to owner.name, owner %></h3>
+        <p><%= save_lot.owner ? "Owner of this #{type.rental? ? "rental" : "business"}" : "Default rental owner for this save" %></p>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <strong>No owner</strong>
+        <p><%= type.rental? ? "Choose one here, or set a default owner for every rental in Edit save." : "Choose the household that owns this business." %></p>
+        <%= link_to "Choose owner", owner_save_lot_path(save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+<% elsif type&.venue? %>
+  <section class="card">
+    <div class="card-heading">
+      <h2>Small business</h2>
+      <% if business %>
+        <%= link_to "Change", edit_small_business_path(business, from: "lot"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change business" } %>
+      <% end %>
+    </div>
+    <% if business %>
+      <div class="place">
+        <h3><%= business.name %></h3>
+        <% if business.kind %><p><%= business.kind %></p><% end %>
+        <p>Owned by <%= link_to business.owner.name, business.owner %></p>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <strong>No small business</strong>
+        <p>Add the business a Sim runs here. To move one here, edit it from its owner's page.</p>
+        <%= link_to "Add business", new_small_business_path(lot: save_lot.id, from: "lot"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+<% elsif type&.home? %>
+  <section class="card">
+    <div class="card-heading">
+      <h2>Who lives here</h2>
+      <% if occupant %>
+        <%= link_to "Change", occupant_save_lot_path(save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change household" } %>
+      <% end %>
+    </div>
+    <% if occupant %>
+      <div class="place">
+        <h3><%= link_to occupant.name, occupant %></h3>
+        <p><%= [ household_type_name(occupant), member_summary(occupant) ].uniq.join(", ") %></p>
+        <% if household_names(occupant).present? %><p class="hand-line"><%= household_names(occupant) %></p><% end %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <strong>Nobody lives here yet</strong>
+        <p>Move in a household you already have, or create a new one.</p>
+        <%= link_to "Add household", occupant_save_lot_path(save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+<% else %>
+  <div class="empty-state">
+    <strong>Not a residential lot</strong>
+    <p>Only residential lots can be occupied by a household.</p>
+  </div>
+<% end %>
+
+<% if home_businesses.any? %>
+  <section class="card">
+    <h2>Run from home</h2>
+    <ul class="row-list striped">
+      <% home_businesses.each do |home_business| %>
+        <li>
+          <div>
+            <strong><%= home_business.name %></strong>
+            <small><%= [ home_business.kind, "owned by" ].compact.join(", ").upcase_first %> <%= link_to home_business.owner.name, home_business.owner %></small>
+          </div>
+          <%= link_to "Change", edit_small_business_path(home_business, from: "lot"), class: "text-link", data: { turbo_frame: "modal" },
+                aria: { label: "Change #{home_business.name}" } %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% elsif occupant&.sims&.any? && type.allows_home_business? %>
+  <div class="empty-state">
+    <strong>No small business here yet</strong>
+    <p>One of the Sims who live here can run a business from home.</p>
+    <%= link_to "Add business", new_small_business_path(lot: save_lot.id, from: "lot"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+  </div>
+<% end %>

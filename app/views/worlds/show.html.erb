@@ -1,56 +1,48 @@
 <% content_for :title, @world.name %>
 <% content_for :own_heading, "yes" %>
+<% sections = lots_by_neighborhood(@world, @save_lots) %>
 
-<div>
-  <%= link_to "← Worlds & Lots", worlds_path, class: "jump-link" %>
-</div>
+<%= render "shared/crumbs", trail: [ [ "Worlds & Lots", worlds_path ] ], name: @world.name %>
 
-<header class="hero">
-  <span class="pack-badge <%= "pack-badge-base" if @world.base_game? %>"><%= @world.pack %></span>
-  <h1><%= @world.name %></h1>
-  <p><%= @world.description %></p>
-</header>
+<%= render "shared/record_heading", name: @world.name, color: "mint", caption: @world.pack,
+      picture: image_tag(world_picture(@world), alt: "", width: 520, height: 400) do %>
+  <div class="torn-paper world-about">
+    <p><%= @world.description %></p>
+    <p class="hand-note"><%= pluralize(@world.neighbourhoods.size, "neighborhood") %></p>
+  </div>
+<% end %>
 
 <%= render "worlds/stats", world: @world, save_lots: @save_lots %>
 
-<section class="section">
-  <div>
-    <h2>Lots by neighborhood</h2>
-    <p class="text-muted">Open Details to edit a lot, or change a build status right from the list.</p>
-  </div>
-
-  <% sections = lots_by_neighborhood(@world, @save_lots) %>
-
-  <nav class="jump-links" aria-label="Neighborhoods">
-    <% sections.each do |name, _lots| %>
-      <a href="#<%= name.parameterize %>" class="jump-link"><%= name %></a>
-    <% end %>
-  </nav>
-
-  <p id="lot-message" class="sr-only" role="status"></p>
-
-  <% sections.each do |name, lots| %>
-    <section id="<%= name.parameterize %>" class="lot-group">
-      <header>
-        <h3><%= name %></h3>
-        <span class="lot-count"><%= pluralize(lots.size, "lot") %></span>
-      </header>
-
-      <table class="lot-table">
-        <thead>
-          <tr>
-            <th scope="col">Lot</th>
-            <th scope="col">Lot type</th>
-            <th scope="col">Size</th>
-            <th scope="col">Value</th>
-            <th scope="col">Build status</th>
-            <th scope="col"><span class="sr-only">Details</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <%= render partial: "worlds/lot_row", collection: lots, as: :save_lot %>
-        </tbody>
-      </table>
-    </section>
+<nav class="jump-links jump-bar" aria-label="Neighborhoods">
+  <strong>Jump to:</strong>
+  <% sections.each do |name, _lots| %>
+    <a href="#<%= name.parameterize %>" class="jump-link"><%= name %></a>
   <% end %>
-</section>
+</nav>
+
+<p id="lot-message" class="sr-only" role="status"></p>
+
+<% sections.each do |name, lots| %>
+  <section id="<%= name.parameterize %>" class="card list-card lot-group">
+    <div class="card-heading">
+      <h2><%= name %></h2>
+      <span><%= pluralize(lots.size, "lot") %></span>
+    </div>
+
+    <table class="list-table lot-table">
+      <thead>
+        <tr>
+          <th scope="col">Lot</th>
+          <th scope="col">Lot type</th>
+          <th scope="col">Size and value</th>
+          <th scope="col">Build status</th>
+          <th scope="col">Who lives here</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "worlds/lot_row", collection: lots, as: :save_lot %>
+      </tbody>
+    </table>
+  </section>
+<% end %>

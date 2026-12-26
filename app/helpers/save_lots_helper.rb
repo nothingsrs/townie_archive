@@ -30,12 +30,22 @@ module SaveLotsHelper
     "#{save_lot.households.size} of #{pluralize(save_lot.units.size, "unit")} occupied"
   end
 
-  # For the world page: "Occupied · Willow Fen", "Unoccupied", or a rental's units. Other lots don't have anyone living there.
+  # For the world page: a link to who lives there, "Empty", or a rental's units. Other lots don't have anyone living there.
   def occupancy_note(save_lot)
     return occupancy(save_lot) if save_lot.lot_type&.rental?
-    return "Occupied · #{occupancy(save_lot)}" if save_lot.households.any?
 
-    "Unoccupied" if save_lot.lot_type&.home?
+    household = save_lot.households.first
+    return link_to(household.name, household) if household
+
+    save_lot.lot_type&.home? ? "Empty" : "—"
+  end
+
+  # "Winona, Rhett and Odie, with Clover and Mochi"
+  def household_names(household)
+    sims = household.sims.map(&:first_name).to_sentence(last_word_connector: " and ")
+    pets = household.pets.map(&:name).to_sentence(last_word_connector: " and ")
+
+    [ sims.presence, pets.presence ].compact.join(", with ")
   end
 
   # What an empty Owner menu means
@@ -44,8 +54,8 @@ module SaveLotsHelper
     default ? "Use the default owner (#{default.name})" : "No owner"
   end
 
-  # "Foundry Cove · 20×15"
+  # "Foundry Cove, 20×15"
   def lot_location(save_lot)
-    [ save_lot.neighbourhood&.name || "Hidden lot", save_lot.size ].compact.join(" · ")
+    [ save_lot.neighbourhood&.name || "Hidden lot", save_lot.size ].compact.join(", ")
   end
 end

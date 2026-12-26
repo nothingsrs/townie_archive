@@ -1,0 +1,7 @@
+<%# A Sim as a taped photo, in a <ul class="photos">. The block adds what's handwritten under the name, and any links. %>
+<li class="polaroid photo">
+  <span class="tape"></span>
+  <%= initials_picture sim %>
+  <strong><%= link_to sim.name, sim %></strong>
+  <%= yield %>
+</li>

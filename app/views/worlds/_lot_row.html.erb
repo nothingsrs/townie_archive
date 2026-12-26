@@ -1,11 +1,10 @@
 <tr>
-  <th scope="row">
-    <%= save_lot.name %>
-    <% if occupancy_note(save_lot) %><small class="lot-occupancy <%= "lot-unoccupied" if occupancy_note(save_lot) == "Unoccupied" %>"><%= occupancy_note(save_lot) %></small><% end %>
-  </th>
+  <th scope="row"><%= link_to save_lot.name, save_lot %></th>
   <td class="lot-type <%= "cell-blank" unless save_lot.lot_type %>"><%= save_lot.lot_type&.name || "—" %></td>
-  <td class="lot-size"><%= save_lot.size || "—" %></td>
-  <td class="lot-value <%= "cell-blank" unless save_lot.value %>"><%= save_lot.value ? simoleons(save_lot.value) : "—" %></td>
+  <td class="lot-size">
+    <%= save_lot.size || "—" %>
+    <% if save_lot.value %><small class="lot-value"><%= simoleons(save_lot.value) %></small><% end %>
+  </td>
   <td class="lot-status">
     <% if save_lot.editable? %>
       <%= form_with model: save_lot, data: { controller: "autosubmit" } do |form| %>
@@ -18,7 +17,5 @@
       <span class="text-muted">Can't be edited</span>
     <% end %>
   </td>
-  <td class="lot-details">
-    <%= link_to "Details", save_lot, class: "jump-link", aria: { label: "Details for #{save_lot.name}" } %>
-  </td>
+  <td class="lot-occupancy <%= "cell-blank" if occupancy_note(save_lot) == "—" %>"><%= occupancy_note(save_lot) %></td>
 </tr>

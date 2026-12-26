@@ -6,4 +6,7 @@ class Lot < ApplicationRecord
   has_many :save_lots
 
   validates :name, presence: true
+
+  # The game doesn't let apartments become anything else. Penthouses are Residential lots, so they can change.
+  def fixed_type? = lot_type&.apartment? || false
 end

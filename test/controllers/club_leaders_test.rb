@@ -117,6 +117,24 @@ class ClubLeadersTest < ActionDispatch::IntegrationTest
     patch club_description_url(@club), params: { club: { description: "We grow things." } }
     assert_equal "We grow things.", @club.reload.description
     get club_url(@club)
-    assert_select ".card:has(h2:contains('Description')) a[href='#{edit_club_description_path(@club)}']", "Change"
+    assert_select ".torn-paper:has(h2:contains('About the club')) a[href='#{edit_club_description_path(@club)}']", "Change"
+  end
+
+  test "a dynasty has an heir card too, and its head can't become the heir" do
+    dynasty = dynasties(:hartwell)
+    get dynasty_url(dynasty)
+    assert_select ".empty-state a[href='#{edit_dynasty_heir_path(dynasty)}']", "Choose heir"
+
+    get edit_dynasty_heir_url(dynasty), headers: { "Turbo-Frame" => "modal" }
+    assert_select "dialog h2", "Choose heir"
+    assert_select "dialog input[type=radio][value='#{@odessa.id}']", 0
+
+    patch dynasty_heir_url(dynasty), params: { sim_id: @odessa.id }
+    assert_equal @odessa, dynasty.reload.head
+    patch dynasty_heir_url(dynasty), params: { sim_id: sims(:mira).id }
+    assert_equal [ @odessa, sims(:mira) ], dynasty.reload.then { |saved| [ saved.head, saved.heir ] }
+
+    get dynasty_url(dynasty)
+    assert_select ".card:has(h2:contains('Heir')) h3", "Mira"
   end
 end

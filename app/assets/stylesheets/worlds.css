@@ -2,8 +2,7 @@
 
 .section { display: grid; gap: 14px; }
 .section h2 { font-size: var(--size-heading); font-weight: var(--weight-medium); }
-#world-stats { gap: var(--space-6); }
-.section[id], .lot-group { scroll-margin-top: var(--space-4); }
+.section[id] { scroll-margin-top: var(--space-4); }
 
 .section-heading { display: flex; align-items: center; gap: var(--space-3); }
 .section-heading::after { content: ""; order: 1; flex: 1; height: 2px; background: var(--border-strong); }
@@ -34,19 +33,7 @@
 
 .jump-link:hover { border-color: var(--border-strong); }
 
-.pack-badge {
-  justify-self: start;
-  padding: 3px 8px;
-  background: var(--accent-teal-bg);
-  border-radius: 0;
-  color: var(--text-heading);
-  font-size: var(--size-caption);
-  font-weight: var(--weight-bold);
-}
-
-.pack-badge-base { background: var(--accent-green-bg); }
-
-/* One world */
+/* The top of a Sim's page */
 .hero {
   padding: 20px 22px;
   display: grid;
@@ -61,7 +48,6 @@
 .hero h1 { color: var(--text-primary); font-size: var(--size-display); }
 
 .stat-grid { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
-.stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
 
 .stat {
   padding: var(--space-3);
@@ -75,100 +61,60 @@
 .stat dt i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
 .stat dd { margin: 4px 0 0; font-family: var(--font-heading); font-size: var(--size-stat); font-weight: var(--weight-semibold); line-height: 1.25; }
 
-.progress-label { margin-bottom: var(--space-2); display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--size-small); }
-.progress-label span { color: var(--text-muted); font-size: var(--size-caption); }
-.progress-bar { display: flex; gap: 2px; }
-.progress-bar i { flex: 1; height: 8px; border-radius: 0; background: var(--surface-track); }
-.progress-bar .progress-in-progress { background: var(--accent-yellow); }
-.progress-bar .progress-completed { background: var(--accent-green); }
+/* One world */
+.world-totals { display: grid; gap: 18px; }
+.build-legend li { grid-template-columns: 96px minmax(0, 1fr) 30px; }
+.lot-group { scroll-margin-top: var(--space-4); }
 
-/* Lot lists */
-.lot-group {
-  padding: 16px 20px 8px;
-  background: var(--surface-card);
-  border: 1px solid var(--border-default);
-  border-radius: 0;
-}
-
-.lot-group header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.lot-group h3 { font-size: 1.3125rem; font-weight: var(--weight-medium); }
-
-.lot-count {
-  padding: 4px 9px;
-  background: var(--surface-track);
-  border-radius: 0;
-  color: var(--text-heading);
-  font-size: var(--size-small);
-  font-weight: var(--weight-bold);
-}
-
-.lot-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
-.lot-table thead th { padding: 14px 16px 10px 0; color: var(--text-muted); font-size: var(--size-caption); }
-.lot-table tbody tr { border-top: 1px solid var(--border-default); }
-.lot-table tbody :is(th, td) { padding: 14px 16px 14px 0; overflow-wrap: anywhere; }
-.lot-table :is(th, td):first-child { width: 28%; }
-.lot-table :is(th, td):nth-child(3) { width: 11%; }
-.lot-table :is(th, td):nth-child(4) { width: 14%; }
-.lot-table :is(th, td):nth-child(5) { width: 19%; }
-.lot-table :is(th, td):nth-child(6) { width: 84px; padding-right: 0; }
-.lot-table tbody .lot-details { padding-block: 8px; }
-.lot-details .jump-link { padding: 6px 12px; }
-.lot-type, .lot-size { color: var(--text-muted); }
-.lot-occupancy.lot-unoccupied { color: var(--text-muted); }
+/* Every neighborhood's columns line up, and only the first one shows its headings */
+.lot-table { table-layout: fixed; }
+.lot-table :is(th, td):nth-child(1) { width: 23%; }
+.lot-table :is(th, td):nth-child(2) { width: 23%; }
+.lot-table :is(th, td):nth-child(3) { width: 15%; }
+.lot-table :is(th, td):nth-child(4) { width: 19%; }
+.lot-group ~ .lot-group .lot-table thead th { height: 0; padding-block: 0; font-size: 0; line-height: 0; }
+.lot-table tbody :is(th, td) { padding-block: 6px; }
+.lot-table .text-muted { font-size: var(--size-caption); }
 
 .status-select {
+  appearance: none;
+  width: 100%;
   min-height: 32px;
-  max-width: 100%;
-  padding: 4px 8px;
-  background: var(--surface-track);
-  border: 1px solid transparent;
+  padding: 4px 26px 4px 8px;
+  background-color: var(--surface-field);
+  background-image: linear-gradient(45deg, transparent 50%, currentcolor 50%), linear-gradient(-45deg, transparent 50%, currentcolor 50%);
+  background-position: right 13px center, right 8px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  border: 1.5px solid var(--border-field);
   border-radius: 0;
-  color: var(--text-heading);
+  color: var(--text-primary);
   font-size: var(--size-small);
-  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
-
-.status-select:hover { border-color: var(--border-strong); }
-.status-select:has(option[value="in_progress"]:checked) { background: var(--accent-yellow-bg); color: var(--accent-yellow-text); }
-.status-select:has(option[value="completed"]:checked) { background: var(--accent-green-bg); color: var(--accent-green-text); }
+.status-select:has(option[value="in_progress"]:checked) { background-color: var(--yellow); color: var(--ink); }
+.status-select:has(option[value="completed"]:checked) { background-color: var(--mint); color: var(--ink); }
 .status-select option { background: var(--surface-card); color: var(--text-primary); }
 
 @media (max-width: 899px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
-  .stat-grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* On phones, each lot is a small block with its build status on the right */
+@media (max-width: 699px) {
+  .lot-table.list-table:not(.world-list) tbody tr { min-height: 58px; padding: 9px 152px 9px var(--card-space); align-content: center; gap: 1px 0; }
+  .lot-table tbody tr > :is(th, td):nth-child(n) { width: auto; }
+  .lot-table tbody tr > .lot-status:nth-child(n) { position: absolute; top: 50%; right: var(--card-space); width: 126px; translate: 0 -50%; }
+  .lot-table tbody tr > .lot-occupancy { flex-basis: 100%; }
+  .lot-table .cell-blank { display: none; }
+  .lot-table :is(.lot-type, .lot-size) { color: var(--text-muted); }
+  .lot-table .lot-type:not(.cell-blank) + .lot-size::before { content: ","; }
+  .lot-table .lot-value::before { content: ", "; white-space: pre; }
+  .lot-table .lot-value { display: inline; margin-left: -0.25em; font-size: inherit; }
+  .lot-table .status-select { min-height: 40px; }
 }
 
 @media (max-width: 599px) {
   .hero h1 { font-size: var(--size-page-title); }
   .stat-grid { gap: var(--space-3); }
-  .stat-grid-3 .stat { padding: var(--space-3); }
-  .stat-grid-3 .stat dt { font-size: var(--size-caption); }
-  .stat-grid-3 .stat dt i { display: none; }
-
-  .lot-group { padding-inline: var(--space-4); }
-}
-
-/* On tablets and phones, each lot becomes two lines: name and status, then type, size and value */
-@media (max-width: 899px) {
-  .lot-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .lot-table, .lot-table tbody { display: block; }
-
-  .lot-table tbody tr {
-    padding: 12px 0;
-    display: grid;
-    grid-template-columns: auto auto auto 1fr auto;
-    gap: 6px 12px;
-    align-items: center;
-  }
-
-  .lot-table tbody tr > :is(th, td):nth-child(n) { width: auto; padding: 0; }
-  .lot-table tbody tr > th { grid-column: 1 / 5; }
-  .lot-table tbody tr > .lot-status { grid-column: 5; grid-row: 1; justify-self: end; }
-  .lot-table tbody tr > .lot-details { grid-column: 5; grid-row: 2; justify-self: end; }
-  .lot-table .cell-blank { display: none; }
-  .lot-type, .lot-size, .lot-value { font-size: var(--size-small); }
-  .lot-table tbody .lot-type { overflow-wrap: break-word; }
-  .lot-size, .lot-value { white-space: nowrap; }
-  .lot-group header { margin-bottom: 10px; }
 }

@@ -31,7 +31,7 @@ class SaveLot < ApplicationRecord
        { not_started: "not_started", in_progress: "in_progress", completed: "completed" },
        validate: true
 
-  delegate :world, :neighbourhood, :size, :hidden?, :editable?, to: :lot
+  delegate :world, :neighbourhood, :size, :hidden?, :editable?, :fixed_type?, to: :lot
 
   normalizes :name, with: ->(name) { name.squish }
   validates :name, presence: true, length: { maximum: 100 }
@@ -39,6 +39,7 @@ class SaveLot < ApplicationRecord
   validates :value, allow_nil: true,
                     numericality: { only_integer: true, in: 0..MAX_VALUE }
   validate :lot_can_be_edited, on: :update
+  validate :apartment_stays_an_apartment, on: :update, if: :lot_type_id_changed?
   validate :everyone_keeps_a_home, on: :update, if: :lot_type_id_changed?
   validate :owner_is_in_the_same_save, if: -> { owner_id && owner_id_changed? }
 
@@ -111,6 +112,11 @@ class SaveLot < ApplicationRecord
 
   def lot_can_be_edited
     errors.add(:base, "#{lot.name} can't be edited") unless editable?
+  end
+
+  # Going back to the game's own type is fine, for apartments that were changed before this rule
+  def apartment_stays_an_apartment
+    errors.add(:base, "The game doesn't let apartments change lot type") if fixed_type? && lot_type_id != lot.lot_type_id
   end
 
   def everyone_keeps_a_home

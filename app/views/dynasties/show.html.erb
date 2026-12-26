@@ -2,29 +2,21 @@
 <% content_for :own_heading, "yes" %>
 <% head, heir = @dynasty.head, @dynasty.heir %>
 
-<div>
-  <%= link_to "← Dynasties", dynasties_path, class: "jump-link" %>
+<div class="record-top">
+  <%= render "shared/crumbs", trail: [ [ "Dynasties", dynasties_path ] ], name: @dynasty.name %>
+  <div class="record-actions">
+    <%= link_to "Edit", edit_dynasty_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Delete", confirm_destroy_dynasty_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+  </div>
 </div>
 
-<header class="hero lot-hero">
-  <span class="identity-tile identity-tile-orange" aria-hidden="true"><%= initials(@dynasty.name) %></span>
-
-  <div class="lot-heading">
-    <h1><%= @dynasty.name %></h1>
-
-    <dl class="key-details">
-      <div><dt>Dynasty head</dt><dd><%= head ? link_to(head.name, head) : "—" %></dd></div>
-      <div><dt>Heir</dt><dd><%= heir ? link_to(heir.name, heir) : "—" %></dd></div>
-      <div><dt>Members</dt><dd><%= @memberships.size %></dd></div>
-      <div><dt>Generation</dt><dd><%= @dynasty.generation %></dd></div>
-    </dl>
-  </div>
-
-  <div class="hero-actions">
-    <%= link_to "Edit", edit_dynasty_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-    <%= link_to "Delete", confirm_destroy_dynasty_path(@dynasty), class: "button button-danger", data: { turbo_frame: "modal" } %>
-  </div>
-</header>
+<%= render "shared/record_heading", name: @dynasty.name, color: "yellow", caption: head ? "headed by #{head.first_name}" : "looking for a head",
+      picture: safe_join([ image_tag("stickers/crown.webp", alt: "", width: 360, height: 291, class: "crown"), group_picture(@dynasty, @memberships.map(&:sim)) ]) do %>
+  <p class="chips">
+    <span class="chip chip-pink">Generation <%= @dynasty.generation %></span>
+    <span class="chip chip-yellow"><%= pluralize(@memberships.size, "member") %></span>
+  </p>
+<% end %>
 
 <% if head.nil? %>
   <%= dismissible_warning :dynasty_head, @dynasty, situation: @memberships.map(&:sim_id).sort do %>
@@ -44,18 +36,7 @@
   <% end %>
 <% end %>
 
-<div class="card-row">
-  <section class="card">
-    <div class="card-heading">
-      <h2>Standing</h2>
-      <%= link_to "Change", edit_dynasty_standing_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change standing" } %>
-    </div>
-    <dl class="stat-grid stat-grid-2 stat-grid-stack">
-      <%= render "dynasties/level", name: "Prestige", level: @dynasty.prestige, color: "yellow" %>
-      <%= render "dynasties/level", name: "Unity", level: @dynasty.unity, color: "green" %>
-    </dl>
-  </section>
-
+<div class="card-row card-row-even">
   <section class="card">
     <div class="card-heading">
       <h2>Dynasty head</h2>
@@ -64,59 +45,74 @@
       <% end %>
     </div>
     <% if head %>
-      <div class="home-summary">
-        <h3><%= head.name %></h3>
-        <p class="text-muted"><%= [ sim_summary(head), head.household&.name ].compact.join(" · ") %></p>
-        <p class="text-muted text-small">Heir: <%= heir ? link_to(heir.name, heir) : "none yet" %></p>
-        <%= link_to "View profile", head, class: "button button-primary" %>
-      </div>
+      <%= render "shared/person", sim: head %>
     <% else %>
       <div class="empty-state">
         <strong>No head yet</strong>
-        <p>Choose the Sim who leads this dynasty. They can be a member already, or a Sim who isn't in a dynasty.</p>
+        <p>Choose a member, or a Sim who isn't in a dynasty.</p>
         <%= link_to "Choose head", edit_dynasty_head_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+      </div>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <div class="card-heading">
+      <h2>Heir</h2>
+      <% if heir %>
+        <%= link_to "Change", edit_dynasty_heir_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change heir" } %>
+      <% end %>
+    </div>
+    <% if heir %>
+      <%= render "shared/person", sim: heir %>
+    <% else %>
+      <div class="empty-state">
+        <strong>No heir yet</strong>
+        <p>Choose who's next in line.</p>
+        <%= link_to "Choose heir", edit_dynasty_heir_path(@dynasty), class: "button button-secondary", data: { turbo_frame: "modal" } %>
       </div>
     <% end %>
   </section>
 </div>
 
-<section class="card">
-  <h2>Ideals and skills</h2>
-  <%= render "dynasties/values", dynasty: @dynasty, kind: "ideals", names: @dynasty.ideals, chip: "chip-purple" %>
-  <%= render "dynasties/values", dynasty: @dynasty, kind: "skills", names: @dynasty.skills, chip: "chip-teal" %>
-</section>
+<div class="card-row card-row-even">
+  <section class="card">
+    <div class="card-heading">
+      <h2>Standing</h2>
+      <%= link_to "Change", edit_dynasty_standing_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change standing" } %>
+    </div>
+    <dl class="levels">
+      <%= render "dynasties/level", name: "Prestige", level: @dynasty.prestige %>
+      <%= render "dynasties/level", name: "Unity", level: @dynasty.unity %>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Ideals and skills</h2>
+    <%= render "dynasties/values", dynasty: @dynasty, kind: "ideals", names: @dynasty.ideals %>
+    <%= render "dynasties/values", dynasty: @dynasty, kind: "skills", names: @dynasty.skills %>
+  </section>
+</div>
 
 <div class="card-row card-row-even">
   <%= render "dynasties/relationships", dynasty: @dynasty, kind: "ally", others: @dynasty.allies %>
   <%= render "dynasties/relationships", dynasty: @dynasty, kind: "rival", others: @dynasty.rivals %>
 </div>
 
-<section class="card" id="members">
-  <div class="card-heading">
-    <h2>Members</h2>
-    <% if @memberships.any? %>
-      <%= link_to "Add members", new_dynasty_member_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" } %>
-    <% end %>
+<section class="photo-section" id="members">
+  <div class="photos-heading">
+    <%= cutout_subheading "Members" %>
+    <%= link_to "Add members", new_dynasty_member_path(@dynasty), class: "text-link", data: { turbo_frame: "modal" } if @memberships.any? %>
   </div>
-
   <% if @memberships.any? %>
-    <ul class="row-list row-list-wide">
+    <ul class="photos">
       <% @memberships.each do |membership| %>
         <% sim = membership.sim %>
-        <li>
-          <div>
-            <strong><%= link_to sim.name, sim %></strong>
-            <small><%= [ sim_summary(sim), sim.household&.name ].compact.join(" · ") %></small>
-          </div>
-          <%= role_chip(membership) %>
+        <%= render "shared/sim_photo", sim: sim do %>
+          <span class="photo-note <%= "photo-note-main" unless membership.role_member? %>"><%= DynastiesHelper::ROLE_NOTES[membership.role] %></span>
+          <small><%= sim_note(sim) %></small>
           <%= link_to "Change role", edit_dynasty_member_path(@dynasty, sim), class: "text-link", data: { turbo_frame: "modal" },
                 aria: { label: "Change role for #{sim.name}" } %>
-          <% unless membership.role_head? %>
-            <%= button_to "Remove", dynasty_member_path(@dynasty, sim), method: :delete, class: "text-link text-link-danger",
-                  aria: { label: "Remove #{sim.name}" },
-                  form: { data: { turbo_confirm: "Remove #{sim.name} from #{@dynasty.name}?" } } %>
-          <% end %>
-        </li>
+        <% end %>
       <% end %>
     </ul>
   <% else %>

@@ -50,7 +50,7 @@ class PageSectionsTest < ActionDispatch::IntegrationTest
 
   test "every household card links to its own pop-up, and saves only its own fields" do
     get household_url(@household)
-    %w[finances notes].each do |section|
+    %w[basics finances notes].each do |section|
       assert_select "a[href='#{edit_household_section_path(@household, section)}']", minimum: 1
     end
 
@@ -61,6 +61,11 @@ class PageSectionsTest < ActionDispatch::IntegrationTest
     patch household_section_url(@household, "finances"), params: { household: { funds: 42_000, name: "Changed" } }
     assert_redirected_to household_url(@household)
     assert_equal [ 42_000, name ], @household.reload.then { |saved| [ saved.funds, saved.name ] }
+
+    get edit_household_section_url(@household, "basics"), headers: MODAL
+    assert_select "dialog input[name='household[generation]']"
+    patch household_section_url(@household, "basics"), params: { household: { generation: 4, roommates: "1" } }
+    assert_equal [ 4, true ], @household.reload.then { |saved| [ saved.generation, saved.roommates? ] }
   end
 
   test "a household without a home gets one from the Home card" do

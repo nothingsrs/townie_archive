@@ -3,38 +3,33 @@
 <% by_status.default = 0 %>
 <% residential, community = save_lots.filter_map(&:lot_type).partition(&:residential?).map(&:size) %>
 <% occupied = save_lots.count { |save_lot| save_lot.households.any? } %>
+<% households = save_lots.flat_map { |save_lot| save_lot.households.to_a } %>
 
-<div id="world-stats" class="section">
-  <section class="section">
-    <header class="section-heading"><h2>Lot totals</h2></header>
-    <dl class="stat-grid stat-grid-6">
-      <div class="stat"><dt><i style="background: var(--accent-teal)"></i>Neighborhoods</dt><dd><%= world.neighbourhoods.size %></dd></div>
-      <div class="stat"><dt><i style="background: var(--accent-blue)"></i>Lots</dt><dd><%= save_lots.size %></dd></div>
-      <div class="stat"><dt><i style="background: var(--accent-green)"></i>Residential lots</dt><dd><%= residential %></dd></div>
-      <div class="stat"><dt><i style="background: var(--accent-purple)"></i>Community lots</dt><dd><%= community %></dd></div>
-      <div class="stat"><dt><i style="background: var(--accent-yellow)"></i>Occupied lots</dt><dd><%= occupied %></dd></div>
-      <div class="stat"><dt><i style="background: var(--border-strong)"></i>Unoccupied lots</dt><dd><%= residential - occupied %></dd></div>
-    </dl>
-  </section>
+<div id="world-stats" class="world-totals">
+  <dl class="scraps scraps-6">
+    <%= scrap "Lots", save_lots.size, paper: "sky", note: "in this world" %>
+    <%= scrap "Residential", residential, paper: "mint", note: "#{occupied} occupied" %>
+    <%= scrap "Community", community, paper: "lilac", note: "by lot type" %>
+    <%= scrap "Empty homes", residential - occupied, paper: "yellow", note: "ready to move in" %>
+    <%= scrap "Households", households.size, paper: "pink", note: "living here" %>
+    <%= scrap "Sims", households.sum { |household| household.sims.size }, paper: "light-pink", note: "living here" %>
+  </dl>
 
-  <section class="section">
-    <header class="section-heading"><h2>Build progress</h2></header>
-    <dl class="stat-grid stat-grid-3">
-      <div class="stat"><dt><i style="background: var(--border-strong)"></i>Not started</dt><dd><%= by_status["not_started"] %></dd></div>
-      <div class="stat"><dt><i style="background: var(--accent-yellow)"></i>In progress</dt><dd><%= by_status["in_progress"] %></dd></div>
-      <div class="stat"><dt><i style="background: var(--accent-green)"></i>Completed</dt><dd><%= by_status["completed"] %></dd></div>
-    </dl>
-
-    <div>
-      <p class="progress-label">
-        <strong>Overall build progress</strong>
-        <span><%= by_status["completed"] %> of <%= pluralize(buildable.size, "lot") %> completed</span>
-      </p>
-      <div class="progress-bar" aria-hidden="true">
-        <% %w[completed in_progress not_started].each do |status| %>
-          <% by_status[status].times do %><i class="progress-<%= status.dasherize %>"></i><% end %>
-        <% end %>
-      </div>
+  <section class="card">
+    <div class="card-heading">
+      <h2>Build progress</h2>
+      <span><%= by_status["completed"] %> of <%= pluralize(buildable.size, "lot") %> completed</span>
     </div>
+    <ul class="legend build-legend">
+      <% { "not_started" => "pink", "in_progress" => "yellow", "completed" => "green" }.each do |status, color| %>
+        <li>
+          <span><%= status.humanize %></span>
+          <div class="bar" aria-hidden="true">
+            <% if by_status[status].positive? %><i style="width: <%= by_status[status] * 100 / buildable.size %>%; background-color: var(--accent-<%= color %>)"></i><% end %>
+          </div>
+          <strong><%= by_status[status] %></strong>
+        </li>
+      <% end %>
+    </ul>
   </section>
 </div>

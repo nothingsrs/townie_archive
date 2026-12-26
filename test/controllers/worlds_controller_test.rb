@@ -17,17 +17,18 @@ class WorldsControllerTest < ActionDispatch::IntegrationTest
     save_lots(:crick_cabana).update!(value: 48_000)
     get world_url(worlds(:willow_creek))
     assert_select ".lot-value", "§48,000"
-    assert_select ".lot-occupancy", "Unoccupied"
+    assert_select ".lot-occupancy", "Empty"
 
     households(:willow_fen).update!(home_choice: "lot-#{save_lots(:crick_cabana).id}")
     get world_url(worlds(:willow_creek))
-    assert_select ".lot-occupancy", "Occupied · Willow Fen"
+    assert_select ".lot-occupancy a", "Willow Fen"
+    assert_select ".scrap:has(dt:contains('Sims')) dd", "1"
   end
 
   test "lots that can't be edited don't count towards build progress" do
     sign_in_as users(:one)
     get world_url(worlds(:del_sol_valley))
-    assert_select ".progress-label span", "0 of 0 lots completed"
+    assert_select "#world-stats .card-heading span", "0 of 0 lots completed"
   end
 
   test "visitors have to sign in" do
@@ -56,7 +57,7 @@ class WorldsControllerTest < ActionDispatch::IntegrationTest
     sign_in_as users(:one)
 
     get world_url(worlds(:willow_creek))
-    assert_select "#foundry-cove small", "Occupied · Willow Fen"
+    assert_select "#foundry-cove td a", "Willow Fen"
     get worlds_url
     assert_select "#base-game .world-stats div:last-child dd", "1"
   end

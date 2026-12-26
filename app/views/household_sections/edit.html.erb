@@ -8,7 +8,9 @@
       </ul>
     <% end %>
 
-    <% if @section == "finances" %>
+    <% if @section == "basics" %>
+      <%= render "households/fields/basics", form: form %>
+    <% elsif @section == "finances" %>
       <%= render "households/fields/funds", form: form %>
       <p class="dialog-hint">Lot value comes from the household's lot. Change it on the lot's page.</p>
     <% elsif @section == "home" %>
