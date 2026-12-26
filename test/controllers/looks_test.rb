@@ -16,7 +16,7 @@ class LooksTest < ActionDispatch::IntegrationTest
     end
 
     get edit_look_url, headers: MODAL
-    assert_select "dialog input[type=radio]", 21
+    assert_select "dialog input[type=radio]", 33
     assert_select "dialog input[checked][value=standard]", 1
 
     patch look_url, params: { look: { look_colors: "grape", look_background: "stars", look_letters: "bubble", admin: true } }, headers: { "Referer" => sims_url }
@@ -44,6 +44,13 @@ class LooksTest < ActionDispatch::IntegrationTest
     sign_in_as users(:two)
     get root_url
     assert_select "body[data-colors=standard]", 1
+  end
+
+  test "the newer themes save, and the banner's colors are part of the page" do
+    patch look_url, params: { look: { look_colors: "cyberpunk", look_background: "clouds", look_letters: "3d" } }
+    get root_url
+    assert_select "body[data-colors=cyberpunk][data-background=clouds][data-letters='3d']", 1
+    assert_select ".site-banner .banner-shape", 3
   end
 
   test "a theme that doesn't exist is refused" do

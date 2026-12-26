@@ -17,3 +17,8 @@
 @font-face { font-family: "Tinos"; src: url("Tinos-Bold.woff") format("woff"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Special Elite"; src: url("SpecialElite-Regular.woff") format("woff"); font-display: swap; }
 @font-face { font-family: "Arimo"; src: url("Arimo-Variable.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+
+/* Title letters from Change theme */
+@font-face { font-family: "Tilt Neon"; src: url("TiltNeon-Regular.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Share Tech Mono"; src: url("ShareTechMono-Regular.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url("PixelifySans-Medium.woff") format("woff"); font-display: swap; }

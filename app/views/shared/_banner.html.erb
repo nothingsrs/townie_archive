@@ -1,8 +1,12 @@
-<%# The title art at the top of every page. Phones get a smaller picture with two townies. %>
+<%# The title art at the top of every page. Phones get a smaller picture with two townies.
+    The paper, dots, letter depth and torn strip are separate shapes, so they can follow the theme. Their colors are in layout.css. %>
 <%= link_to root_path, class: "site-banner", aria: { label: "#{Site::NAME} home" } do %>
+  <span class="banner-shape banner-dots"></span>
+  <span class="banner-shape banner-depth"></span>
+  <span class="banner-shape banner-strip"></span>
   <picture>
-    <source srcset="<%= image_path("banner/banner-small.webp") %>" media="(max-width: 599px)" width="370" height="136">
-    <img src="<%= image_path("banner/banner-wide.webp") %>" alt="" width="960" height="220">
+    <source srcset="<%= image_path("banner/small-art.webp") %>" media="(max-width: 599px)" width="370" height="136">
+    <img src="<%= image_path("banner/wide-art.webp") %>" alt="" width="960" height="220">
   </picture>
   <span class="site-tagline"><%= Site::TAGLINE %></span>
 <% end %>

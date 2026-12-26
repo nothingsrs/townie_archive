@@ -2,8 +2,8 @@ require "test_helper"
 
 class LocalTimeTest < ActionDispatch::IntegrationTest
   setup do
-    # 11:15 at night on December 25 in Vancouver
-    users(:one).guestbook_notes.create!(name: "Moss", message: "Hello!", color: "yellow", status: "showing", created_at: Time.utc(2026, 12, 26, 7, 15))
+    # 11:30 at night on December 25 in Vancouver, which stays at UTC-7 all year
+    users(:one).guestbook_notes.create!(name: "Moss", message: "Hello!", color: "yellow", status: "showing", created_at: Time.utc(2026, 12, 26, 6, 30))
   end
 
   test "dates are in the visitor's own time zone" do

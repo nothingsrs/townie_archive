@@ -9,8 +9,12 @@
 [data-colors="sunset"], :root:has(.look-page[data-colors="sunset"]) { --main: #8f3208; --second: #7a1f5c; --light-one: #ffc78a; --light-two: #ffb0cb; --bright: #f291c9; }
 [data-colors="midnight"], :root:has(.look-page[data-colors="midnight"]) { --main: #23235b; --second: #9a1458; --light-one: #cdb8ff; --light-two: #9be0f2; --bright: #ff94c2; }
 [data-colors="cocoa"], :root:has(.look-page[data-colors="cocoa"]) { --main: #5b3423; --second: #1f5f5b; --light-one: #f2cfa0; --light-two: #bfe3d0; --bright: #72cbc1; }
+[data-colors="newsprint"], :root:has(.look-page[data-colors="newsprint"]) { --main: #2b2b2b; --second: #5c5c5c; --light-one: #e2e2de; --light-two: #c9c9c4; --bright: #a9a9a4; }
+[data-colors="cyberpunk"], :root:has(.look-page[data-colors="cyberpunk"]) { --main: #2a1160; --second: #a3006f; --light-one: #66f0ff; --light-two: #f4ff52; --bright: #ff6bea; }
+[data-colors="periwinkle"], :root:has(.look-page[data-colors="periwinkle"]) { --main: #3f449f; --second: #8a2f6b; --light-one: #c5cdff; --light-two: #ffe9a3; --bright: #93a0ff; }
+[data-colors="bubblegum"], :root:has(.look-page[data-colors="bubblegum"]) { --main: #b8186f; --second: #5b2a9d; --light-one: #ffc4de; --light-two: #c6f2e4; --bright: #ff8fc4; }
 
-/* Every other theme swaps the website's own colors for its own. The banner, stickers and warnings stay as they are. */
+/* Every other theme swaps the website's own colors for its own. Stickers and warnings stay as they are. */
 :root:has(.look-page:not([data-colors="standard"])) {
   --backdrop: light-dark(var(--main), color-mix(in srgb, var(--main) 32%, #0b0b10));
   --backdrop-dots: light-dark(color-mix(in srgb, var(--main) 80%, #fff), color-mix(in srgb, var(--main) 72%, #0b0b10));
@@ -44,12 +48,20 @@
 [data-background="hearts"] { --pattern: url("patterns/hearts.svg") 0 0 / 64px 64px; }
 [data-background="diamonds"] { --pattern: url("patterns/diamonds.svg") 0 0 / 48px 64px; }
 [data-background="bricks"] { --pattern: url("patterns/bricks.svg") 0 0 / 80px 48px; }
+[data-background="grid"] { --pattern: url("patterns/grid.svg") 0 0 / 40px 40px; }
+[data-background="zigzag"] { --pattern: url("patterns/zigzag.svg") 0 0 / 40px 42px; }
+[data-background="clouds"] { --pattern: url("patterns/clouds.svg") 0 0 / 110px 110px; }
+[data-background="flowers"] { --pattern: url("patterns/flowers.svg") 0 0 / 80px 110px; }
 :root:has(.look-page[data-background="checks"]) { --pattern: url("patterns/checks.svg") 0 0 / 64px 64px; }
 :root:has(.look-page[data-background="stripes"]) { --pattern: url("patterns/stripes.svg") 0 0 / 48px 48px; }
 :root:has(.look-page[data-background="stars"]) { --pattern: url("patterns/stars.svg") 0 0 / 64px 64px; }
 :root:has(.look-page[data-background="hearts"]) { --pattern: url("patterns/hearts.svg") 0 0 / 64px 64px; }
 :root:has(.look-page[data-background="diamonds"]) { --pattern: url("patterns/diamonds.svg") 0 0 / 48px 64px; }
 :root:has(.look-page[data-background="bricks"]) { --pattern: url("patterns/bricks.svg") 0 0 / 80px 48px; }
+:root:has(.look-page[data-background="grid"]) { --pattern: url("patterns/grid.svg") 0 0 / 40px 40px; }
+:root:has(.look-page[data-background="zigzag"]) { --pattern: url("patterns/zigzag.svg") 0 0 / 40px 42px; }
+:root:has(.look-page[data-background="clouds"]) { --pattern: url("patterns/clouds.svg") 0 0 / 110px 110px; }
+:root:has(.look-page[data-background="flowers"]) { --pattern: url("patterns/flowers.svg") 0 0 / 80px 110px; }
 :root:has(.look-page:not([data-background="dots"], [data-background="plain"])) body::before { mask: var(--pattern); }
 :root:has(.look-page[data-background="plain"]) body::before { display: none; }
 
@@ -91,6 +103,23 @@
 :is(.look-page[data-letters="handwritten"] .cutout:not(.look-swatch *), .look-swatch[data-letters="handwritten"] .cutout) .cut { font-size: 1.22em; }
 .look-choice .look-swatch.look-swatch[data-letters="handwritten"] .cutout { color: var(--main); }
 
+/* A sign with glowing letters. The words share one sign, unless the title needs a second line. */
+:is(.look-page[data-letters="neon"] .cutout:not(.look-swatch *), .look-swatch[data-letters="neon"] .cutout) { gap: 6px 0; font-family: "Tilt Neon", sans-serif; }
+:is(.look-page[data-letters="neon"] .cutout:not(.look-swatch *), .look-swatch[data-letters="neon"] .cutout) .cutout-word { padding: 0.24em 0.3em 0.22em; background: #1a1030; box-shadow: 4px 4px 0 var(--shadow-paper); color: color-mix(in srgb, var(--bright) 28%, #fff); }
+:is(.look-page[data-letters="neon"] .cutout:not(.look-swatch *), .look-swatch[data-letters="neon"] .cutout) .cut { text-shadow: 0 0 0.12em var(--bright), 0 0 0.4em var(--bright); }
+
+:is(.look-page[data-letters="label"] .cutout:not(.look-swatch *), .look-swatch[data-letters="label"] .cutout) { gap: 6px 8px; font-family: "Share Tech Mono", monospace; text-transform: uppercase; }
+:is(.look-page[data-letters="label"] .cutout:not(.look-swatch *), .look-swatch[data-letters="label"] .cutout) .cutout-word { padding: 0.12em 0.3em 0.08em 0.42em; gap: 0 0.12em; background: var(--main); box-shadow: inset 0 0.1em 0 color-mix(in srgb, var(--main) 78%, #fff), 3px 3px 0 var(--shadow-paper); color: #fff; font-size: 0.92em; rotate: 0.8deg; }
+:is(.look-page[data-letters="label"] .cutout:not(.look-swatch *), .look-swatch[data-letters="label"] .cutout) .cutout-word:nth-child(even) { rotate: -0.8deg; }
+
+:is(.look-page[data-letters="pixel"] .cutout:not(.look-swatch *), .look-swatch[data-letters="pixel"] .cutout) { color: var(--link); font-family: "Pixelify Sans", monospace; }
+:is(.look-page[data-letters="pixel"] .cutout:not(.look-swatch *), .look-swatch[data-letters="pixel"] .cutout) .cut { font-size: 1.12em; }
+.look-choice .look-swatch.look-swatch[data-letters="pixel"] .cutout { color: var(--main); }
+
+:is(.look-page[data-letters="3d"] .cutout:not(.look-swatch *), .look-swatch[data-letters="3d"] .cutout) { font-family: var(--font-heading); }
+:is(.look-page[data-letters="3d"] .cutout:not(.look-swatch *), .look-swatch[data-letters="3d"] .cutout) .cutout-word { padding: 0.04em 0.12em 0.1em 0.08em; gap: 0 0.07em; color: #fff; filter: drop-shadow(0.032em 0.035em 0 var(--bright)) drop-shadow(0.032em 0.035em 0 var(--bright)) drop-shadow(0.032em 0.035em 0 var(--bright)) drop-shadow(0.032em 0.035em 0 var(--bright)); }
+:is(.look-page[data-letters="3d"] .cutout:not(.look-swatch *), .look-swatch[data-letters="3d"] .cutout) .cut { font-size: 1.38em; -webkit-text-stroke: 0.14em var(--ink); paint-order: stroke fill; }
+
 /* The pop-up sits at the bottom, with the website still in view above it */
 .dialog.look-dialog { width: min(1010px, calc(100vw - 32px)); max-height: 62dvh; margin-bottom: 16px; }
 .dialog.look-dialog::backdrop { background: none; }
@@ -117,6 +146,10 @@
 .look-swatch[data-background="dots"]::before { background: radial-gradient(color-mix(in srgb, var(--main) 62%, #fff) 2.6px, transparent 2.9px) 0 0 / 11px 11px; mask: none; }
 .look-swatch[data-background="diamonds"]::before { mask-size: 21px 28px; }
 .look-swatch[data-background="bricks"]::before { mask-size: 40px 24px; }
+.look-swatch[data-background="grid"]::before { mask-size: 18px 18px; }
+.look-swatch[data-background="zigzag"]::before { mask-size: 20px 21px; }
+.look-swatch[data-background="clouds"]::before { mask-size: 44px 44px; }
+.look-swatch[data-background="flowers"]::before { mask-size: 36px 49px; }
 .look-swatch[data-background="plain"]::before { display: none; }
 
 .look-swatch[data-letters] { --highlighter: var(--light-two); --bar: var(--ink); color: var(--ink); --bar-text: #fff; display: grid; place-items: center; overflow: hidden; background: #fff; }
