@@ -5,6 +5,7 @@ module LandingHelper
 
   # The three newest things on the Updates page, for the What's new box. When you add an update there, add it here too.
   WHATS_NEW = [
+    [Date.new(2026, 12, 26), "More themes", "New colors, backgrounds and letters, and a banner to match."],
     [ Date.new(2026, 12, 25), "A new look", "Photos, themes and a guestbook." ],
     [ Date.new(2026, 12, 24), "#{Site::NAME} is live", "Track your saves, import a spreadsheet, export a backup." ],
     [ Date.new(2026, 12, 24), "Bigger dashboard", "New cards for traits, skills, businesses and rentals." ]
