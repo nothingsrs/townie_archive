@@ -61,7 +61,7 @@
 
     <% if editable %>
       <div class="money paper-mint">
-        <dl><dt>Lot value</dt><dd class="<%= "money-blank" unless @save_lot.value %>"><%= @save_lot.value ? simoleons(@save_lot.value) : "not added yet" %></dd></dl>
+        <dl><dt>Lot value</dt><dd class="<%= "money-blank" unless @save_lot.value %>" style="<%= fit_to(simoleons(@save_lot.value)) if @save_lot.value %>"><%= @save_lot.value ? simoleons(@save_lot.value) : "not added yet" %></dd></dl>
         <%= link_to @save_lot.value ? "Change" : "Add", value_save_lot_path(@save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change lot value" } %>
       </div>
     <% end %>

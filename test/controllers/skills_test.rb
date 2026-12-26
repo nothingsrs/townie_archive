@@ -17,6 +17,7 @@ class SkillsTest < ActionDispatch::IntegrationTest
     get edit_sim_section_url(@odessa, "skills"), headers: MODAL
     assert_select "dialog select[name='skill_levels[#{skills(:gardening).id}]']"
     assert_select "dialog select[name='skill_levels[#{skills(:potty).id}]']", 0 # a toddler skill
+    assert_select "dialog .dialog-footer input[type=submit]", 1
 
     patch sim_section_url(@odessa, "skills"), params: { skill_levels: { skills(:gardening).id => "4", skills(:logic).id => "10", skills(:pottery).id => "" } }
     assert_redirected_to sim_url(@odessa)

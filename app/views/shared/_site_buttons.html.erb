@@ -1,0 +1,12 @@
+<%# Small buttons players can save for their own pages. The pictures are in app/assets/images/buttons. %>
+<section class="side-box site-buttons" aria-label="Buttons for your own page">
+  <p class="side-title">Buttons</p>
+  <div class="side-body">
+    <p>Take one for your own page. Click it to download.</p>
+    <% { "townie-archive" => Site::NAME, "mods-welcome" => "Mods welcome", "forever-save" => "Forever save", "nothing-serious" => Site::MAKER }.each do |file, words| %>
+      <%= link_to image_path("buttons/#{file}.png"), download: "#{file}-button.png", title: "Download this button", data: { turbo: false } do %>
+        <%= image_tag "buttons/#{file}.png", alt: "Download the #{words} button", width: 88, height: 31 %>
+      <% end %>
+    <% end %>
+  </div>
+</section>

@@ -56,15 +56,7 @@
         </div>
       </nav>
 
-      <section class="side-box">
-        <h2 class="side-title">Buttons</h2>
-        <div class="side-body">
-          <p>Take one for your own page.</p>
-          <% { "townie-archive" => Site::NAME, "mods-welcome" => "Mods welcome", "forever-save" => "Forever save", "nothing-serious" => Site::MAKER }.each do |file, words| %>
-            <%= image_tag "buttons/#{file}.png", alt: "#{words} button", width: 88, height: 31 %>
-          <% end %>
-        </div>
-      </section>
+      <%= render "shared/site_buttons" %>
     </aside>
 
     <main class="landing-main">

@@ -46,6 +46,18 @@ class RelationshipsTest < ActionDispatch::IntegrationTest
     assert_select ".relationships .photo-note", "Mother"
   end
 
+  test "each kind opens and closes, and keeps everyone past four behind a link" do
+    6.times do |number|
+      friend = Sim.create!(game_save: @odessa.game_save, first_name: "Friend #{number}", age: "elder")
+      Relationship.create!(sim: @odessa, other_sim: friend, relationship_type: relationship_types(:best_friend))
+    end
+    get sim_url(@odessa)
+    assert_select "details.relationship-group[open] > summary span", "6"
+    assert_select ".relationship-group > .photos .photo", 4
+    assert_select ".more-photos:not([open]) .photo", 2
+    assert_select ".more-photos .when-closed", "Show 2 more"
+  end
+
   test "a pair has one relationship of each kind" do
     Relationship.create!(sim: @odessa, other_sim: @alden, relationship_type: relationship_types(:sibling))
     family = Relationship.new(sim: @alden, other_sim: @odessa, relationship_type: relationship_types(:parent))

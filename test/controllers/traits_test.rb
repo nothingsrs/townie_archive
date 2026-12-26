@@ -29,12 +29,15 @@ class TraitsTest < ActionDispatch::IntegrationTest
   test "the card shows both groups, and Change traits saves only traits" do
     @odessa.update!(trait_ids: [ traits(:bookworm).id, traits(:long_lived).id ])
     get sim_url(@odessa)
-    assert_select ".traits-paper h2", "Personality/CAS"
+    assert_select ".traits-paper h2", "Traits"
+    assert_select ".traits-paper h3", "Personality/CAS"
+    assert_select ".traits-paper h3", "Reward and other traits"
     assert_select ".traits-paper p", "Bookworm (1 of 3)"
     assert_select ".traits-paper h3 + p", "Long Lived"
 
     get edit_sim_section_url(@odessa, "traits"), headers: MODAL
     assert_select "dialog [role=tab]", 2
+    assert_select "dialog .dialog-footer input[type=submit]", 1 # stays in view while the list scrolls
     assert_select "dialog input[name='sim[trait_ids][]'][value='#{traits(:wise).id}']"
 
     patch sim_section_url(@odessa, "traits"), params: { sim: { trait_ids: [ "", traits(:wise).id ], first_name: "Changed" } }

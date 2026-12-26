@@ -1,5 +1,5 @@
 <%# Everyone a Sim is related to, as snapshots under Family, Friendship and Romance.
-    Each pair is saved once, so a relationship shows on both Sims' pages. %>
+    Each kind opens and closes, and starts with four people. Each pair is saved once, so a relationship shows on both Sims' pages. %>
 <% groups = sim.relationships_by_kind.select { |_, rows| rows.any? } %>
 <section class="photo-section relationships">
   <div class="photos-heading">
@@ -8,20 +8,17 @@
   </div>
 
   <% groups.each do |kind, rows| %>
-    <section class="relationship-group">
-      <header class="section-heading"><h3><%= kind.humanize %></h3><span><%= rows.size %></span></header>
-      <ul class="photos">
-        <% rows.each do |row| %>
-          <% other, label = row.other_than(sim), row.label_for(sim) %>
-          <%= render "shared/sim_photo", sim: other do %>
-            <span class="photo-note <%= "photo-note-enemy" if label == "Enemy" %>"><%= label %></span>
-            <small><%= other.age.humanize %></small>
-            <%= link_to "Change", edit_sim_relationship_path(sim, row), class: "text-link", data: { turbo_frame: "modal" },
-                  aria: { label: "Change relationship with #{other.name}" } %>
-          <% end %>
-        <% end %>
-      </ul>
-    </section>
+    <% first, rest = rows.first(4), rows.drop(4) %>
+    <details class="relationship-group" open>
+      <summary class="section-heading"><h3><%= kind.humanize %></h3><span><%= rows.size %></span></summary>
+      <%= render "sims/relationship_photos", sim: sim, rows: first %>
+      <% if rest.any? %>
+        <details class="more-photos">
+          <summary><span class="when-closed">Show <%= rest.size %> more</span><span class="when-open">Show fewer</span></summary>
+          <%= render "sims/relationship_photos", sim: sim, rows: rest %>
+        </details>
+      <% end %>
+    </details>
   <% end %>
 
   <% if groups.empty? %>

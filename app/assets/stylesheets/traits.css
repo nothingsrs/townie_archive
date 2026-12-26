@@ -13,9 +13,11 @@
 .trait-details summary { cursor: pointer; font-weight: var(--weight-bold); }
 .trait-details[open] summary { margin-bottom: var(--space-3); }
 
+.trait-notes { display: grid; gap: var(--space-3); }
+
 /* Traits on a Sim's page */
 .traits-paper { --paper: var(--lilac); }
-.traits-paper h3 { margin-top: 8px; color: var(--handwriting-on-paper); font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; }
+.traits-paper h3 { margin-top: 9px; font-family: var(--font-body); font-size: var(--size-small); font-weight: var(--weight-bold); }
 
 /* The Skills card and the All skills pop-up: a tick for each level */
 .skill-rows { margin: 0; padding: 0; display: grid; gap: 11px; list-style: none; }

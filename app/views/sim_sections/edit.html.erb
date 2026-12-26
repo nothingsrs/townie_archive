@@ -9,11 +9,19 @@
       </ul>
     <% end %>
 
-    <%= render "sim_sections/#{@section}", form: form, sim: @sim %>
+    <% actions = capture do %>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+        <%= form.submit "Save", class: "button button-primary" %>
+      </div>
+    <% end %>
 
-    <div class="dialog-actions">
-      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
-      <%= form.submit "Save", class: "button button-primary" %>
-    </div>
+    <%# The long lists put the buttons in a footer that stays in view %>
+    <% if @section.in?(%w[skills traits]) %>
+      <%= render "sim_sections/#{@section}", form: form, sim: @sim, actions: actions %>
+    <% else %>
+      <%= render "sim_sections/#{@section}", form: form, sim: @sim %>
+      <%= actions %>
+    <% end %>
   <% end %>
 <% end %>

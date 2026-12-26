@@ -1,0 +1,11 @@
+<ul class="photos">
+  <% rows.each do |row| %>
+    <% other, label = row.other_than(sim), row.label_for(sim) %>
+    <%= render "shared/sim_photo", sim: other do %>
+      <span class="photo-note <%= "photo-note-enemy" if label == "Enemy" %>"><%= label %></span>
+      <small><%= other.age.humanize %></small>
+      <%= link_to "Change", edit_sim_relationship_path(sim, row), class: "text-link", data: { turbo_frame: "modal" },
+            aria: { label: "Change relationship with #{other.name}" } %>
+    <% end %>
+  <% end %>
+</ul>

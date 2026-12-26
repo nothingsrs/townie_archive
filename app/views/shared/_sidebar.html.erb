@@ -52,4 +52,6 @@
       <%= link_to "Send feedback", new_feedback_path, data: { turbo_frame: "modal" } %>
     </div>
   </nav>
+
+  <%= render "shared/site_buttons" if current_page?(root_path) %>
 </aside>

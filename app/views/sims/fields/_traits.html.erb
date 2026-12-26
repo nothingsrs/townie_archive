@@ -1,5 +1,5 @@
 <%# Picks a Sim's traits, on two tabs: the Personality/CAS traits the game limits by age, and everything else.
-    Traits for other ages are hidden unless they're already chosen. Used in Change traits and in Add a Sim. %>
+    Traits for other ages are hidden unless they're already chosen. Used in Add a Sim, and in Change traits, which puts its buttons in the footer. %>
 <% chosen = @chosen_trait_ids || sim.trait_ids %>
 <div class="trait-picker" data-controller="trait-picker"
      data-trait-picker-age-value="<%= sim.age %>" data-trait-picker-limits-value="<%= Sim::CAS_LIMITS.to_json %>">
@@ -46,9 +46,12 @@
     </div>
   <% end %>
 
-  <p class="dialog-hint" role="status" data-trait-picker-target="clash" hidden></p>
-  <p class="size-warning" role="status" data-trait-picker-target="reminder" hidden></p>
-  <p class="dialog-hint">
-    Only traits for the Sim's age are listed. Personality/CAS traits are limited by age in the game, and some can't be combined; reward and other traits aren't.
-  </p>
+  <div class="<%= local_assigns[:actions] ? "dialog-footer" : "trait-notes" %>">
+    <p class="dialog-hint" role="status" data-trait-picker-target="clash" hidden></p>
+    <p class="size-warning" role="status" data-trait-picker-target="reminder" hidden></p>
+    <p class="dialog-hint">
+      Only traits for the Sim's age are listed. Personality/CAS traits are limited by age in the game, and some can't be combined; reward and other traits aren't.
+    </p>
+    <%= local_assigns[:actions] %>
+  </div>
 </div>

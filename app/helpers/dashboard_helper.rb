@@ -7,12 +7,15 @@ module DashboardHelper
     "dynasties-clubs" => "Dynasties & clubs", "sims" => "Sims", "worlds-lots" => "Worlds & lots"
   }.freeze
 
+  # Tells the CSS how long a number is, so it can shrink to stay on one line. See "Numbers that fit" in paper.css.
+  def fit_to(value) = "--chars: #{value.to_s.length}"
+
   # A number on a scrap of cut paper. Put them in a <dl class="scraps">.
   # paper is pink, yellow, sky, mint, light-pink or lilac.
   def scrap(label, value, paper:, note:, path: nil)
     number = path ? link_to(value, path, class: "stat-link", aria: { label: "#{label}: #{value}. View" }) : value
 
-    tag.div class: "stat scrap paper-#{paper}" do
+    tag.div class: "stat scrap paper-#{paper}", style: fit_to(value) do
       safe_join([ tag.dt(label), tag.dd(number), tag.dd(note, class: "stat-note") ])
     end
   end

@@ -26,11 +26,11 @@
 
 <div class="money-row">
   <div class="money paper-yellow">
-    <dl><dt>Funds</dt><dd class="<%= "money-blank" unless @household.funds %>"><%= @household.funds ? simoleons(@household.funds) : "not added yet" %></dd></dl>
+    <dl><dt>Funds</dt><dd class="<%= "money-blank" unless @household.funds %>" style="<%= fit_to(simoleons(@household.funds)) if @household.funds %>"><%= @household.funds ? simoleons(@household.funds) : "not added yet" %></dd></dl>
     <%= link_to @household.funds ? "Change" : "Add", edit_household_section_path(@household, "finances"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change funds" } %>
   </div>
   <div class="money paper-mint">
-    <dl><dt>Lot value</dt><dd class="<%= "money-blank" unless home&.value %>"><%= home ? (home.value ? simoleons(home.value) : "not added yet") : "needs a home" %></dd></dl>
+    <dl><dt>Lot value</dt><dd class="<%= "money-blank" unless home&.value %>" style="<%= fit_to(simoleons(home.value)) if home&.value %>"><%= home ? (home.value ? simoleons(home.value) : "not added yet") : "needs a home" %></dd></dl>
     <% if home %>
       <%= link_to home.value ? "Change" : "Add", value_save_lot_path(home, household_id: @household.id), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change lot value" } %>
     <% end %>
