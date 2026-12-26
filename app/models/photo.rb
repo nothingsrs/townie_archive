@@ -21,6 +21,7 @@ class Photo < ApplicationRecord
 
   normalizes :caption, with: ->(caption) { caption.squish.presence }
   validates :caption, length: { maximum: MAX_CAPTION, message: "can be up to #{MAX_CAPTION} characters" }
+  validates :focus_x, :focus_y, numericality: { only_integer: true, in: 0..100 }
   validate :both_copies_are_pictures
 
   # The live website needs somewhere to keep photos first. See config/storage.yml.

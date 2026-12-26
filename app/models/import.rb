@@ -15,13 +15,13 @@ class Import < ApplicationRecord
       "age" => "Age", "life_state" => "Life state", "career" => "Career",
       "occupation" => "Occupation", "school_activity" => "School activity", "aspiration" => "Aspiration",
       "university_status" => "University", "university" => "School", "degree" => "Degree", "distinguished" => "Distinguished", "honors" => "Honors", "household" => "Household",
-      "traits" => "Traits", "skills" => "Skills", "look" => "Page look",
+      "traits" => "Traits", "skills" => "Skills",
       "notes" => "Notes", "id" => "ID from an export"
     },
     "households" => {
       "name" => "Household name", "world" => "World", "lot" => "Lot", "unit" => "Unit", "funds" => "Funds",
       "generation" => "Generation", "roommates" => "Roommates", "ea_family" => "EA family",
-      "look" => "Page look", "notes" => "Notes", "id" => "ID from an export"
+      "notes" => "Notes", "id" => "ID from an export"
     },
     "pets" => { "name" => "Pet name", "species" => "Species", "household" => "Household", "breed" => "Breed" }
   }.freeze

@@ -283,15 +283,16 @@
   .sidebar::backdrop { background: rgb(0 0 0 / 55%); }
   body:has(.sidebar:popover-open) { overflow: hidden; }
 
-  /* Bigger rows for fingers, with You and Links side by side */
+  /* Bigger rows for fingers, with You and Appearance beside Links */
   .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .menu-close { position: sticky; top: 0; z-index: 1; }
   .sidebar > * { grid-column: 1 / -1; }
   .sidebar > :not(.menu-close) { margin-inline: 10px; }
   .sidebar > .search-link { display: none; } /* it's in the black bar */
-  .sidebar > .account-row { grid-column: 1; margin: 0 0 10px 10px; }
-  .sidebar > .account-row + .sidebar-nav { grid-column: 2; margin: 0 10px 10px 0; }
-  .sidebar > .site-buttons { margin-bottom: 10px; }
+  .sidebar > .account-row { grid-area: 4 / 1; margin: 0 0 0 10px; }
+  .sidebar > .appearance-card { grid-area: 5 / 1; margin: 0 0 10px 10px; }
+  .sidebar > .appearance-card + .sidebar-nav { grid-area: 4 / 2 / span 2; margin: 0 10px 10px 0; }
+  .sidebar > .site-buttons { grid-row: 6; margin-bottom: 10px; }
   .site-buttons .side-body { display: flex; flex-wrap: wrap; }
   .site-buttons p { width: 100%; }
   .side-menu .side-title { display: none; }

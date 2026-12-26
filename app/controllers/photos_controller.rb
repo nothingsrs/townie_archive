@@ -35,7 +35,7 @@ class PhotosController < ApplicationController
 
   # Without a new picture, only the words change
   def photo_params
-    params.expect(photo: %i[image small caption]).reject { |name, value| name != "caption" && value.blank? }
+    params.expect(photo: %i[image small caption focus_x focus_y]).reject { |name, value| name != "caption" && value.blank? }
   end
 
   # Starts again from the photo that's saved, keeping the words that were typed

@@ -1,5 +1,4 @@
 class Sim < ApplicationRecord
-  include PageLook
   include HasPhoto
 
   OCCULTS = [

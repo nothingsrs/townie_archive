@@ -3,7 +3,7 @@
 <% groups = sim.relationships_by_kind.select { |_, rows| rows.any? } %>
 <section class="photo-section relationships">
   <div class="photos-heading">
-    <%= cutout_subheading "Relationships" %>
+    <%= page_subtitle "Relationships" %>
     <%= link_to "Add relationship", new_sim_relationship_path(sim), class: "text-link", data: { turbo_frame: "modal" } if groups.any? %>
   </div>
 

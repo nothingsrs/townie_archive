@@ -2,18 +2,15 @@
 <% content_for :own_heading, "yes" %>
 <% home, sims, pets = @household.save_lot, @household.sims.with_photos.to_a, @household.pets.with_photos.to_a %>
 
-<%# The look's attributes also change the background behind the whole page. See looks.css. %>
-<%= tag.div class: "look-page look", data: look_data(@household) do %>
 <div class="record-top">
   <%= render "shared/crumbs", trail: [ [ "Households", households_path ] ], name: @household.name %>
-  <div class="record-actions record-actions-3">
-    <%= link_to "Change this page's look", edit_household_look_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+  <div class="record-actions">
     <%= link_to "Edit", edit_household_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
     <%= link_to "Delete", confirm_destroy_household_path(@household), class: "button button-secondary", data: { turbo_frame: "modal" } %>
   </div>
 </div>
 
-<%= render "shared/record_heading", name: @household.name, letters: true, color: photo_color(@household),
+<%= render "shared/record_heading", name: @household.name, color: photo_color(@household),
       picture: group_picture(@household, sims),
       caption: photo_caption(@household, home ? "at home in #{home.world.name}" : "no home yet") do %>
   <p class="chips">
@@ -78,7 +75,7 @@
 
 <section class="photo-section">
   <div class="photos-heading">
-    <%= cutout_subheading "Sims" %>
+    <%= page_subtitle "Sims" %>
     <%= link_to "Add Sims", new_household_member_path(@household), class: "text-link", data: { turbo_frame: "modal" } if sims.any? %>
   </div>
   <% if sims.any? %>
@@ -104,7 +101,7 @@
 
 <section class="photo-section">
   <div class="photos-heading">
-    <%= cutout_subheading "Pets" %>
+    <%= page_subtitle "Pets" %>
     <%= link_to "Add pet", new_household_pet_path(@household), class: "text-link", data: { turbo_frame: "modal" } if pets.any? %>
   </div>
   <% if pets.any? %>
@@ -149,4 +146,3 @@
 <%= render "shared/record_mods", record: @household %>
 
 <%= render "shared/record_notes", notes: @household.notes, path: edit_household_section_path(@household, "notes") %>
-<% end %>

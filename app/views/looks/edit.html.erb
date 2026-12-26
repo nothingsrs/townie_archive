@@ -1,7 +1,7 @@
-<%# The page behind this pop-up changes with every click, and changes back if it's closed without saving %>
-<%= render "shared/modal", title: "Change this page's look", subtitle: nil, style: "look-dialog" do %>
-  <%= form_with model: @record, scope: :look, url: [ @record, :look ], method: :patch, class: "look look-form",
-        data: { controller: "look", action: "change->look#preview turbo:submit-end->look#saved", tab: "colors", **look_data(@record) } do |form| %>
+<%# The website behind this pop-up changes with every click, and changes back if it's closed without saving %>
+<%= render "shared/modal", title: "Change theme", subtitle: nil, style: "look-dialog" do %>
+  <%= form_with model: @user, scope: :look, url: look_path, method: :patch, class: "look look-form",
+        data: { controller: "look", action: "change->look#preview turbo:submit-end->look#saved", tab: "colors", **look_data(@user) } do |form| %>
     <%# Phones show one group at a time %>
     <div class="tab-picker look-tabs">
       <% { "colors" => "Colors", "background" => "Background", "letters" => "Title letters" }.each do |tab, name| %>
@@ -12,12 +12,12 @@
     <% { look_colors: [ "colors", "Colors" ], look_background: [ "background", "Background" ], look_letters: [ "letters", "Title letters" ] }.each do |part, (key, title)| %>
       <fieldset class="look-group look-group-<%= key %>">
         <legend><%= title %></legend>
-        <% PageLook::LOOKS[part].each do |choice, name| %>
+        <% SiteLook::LOOKS[part].each do |choice, name| %>
           <label class="look-choice">
             <%= form.radio_button part, choice, class: "sr-only", data: { look_target: "choice", part: key } %>
             <span class="look-swatch" data-<%= key %>="<%= choice %>" aria-hidden="true">
               <% if key == "colors" %><i></i><i></i><i></i><i></i>
-              <% elsif key == "letters" %><span class="cutout"><%= cutout_letters(short_name(@record).split.first.first(8)) %></span><% end %>
+              <% elsif key == "letters" %><span class="cutout"><%= cutout_letters("Townie") %></span><% end %>
             </span>
             <span><%= name %></span>
           </label>
@@ -27,10 +27,10 @@
 
     <div class="look-actions">
       <button type="button" class="button button-yellow" data-action="look#surprise">Surprise me</button>
-      <p class="dialog-hint">The page changes as you click. Only <%= short_name(@record) %>'s page is affected.</p>
+      <p class="dialog-hint">The website changes as you click. Only you see your theme.</p>
       <button type="button" class="text-link" data-action="look#standard">Go back to standard</button>
       <button type="button" class="text-link" data-action="dialog#close">Cancel</button>
-      <%= form.submit "Save look", class: "button button-primary" %>
+      <%= form.submit "Save theme", class: "button button-primary" %>
     </div>
   <% end %>
 <% end %>

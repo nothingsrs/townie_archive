@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
-// "Change this page's look": shows each choice on the Sim's or household's page straight away.
-// Closing the pop-up without saving puts the page back how it was.
+// "Change theme": shows each choice on the whole website straight away.
+// Closing the pop-up without saving puts it back how it was.
 export default class extends Controller {
   static targets = [ "choice", "tab" ]
 

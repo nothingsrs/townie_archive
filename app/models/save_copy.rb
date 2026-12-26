@@ -140,7 +140,7 @@ class SaveCopy
       record_id = copies[photo.record_type]&.dig(photo.record_id)
       next unless record_id
 
-      game_save.photos.create!(record_type: photo.record_type, record_id: record_id, caption: photo.caption,
+      game_save.photos.create!(record_type: photo.record_type, record_id: record_id, caption: photo.caption, focus_x: photo.focus_x, focus_y: photo.focus_y,
                                image: photo.image.blob, small: photo.small.blob)
     end
   end

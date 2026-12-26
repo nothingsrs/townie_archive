@@ -4,8 +4,13 @@ module PhotosHelper
   def record_photo(record, size = :small)
     return unless record.photo
 
-    image_tag record.photo.url(size), alt: (size == :image ? "Photo of #{record.name}" : ""), class: "photo-picture",
+    image_tag record.photo.url(size), alt: (size == :image ? "Photo of #{record.name}" : ""), class: "photo-picture", style: focus(record.photo),
               loading: ("lazy" if size == :small), decoding: "async"
+  end
+
+  # Which part shows when a frame crops the photo. The middle needs nothing extra.
+  def focus(photo)
+    "object-position: #{photo.focus_x}% #{photo.focus_y}%" unless [ photo.focus_x, photo.focus_y ] == [ 50, 50 ]
   end
 
   def sim_picture(sim) = record_photo(sim) || initials_picture(sim)

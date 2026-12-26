@@ -1,25 +1,19 @@
-# "Change this page's look": the colors, background and title letters of one Sim's or household's page.
+# "Change theme": the colors, background and title letters of the whole website, for this player
 class LooksController < ApplicationController
   include SidebarLayout
 
-  before_action :set_record
-  before_action -> { redirect_to @record unless turbo_frame_request? }, only: :edit
+  # A separate copy of the player, so a mistake doesn't show on the page behind
+  before_action -> { @user = User.find(Current.user.id) }
 
   def edit
+    redirect_to root_path unless turbo_frame_request?
   end
 
   def update
-    if @record.update(params.expect(look: PageLook::LOOKS.keys))
-      redirect_from_modal polymorphic_path(@record), notice: "#{helpers.short_name(@record)}'s page has a new look."
+    if @user.update(params.expect(look: SiteLook::LOOKS.keys))
+      redirect_from_modal url_from(request.referer) || root_path, notice: "Theme saved."
     else
       render :edit, status: :unprocessable_content
     end
-  end
-
-  private
-
-  def set_record
-    model, id = params[:sim_id] ? [ Sim, params[:sim_id] ] : [ Household, params[:household_id] ]
-    @record = model.where(game_save: Current.user.game_saves).find(id)
   end
 end

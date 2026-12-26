@@ -30,11 +30,6 @@ module RecordsHelper
     picture ? image_tag(picture, alt: "", width: 316, height: 316, class: "pet-picture") : initials_picture(pet)
   end
 
-  # A smaller title in cut-out letters, for pages with a look, such as "Relationships"
-  def cutout_subheading(text)
-    tag.h2 cutout_letters(text), class: "cutout cutout-small", aria: { label: text }
-  end
-
   # Rows of details: facts("Size" => "20×15", "World" => link_to(...)). Rows without a value are left out.
   def facts(rows)
     tag.dl class: "facts" do

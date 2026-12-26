@@ -103,6 +103,59 @@ class PhotosTest < ActionDispatch::IntegrationTest
     assert_difference("Photo.count", -1) { game_saves(:one).destroy! }
   end
 
+  test "chooses which part shows" do
+    photo = add_photo(@odessa)
+    get sim_url(@odessa)
+    assert_select ".record-picture img[style]", 0
+
+    patch photo_url(kind: "sim", record_id: @odessa.id), params: { photo: { image: "", small: "", caption: "", focus_x: "20", focus_y: "50" } }
+    assert_equal [ 20, 50 ], [ photo.reload.focus_x, photo.focus_y ]
+    get sim_url(@odessa)
+    assert_select ".record-picture img[style='object-position: 20% 50%']", 1
+
+    patch photo_url(kind: "sim", record_id: @odessa.id), headers: MODAL, params: { photo: { caption: "", focus_x: "400" } }
+    assert_response :unprocessable_content
+  end
+
+  test "deleting an account deletes its photo files" do
+    files = [ @odessa, save_lots(:crick_cabana), pets(:clover) ].flat_map { |record| add_photo(record).then { |photo| [ photo.image.blob, photo.small.blob ] } }
+    assert files.all? { |file| stored?(file) }
+
+    perform_enqueued_jobs { delete account_url, params: { confirmation: "DELETE" } }
+    assert_equal 0, Photo.count
+    assert files.none? { |file| stored?(file) }
+    assert_empty ActiveStorage::Blob.all
+  end
+
+  test "lists a save's photos for the download" do
+    get account_url
+    assert_select ".photo-download", 0
+
+    add_photo(@odessa)
+    add_photo(Sim.create!(game_save: @odessa.game_save, first_name: "Odessa", last_name: "Hartwell"))
+    add_photo(Sim.create!(game_save: @odessa.game_save, first_name: "A/B: C"))
+    get account_url
+    assert_select ".photo-download[data-photo-zip-list-value='#{game_save_photos_path(@odessa.game_save)}'] button", "Download photos (.zip)"
+
+    get game_save_photos_url(@odessa.game_save)
+    assert_equal [ "Sims/Odessa Hartwell.jpg", "Sims/Odessa Hartwell (2).jpg", "Sims/A-B- C.jpg" ], response.parsed_body.map { |photo| photo["name"] }
+    assert response.parsed_body.all? { |photo| photo["url"].start_with?("http") }
+
+    get game_save_photos_url(game_saves(:two))
+    assert_response :not_found
+  end
+
+  test "the weekly check deletes only old files that nothing uses" do
+    kept = add_photo(@odessa).image.blob.key
+    storage = FakeStorage.new([ [ kept, 9.days.ago ], [ "forgotten", 9.days.ago ], [ "just-uploaded", 1.minute.ago ] ])
+    LeftoverPhotosJob.perform_now(storage)
+    assert_equal [ "forgotten" ], storage.deleted
+
+    wrong = FakeStorage.new(Array.new(30) { |number| [ "file-#{number}", 9.days.ago ] })
+    assert_raises(RuntimeError) { LeftoverPhotosJob.perform_now(wrong) }
+    assert_empty wrong.deleted
+  end
+
   test "resetting a lot removes its photo" do
     lot = save_lots(:crick_cabana)
     add_photo(lot)
@@ -162,6 +215,20 @@ class PhotosTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  # Stands in for Cloudflare, with [ key, when it was uploaded ] for each file
+  class FakeStorage
+    attr_reader :deleted
+
+    def initialize(files)
+      @files, @deleted = files, []
+    end
+
+    def bucket = Struct.new(:objects).new(@files.map { |key, time| Struct.new(:key, :last_modified).new(key, time) })
+    def delete(key) = @deleted << key
+  end
+
+  def stored?(blob) = blob.service.exist?(blob.key)
 
   def signed(name = "photo.jpg")
     ActiveStorage::Blob.create_and_upload!(io: file_fixture(name).open, filename: name, content_type: "image/jpeg").signed_id

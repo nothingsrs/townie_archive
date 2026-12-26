@@ -1,5 +1,5 @@
 <%# The top of a page: a taped-up picture, the name, then whatever the block adds, such as tags.
-    "color" is the paper behind the picture. "letters" is for pages whose title letters can change. %>
+    "color" is the paper behind the picture. %>
 <header class="record-heading">
   <figure class="polaroid record-photo">
     <span class="tape tape-left"></span>
@@ -9,7 +9,7 @@
   </figure>
 
   <div class="record-title">
-    <%= local_assigns[:letters] ? cutout_heading(name) : page_title(name) %>
+    <%= page_title name %>
     <%= yield %>
   </div>
 </header>

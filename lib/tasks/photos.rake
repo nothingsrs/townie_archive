@@ -39,9 +39,14 @@ namespace :photos do
         end
       end
 
-      shown = Net::HTTP.get_response(URI(bucket.url(key, expires_in: 2.days, time: Time.now.utc.beginning_of_day, disposition: :inline,
-                                                    filename: ActiveStorage::Filename.new("photo.jpg"), content_type: "image/jpeg")))
+      shown_at = URI(bucket.url(key, expires_in: 2.days, time: Time.now.utc.beginning_of_day, disposition: :inline,
+                                filename: ActiveStorage::Filename.new("photo.jpg"), content_type: "image/jpeg"))
+      shown = Net::HTTP.get_response(shown_at)
       report.call "Showing it", shown.body == words, "Cloudflare answered #{shown.code}."
+
+      saved = Net::HTTP.get_response(shown_at, { "Origin" => "https://towniearchive.com" })
+      report.call "Letting players download all their photos", saved["Access-Control-Allow-Origin"].in?([ "https://towniearchive.com", "*" ]),
+                  "Add GET to the bucket's CORS policy."
 
       bucket.delete(key)
       report.call "Deleting it", !bucket.exist?(key), "The token may only be able to read."

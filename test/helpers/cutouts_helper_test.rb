@@ -1,8 +1,10 @@
 require "test_helper"
 
 class CutoutsHelperTest < ActionView::TestCase
+  include TitlesHelper
+
   test "each letter gets its own scrap, and screen readers get the whole title" do
-    heading = Nokogiri::HTML5.fragment(cutout_heading("Pip Fen"))
+    heading = Nokogiri::HTML5.fragment(page_title("Pip Fen"))
 
     assert_equal "Pip Fen", heading.at("h1")["aria-label"]
     assert_equal "Pip Fen", heading.text
@@ -12,17 +14,17 @@ class CutoutsHelperTest < ActionView::TestCase
 
   test "keeps symbols whole, whether or not the title is already escaped" do
     [ "Mods & CC", "Mods &amp; CC".html_safe ].each do |title|
-      heading = Nokogiri::HTML5.fragment(cutout_heading(title))
+      heading = Nokogiri::HTML5.fragment(page_title(title))
       assert_equal "Mods & CC", heading.text
       assert_equal "Mods & CC", heading.at("h1")["aria-label"]
     end
   end
 
   test "never lets a title add its own HTML" do
-    assert_no_match "<b>", cutout_heading("<b>Pip</b>")
+    assert_no_match "<b>", page_title("<b>Pip</b>")
   end
 
   test "a title looks the same every time" do
-    assert_equal cutout_heading("Clubs"), cutout_heading("Clubs")
+    assert_equal page_title("Clubs"), page_title("Clubs")
   end
 end

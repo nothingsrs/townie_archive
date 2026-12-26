@@ -1,12 +1,9 @@
-# "Change this page's look" on Sims' and households' pages
+# "Change theme". The styles are in looks.css.
 module LooksHelper
-  # What's behind the page, and what the picker shows: data-colors, data-background and data-letters for looks.css
-  def look_data(record)
-    { colors: record.look_colors, background: record.look_background, letters: record.look_letters }
-  end
+  STANDARD = SiteLook::LOOKS.transform_values { |choices| choices.keys.first }.freeze
 
-  # "Odessa" for a Sim, or a household's whole name
-  def short_name(record)
-    record.is_a?(Sim) ? record.first_name : record.name
+  # data-colors, data-background and data-letters for the page and the picker. Visitors get the standard look.
+  def look_data(user = (Current.user if authenticated?))
+    STANDARD.to_h { |part, standard| [ part.to_s.delete_prefix("look_").to_sym, user ? user[part] : standard ] }
   end
 end

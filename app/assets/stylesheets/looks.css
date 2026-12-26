@@ -1,21 +1,41 @@
-/* Each Sim's and household's page can have its own look: colors, a background and title letters. The choices are in PageLook::LOOKS.
-   They're attributes on .look-page, so "Change this page's look" can try them on without loading anything.
-   The colors go on the whole page too, because the background is behind everything. */
+/* The player's theme: colors, a background and title letters. The choices are in SiteLook::LOOKS.
+   They're attributes on <body>, which has the .look-page class, so "Change theme" can try them on without loading anything. */
 
-[data-colors="standard"], :root:has(.look-page[data-colors="standard"]) { --main: #0a3fa8; --second: #b0124f; --light-one: #9be0f2; --light-two: #ffe14a; }
-[data-colors="grape"], :root:has(.look-page[data-colors="grape"]) { --main: #5b2a9d; --second: #1f7a4d; --light-one: #8fe3b0; --light-two: #cdb8ff; }
-[data-colors="cherry"], :root:has(.look-page[data-colors="cherry"]) { --main: #a3123a; --second: #0b5a6b; --light-one: #ffb0cb; --light-two: #9be0f2; }
-[data-colors="forest"], :root:has(.look-page[data-colors="forest"]) { --main: #1b5e3a; --second: #8a3b12; --light-one: #b9e59a; --light-two: #ffe14a; }
-[data-colors="ocean"], :root:has(.look-page[data-colors="ocean"]) { --main: #0b5a6b; --second: #3b3aa8; --light-one: #9be0f2; --light-two: #8fe3b0; }
-[data-colors="sunset"], :root:has(.look-page[data-colors="sunset"]) { --main: #8f3208; --second: #7a1f5c; --light-one: #ffc78a; --light-two: #ffb0cb; }
-[data-colors="midnight"], :root:has(.look-page[data-colors="midnight"]) { --main: #23235b; --second: #9a1458; --light-one: #cdb8ff; --light-two: #9be0f2; }
-[data-colors="cocoa"], :root:has(.look-page[data-colors="cocoa"]) { --main: #5b3423; --second: #1f5f5b; --light-one: #f2cfa0; --light-two: #bfe3d0; }
+[data-colors="standard"], :root:has(.look-page[data-colors="standard"]) { --main: #0a3fa8; --second: #b0124f; --light-one: #9be0f2; --light-two: #ffe14a; --bright: #ff4f8b; }
+[data-colors="grape"], :root:has(.look-page[data-colors="grape"]) { --main: #5b2a9d; --second: #1f7a4d; --light-one: #8fe3b0; --light-two: #cdb8ff; --bright: #5fce93; }
+[data-colors="cherry"], :root:has(.look-page[data-colors="cherry"]) { --main: #a3123a; --second: #0b5a6b; --light-one: #ffb0cb; --light-two: #9be0f2; --bright: #58c4da; }
+[data-colors="forest"], :root:has(.look-page[data-colors="forest"]) { --main: #1b5e3a; --second: #8a3b12; --light-one: #b9e59a; --light-two: #ffe14a; --bright: #f5a55f; }
+[data-colors="ocean"], :root:has(.look-page[data-colors="ocean"]) { --main: #0b5a6b; --second: #3b3aa8; --light-one: #9be0f2; --light-two: #8fe3b0; --bright: #aaa8ff; }
+[data-colors="sunset"], :root:has(.look-page[data-colors="sunset"]) { --main: #8f3208; --second: #7a1f5c; --light-one: #ffc78a; --light-two: #ffb0cb; --bright: #f291c9; }
+[data-colors="midnight"], :root:has(.look-page[data-colors="midnight"]) { --main: #23235b; --second: #9a1458; --light-one: #cdb8ff; --light-two: #9be0f2; --bright: #ff94c2; }
+[data-colors="cocoa"], :root:has(.look-page[data-colors="cocoa"]) { --main: #5b3423; --second: #1f5f5b; --light-one: #f2cfa0; --light-two: #bfe3d0; --bright: #72cbc1; }
 
-/* The background. Standard keeps the website's own blue. */
+/* Every other theme swaps the website's own colors for its own. The banner, stickers and warnings stay as they are. */
 :root:has(.look-page:not([data-colors="standard"])) {
   --backdrop: light-dark(var(--main), color-mix(in srgb, var(--main) 32%, #0b0b10));
   --backdrop-dots: light-dark(color-mix(in srgb, var(--main) 80%, #fff), color-mix(in srgb, var(--main) 72%, #0b0b10));
+
+  --blue: var(--main);
+  --link: light-dark(var(--main), var(--light-two));
+  --handwriting: light-dark(var(--second), var(--light-one));
+  --handwriting-on-paper: var(--main);
+  --surface-field-raised: light-dark(color-mix(in srgb, var(--main) 10%, #fff), #303038);
+  --highlighter: light-dark(var(--light-one), color-mix(in srgb, var(--main) 80%, #fff));
+
+  --bar: var(--main);
+  --bar-text: #fff;
+  --bar-muted: #ececec;
+
+  --pink: var(--bright);
+  --yellow: var(--light-two);
+  --sky: var(--light-one);
+  --mint: color-mix(in srgb, var(--light-one) 62%, #fff);
+  --lilac: color-mix(in srgb, var(--light-two) 62%, #fff);
+  --light-pink: color-mix(in srgb, var(--bright) 48%, #fff);
 }
+.look-page:not([data-colors="standard"]) .button-primary:hover { background: color-mix(in srgb, var(--pink) 75%, #fff); }
+.look-page:not([data-colors="standard"]) .button-yellow:hover { background: color-mix(in srgb, var(--yellow) 65%, #fff); }
+.look-page:not([data-colors="standard"]) .dialog-close:focus-visible { outline-color: #fff; }
 
 /* Each pattern is a white shape that lets the lighter color through. The dots are in base.css. */
 [data-background="checks"] { --pattern: url("patterns/checks.svg") 0 0 / 64px 64px; }
@@ -33,19 +53,7 @@
 :root:has(.look-page:not([data-background="dots"], [data-background="plain"])) body::before { mask: var(--pattern); }
 :root:has(.look-page[data-background="plain"]) body::before { display: none; }
 
-/* The page. "contents" lets its cards sit in the page's own column. */
-.look-page { display: contents; }
-
-/* Everything below changes the website's colors, so standard pages skip it */
-.look-page:not([data-colors="standard"]) {
-  --blue: var(--main);
-  --link: light-dark(var(--main), var(--light-two));
-  --handwriting: light-dark(var(--second), var(--light-one));
-  --handwriting-on-paper: var(--main);
-  --surface-field-raised: light-dark(color-mix(in srgb, var(--main) 10%, #fff), #303038);
-  --highlighter: light-dark(var(--light-one), color-mix(in srgb, var(--main) 80%, #fff));
-}
-.look-page:not([data-colors="standard"]) .card { --bar: var(--main); --bar-text: #fff; }
+/* A few pieces use the theme's second color, or alternate */
 .look-page:not([data-colors="standard"]) .card-second { --bar: var(--second); }
 .look-page:not([data-colors="standard"]) :is(.polaroid figcaption, .photo-note:not(.photo-note-enemy), .webring > p) { color: var(--second); }
 .look-page:not([data-colors="standard"]) :is(.about-paper, .money.paper-mint) { --paper: var(--light-one); }
@@ -57,33 +65,33 @@
 .look-page:not([data-colors="standard"]) :is(.initials-picture, .record-picture) { --paper: var(--light-one); }
 .look-page:not([data-colors="standard"]) .photo:nth-child(odd) .initials-picture { --paper: var(--light-two); }
 
-/* Title letters in the page's colors, there and in the pop-up's examples */
+/* Title letters in the theme's colors, on the page and in the pop-up's examples */
 .look:not([data-colors="standard"]) .cut-colour-1 { background: var(--second); color: #fff; }
 .look:not([data-colors="standard"]) .cut-colour-2 { background: var(--light-one); }
 .look:not([data-colors="standard"]) .cut-colour-3 { color: var(--main); }
 .look:not([data-colors="standard"]) .cut-colour-4 { background: var(--main); }
 .look:not([data-colors="standard"]) .cut-colour-5 { background: var(--light-two); }
 
+/* The picker's examples keep their own letters, whatever the theme is. */
 /* The other title letters use the same letters without their scraps. Initials in photos stay cut-outs. */
-:is(.look-page, .look-swatch)[data-letters]:not([data-letters="cutout"]) .cutout .cut { min-width: 0; padding: 0; background: none; box-shadow: none; color: inherit; font-family: inherit; font-size: 1em; font-weight: inherit; rotate: none; translate: none; }
-:is(.look-page, .look-swatch)[data-letters]:not([data-letters="cutout"]) .cutout .cutout-word { gap: 0; }
+:is(.look-page[data-letters]:not([data-letters="cutout"]) .cutout:not(.look-swatch *), .look-swatch[data-letters]:not([data-letters="cutout"]) .cutout) .cut { min-width: 0; padding: 0; background: none; box-shadow: none; color: inherit; font-family: inherit; font-size: 1em; font-weight: inherit; rotate: none; translate: none; }
+:is(.look-page[data-letters]:not([data-letters="cutout"]) .cutout:not(.look-swatch *), .look-swatch[data-letters]:not([data-letters="cutout"]) .cutout) .cutout-word { gap: 0; }
 
-/* Highlighter matches the other pages' titles, in titles.css */
-:is(.look-page, .look-swatch)[data-letters="highlighter"] .cutout { gap: 0; font-family: var(--font-heading); }
-:is(.look-page, .look-swatch)[data-letters="highlighter"] .cutout .cutout-word { font-size: 1.09em; padding: 0.08em 0.12em; background: linear-gradient(var(--highlighter) 0 0) 0 78% / 100% 34% no-repeat; }
+:is(.look-page[data-letters="highlighter"] .cutout:not(.look-swatch *), .look-swatch[data-letters="highlighter"] .cutout) { gap: 0; font-family: var(--font-heading); }
+:is(.look-page[data-letters="highlighter"] .cutout:not(.look-swatch *), .look-swatch[data-letters="highlighter"] .cutout) .cutout-word { font-size: 1.09em; padding: 0.08em 0.12em; background: linear-gradient(var(--highlighter) 0 0) 0 78% / 100% 34% no-repeat; }
 
-:is(.look-page, .look-swatch)[data-letters="typewriter"] .cutout .cutout-word { padding: 0.16em 0.32em 0.06em; background: var(--bar); box-shadow: 4px 4px 0 var(--shadow-paper); color: var(--bar-text); font-family: "Special Elite", monospace; rotate: 0.8deg; }
-:is(.look-page, .look-swatch)[data-letters="typewriter"] .cutout .cutout-word:nth-child(even) { rotate: -0.8deg; }
+:is(.look-page[data-letters="typewriter"] .cutout:not(.look-swatch *), .look-swatch[data-letters="typewriter"] .cutout) .cutout-word { padding: 0.16em 0.32em 0.06em; background: var(--bar); box-shadow: 4px 4px 0 var(--shadow-paper); color: var(--bar-text); font-family: "Special Elite", monospace; rotate: 0.8deg; }
+:is(.look-page[data-letters="typewriter"] .cutout:not(.look-swatch *), .look-swatch[data-letters="typewriter"] .cutout) .cutout-word:nth-child(even) { rotate: -0.8deg; }
 
-:is(.look-page, .look-swatch)[data-letters="bubble"] .cutout { font-family: var(--font-heading); }
-:is(.look-page, .look-swatch)[data-letters="bubble"] .cutout .cutout-word { padding: 0.06em 0.1em; gap: 0 0.05em; color: var(--light-one); }
-:is(.look-page, .look-swatch)[data-letters="bubble"] .cutout .cut { font-size: 1.3em; -webkit-text-stroke: 0.15em var(--ink); paint-order: stroke fill; text-shadow: 0.07em 0.08em 0 light-dark(var(--ink), color-mix(in srgb, var(--main) 75%, #fff)); }
+:is(.look-page[data-letters="bubble"] .cutout:not(.look-swatch *), .look-swatch[data-letters="bubble"] .cutout) { font-family: var(--font-heading); }
+:is(.look-page[data-letters="bubble"] .cutout:not(.look-swatch *), .look-swatch[data-letters="bubble"] .cutout) .cutout-word { padding: 0.06em 0.1em; gap: 0 0.05em; color: var(--light-one); }
+:is(.look-page[data-letters="bubble"] .cutout:not(.look-swatch *), .look-swatch[data-letters="bubble"] .cutout) .cut { font-size: 1.3em; -webkit-text-stroke: 0.15em var(--ink); paint-order: stroke fill; text-shadow: 0.07em 0.08em 0 light-dark(var(--ink), color-mix(in srgb, var(--main) 75%, #fff)); }
 
-:is(.look-page, .look-swatch)[data-letters="handwritten"] .cutout { color: var(--link); font-family: var(--font-hand); }
-:is(.look-page, .look-swatch)[data-letters="handwritten"] .cutout .cut { font-size: 1.22em; }
-.look-swatch[data-letters="handwritten"] .cutout { color: var(--main); }
+:is(.look-page[data-letters="handwritten"] .cutout:not(.look-swatch *), .look-swatch[data-letters="handwritten"] .cutout) { color: var(--link); font-family: var(--font-hand); }
+:is(.look-page[data-letters="handwritten"] .cutout:not(.look-swatch *), .look-swatch[data-letters="handwritten"] .cutout) .cut { font-size: 1.22em; }
+.look-choice .look-swatch.look-swatch[data-letters="handwritten"] .cutout { color: var(--main); }
 
-/* The pop-up sits at the bottom, with the page still in view above it */
+/* The pop-up sits at the bottom, with the website still in view above it */
 .dialog.look-dialog { width: min(1010px, calc(100vw - 32px)); max-height: 62dvh; margin-bottom: 16px; }
 .dialog.look-dialog::backdrop { background: none; }
 .look-form { display: grid; grid-template-columns: minmax(0, 3.6fr) minmax(0, 3.6fr) minmax(0, 4.4fr); gap: 16px 26px; }

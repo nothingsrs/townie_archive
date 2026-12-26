@@ -1,5 +1,4 @@
 class Household < ApplicationRecord
-  include PageLook
   include HasPhoto
 
   MAX_FUNDS = 999_999_999

@@ -25,3 +25,18 @@
   .photo-fields { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .photo-preview { width: min(210px, 100%); margin: 14px auto 0; }
 }
+
+/* Choosing which part shows */
+.photo-side { min-width: 0; display: grid; gap: 16px; }
+.photo-preview-picture.can-move { cursor: grab; touch-action: none; user-select: none; }
+.photo-preview-picture.can-move:active { cursor: grabbing; }
+.photo-preview-picture img { pointer-events: none; }
+.photo-focus { padding-left: 10px; display: grid; gap: 6px; font-size: var(--size-small); }
+.photo-focus[hidden], .photo-focus label[hidden] { display: none; }
+.photo-focus label { display: grid; gap: 2px; font-weight: var(--weight-bold); }
+.photo-focus input { width: 100%; margin: 0; accent-color: var(--blue); }
+.photo-focus small { color: var(--text-muted); font-size: var(--size-caption); }
+
+/* Downloading every photo in a save */
+.photo-download { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.photo-download small { color: var(--text-muted); font-size: var(--size-caption); }

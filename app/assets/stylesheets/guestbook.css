@@ -16,6 +16,9 @@
 .short-pages { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--size-small); }
 .short-pages a { font-weight: var(--weight-bold); }
 
+/* Everyone sees a note on the paper its writer chose, whatever their own theme */
+:is(.guestbook-note, .paper-choice) { --yellow: #ffe14a; --sky: #9be0f2; --mint: #8fe3b0; --lilac: #cdb8ff; --light-pink: #ffb0cb; --peach: #ffc78a; --blue: #0a3fa8; }
+
 /* Sign the guestbook */
 .paper-choices { min-width: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; border: 0; }
 .paper-choices legend { margin-bottom: 7px; padding: 0; font-weight: var(--weight-bold); }

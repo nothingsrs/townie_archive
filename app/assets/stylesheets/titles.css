@@ -1,18 +1,12 @@
-/* Page titles: big letters with a line of highlighter behind them. Made by TitlesHelper. */
-.page-title { font-size: 2.375rem; line-height: 1.2; overflow-wrap: anywhere; }
-.page-title > span { padding: 0 0.14em; margin-left: -0.06em; background: linear-gradient(var(--highlighter) 0 0) 0 82% / 100% 34% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.page-title + p { margin-top: 8px; }
-.page-title.page-title-small { font-size: 1.625rem; }
-
-/* On the page for one world, lot, club, dynasty or mod */
-.record-title .page-title { font-size: 3rem; line-height: 1.12; }
+/* Sizes for page titles. How the letters look is in looks.css, because it's part of the theme. */
+.cutout.page-title { font-size: 2.18rem; }
+.record-title .cutout.page-title { font-size: 2.75rem; }
 
 @media (max-width: 799px) {
-  .record-title .page-title { font-size: 2.5rem; }
+  .record-title .cutout.page-title { font-size: 2.25rem; }
 }
 
 @media (max-width: 599px) {
-  .page-title { font-size: 1.875rem; }
-  .page-title.page-title-small { font-size: 1.375rem; }
-  .record-title .page-title { font-size: 2.25rem; }
+  .cutout.page-title { font-size: 1.72rem; }
+  .record-title .cutout.page-title { font-size: 2.1rem; }
 }

@@ -4,18 +4,15 @@
 <% home = household&.save_lot %>
 <% notes_path = edit_sim_section_path(@sim, "notes") %>
 
-<%# The look's attributes also change the background behind the whole page. See looks.css. %>
-<%= tag.div class: "look-page look", data: look_data(@sim) do %>
 <div class="record-top">
   <%= render "shared/crumbs", trail: [ [ "Sims", sims_path ] ], name: @sim.name %>
-  <div class="record-actions record-actions-3">
-    <%= link_to "Change this page's look", edit_sim_look_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+  <div class="record-actions">
     <%= link_to "Edit", edit_sim_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
     <%= link_to "Delete", confirm_destroy_sim_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
   </div>
 </div>
 
-<%= render "shared/record_heading", name: @sim.name, letters: true, color: photo_color(@sim), picture: record_photo(@sim, :image) || initials_picture(@sim),
+<%= render "shared/record_heading", name: @sim.name, color: photo_color(@sim), picture: record_photo(@sim, :image) || initials_picture(@sim),
       caption: photo_caption(@sim, home ? "at home in #{home.world.name}" : "no home yet") do %>
   <% if @sim.notes.present? %>
     <section class="torn-paper about-paper">
@@ -98,4 +95,3 @@
 <%= render "shared/record_notes", notes: nil, path: notes_path if @sim.notes.blank? %>
 
 <%= render "sims/webring", sim: @sim %>
-<% end %>

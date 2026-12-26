@@ -129,8 +129,6 @@
   .record-top { display: grid; justify-content: stretch; }
   .record-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .record-actions .button { padding-block: 9px; }
-  .record-actions-3 { grid-template-columns: 1fr auto auto; }
-  .record-actions-3 .button { padding-inline: 10px; }
   .record-heading { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .record-photo { width: min(290px, calc(100% - 24px)); margin-inline: auto; }
   .record-title { justify-items: center; text-align: center; }

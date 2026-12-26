@@ -34,8 +34,15 @@
       <p>Signed in as <strong><%= Current.user.name %></strong></p>
       <%= link_to "Account settings", account_path, aria: { current: ("page" if current_page?(account_path)) } %>
       <%= link_to "Behind the scenes", stats_path if Current.user.admin? %>
-      <%= render "shared/theme_button" %>
       <%= button_to "Sign out", session_path, method: :delete, class: "text-button" %>
+    </div>
+  </section>
+
+  <section class="side-box appearance-card" aria-label="Appearance">
+    <p class="side-title">Appearance</p>
+    <div class="side-body">
+      <%= link_to "Change theme", edit_look_path, data: { turbo_frame: "modal" } %>
+      <%= render "shared/theme_button" %>
     </div>
   </section>
 

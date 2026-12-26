@@ -68,7 +68,7 @@ class ImportPlan
       game_save: @save, name: name, funds: number(row, "funds", 0..Household::MAX_FUNDS, "Funds"),
       generation: number(row, "generation", 1..Household::MAX_GENERATION, "Generation", otherwise: "It will be 1.") || 1,
       roommates: yes?(row, "roommates", "Roommates"), ea_family: yes?(row, "ea_family", "EA family"),
-      notes: row["notes"], **Household.look_from(row["look"])
+      notes: row["notes"]
     )
     return unless valid?(row, household)
 
@@ -153,8 +153,7 @@ class ImportPlan
       university: choice(row, "university", "School", universities), degree: choice(row, "degree", "Degree", degrees),
       distinguished: row["distinguished"] ? yes?(row, "distinguished", "Distinguished") : false,
       honors: row["honors"] ? yes?(row, "honors", "Honors") : false,
-      aspiration: choice(row, "aspiration", "Aspiration", aspirations), notes: row["notes"],
-      **Sim.look_from(row["look"])
+      aspiration: choice(row, "aspiration", "Aspiration", aspirations), notes: row["notes"]
     )
     return unless valid?(row, sim)
 

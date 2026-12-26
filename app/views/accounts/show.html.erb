@@ -43,6 +43,14 @@
 
     <section class="card">
       <h2>Preferences</h2>
+      <div class="setting-row">
+        <div>
+          <strong>Theme</strong>
+          <small><%= SiteLook::LOOKS.map { |part, choices| choices[@user[part]] }.join(", ") %></small>
+        </div>
+        <%= link_to "Change theme", edit_look_path, class: "text-link", data: { turbo_frame: "modal" } %>
+      </div>
+
       <%= form_with url: theme_path, method: :patch, class: "pref-section",
             data: { controller: "theme autosubmit", action: "change->autosubmit#submit submit->theme#apply" } do %>
         <fieldset class="segments" aria-describedby="theme-hint">
@@ -113,12 +121,13 @@
       <h2>Your data</h2>
       <p class="text-small">
         Export everything in <%= Current.user.open_save.name %> as a spreadsheet, or import one into it.
-        Photos can't go in a spreadsheet, so exports leave them out.
+        Photos can't go in a spreadsheet, so they download on their own.
       </p>
       <div class="data-buttons">
         <%= link_to "Export (.xlsx)", game_save_export_path(Current.user.open_save), class: "button button-secondary", data: { turbo: false } %>
         <%= link_to "Import", new_import_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
       </div>
+      <%= render "shared/photo_download", game_save: Current.user.open_save if Current.user.open_save.photos.any? %>
     </section>
 
     <section class="torn-paper paper-light-pink delete-paper">

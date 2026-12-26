@@ -21,6 +21,7 @@ Rails.application.routes.draw do
     resource :copy, only: %i[new create], controller: "game_save_copies"
     resource :deletion, only: %i[new create], controller: "game_save_deletions"
     resource :export, only: :show, controller: "game_save_exports"
+    resource :photos, only: :show, controller: "photo_downloads"
   end
   resource :import, only: %i[new create edit update show] do
     get :paste
@@ -49,13 +50,11 @@ Rails.application.routes.draw do
     resources :pets, only: %i[new create edit update destroy], shallow: true
     resources :members, only: %i[new create destroy], controller: "household_members"
     resources :sections, only: %i[edit update], controller: "household_sections"
-    resource :look, only: %i[edit update], controller: "looks"
   end
 
   resources :sims do
     get :confirm_destroy, on: :member
     get :random, on: :member
-    resource :look, only: %i[edit update], controller: "looks"
     resources :clubs, only: %i[new create], controller: "sim_clubs"
     resource :dynasty, only: %i[new create], controller: "sim_dynasties"
     resources :sections, only: %i[edit update], controller: "sim_sections"
@@ -124,7 +123,8 @@ Rails.application.routes.draw do
 
   resources :guestbook_notes, path: "guestbook", only: %i[index new create destroy]
 
-  resource :theme, only: :update
+  resource :theme, only: :update                              # light or dark, kept on this device
+  resource :look, only: %i[edit update], controller: "looks" # colors, background and title letters, kept with the account
 
   get "stats", to: "stats#show"
 

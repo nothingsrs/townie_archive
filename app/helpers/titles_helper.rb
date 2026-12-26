@@ -1,12 +1,12 @@
-# Page titles with a highlighter line under them. The styles are in titles.css.
-# Sims' and households' pages use CutoutsHelper instead, because their title letters can change.
+# Page titles. The player's theme decides what the letters look like, so each letter is made by CutoutsHelper
+# and styled in looks.css. The label has screen readers say the whole title, not one letter at a time.
 module TitlesHelper
   def page_title(text)
-    tag.h1 tag.span(text), class: "page-title"
+    tag.h1 cutout_letters(text), class: "cutout page-title", aria: { label: plain_title(text) }
   end
 
   # A smaller title inside a page, such as "Members"
   def page_subtitle(text)
-    tag.h2 tag.span(text), class: "page-title page-title-small"
+    tag.h2 cutout_letters(text), class: "cutout cutout-small", aria: { label: plain_title(text) }
   end
 end

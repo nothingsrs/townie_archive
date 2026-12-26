@@ -7,8 +7,13 @@ const HEAVIEST = 40 * 1024 * 1024 // the biggest file worth trying to open
 // The photo pop-up. Shrinks the chosen picture in the browser, shows it, and uploads it when the form is saved.
 // Drawing the picture again also leaves out anything hidden in the file, such as where it was taken.
 export default class extends Controller {
-  static targets = [ "file", "preview", "words", "caption", "image", "small", "submit", "problem" ]
+  static targets = [ "file", "preview", "words", "caption", "image", "small", "submit", "problem", "focus", "across", "down", "x", "y" ]
   static values = { url: String }
+
+  connect() {
+    const saved = this.previewTarget.querySelector("img")
+    if (saved) this.frame(saved)
+  }
 
   disconnect() {
     if (this.previewUrl) URL.revokeObjectURL(this.previewUrl)
@@ -80,6 +85,48 @@ export default class extends Controller {
     picture.alt = "The photo you chose"
     picture.className = "photo-picture"
     this.previewTarget.replaceChildren(picture)
+    this.xTarget.value = this.yTarget.value = 50
+    this.frame(picture)
+  }
+
+  // Works out which way the frame crops the picture, and offers to move it that way
+  async frame(picture) {
+    try { await picture.decode() } catch { return }
+
+    const shape = picture.naturalWidth / picture.naturalHeight
+    this.acrossTarget.hidden = shape <= 1.01
+    this.downTarget.hidden = shape >= 0.99
+    this.focusTarget.hidden = this.acrossTarget.hidden && this.downTarget.hidden
+    this.previewTarget.classList.toggle("can-move", !this.focusTarget.hidden)
+    this.place()
+  }
+
+  place() {
+    const picture = this.previewTarget.querySelector("img")
+    if (picture) picture.style.objectPosition = `${this.xTarget.value}% ${this.yTarget.value}%`
+  }
+
+  grab(event) {
+    if (this.focusTarget.hidden) return
+    event.preventDefault()
+    this.previewTarget.setPointerCapture(event.pointerId)
+    this.held = { left: event.clientX, top: event.clientY, x: Number(this.xTarget.value), y: Number(this.yTarget.value) }
+  }
+
+  // The picture follows the pointer: 100% is all of the part that's hidden
+  drag(event) {
+    if (!this.held) return
+    const { clientWidth, clientHeight, naturalWidth, naturalHeight } = this.previewTarget.querySelector("img")
+    const scale = Math.max(clientWidth / naturalWidth, clientHeight / naturalHeight)
+    const move = (start, distance, hidden) => hidden > 1 ? Math.round(Math.min(100, Math.max(0, start - distance / hidden * 100))) : start
+
+    this.xTarget.value = move(this.held.x, event.clientX - this.held.left, naturalWidth * scale - clientWidth)
+    this.yTarget.value = move(this.held.y, event.clientY - this.held.top, naturalHeight * scale - clientHeight)
+    this.place()
+  }
+
+  drop() {
+    this.held = null
   }
 
   // Uploads first, then sends the form for real. Without a new picture, the form is sent as it is.
