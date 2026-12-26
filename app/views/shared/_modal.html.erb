@@ -1,5 +1,5 @@
 <%= turbo_frame_tag "modal" do %>
-  <dialog class="dialog" aria-labelledby="dialog-title"
+  <dialog class="<%= [ "dialog", local_assigns[:style] ].compact.join(" ") %>" aria-labelledby="dialog-title"
           data-controller="dialog" data-action="close->dialog#clear" data-turbo-temporary>
     <header class="dialog-header">
       <h2 id="dialog-title"><%= title %></h2>

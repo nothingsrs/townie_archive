@@ -21,7 +21,7 @@ class DynastyMembershipsController < ApplicationController
 
   def update
     if @membership.update(params.expect(dynasty_membership: %i[role]))
-      redirect_from_modal dynasty_path(@dynasty), notice: "Changes saved."
+      redirect_from_modal return_path, notice: "Changes saved."
     else
       render :edit, status: :unprocessable_content
     end
@@ -33,10 +33,15 @@ class DynastyMembershipsController < ApplicationController
     end
 
     @membership.destroy!
-    redirect_to @dynasty, notice: "#{@membership.sim.name} removed from #{@dynasty.name}.", status: :see_other
+    redirect_to return_path, notice: "#{@membership.sim.name} removed from #{@dynasty.name}.", status: :see_other
   end
 
   private
+
+  # Roles can be changed from the dynasty's page or the Sim's
+  def return_path
+    params[:from] == "sim" ? sim_path(@membership.sim) : dynasty_path(@dynasty)
+  end
 
   def set_membership
     @membership = @dynasty.dynasty_memberships.find_by!(sim_id: params[:id].to_i)

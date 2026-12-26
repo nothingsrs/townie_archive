@@ -1,4 +1,4 @@
-<% controllers = { "career" => "age-options", "university" => "age-options", "household" => "new-household" }[@section] %>
+<% controllers = { "basics" => "age-options", "university" => "age-options", "household" => "new-household" }[@section] %>
 <%= render "shared/modal", title: SimSectionsController::TITLES[@section], subtitle: @sim.name_in_database do %>
   <%= form_with model: @sim, url: sim_section_path(@sim, @section), method: :patch, class: "form form-wide", data: { controller: controllers } do |form| %>
     <% if @sim.errors.any? %>

@@ -15,7 +15,7 @@ class Import < ApplicationRecord
       "age" => "Age", "life_state" => "Life state", "career" => "Career",
       "occupation" => "Occupation", "school_activity" => "School activity", "aspiration" => "Aspiration",
       "university_status" => "University", "university" => "School", "degree" => "Degree", "distinguished" => "Distinguished", "honors" => "Honors", "household" => "Household",
-      "traits" => "Traits", "skills" => "Skills",
+      "traits" => "Traits", "skills" => "Skills", "look" => "Page look",
       "notes" => "Notes", "id" => "ID from an export"
     },
     "households" => {

@@ -1,34 +1,8 @@
-/* The top of a Sim's page, and the lot page */
+/* Lot page */
 
-.hero.lot-hero { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); }
-.lot-heading { display: grid; gap: 6px; overflow-wrap: anywhere; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.lot-hero .chip { color: var(--text-heading); }
-.hero-actions { align-self: start; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.hero-actions .button { font-size: var(--size-body); }
 
-.identity-tile {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  background: var(--accent-teal-bg);
-  border-radius: 0;
-  color: var(--accent-teal-text);
-  font-family: var(--font-heading);
-  font-size: var(--size-stat);
-  font-weight: var(--weight-semibold);
-}
-
-.key-details { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); }
-.key-details dt { color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
-.key-details dd { margin: 0; color: var(--text-primary); font-weight: var(--weight-bold); }
-
-.stat-grid.stat-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.stat-grid-2 .stat { box-shadow: none; }
-.stat-grid-2 .stat dd { font-size: var(--size-modal-title); overflow-wrap: anywhere; }
-
-/* Two columns: the basics, then who's here */
+/* Two columns: the basics, then who's here. Sim pages use them too. */
 .lot-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.44fr); gap: 16px; }
 .lot-column { min-width: 0; display: grid; align-content: start; gap: 18px; }
 .build-choices { margin: 0; padding: 4px 0; display: flex; flex-wrap: wrap; gap: 12px 20px; border: 0; }
@@ -51,16 +25,6 @@
 
 .button-danger:hover { border-color: var(--danger-default); }
 
-@media (max-width: 899px) {
-  .hero.lot-hero { grid-template-columns: auto minmax(0, 1fr); }
-  .hero-actions { grid-column: 1 / -1; }
-}
-
 @media (max-width: 699px) {
   .lot-columns { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 599px) {
-  .hero.lot-hero { align-items: start; gap: var(--space-4); }
-  .identity-tile { width: 56px; height: 56px; border-radius: 0; font-size: var(--size-heading); }
 }

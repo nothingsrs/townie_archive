@@ -33,34 +33,6 @@
 
 .jump-link:hover { border-color: var(--border-strong); }
 
-/* The top of a Sim's page */
-.hero {
-  padding: 20px 22px;
-  display: grid;
-  gap: 6px;
-  background: var(--surface-hero);
-  border: 2px solid var(--border-strong);
-  border-radius: 0;
-  color: var(--text-heading);
-  font-size: var(--size-label-large);
-}
-
-.hero h1 { color: var(--text-primary); font-size: var(--size-display); }
-
-.stat-grid { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
-
-.stat {
-  padding: var(--space-3);
-  background: var(--surface-card);
-  border: 2px solid var(--border-strong);
-  border-radius: 0;
-  box-shadow: var(--shadow-card);
-}
-
-.stat dt { display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-semibold); }
-.stat dt i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
-.stat dd { margin: 4px 0 0; font-family: var(--font-heading); font-size: var(--size-stat); font-weight: var(--weight-semibold); line-height: 1.25; }
-
 /* One world */
 .world-totals { display: grid; gap: 18px; }
 .build-legend li { grid-template-columns: 96px minmax(0, 1fr) 30px; }
@@ -96,10 +68,6 @@
 .status-select:has(option[value="completed"]:checked) { background-color: var(--mint); color: var(--ink); }
 .status-select option { background: var(--surface-card); color: var(--text-primary); }
 
-@media (max-width: 899px) {
-  .stat-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
 /* On phones, each lot is a small block with its build status on the right */
 @media (max-width: 699px) {
   .lot-table.list-table:not(.world-list) tbody tr { min-height: 58px; padding: 9px 152px 9px var(--card-space); align-content: center; gap: 1px 0; }
@@ -112,9 +80,4 @@
   .lot-table .lot-value::before { content: ", "; white-space: pre; }
   .lot-table .lot-value { display: inline; margin-left: -0.25em; font-size: inherit; }
   .lot-table .status-select { min-height: 40px; }
-}
-
-@media (max-width: 599px) {
-  .hero h1 { font-size: var(--size-page-title); }
-  .stat-grid { gap: var(--space-3); }
 }

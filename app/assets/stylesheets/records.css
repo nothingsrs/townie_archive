@@ -52,6 +52,10 @@
 .facts dt { font-weight: var(--weight-bold); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
 
+.facts small { color: var(--text-muted); font-size: var(--size-caption); }
+.fact-add { color: var(--handwriting); }
+.fact-link { margin-left: 6px; font-size: var(--size-caption); }
+
 /* Amounts of money on cut paper */
 .money-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .money { position: relative; isolation: isolate; padding: 9px 14px 13px; color: var(--ink); }
@@ -93,11 +97,21 @@
 .photo :focus-visible { outline-color: var(--blue); }
 .photo .text-link { font-size: var(--size-caption); }
 .photo-note { color: var(--blue); font-family: var(--font-hand); font-size: 1.1875rem; line-height: 1.1; }
+.photo-note.photo-note-enemy { color: #c01722; font-size: 1.375rem; }
+.photo-note.photo-note-enemy::after { content: "!"; }
 .photo-note-main, .photo .unmet { color: var(--handwriting-on-paper); }
 .photo .unmet { font-size: var(--size-caption); }
 .photo small { color: #5a5a52; font-size: var(--size-caption); }
 
+/* A Sim's relationships */
+.relationship-group { display: grid; gap: 22px; }
+.relationship-group h3 { font-size: 1.25rem; }
+.relationships { gap: 22px; }
+.relationship-kinds { padding: 0; }
+
 /* Notes and descriptions on torn paper */
+.about-paper { width: 100%; }
+.about-paper .text-link { margin-top: 4px; display: inline-block; }
 .paper-heading { margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .paper-heading h2 { color: var(--handwriting-on-paper); font-family: var(--font-hand); font-size: 1.75rem; line-height: 1.1; }
 .paper-heading .text-link { flex: none; }
@@ -111,17 +125,20 @@
   .record-top { display: grid; justify-content: stretch; }
   .record-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .record-actions .button { padding-block: 9px; }
+  .record-actions-3 { grid-template-columns: 1fr auto auto; }
+  .record-actions-3 .button { padding-inline: 10px; }
   .record-heading { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .record-photo { width: min(290px, calc(100% - 24px)); margin-inline: auto; }
   .record-title { justify-items: center; text-align: center; }
   .record-title :is(.cutout, .chips) { justify-content: center; }
   .record-title .cutout { font-size: 2.375rem; }
   .record-title .cutout-word { justify-content: center; }
-  .world-about { text-align: left; }
+  :is(.world-about, .about-paper) { text-align: left; }
   .money-row { gap: 10px; }
   .money-row .money { padding-inline: 10px; }
   .money-row .money .text-link { right: 10px; }
   .money-row dd { font-size: 1.625rem; }
   .money-row .money-blank { font-size: 1.375rem; line-height: 1.36; }
+  .cutout.cutout-small { font-size: 1.1875rem; }
   .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
 }

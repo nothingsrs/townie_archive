@@ -1,17 +1,4 @@
-<div class="form-row">
-  <div class="field">
-    <%= form.label :first_name, "First name" %>
-    <%= form.text_field :first_name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. Odessa",
-          data: { new_household_target: "first", action: "new-household#suggest" } %>
-  </div>
-  <div class="field">
-    <%= form.label :last_name, "Last name (optional)" %>
-    <%= form.text_field :last_name, maxlength: 100, placeholder: "e.g. Hartwell",
-          data: { new_household_target: "last", action: "new-household#suggest" } %>
-  </div>
-</div>
-
-<div class="form-row">
+<div class="form-row form-row-3">
   <div class="field">
     <%= form.label :pronouns, "Pronouns (optional)" %>
     <%= form.text_field :pronouns, maxlength: 100, list: "pronoun-suggestions", autocomplete: "off", placeholder: "Choose or type your own" %>
@@ -21,9 +8,6 @@
     <%= form.label :age, "Age" %>
     <%= form.select :age, age_options, {}, data: { age_options_target: "age", action: "age-options#update" } %>
   </div>
-</div>
-
-<div class="form-row">
   <div class="field">
     <%= form.label :life_state, "Life state" %>
     <%= form.select :life_state, life_state_options(sim.life_state) %>

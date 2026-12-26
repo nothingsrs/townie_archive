@@ -1,19 +1,19 @@
-# Changes one card of a Sim's page from its own pop-up: career, university, household, notes, traits or skills.
+# Changes one card of a Sim's page from its own pop-up: the basics, university, household, notes, traits or skills.
 class SimSectionsController < ApplicationController
   include SidebarLayout
 
   SECTIONS = {
-    "career" => %i[career_id occupation school_activity_id aspiration_id],
+    "basics" => %i[age life_state pronouns career_id occupation school_activity_id aspiration_id],
     "university" => %i[university_status university degree_id distinguished honors school_activity_id],
     "household" => %i[household_choice new_household_name],
     "notes" => %i[notes],
     "traits" => [ trait_ids: [] ],
     "skills" => []
   }.freeze
-  TITLES = { "career" => "Change career and aspiration", "university" => "Change university",
-             "household" => "Change household", "notes" => "Edit notes",
+  TITLES = { "basics" => "Change the basics", "university" => "Change university",
+             "household" => "Change household", "notes" => "Change notes",
              "traits" => "Change traits", "skills" => "Change skills" }.freeze
-  NOTICES = { "career" => "Career and aspiration saved.", "university" => "University saved.",
+  NOTICES = { "basics" => "Changes saved.", "university" => "University saved.",
               "household" => "Household saved.", "notes" => "Notes saved.",
               "traits" => "Traits saved.", "skills" => "Skills saved." }.freeze
 

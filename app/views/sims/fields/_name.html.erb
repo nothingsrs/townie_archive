@@ -1,0 +1,12 @@
+<div class="form-row">
+  <div class="field">
+    <%= form.label :first_name, "First name" %>
+    <%= form.text_field :first_name, required: true, maxlength: 100, autofocus: true, placeholder: "e.g. Odessa",
+          data: { new_household_target: "first", action: "new-household#suggest" } %>
+  </div>
+  <div class="field">
+    <%= form.label :last_name, "Last name (optional)" %>
+    <%= form.text_field :last_name, maxlength: 100, placeholder: "e.g. Hartwell",
+          data: { new_household_target: "last", action: "new-household#suggest" } %>
+  </div>
+</div>

@@ -294,4 +294,14 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
     patch reset_save_lot_url(@lot)
     assert_equal apartment, @lot.reload.lot_type
   end
+
+  test "an ordinary lot can't become an apartment" do
+    apartment = LotType.create!(name: "Apartment", category: "Housing", residential: true)
+    get basics_save_lot_url(@lot), headers: MODAL
+    assert_select "dialog option", text: "Apartment", count: 0
+
+    patch save_lot_url(@lot), headers: MODAL, params: { popup: "basics", save_lot: { lot_type_id: apartment.id } }
+    assert_response :unprocessable_content
+    assert_equal lot_types(:residential), @lot.reload.lot_type
+  end
 end

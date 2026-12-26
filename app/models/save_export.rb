@@ -89,12 +89,12 @@ class SaveExport
         sim.career&.name || "No career", sim.aspiration&.name, household_names[sim.household_id], sim.notes,
         sim.occupation, sim.school_activity&.name, sim.university_status.humanize, sim.university_name,
         sim.degree&.name, yes_no(sim.distinguished?), yes_no(sim.honors?),
-        list(sim.traits.map(&:name)), list(sim.sim_skills.map { |row| "#{row.skill.name} #{row.level}" }), sim.id ]
+        list(sim.traits.map(&:name)), list(sim.sim_skills.map { |row| "#{row.skill.name} #{row.level}" }), sim.look_summary, sim.id ]
     end
 
     [ [ "First name", "Last name", "Pronouns", "Age", "Life state", "Career", "Aspiration",
         "Household", "Notes", "Occupation", "School activity", "University", "School", "Degree", "Distinguished", "Honors",
-        "Traits", "Skills", "ID" ], *rows ]
+        "Traits", "Skills", "Page look", "ID" ], *rows ]
   end
 
   # Each pair once, reading "Sim is Other Sim's Relationship": Cosima Hartwell · Child · Odessa Hartwell

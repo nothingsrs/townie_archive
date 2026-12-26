@@ -1,0 +1,14 @@
+<%# Links to the Sims before and after this one. See Sim#webring. %>
+<% if (ring = sim.webring) %>
+  <nav class="polaroid webring" aria-labelledby="webring-name">
+    <span class="tape tape-left"></span>
+    <span class="tape tape-right"></span>
+    <p id="webring-name">This page belongs to the <%= ring[:name] %> webring</p>
+    <ul>
+      <li><%= link_to "Previous: #{ring[:previous].first_name}", ring[:previous], rel: "prev" %></li>
+      <li><%= link_to "Random Sim", random_sim_path(sim), data: { turbo_prefetch: false } %></li>
+      <% if sim.household %><li><%= link_to "See the whole household", sim.household %></li><% end %>
+      <li><%= link_to "Next: #{ring[:next].first_name}", ring[:next], rel: "next" %></li>
+    </ul>
+  </nav>
+<% end %>

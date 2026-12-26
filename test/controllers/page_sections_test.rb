@@ -12,12 +12,13 @@ class PageSectionsTest < ActionDispatch::IntegrationTest
 
   test "every Sim card links to its own pop-up" do
     get sim_url(@odessa)
-    %w[career university household notes].each do |section|
+    %w[basics university household notes].each do |section|
       assert_select "a[href='#{edit_sim_section_path(@odessa, section)}']", minimum: 1
     end
 
-    get edit_sim_section_url(@odessa, "career"), headers: MODAL
-    assert_select "dialog h2", "Change career and aspiration"
+    get edit_sim_section_url(@odessa, "basics"), headers: MODAL
+    assert_select "dialog h2", "Change the basics"
+    assert_select "dialog select[name='sim[age]']"
     assert_select "dialog select[name='sim[career_id]']"
     assert_select "dialog input[name='sim[first_name]']", 0
   end
@@ -31,7 +32,7 @@ class PageSectionsTest < ActionDispatch::IntegrationTest
   test "a Sim without a household chooses one from the card, not Edit" do
     @odessa.update!(household: nil)
     get sim_url(@odessa)
-    assert_select ".card:has(h2:contains('Household')) .empty-state a[href='#{edit_sim_section_path(@odessa, "household")}']", "Choose household"
+    assert_select ".facts a[href='#{edit_sim_section_path(@odessa, "household")}']", "Choose a household"
 
     get edit_sim_section_url(@odessa, "household"), headers: MODAL
     assert_select "dialog select[name='sim[household_choice]']"
@@ -41,7 +42,7 @@ class PageSectionsTest < ActionDispatch::IntegrationTest
   end
 
   test "an unknown card, or opening one by its address, goes back to the page" do
-    get edit_sim_section_url(@odessa, "career")
+    get edit_sim_section_url(@odessa, "basics")
     assert_redirected_to sim_url(@odessa)
 
     get edit_sim_section_url(@odessa, "nonsense"), headers: MODAL

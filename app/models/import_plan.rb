@@ -153,7 +153,8 @@ class ImportPlan
       university: choice(row, "university", "School", universities), degree: choice(row, "degree", "Degree", degrees),
       distinguished: row["distinguished"] ? yes?(row, "distinguished", "Distinguished") : false,
       honors: row["honors"] ? yes?(row, "honors", "Honors") : false,
-      aspiration: choice(row, "aspiration", "Aspiration", aspirations), notes: row["notes"]
+      aspiration: choice(row, "aspiration", "Aspiration", aspirations), notes: row["notes"],
+      **Sim.look_from(row["look"])
     )
     return unless valid?(row, sim)
 

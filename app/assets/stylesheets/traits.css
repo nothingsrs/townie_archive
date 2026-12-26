@@ -1,35 +1,40 @@
 /* Tabs, like the import pop-up's: a track with the open tab raised */
 .tab-picker { padding: 4px; display: flex; gap: 4px; background: var(--surface-card); border: 1.5px solid var(--border-strong); border-radius: 0; }
 .tab-picker > * { flex: 1; padding: 8px 12px; background: none; border: 0; border-radius: 0; color: var(--text-muted); font: inherit; font-size: var(--size-small); font-weight: var(--weight-bold); text-align: center; text-decoration: none; cursor: pointer; }
-.tab-picker > [aria-selected="true"], .tab-picker > [aria-current] { background: var(--yellow); color: var(--ink); }
+.tab-picker > :is([aria-selected="true"], [aria-pressed="true"], [aria-current]) { background: var(--yellow); color: var(--ink); }
 .tab-picker > :focus-visible { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
 
 /* The trait picker */
 .trait-picker { display: grid; gap: var(--space-4); }
 .trait-panel { display: grid; gap: var(--space-4); }
 .trait-panel[hidden], .trait-group[hidden] { display: none; }
-.trait-group h3, .trait-list h3 { margin: 0 0 var(--space-2); color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
+.trait-group h3 { margin: 0 0 var(--space-2); font-family: var(--font-body); font-size: var(--size-small); font-weight: var(--weight-bold); }
 .choice-chips.trait-chips { max-height: none; padding: 0; }
 .trait-details summary { cursor: pointer; font-weight: var(--weight-bold); }
 .trait-details[open] summary { margin-bottom: var(--space-3); }
 
-/* The Traits card on a Sim's page */
-.trait-list + .trait-list { margin-top: var(--space-4); }
-.chip-row { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; }
+/* Traits on a Sim's page */
+.traits-paper { --paper: var(--lilac); }
+.traits-paper h3 { margin-top: 8px; color: var(--handwriting-on-paper); font-family: var(--font-hand); font-size: 1.5rem; line-height: 1.1; }
 
-/* The Skills card and the All skills pop-up */
-.skill-rows { margin: 0; padding: 0; display: grid; gap: var(--space-4); list-style: none; }
-.skill-row { display: grid; gap: var(--space-2); }
-.skill-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
-.skill-row .level-bar { display: flex; gap: 4px; }
-.skill-row .level-bar i.filled { background: var(--accent-green-text); }
+/* The Skills card and the All skills pop-up: a tick for each level */
+.skill-rows { margin: 0; padding: 0; display: grid; gap: 11px; list-style: none; }
+.skill-row { position: relative; display: grid; grid-template-columns: minmax(0, 92px) minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; font-size: var(--size-small); overflow-wrap: anywhere; }
+.skill-row .level-ticks { display: flex; flex-wrap: wrap; gap: 5px; }
+.skill-row .step-mark-done::before { background: var(--link); }
+.skill-row-maxed .step-mark-done::before { background: var(--handwriting); }
 .skills-card > .text-link { justify-self: start; }
 
 /* Change skills */
 .skill-picker { display: grid; gap: var(--space-5); }
 .skill-picker-group { display: grid; gap: var(--space-3); }
-.skill-picker-group h3 { margin: 0; color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
+.skill-picker-group h3 { font-size: var(--size-card-title); }
 .skill-choices { margin: 0; padding: 0; display: grid; gap: var(--space-2); list-style: none; }
 .skill-choice { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; align-items: center; gap: var(--space-3); }
 .skill-choice[hidden] { display: none; }
 .skill-choice select { width: 100%; }
+
+@media (max-width: 599px) {
+  .skill-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .skill-row .level-ticks { grid-column: 1 / -1; grid-row: 2; }
+}

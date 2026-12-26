@@ -171,7 +171,9 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
 
   test "a Sim's page shows their dynasty, or lets them join one" do
     get sim_url(@odessa)
-    assert_select "h3", "Hartwell Legacy"
+    assert_select ".row-list a", "Hartwell Legacy"
+    patch dynasty_member_url(@dynasty, @odessa), params: { from: "sim", dynasty_membership: { role: "head" } }
+    assert_redirected_to sim_url(@odessa)
     get sim_url(@mira)
     assert_select ".empty-state strong", "No dynasty"
 

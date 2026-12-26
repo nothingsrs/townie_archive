@@ -73,11 +73,11 @@ class SimsControllerTest < ActionDispatch::IntegrationTest
     get sim_url(@sim)
     assert_response :success
     assert_select "h1", "Odessa Hartwell"
-    assert_select "dd", "Education"
+    assert_select ".facts dd", /Education/
     assert_select "dd a", "Willow Fen"
 
     get sim_url(sims(:mira))
-    assert_select ".empty-state strong", "No household"
+    assert_select ".facts a", "Choose a household"
   end
 
   test "cannot see, change or delete another player's Sim" do
@@ -117,11 +117,11 @@ class SimsControllerTest < ActionDispatch::IntegrationTest
   test "edits a Sim" do
     get edit_sim_url(@sim), headers: MODAL
     assert_select "dialog input[name='sim[first_name]']"
-    assert_select "dialog select[name='sim[career_id]']", 0, "career changes from its card"
+    assert_select "dialog select[name='sim[age]']", 0, "age and career change from The basics"
 
-    patch sim_section_url(@sim, "career"), params: { sim: { career_id: careers(:self_employed).id, occupation: "Florist" } }
+    patch sim_section_url(@sim, "basics"), params: { sim: { career_id: careers(:self_employed).id, occupation: "Florist" } }
     get sim_url(@sim)
-    assert_select "dd", "Florist"
+    assert_select ".facts dd", /Florist\s+Self-Employed/
   end
 
   test "asks before deleting, then deletes" do

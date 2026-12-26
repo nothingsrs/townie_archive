@@ -12,9 +12,10 @@
     <%= hidden_field_tag :from_household, "yes", id: nil %>
   <% end %>
 
-  <%= render "sims/fields/identity", form: form, sim: sim %>
+  <%= render "sims/fields/name", form: form, sim: sim %>
 
   <% if adding %>
+    <%= render "sims/fields/details", form: form, sim: sim %>
     <%= render "sims/fields/career", form: form, sim: sim %>
     <details class="trait-details">
       <summary>Traits (optional)</summary>
@@ -22,12 +23,7 @@
     </details>
     <%= render "sims/fields/university", form: form, sim: sim %>
     <%= render "sims/fields/household", form: form, sim: sim %>
-  <% end %>
-
-  <% if adding %>
     <%= render "sims/fields/notes", form: form, sim: sim %>
-  <% else %>
-    <p class="dialog-hint">Change career, traits, university, household and notes from the Sim's page.</p>
   <% end %>
 
   <div class="dialog-actions">

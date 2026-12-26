@@ -21,7 +21,7 @@ class SmallBusinessesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to sim_url(@odessa)
     get sim_url(@odessa)
     assert_select "strong", "Silver Thread"
-    assert_select "small", "Boutique · No home yet"
+    assert_select "small", "Boutique, no home yet"
   end
 
   test "adds and edits a business from a venue's page" do

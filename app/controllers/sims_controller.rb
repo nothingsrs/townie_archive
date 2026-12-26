@@ -47,6 +47,11 @@ class SimsController < ApplicationController
     end
   end
 
+  # Somebody else in the same save, for the Random Sim link
+  def random
+    redirect_to @sim.game_save.sims.where.not(id: @sim.id).order(Arel.sql("RANDOM()")).first || @sim
+  end
+
   def confirm_destroy
     redirect_to @sim unless turbo_frame_request?
   end

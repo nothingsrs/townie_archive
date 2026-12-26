@@ -5,7 +5,7 @@
         <%= form.label :dynasty_id, "Dynasty" %>
         <%= form.select :dynasty_id, @dynasties.map { |dynasty| [ dynasty.name, dynasty.id ] },
               { include_blank: "Choose a dynasty" }, required: true, aria: { describedby: "dynasty-hint" } %>
-        <small id="dynasty-hint">They join with the Member role. You can change it on the dynasty's page.</small>
+        <small id="dynasty-hint">They join with the Member role. You can change it on their page or the dynasty's.</small>
       </div>
 
       <div class="dialog-actions">

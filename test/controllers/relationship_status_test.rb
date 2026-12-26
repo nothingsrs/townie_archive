@@ -9,21 +9,21 @@ class RelationshipStatusTest < ActionDispatch::IntegrationTest
 
   test "the header shows the partner from the Relationships card, or Single" do
     get sim_url(@odessa)
-    assert_select ".key-details dt", "Relationship status"
-    assert_select ".key-details dd", "Single"
+    assert_select ".facts dt", "Relationship status"
+    assert_select ".facts dd", "Single"
 
     Relationship.create!(sim: @odessa, other_sim: @alden, relationship_type: relationship_types(:spouse))
     get sim_url(@odessa)
-    assert_select ".key-details dt", "Husband"
-    assert_select ".key-details dd a[href='#{sim_path(@alden)}']", "Alden Hartwell"
+    assert_select ".facts dt", "Husband"
+    assert_select ".facts dd a[href='#{sim_path(@alden)}']", "Alden Hartwell"
     get sim_url(@alden)
-    assert_select ".key-details dt", "Wife"
+    assert_select ".facts dt", "Wife"
   end
 
   test "children don't show a status" do
     @odessa.update!(age: "child")
     get sim_url(@odessa)
-    assert_select ".key-details dt", { text: "Relationship status", count: 0 }
+    assert_select ".facts dt", { text: "Relationship status", count: 0 }
   end
 
   test "the list and filter use relationships, and the form has no status menu" do

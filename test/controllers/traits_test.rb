@@ -29,9 +29,9 @@ class TraitsTest < ActionDispatch::IntegrationTest
   test "the card shows both groups, and Change traits saves only traits" do
     @odessa.update!(trait_ids: [ traits(:bookworm).id, traits(:long_lived).id ])
     get sim_url(@odessa)
-    assert_select ".trait-list h3", "Personality/CAS · 1 of 3"
-    assert_select ".trait-list h3", "Reward and other traits"
-    assert_select ".chip-row li", "Long Lived"
+    assert_select ".traits-paper h2", "Personality/CAS"
+    assert_select ".traits-paper p", "Bookworm (1 of 3)"
+    assert_select ".traits-paper h3 + p", "Long Lived"
 
     get edit_sim_section_url(@odessa, "traits"), headers: MODAL
     assert_select "dialog [role=tab]", 2
@@ -45,7 +45,7 @@ class TraitsTest < ActionDispatch::IntegrationTest
     patch sim_section_url(@odessa, "traits"), params: { sim: { trait_ids: [ "" ] } }
     assert_empty @odessa.reload.traits
     get sim_url(@odessa)
-    assert_select ".empty-state a", "Choose traits"
+    assert_select ".traits-paper a", "Choose traits"
   end
 
   test "too many traits gets a reminder that can be dismissed, not a block" do

@@ -10,6 +10,15 @@ class Sim < ApplicationRecord
   # Suggestions only. Players can type their own.
   PRONOUNS = [ "She / her", "He / him", "They / them" ].freeze
 
+  # What each part of a Sim's page can look like. The first choice of each is the standard one, and the CSS is in looks.css.
+  LOOKS = {
+    look_colors: { "standard" => "Standard", "grape" => "Grape", "cherry" => "Cherry", "forest" => "Forest",
+                   "ocean" => "Ocean", "sunset" => "Sunset", "midnight" => "Midnight", "cocoa" => "Cocoa" },
+    look_background: { "dots" => "Dots", "checks" => "Checks", "stripes" => "Stripes", "stars" => "Stars",
+                       "hearts" => "Hearts", "diamonds" => "Diamonds", "bricks" => "Bricks", "plain" => "Plain" },
+    look_letters: { "cutout" => "Cut-out", "typewriter" => "Typewriter", "bubble" => "Bubble", "handwritten" => "Handwritten" }
+  }.freeze
+
   belongs_to :game_save
   belongs_to :household, optional: true
   belongs_to :career, optional: true
@@ -71,6 +80,7 @@ class Sim < ApplicationRecord
   validates :first_name, presence: true
   validates :first_name, :last_name, :pronouns, :occupation, length: { maximum: 100 }
   validates :life_state, inclusion: { in: LIFE_STATES }
+  LOOKS.each { |part, choices| validates part, inclusion: { in: choices.keys } }
   validates :career, presence: true, if: :career_id
   validates :school_activity, presence: true, if: :school_activity_id
   validate :jobs_and_activities_in_their_place
@@ -247,6 +257,29 @@ class Sim < ApplicationRecord
 
   def age_plural
     { "child" => "children" }.fetch(age) { age.humanize.downcase.pluralize }
+  end
+
+  # "Grape, Stars, Bubble" for exports, or nothing for the standard look
+  def look_summary
+    names = LOOKS.map { |part, choices| choices[self[part]] }
+    names.join(", ") unless names == LOOKS.values.map { |choices| choices.values.first }
+  end
+
+  # Reads a summary back from an export. Anything it doesn't know stays standard.
+  def self.look_from(summary)
+    names = summary.to_s.split(",").map { |name| Import.simplify(name) }
+    LOOKS.transform_values { |choices| choices.keys.find { |key| Import.simplify(choices[key]).in?(names) } }.compact
+  end
+
+  # Who comes before and after this Sim, for the links at the bottom of their page. It goes round in a circle:
+  # everyone in their household, or the whole save for a Sim who lives alone. Nothing for the only Sim in a save.
+  def webring
+    housemates = household ? household.sims.by_name.to_a : []
+    ring = housemates.many? ? housemates : game_save.sims.by_name.select(:id, :first_name, :last_name).to_a
+    return unless ring.many?
+
+    place = ring.index { |sim| sim.id == id }
+    { name: (housemates.many? ? household : game_save).name, previous: ring[place - 1], next: ring[(place + 1) % ring.size] }
   end
 
   def grown_up? = age.in?(GROWN_UP)

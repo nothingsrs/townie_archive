@@ -13,8 +13,8 @@ class UniversityTest < ActionDispatch::IntegrationTest
 
     follow_redirect!
     assert_select "h2", "University"
-    assert_select ".stat", /School\s+Foxbury Institute/
-    assert_select ".stat", /Degree\s+Physics\s+Distinguished/
+    assert_select ".facts div", /School\s*Foxbury Institute/
+    assert_select ".facts div", /Degree\s*Physics\s+Distinguished/
 
     @odessa.update!(university: "britechester")
     assert_not @odessa.distinguished, "Physics isn't distinguished at Britechester"
@@ -34,14 +34,14 @@ class UniversityTest < ActionDispatch::IntegrationTest
     assert_equal soccer, @odessa.school_activity
 
     get sim_url(@odessa)
-    assert_select ".stat", /University activity\s+Soccer Team Player/
+    assert_select ".facts div", /Activity\s*Soccer Team Player/
 
     @odessa.update!(university_status: "graduated", honors: true)
     assert @odessa.honors
     assert_nil @odessa.school_activity, "only students have a university activity"
 
     get sim_url(@odessa)
-    assert_select ".stat", /University activity\s+None\s+Only while enrolled/
+    assert_select ".facts dt", text: "Activity", count: 0
   end
 
   test "a Sim younger than a young adult isn't at university" do
@@ -51,7 +51,7 @@ class UniversityTest < ActionDispatch::IntegrationTest
 
     get sim_url(mira)
     assert_select "h2", text: "University", count: 0
-    assert_select ".stat", /After-school activity/
+    assert_select ".facts dt", "After-school activity"
   end
 
   test "the form has the university fields, the list filters by them, and the dashboard counts students" do

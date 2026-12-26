@@ -39,7 +39,7 @@ class SaveLot < ApplicationRecord
   validates :value, allow_nil: true,
                     numericality: { only_integer: true, in: 0..MAX_VALUE }
   validate :lot_can_be_edited, on: :update
-  validate :apartment_stays_an_apartment, on: :update, if: :lot_type_id_changed?
+  validate :apartments_are_fixed, on: :update, if: :lot_type_id_changed?
   validate :everyone_keeps_a_home, on: :update, if: :lot_type_id_changed?
   validate :owner_is_in_the_same_save, if: -> { owner_id && owner_id_changed? }
 
@@ -115,8 +115,11 @@ class SaveLot < ApplicationRecord
   end
 
   # Going back to the game's own type is fine, for apartments that were changed before this rule
-  def apartment_stays_an_apartment
-    errors.add(:base, "The game doesn't let apartments change lot type") if fixed_type? && lot_type_id != lot.lot_type_id
+  def apartments_are_fixed
+    return if lot_type_id == lot.lot_type_id
+
+    errors.add(:base, "The game doesn't let apartments change lot type") if fixed_type?
+    errors.add(:base, "The game doesn't let other lots become apartments") if lot_type&.apartment?
   end
 
   def everyone_keeps_a_home

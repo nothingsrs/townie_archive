@@ -22,9 +22,9 @@ module DynastiesHelper
     end
   end
 
-  # "Generation 3 · 8 members"
+  # "Generation 3, 8 members"
   def dynasty_summary(dynasty)
-    "Generation #{dynasty.generation} · #{pluralize(dynasty.dynasty_memberships.size, "member")}"
+    "Generation #{dynasty.generation}, #{pluralize(dynasty.dynasty_memberships.size, "member")}"
   end
 
   # Each ideal keeps the same color everywhere

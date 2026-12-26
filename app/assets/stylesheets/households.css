@@ -9,12 +9,11 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 .text-link-danger { color: var(--danger-default); }
 
 /* Stylesheets load from A to Z, so these name both classes to win over .chip in layout.css */
-.chip.chip-green, .lot-hero .chip.chip-green { background: var(--mint); border-color: var(--ink); color: var(--ink); }
-.chip.chip-teal, .lot-hero .chip.chip-teal { background: var(--sky); border-color: var(--ink); color: var(--ink); }
-.chip.chip-purple, .lot-hero .chip.chip-purple { background: var(--lilac); border-color: var(--ink); color: var(--ink); }
-.chip.chip-yellow, .lot-hero .chip.chip-yellow { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
-.chip.chip-pink, .lot-hero .chip.chip-pink { background: var(--light-pink); border-color: var(--ink); color: var(--ink); }
-.identity-tile.identity-tile-pink { background: var(--accent-pink-bg); color: var(--accent-pink-text); }
+.chip.chip-green { background: var(--mint); border-color: var(--ink); color: var(--ink); }
+.chip.chip-teal { background: var(--sky); border-color: var(--ink); color: var(--ink); }
+.chip.chip-purple { background: var(--lilac); border-color: var(--ink); color: var(--ink); }
+.chip.chip-yellow { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+.chip.chip-pink { background: var(--light-pink); border-color: var(--ink); color: var(--ink); }
 
 /* Two cards side by side, the first one wider */
 .card-row { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; }
@@ -37,15 +36,6 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 .empty-state p { color: var(--text-muted); font-size: var(--size-small); }
 .empty-state .button { margin-top: var(--space-1); }
 
-.home-summary { display: grid; justify-items: start; gap: var(--space-2); overflow-wrap: anywhere; }
-.home-summary h3 { font-size: var(--size-heading); font-weight: var(--weight-medium); }
-
-.stat .stat-note, .stat-grid-2 .stat .stat-note {
-  color: var(--accent-green-text);
-  font-family: var(--font-body);
-  font-size: var(--size-caption);
-  font-weight: var(--weight-bold);
-}
 
 /* Pets, units and rentals */
 .row-list { padding: 0; list-style: none; }
@@ -81,7 +71,6 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 .level dd { margin: 0; }
 .level .level-ticks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 5px; }
 .level + .level .step-mark-done::before { background: light-dark(#1f7a4d, #8fe3b0); }
-.level-bar i { flex: 1; height: 8px; border-radius: 0; background: var(--surface-track); }
 .dynasty-values { display: grid; grid-template-columns: 1fr auto; gap: 7px 10px; }
 .dynasty-values > :is(ul, p) { grid-column: 1 / -1; }
 .dynasty-values h3 { font-family: var(--font-body); font-size: var(--size-small); font-weight: var(--weight-bold); }
@@ -121,6 +110,7 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 .move-household legend { padding: 0 6px; font-weight: var(--weight-bold); }
 .dialog:has(.form-wide) { width: 640px; }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-4); }
+.form-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dialog-remove { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
 
 @media (max-width: 699px) {
@@ -132,5 +122,5 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
   .row-list .requirement { grid-template-columns: minmax(0, 1fr); }
   .row-list-wide li { flex-wrap: wrap; }
   .row-list-wide div { flex-basis: 100%; }
-  .form-row, .stat-grid.stat-grid-2.stat-grid-stack { grid-template-columns: minmax(0, 1fr); }
+  .form-row, .form-row-3 { grid-template-columns: minmax(0, 1fr); }
 }

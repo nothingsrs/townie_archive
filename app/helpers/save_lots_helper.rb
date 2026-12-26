@@ -5,8 +5,9 @@ module SaveLotsHelper
     "Parks and community", "World-specific", "Pack venues"
   ].freeze
 
+  # Apartments are left out, because the game doesn't let other lots become one
   def lot_type_options(selected)
-    groups = LotType.order(:name).group_by(&:category)
+    groups = LotType.where.not(name: LotType::APARTMENT).or(LotType.where(id: selected)).order(:name).group_by(&:category)
                     .sort_by { |category, _| LOT_TYPE_CATEGORIES.index(category) || LOT_TYPE_CATEGORIES.size }
                     .map { |category, types| [ category, types.map { |type| [ type.name, type.id ] } ] }
 
