@@ -19,6 +19,8 @@ module TownieArchive
     # Browsers shrink photos before they're uploaded, so the server never needs to open them.
     config.active_storage.analyzers = []
 
+    config.active_storage.variant_processor = :disabled
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
