@@ -1,8 +1,16 @@
 <div class="form-row form-row-3">
-  <div class="field">
+  <%# A menu that also takes typed answers. A real select can't, and the browser's own suggestions can't be styled. %>
+  <div class="field suggestions" data-controller="suggestions" data-action="focusout->suggestions#leave">
     <%= form.label :pronouns, "Pronouns (optional)" %>
-    <%= form.text_field :pronouns, maxlength: 100, list: "pronoun-suggestions", autocomplete: "off", placeholder: "Choose or type your own" %>
-    <datalist id="pronoun-suggestions"><%= options_for_select(Sim::PRONOUNS) %></datalist>
+    <%= form.text_field :pronouns, maxlength: 100, autocomplete: "off", placeholder: "Choose or type",
+          role: "combobox", aria: { expanded: false, controls: "pronoun-suggestions", autocomplete: "list" },
+          data: { suggestions_target: "input", action: "click->suggestions#open input->suggestions#filter keydown->suggestions#keys" } %>
+    <ul id="pronoun-suggestions" class="suggestion-list" role="listbox" aria-label="Pronouns" data-suggestions-target="list" hidden>
+      <% Sim::PRONOUNS.each_with_index do |pronouns, index| %>
+        <li id="pronoun-suggestion-<%= index %>" role="option" aria-selected="false" data-suggestions-target="option"
+            data-action="mousedown->suggestions#keepFocus click->suggestions#choose"><%= pronouns %></li>
+      <% end %>
+    </ul>
   </div>
   <div class="field">
     <%= form.label :age, "Age" %>

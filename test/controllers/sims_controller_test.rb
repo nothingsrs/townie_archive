@@ -114,6 +114,16 @@ class SimsControllerTest < ActionDispatch::IntegrationTest
     assert_select "dialog .form-errors"
   end
 
+  test "pronouns have suggestions, and take any other answer" do
+    get new_sim_url, headers: MODAL
+    assert_select "dialog input[name='sim[pronouns]'][role=combobox]", 1
+    assert_equal Sim::PRONOUNS, css_select("dialog #pronoun-suggestions [role=option]").map(&:text)
+    assert_select "datalist", 0
+
+    post sims_url, params: { sim: { first_name: "Pip", age: "adult", pronouns: "Ze / zir" } }
+    assert_equal "Ze / zir", Sim.find_by!(first_name: "Pip").pronouns
+  end
+
   test "edits a Sim" do
     get edit_sim_url(@sim), headers: MODAL
     assert_select "dialog input[name='sim[first_name]']"

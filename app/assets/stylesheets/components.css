@@ -23,7 +23,7 @@
 .field small { color: var(--text-muted); font-size: var(--size-caption); }
 
 /* A flat arrow, so dropdowns look the same in every browser */
-.field select, .fix-form select, .column-match select {
+.field select, .fix-form select, .column-match select, .suggestions input {
   appearance: none;
   padding-right: 32px;
   background-image: linear-gradient(45deg, transparent 50%, var(--border-field) 50%), linear-gradient(-45deg, transparent 50%, var(--border-field) 50%);
@@ -63,6 +63,17 @@
   select optgroup option { font-family: var(--font-body); }
   select :is(option, optgroup)[hidden] { display: none; }
 }
+
+/* The same menu for a box that also takes typed answers */
+.suggestions { position: relative; }
+.suggestion-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; min-width: 100%; margin: 0; padding: 0; background: var(--surface-card); border: 2px solid var(--border-strong); box-shadow: 4px 4px 0 var(--shadow-paper); list-style: none; }
+.suggestion-list[hidden], .suggestion-list [hidden] { display: none; }
+.suggestion-list li { min-height: 36px; padding: 7px 12px; display: flex; align-items: center; gap: 8px; font-size: var(--size-small); white-space: nowrap; cursor: pointer; }
+.suggestion-list li:nth-of-type(even) { background: var(--surface-field-raised); }
+.suggestion-list li:is(:hover, .highlighted) { background: var(--sky); color: var(--ink); }
+.suggestion-list li[aria-selected="true"] { background: var(--yellow); color: var(--ink); font-weight: var(--weight-bold); }
+.suggestion-list li[aria-selected="true"]::after { content: "\2713" / ""; margin-left: auto; }
+.suggestion-list li[aria-selected="true"].highlighted { box-shadow: inset 0 0 0 2px var(--ink); }
 
 /* Tick boxes get a hand-drawn X, and round ones get a dot */
 .checkbox input {
