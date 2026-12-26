@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
-  <style>
-    .ink { fill: #1f3d2b; stroke: #1f3d2b; }
-    .paper { fill: #ffffff; stroke: #1f3d2b; }
-    @media (prefers-color-scheme: dark) {
-      .ink { fill: #c8ebd4; stroke: #c8ebd4; }
-      .paper { fill: #f2eee6; stroke: #c8ebd4; }
-    }
-  </style>
-  <!-- The Album mark, simplified for browser tabs: one framed photo of a home -->
-  <rect class="paper" x="6" y="6" width="52" height="52" rx="10" stroke-width="5" />
-  <rect x="14" y="14" width="36" height="28" rx="4" fill="#5bc27a" />
-  <path class="ink" d="M22 34 L32 25 L42 34 V42 H22 Z" stroke-width="3" stroke-linejoin="round" />
+  <!-- The Album mark, simplified for browser tabs: one framed photo of a home. The white edge keeps it clear on dark tabs. -->
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="#fff" />
+  <rect x="8" y="8" width="48" height="48" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="5" />
+  <rect x="15" y="15" width="34" height="27" rx="3" fill="#ff4f8b" />
+  <path d="M23 34l9-8 9 8v8H23Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round" />
 </svg>

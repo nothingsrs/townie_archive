@@ -1,82 +1,110 @@
-/* Plumbob Archive design tokens, from the "Tokens" variables and text styles in Figma.
-   light-dark(a, b) uses a in light mode (Paper) and b in dark mode (Paper dark). */
+/* Townie Archive design tokens, from the "Redesign - Old internet" page in Figma.
+   light-dark(a, b) uses a in light mode (white paper) and b in dark mode (black paper, white ink). */
 
 :root {
   color-scheme: light dark; /* follow the visitor's system setting */
 
-  /* Surfaces */
-  --surface-page: light-dark(#fdfbf7, #1c1a17);
-  --surface-sidebar: light-dark(#f6f1e6, #141210);
-  --surface-card: light-dark(#ffffff, #262320);
-  --surface-field: light-dark(#fefdfa, #2d2925);
-  --surface-field-raised: light-dark(#fcfaf5, #322d28);
-  --surface-track: light-dark(#f2ecdf, #3a352e);
-  --surface-hero: light-dark(#f1f7eb, #1e2a21);
-  --surface-scroll-thumb: light-dark(#ddd4bf, #5a5346);
+  /* The palette. Stickers, tape and colored paper look the same in light and dark mode. */
+  --ink: #1a1a1a;
+  --blue: #0a3fa8;
+  --mid-blue: #5c8df0;
+  --pink: #ff4f8b;
+  --yellow: #ffe14a;
+  --sky: #9be0f2;
+  --mint: #8fe3b0;
+  --lilac: #cdb8ff;
+  --light-pink: #ffb0cb;
+  --peach: #ffc78a;
 
-  /* Borders */
-  --border-default: light-dark(#ece5d5, #3c372f);
-  --border-strong: light-dark(#d8c9ad, #4a453c);
-  --border-field: light-dark(#bfac88, #665d4f);
+  /* The dotted background behind the page */
+  --backdrop: light-dark(#0a3fa8, #031539);
+  --backdrop-dots: light-dark(#2e66d6, #0a2f7e);
+
+  /* Surfaces */
+  --surface-page: light-dark(#f1f1ee, #17171b);
+  --surface-sidebar: light-dark(#ffffff, #26262c);
+  --surface-card: light-dark(#ffffff, #26262c);
+  --surface-field: light-dark(#ffffff, #1d1d22);
+  --surface-field-raised: light-dark(#ecece6, #303038);
+  --surface-track: light-dark(#e2e2db, #3a3a43);
+  --surface-hero: light-dark(#ffffff, #26262c);
+  --surface-scroll-thumb: light-dark(#b8b8b0, #5a5a64);
+
+  /* Black title bars, which turn cream in dark mode */
+  --bar: light-dark(#1a1a1a, #ece9dd);
+  --bar-text: light-dark(#ffffff, #1a1a1a);
+  --bar-muted: light-dark(#d5d5cf, #45454f);
+
+  /* Borders: strong is the ink around cards and boxes, default is the thin line inside them */
+  --border-default: light-dark(#c9c9c1, #45454f);
+  --border-strong: light-dark(#1a1a1a, #ece9dd);
+  --border-field: light-dark(#1a1a1a, #ece9dd);
 
   /* Text */
-  --text-primary: light-dark(#2b2a33, #f2eee6);
-  --text-muted: light-dark(#6b6355, #b5ac9d);
-  --text-heading: light-dark(#1f3d2b, #c8ebd4);
-  --text-on-accent: #1f3d2b;
+  --text-primary: light-dark(#1a1a1a, #ece9dd);
+  --text-muted: light-dark(#5a5a52, #b9b8ae);
+  --text-heading: light-dark(#1a1a1a, #ece9dd);
+  --text-on-accent: #1a1a1a;
+  --link: light-dark(#0a3fa8, #9be0f2);
+  --highlighter: light-dark(#ffe14a, #7a5c00); /* behind page titles */
+  --handwriting: light-dark(#b0124f, #ffb0cb);
+  --handwriting-on-paper: #b0124f; /* on colored paper, which stays light in dark mode */
 
-  /* Accents: base for fills, -text for readable text, -bg for soft backgrounds */
-  --accent-green: #5bc27a;
-  --accent-green-hover: light-dark(#4bae6c, #6fd08b);
-  --accent-green-text: light-dark(#247a47, #86d9a2);
-  --accent-green-soft-text: light-dark(#bde9cb, #1f6b3e);
-  --accent-green-bg: light-dark(#e3f5e8, #1f3a2a);
+  /* Accents: base for fills, -text for readable text, -bg for backgrounds with -text or normal text on them */
+  --accent-green: #8fe3b0;
+  --accent-green-hover: #ff77a5;
+  --accent-green-text: var(--link);
+  --accent-green-soft-text: light-dark(#8fe3b0, #1f5b3a);
+  --accent-green-bg: light-dark(#d2f4df, #1f3d2d);
 
-  --accent-pink: #f28ca8;
-  --accent-pink-text: light-dark(#a63a5c, #f5a3bb);
-  --accent-pink-bg: light-dark(#fde8ee, #3f2430);
+  --accent-pink: #ff4f8b;
+  --accent-pink-text: light-dark(#9c0f45, #ffb0cb);
+  --accent-pink-bg: light-dark(#ffd3e1, #4a2032);
 
-  --accent-yellow: #f5c451;
-  --accent-yellow-text: light-dark(#7f5f0b, #f0cb6a);
-  --accent-yellow-bg: light-dark(#fff3d1, #3e3418);
+  --accent-yellow: #ffe14a;
+  --accent-yellow-text: light-dark(#6b5200, #ffe14a);
+  --accent-yellow-bg: light-dark(#fff2ab, #453c12);
 
-  --accent-purple: #9b8ae6;
-  --accent-purple-text: light-dark(#5f4ebe, #b9aef2);
-  --accent-purple-bg: light-dark(#ece8fb, #302a4d);
+  --accent-purple: #cdb8ff;
+  --accent-purple-text: light-dark(#4f2f9a, #cdb8ff);
+  --accent-purple-bg: light-dark(#e6dcff, #362a57);
 
-  --accent-teal: #4fb3bf;
-  --accent-teal-text: light-dark(#1f6c77, #7ccbd6);
-  --accent-teal-bg: light-dark(#ddf1f4, #1c3a40);
+  --accent-teal: #9be0f2;
+  --accent-teal-text: light-dark(#0b5a6b, #9be0f2);
+  --accent-teal-bg: light-dark(#d3f2fa, #1b3e49);
 
-  --accent-orange: #f5a66b;
-  --accent-orange-text: light-dark(#8a4b14, #f2b183);
-  --accent-orange-bg: light-dark(#ffe8d4, #402c1c);
+  --accent-orange: #ffc78a;
+  --accent-orange-text: light-dark(#7f3a05, #ffc78a);
+  --accent-orange-bg: light-dark(#ffe5c9, #4a3118);
 
-  --accent-blue: #8fa3d9;
-  --accent-blue-text: light-dark(#34478a, #a9baec);
-  --accent-blue-bg: light-dark(#e3e9f8, #252d4a);
+  --accent-rose: #ffb0cb;
+
+  --accent-blue: #5c8df0;
+  --accent-blue-text: light-dark(#0a3fa8, #a9c4ff);
+  --accent-blue-bg: light-dark(#dbe6ff, #22345f);
 
   /* Danger */
-  --danger-default: light-dark(#b3382e, #f08a7e);
-  --danger-dark: light-dark(#7a2a22, #e8a097);
-  --danger-border: light-dark(#e9b9b3, #6a3a35);
-  --danger-bg: light-dark(#fff5f3, #3a2220);
+  --danger-default: light-dark(#b0124f, #ffb0cb);
+  --danger-dark: light-dark(#8a0d3d, #ffc9db);
+  --danger-border: light-dark(#b0124f, #ffb0cb);
+  --danger-bg: light-dark(#ffe3ec, #46202f);
 
-  /* Fonts */
-  --font-heading: "Lexend", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  /* Fonts: Lilita One for card titles and numbers, PT Sans for reading, Gochi Hand for handwritten notes */
+  --font-heading: "Lilita One", "Arial Black", system-ui, sans-serif;
+  --font-body: "PT Sans", system-ui, sans-serif;
+  --font-hand: "Gochi Hand", "Comic Sans MS", cursive;
 
   --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
+  --weight-medium: 400; /* Lilita One has one weight */
+  --weight-semibold: 700;
   --weight-bold: 700;
 
   /* Font sizes (1rem = 16px) */
-  --size-caption: 0.75rem;      /* 12 */
-  --size-small: 0.8125rem;      /* 13 */
-  --size-body: 0.875rem;        /* 14 */
+  --size-caption: 0.8125rem;    /* 13 */
+  --size-small: 0.875rem;       /* 14 */
+  --size-body: 0.9375rem;       /* 15 */
   --size-label-large: 0.9375rem; /* 15 */
-  --size-card-title: 1.125rem;  /* 18 */
+  --size-card-title: 1.0625rem; /* 17 */
   --size-heading: 1.375rem;     /* 22 */
   --size-modal-title: 1.5rem;   /* 24 */
   --size-brand: 1.625rem;       /* 26 */
@@ -95,12 +123,15 @@
   --space-8: 2rem;     /* 32 */
   --space-12: 3rem;    /* 48 */
 
-  /* Corners and shadow (measured from the Create account card) */
-  --radius-checkbox: 5px;
-  --radius-control: 10px;
-  --radius-card: 24px;
-  --radius-pill: 999px;
-  --shadow-card: 0 4px 14px rgb(115 82 26 / 8%);
+  /* Square corners, and hard shadows that look like paper on a desk */
+  --radius-checkbox: 0;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-pill: 0;
+  --shadow-card: none;
+  --shadow-button: 3px 3px 0 light-dark(#1a1a1a, #8e8c82);
+  --shadow-paper: rgb(0 0 0 / 35%);
+  --shadow-popup: 6px 6px 0 rgb(0 0 0 / 45%);
 }
 
 /* Set by the light and dark mode toggle */

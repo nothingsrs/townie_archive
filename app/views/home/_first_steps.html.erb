@@ -4,28 +4,23 @@
      household: [ "Add a household", new_household_path, "modal" ],
      home: [ "Give a household a home", households_path, "_top" ]
    } %>
-<% done = steps.values.count(true) %>
 
 <section class="card">
   <div class="card-heading">
     <h2>Getting started</h2>
-    <strong class="steps-done"><%= done %> of <%= steps.size %> done</strong>
+    <span class="steps-done"><%= steps.values.count(true) %> of <%= steps.size %> done</span>
   </div>
 
-  <div class="progress-bar steps-bar" aria-hidden="true">
-    <% steps.size.times do |index| %><i class="<%= "progress-completed" if index < done %>"></i><% end %>
-  </div>
-
-  <ul class="row-list steps-list">
+  <ul class="row-list striped">
     <% steps.each do |step, finished| %>
       <% label, path, frame = labels[step] %>
       <li>
-        <span class="step-mark <%= "step-mark-done" if finished %>" aria-hidden="true"><%= "✓" if finished %></span>
+        <span class="step-mark <%= "step-mark-done" if finished %>" aria-hidden="true"></span>
         <div><%= finished ? tag.span(label, class: "text-muted") : tag.strong(label) %></div>
         <% if finished %>
-          <span class="sr-only">Done</span>
+          <span class="step-done-note">done!</span>
         <% else %>
-          <%= link_to "Start", path, class: "jump-link", data: { turbo_frame: frame }, aria: { label: "Start: #{label}" } %>
+          <%= link_to "Start", path, class: "text-link", data: { turbo_frame: frame }, aria: { label: "Start: #{label}" } %>
         <% end %>
       </li>
     <% end %>

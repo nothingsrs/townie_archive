@@ -1,6 +1,6 @@
 <%= render "shared/modal", title: "Delete #{@sim.name}?", subtitle: @sim.game_save.name do %>
   <p>
-    This permanently removes their profile<%= ", #{pluralize(@sim.club_memberships.size, "club membership")}" if @sim.club_memberships.any? %><%= ", #{pluralize(@sim.small_businesses.size, "small business")}" if @sim.small_businesses.any? %><%= ", their place in #{@sim.dynasty.name}" if @sim.dynasty %> and notes. To only move them out of a household, use Edit instead.
+    This permanently removes their profile<%= ", photo" if @sim.photo %><%= ", #{pluralize(@sim.club_memberships.size, "club membership")}" if @sim.club_memberships.any? %><%= ", #{pluralize(@sim.small_businesses.size, "small business")}" if @sim.small_businesses.any? %><%= ", their place in #{@sim.dynasty.name}" if @sim.dynasty %> and notes. To only move them out of a household, change their household on their page instead.
     This can't be undone.
   </p>
 

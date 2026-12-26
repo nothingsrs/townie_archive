@@ -1,41 +1,27 @@
-<main class="auth-page">
-  <div class="auth-card">
-    <%= render "shared/brand" %>
+<% content_for :title, "Sign in" %>
+<% content_for :under_form do %>
+  <span>New here?</span> <%= link_to "Start your first save", new_registration_path %>
+<% end %>
 
-    <h1>Welcome back</h1>
-    <p class="text-muted">Sign in to keep tracking your save.</p>
+<%= render "shared/auth_page", title: "Welcome back", caption: "your townies missed you" do %>
+  <%= form_with url: session_path, class: "form" do |form| %>
+    <div class="field">
+      <%= form.label :email_address, "Email" %>
+      <%= form.email_field :email_address, required: true, autofocus: true,
+                           autocomplete: "username", placeholder: "you@example.com",
+                           value: params[:email_address] %>
+    </div>
 
-    <% if alert %>
-      <p role="alert" class="form-errors"><%= alert %></p>
-    <% end %>
+    <div class="field">
+      <%= form.label :password, "Password" %>
+      <%= form.password_field :password, required: true,
+                              autocomplete: "current-password", maxlength: 72 %>
+    </div>
 
-    <% if notice %>
-      <p role="status" class="form-notice"><%= notice %></p>
-    <% end %>
+    <%= link_to "Forgot your password?", new_password_path, class: "forgot-link" %>
 
-    <%= render "shared/social_logins" %>
+    <%= form.submit "Sign in", class: "button button-primary" %>
+  <% end %>
 
-    <%= form_with url: session_path, class: "form" do |form| %>
-      <div class="field">
-        <%= form.label :email_address, "Email" %>
-        <%= form.email_field :email_address, required: true, autofocus: true,
-                             autocomplete: "username", placeholder: "you@example.com",
-                             value: params[:email_address] %>
-      </div>
-
-      <div class="field">
-        <%= form.label :password, "Password" %>
-        <%= form.password_field :password, required: true,
-                                autocomplete: "current-password", maxlength: 72 %>
-      </div>
-
-      <%= link_to "Forgot your password?", new_password_path, class: "forgot-link" %>
-
-      <%= form.submit "Sign in", class: "button button-primary" %>
-    <% end %>
-
-    <p class="auth-switch">New here? <%= link_to "Create an account", new_registration_path %></p>
-  </div>
-
-  <%= render "shared/footer" %>
-</main>
+  <%= render "shared/social_logins" %>
+<% end %>

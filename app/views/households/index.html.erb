@@ -3,54 +3,40 @@
 
 <header class="title-row">
   <div>
-    <h1>Households</h1>
+    <%= page_title "Households" %>
     <p class="text-muted">Browse the households in <%= Current.user.open_save.name %>.</p>
   </div>
   <%= link_to "Add household", new_household_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
 </header>
 
 <% if @households.none? %>
-  <section class="card">
-    <div class="empty-state">
-      <strong>No households yet</strong>
-      <p>Add your first one, then give it a home, Sims and pets.</p>
-      <%= link_to "Add household", new_household_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
-    </div>
-  </section>
+  <%= render "shared/first_entry", title: "Household directory", picture: "households", nothing: "No households yet",
+        hint: "Add your first one, then give it a home, Sims and pets." do %>
+    <%= link_to "Add household", new_household_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Import from a spreadsheet", new_import_path, data: { turbo_frame: "modal" } %>
+  <% end %>
 <% else %>
   <%= render "households/stats", households: @households %>
+  <%= render "households/filters", filters: @filters, generations: @households.distinct.order(:generation).pluck(:generation) %>
 
-  <section id="list" class="card">
-    <h2>Household directory</h2>
-    <%= render "households/filters", filters: @filters, generations: @households.distinct.order(:generation).pluck(:generation) %>
-
-    <%= turbo_frame_tag "household-list", target: "_top" do %>
-      <% if @results.any? %>
-        <table class="household-table">
-          <thead>
-            <tr>
-              <th scope="col">Household</th>
-              <th scope="col">World / lot</th>
-              <th scope="col">Type</th>
-              <th scope="col">Sims and pets</th>
-              <th scope="col">Funds</th>
-              <th scope="col">Generation</th>
-              <th scope="col">EA family</th>
-              <th scope="col"><span class="sr-only">Details</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <%= render partial: "households/row", collection: @results, as: :household %>
-          </tbody>
-        </table>
-      <% else %>
-        <div class="empty-state">
-          <strong>No matches</strong>
-          <p>Try a different name, or clear the filters.</p>
-        </div>
-      <% end %>
-
-      <%= render "shared/list_footer", noun: "household", path: ->(page) { households_path(@filters.merge(page: page)) } %>
-    <% end %>
-  </section>
+  <%= render "shared/list_card", frame: "household-list", title: "Household directory", noun: "household",
+        path: ->(page) { households_path(@filters.merge(page: page)) }, clear_path: households_path,
+        nothing: "No matches", hint: "Try a different name, or clear the filters." do %>
+    <table class="list-table household-list">
+      <thead>
+        <tr>
+          <th scope="col">Household</th>
+          <th scope="col">Home</th>
+          <th scope="col">Type</th>
+          <th scope="col">Members</th>
+          <th scope="col" class="cell-number">Funds</th>
+          <th scope="col">Gen<span class="sr-only">eration</span></th>
+          <th scope="col">EA family</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "households/row", collection: @results, as: :household %>
+      </tbody>
+    </table>
+  <% end %>
 <% end %>

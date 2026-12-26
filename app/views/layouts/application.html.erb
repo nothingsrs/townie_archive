@@ -25,7 +25,8 @@
     <%= render "shared/analytics" %>
   </head>
 
-  <body>
+  <%# The theme. looks.css reads these, and "Change theme" tries others on. %>
+  <body <%= tag.attributes(class: "look look-page", data: look_data) %>>
   <%= content_for?(:body) ? yield(:body) : yield %>
   </body>
 </html>

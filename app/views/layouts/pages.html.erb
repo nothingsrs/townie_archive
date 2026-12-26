@@ -1,24 +1,10 @@
-<% content_for :body do %>
-  <div class="info-page">
-    <header class="info-header">
-      <%= render "shared/brand" %>
-      <% if authenticated? %>
-        <%= link_to "Back to your save", root_path, class: "button button-secondary" %>
-      <% else %>
-        <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
-      <% end %>
-    </header>
-
-    <%= tag.p notice, role: "status", class: "form-notice" if notice %>
-
-    <main class="card info-text">
-      <%= yield %>
-    </main>
-
-    <%= render "shared/footer" %>
-  </div>
-
-  <%= turbo_frame_tag "modal" if authenticated? %>
+<%# About, Updates, Help, Terms and Privacy: the public layout, with tabs between them %>
+<% content_for :heading do %>
+  <nav class="joined-tabs info-tabs" aria-label="Information pages">
+    <% info_pages.each do |name, path| %>
+      <%= link_to name, path, aria: { current: ("page" if current_page?(path)) } %>
+    <% end %>
+  </nav>
 <% end %>
 
-<%= render template: "layouts/application" %>
+<%= render template: "layouts/public" %>

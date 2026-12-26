@@ -1,0 +1,8 @@
+<%# The photo in an Edit pop-up. Changing it opens the photo's own pop-up. %>
+<% if Photo.on? %>
+  <div class="photo-row">
+    <% if record.photo %><span class="snapshot"><%= record_photo record %></span><% end %>
+    <%= link_to record.photo ? "Change photo" : "Add a photo", edit_photo_path(photo_address(record)), class: "button button-secondary",
+          data: { turbo_frame: "modal" } %>
+  </div>
+<% end %>

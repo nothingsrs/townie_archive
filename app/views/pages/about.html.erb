@@ -1,21 +1,23 @@
 <% content_for :title, "About" %>
 
-<h1>About <%= Site::NAME %></h1>
+<div class="card info-text">
+  <p>
+    <%= Site::NAME %> started as a spreadsheet. Keeping track of a long-running Sims 4 save takes a lot of tabs,
+    so this is a friendlier place to keep it all.
+  </p>
 
-<p>
-  <%= Site::NAME %> started as a spreadsheet. Keeping track of a long-running Sims 4 save takes a lot of tabs,
-  so this is a friendlier place to keep it all.
-</p>
+  <h2>What it does</h2>
+  <p>You can record your worlds, lots, households, Sims, clubs and dynasties, along with the mods and custom content each save needs. The dashboard then shows you how it all adds up.</p>
+  <p>You type in or import what you want to track. It doesn't read or change your game files.</p>
 
-<h2>What it does</h2>
-<p>You can record your worlds, lots, households, Sims, clubs and dynasties, along with the mods and custom content each save needs. The dashboard then shows you how it all adds up.</p>
-<p>You type in or import what you want to track. It doesn't read or change your game files.</p>
+  <h2>What it costs</h2>
+  <p>It's free, and there are no ads.</p>
 
-<h2>What it costs</h2>
-<p>It's free, and there are no ads.</p>
+  <h2>Who makes it</h2>
+  <p><%= maker_link %>, a small studio that makes its own projects. This one is a hobby, made by a Sims player.</p>
+</div>
 
-<h2>Who makes it</h2>
-<p><%= maker_link %>, a small studio that makes its own projects. This one is a hobby, made by a Sims player.</p>
-
-<h2>Get in touch</h2>
-<p>Found a mistake, or missing something? Write to <%= contact_email %>.</p>
+<section class="torn-paper paper-sky">
+  <h2>Get in touch</h2>
+  <p>Found a mistake, or missing something? Write to <%= contact_email %>.</p>
+</section>

@@ -1,4 +1,4 @@
-<%= render "shared/modal", title: "Match your columns", subtitle: "#{@import.source} · #{pluralize(@import.tabs.size + @import.backup.size, "tab")} found" do %>
+<%= render "shared/modal", title: "Match your columns", subtitle: "#{@import.source}, #{pluralize(@import.tabs.size + @import.backup.size, "tab")} found" do %>
   <%= render "imports/steps", first: "Upload", step: 2 %>
 
   <%= form_with url: import_path, method: :patch, class: "form form-wide", data: { controller: "autosubmit" } do |form| %>
@@ -6,7 +6,7 @@
 
     <% @import.tabs.each_with_index do |tab, index| %>
       <details class="import-tab" <%= "open" if index.zero? || @problems.present? %>>
-        <summary><strong><%= tab["name"] %></strong> <small><%= pluralize(tab["rows"].size, "row") %> · <%= tab["kind"] ? "#{pluralize(tab["columns"].compact.size, "column")} matched" : "skipped" %></small></summary>
+        <summary><strong><%= tab["name"] %></strong> <small><%= pluralize(tab["rows"].size, "row") %>, <%= tab["kind"] ? "#{pluralize(tab["columns"].compact.size, "column")} matched" : "skipped" %></small></summary>
 
         <div class="column-match">
           <label for="kind-<%= index %>"><strong>What's on this tab?</strong></label>
@@ -23,6 +23,7 @@
                 <strong><%= header || "No heading" %></strong>
                 <small><%= example ? "e.g. #{example.truncate(40)}" : "Empty" %></small>
               </label>
+              <span class="goes-to" aria-hidden="true">goes to</span>
               <%= select_tag "columns[#{index}][#{column}]", field_options(tab["kind"], tab["columns"][column]), id: "column-#{index}-#{column}" %>
             </div>
           <% end %>

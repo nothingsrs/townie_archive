@@ -1,59 +1,30 @@
 /* Lot page */
 
-.hero.lot-hero { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-5); }
-.lot-heading { display: grid; gap: 6px; overflow-wrap: anywhere; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.lot-hero .chip { color: var(--text-heading); }
-.hero-actions { align-self: start; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.hero-actions .button { font-size: var(--size-body); }
 
-.identity-tile {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  background: var(--accent-teal-bg);
-  border-radius: 24px;
-  color: var(--accent-teal-text);
-  font-family: var(--font-heading);
-  font-size: var(--size-stat);
-  font-weight: var(--weight-semibold);
-}
+/* Two columns: the basics, then who's here. Sim pages use them too. */
+.lot-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.44fr); gap: 16px; }
+.lot-column { min-width: 0; display: grid; align-content: start; gap: 18px; }
+.build-choices { margin: 0; padding: 4px 0; display: flex; flex-wrap: wrap; gap: 12px 20px; border: 0; }
+.build-choices .checkbox { gap: 8px; }
+.build-choices .checkbox:has(:checked) label { font-weight: var(--weight-bold); }
 
-.key-details { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); }
-.key-details dt { color: var(--text-muted); font-size: var(--size-caption); font-weight: var(--weight-bold); text-transform: uppercase; }
-.key-details dd { margin: 0; color: var(--text-primary); font-weight: var(--weight-bold); }
-
-.stat-grid.stat-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.stat-grid-2 .stat { box-shadow: none; }
-.stat-grid-2 .stat dd { font-size: var(--size-modal-title); overflow-wrap: anywhere; }
-
-.build-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; color: var(--text-muted); font-size: var(--size-small); }
-.build-steps span::before { content: ""; display: block; height: 8px; margin-bottom: 6px; border-radius: 3px; background: var(--surface-track); }
-.build-steps .reached { color: var(--text-primary); font-weight: var(--weight-bold); }
-.build-steps .reached::before { background: var(--border-strong); }
-.build-steps-in-progress .reached::before { background: var(--accent-yellow); }
-.build-steps-completed .reached::before { background: var(--accent-green); }
+/* Only one can be ticked, but they look like the site's tick boxes */
+.build-choices .checkbox input[type="radio"] { border-radius: 0; }
+.build-choices .checkbox input[type="radio"]:checked::before { inset: -4px -5px -3px -3px; border-radius: 0; mask: url("tick-x.svg") center / contain no-repeat; }
 
 .notes { white-space: pre-wrap; overflow-wrap: anywhere; }
 .dialog > p { margin-bottom: var(--space-5); }
 
 .button-danger {
-  padding: 10px 18px;
   background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
+  border-color: var(--danger-border);
   border-radius: var(--radius-control);
   color: var(--danger-default);
 }
 
 .button-danger:hover { border-color: var(--danger-default); }
 
-@media (max-width: 899px) {
-  .hero.lot-hero { grid-template-columns: auto minmax(0, 1fr); }
-  .hero-actions { grid-column: 1 / -1; }
-}
-
-@media (max-width: 599px) {
-  .hero.lot-hero { align-items: start; gap: var(--space-4); }
-  .identity-tile { width: 56px; height: 56px; border-radius: 16px; font-size: var(--size-heading); }
+@media (max-width: 699px) {
+  .lot-columns { grid-template-columns: minmax(0, 1fr); }
 }

@@ -10,20 +10,20 @@
 <% leaders = dynasties.where(prestige: prestige).to_a %>
 <% relationships = DynastyRelationship.where(dynasty: dynasties).includes(:dynasty, :other).group_by(&:kind) %>
 
-<dl class="stat-grid stat-grid-7">
-  <%= stat_card "Dynasties", total, color: "orange", note: "In this save" %>
-  <%= stat_card "Members", members, color: "pink", note: "#{share(members, Current.user.open_save.sims.count)} of all Sims",
+<dl class="scraps scraps-7">
+  <%= scrap "Dynasties", total, paper: "light-pink", note: "in this save" %>
+  <%= scrap "Members", members, paper: "yellow", note: "#{share(members, Current.user.open_save.sims.count)} of all Sims",
         path: (sims_path(dynasty: "any", anchor: "list") if members.positive?) %>
-  <%= stat_card "Largest dynasty", largest, color: "blue",
-        note: biggest_dynasty&.name || (largest.zero? ? "No members yet" : "#{biggest.size} dynasties tie"),
+  <%= scrap "Largest dynasty", largest, paper: "sky",
+        note: biggest_dynasty&.name || (largest.zero? ? "no members yet" : "#{biggest.size} dynasties tie"),
         path: (biggest_dynasty || dynasties_path(sort: "largest", anchor: "list") if largest.positive?) %>
-  <%= stat_card "Without an heir", without_heir, color: "green",
-        note: without_heir.zero? ? "Every line is secured" : "Of #{pluralize(total, "dynasty")}" %>
-  <%= stat_card "Highest prestige", "Level #{prestige}", color: "purple",
+  <%= scrap "Without an heir", without_heir, paper: "mint",
+        note: without_heir.zero? ? "every line is secured" : "of #{pluralize(total, "dynasty")}" %>
+  <%= scrap "Highest prestige", "Level #{prestige}", paper: "lilac",
         note: leaders.one? ? leaders.first.name : "#{leaders.size} dynasties tie",
         path: leaders.one? ? leaders.first : dynasties_path(sort: "prestige", anchor: "list") %>
-  <% { "ally" => "yellow", "rival" => "teal" }.each do |kind, color| %>
+  <% { "ally" => "mint", "rival" => "pink" }.each do |kind, paper| %>
     <% pairs = relationships.fetch(kind, []) %>
-    <%= stat_card DynastyRelationship::NAMES[kind].pluralize.capitalize, pairs.size, color: color, note: relationships_note(pairs) %>
+    <%= scrap DynastyRelationship::NAMES[kind].pluralize.capitalize, pairs.size, paper: paper, note: relationships_note(pairs) %>
   <% end %>
 </dl>

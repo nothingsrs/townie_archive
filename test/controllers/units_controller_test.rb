@@ -25,13 +25,13 @@ class UnitsControllerTest < ActionDispatch::IntegrationTest
   test "shows a unit's rating, rules and rent, and only what's filled in" do
     unit = @lot.units.create!(name: "Unit 1")
     get save_lot_url(@lot)
-    assert_select ".unit-heading .chip, .stars", 0
+    assert_select ".unit-list .chip, .stars", 0
 
     patch unit_url(unit), params: { unit: { name: "Unit 1", value: "48000", rent_per_day: "65", lease_days: "7", rating: "3", rules: [ "", "No Pets" ] } }
     get save_lot_url(@lot)
-    assert_select ".unit-heading .chip", "No Pets"
+    assert_select ".unit-list .chip", "No Pets"
     assert_select ".stars[aria-label='Rated 3 out of 5 stars']"
-    assert_select ".row-note", "Worth §48,000 · §65 rent a day · 7-day lease"
+    assert_select ".row-note", "Worth §48,000, §65 rent a day, 7-day lease"
 
     get edit_unit_url(unit), headers: MODAL
     assert_select "input[value='No Pets'][checked]"

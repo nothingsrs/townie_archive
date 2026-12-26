@@ -2,11 +2,12 @@ class SaveLotsController < ApplicationController
   include SidebarLayout
 
   before_action :set_save_lot
-  before_action :require_editable, only: %i[edit owner build notes occupant move_in confirm_reset reset]
-  before_action :require_modal, only: %i[edit owner build notes occupant confirm_reset]
+  before_action :require_editable, only: %i[edit basics owner value notes occupant move_in confirm_reset reset]
+  before_action -> { redirect_to @save_lot if @save_lot.fixed_type? }, only: :basics
+  before_action :require_modal, only: %i[edit basics owner value notes occupant confirm_reset]
 
   # The pop-ups that change one card on the lot's page, shown again if what's typed can't be saved
-  CARD_POPUPS = %w[owner build notes].freeze
+  CARD_POPUPS = %w[basics owner value notes].freeze
 
   def show
   end
@@ -14,10 +15,13 @@ class SaveLotsController < ApplicationController
   def edit
   end
 
+  def basics
+  end
+
   def owner
   end
 
-  def build
+  def value
   end
 
   def notes
@@ -50,13 +54,13 @@ class SaveLotsController < ApplicationController
     redirect_from_modal save_lot_path(@save_lot), notice: error.record.errors.full_messages.to_sentence
   end
 
-  # Used by the Edit, Move out and card pop-ups, and the build status menu in the lot list.
+  # Used by the Edit, Move out and card pop-ups, the world page's build status menus, and the lot page's build status.
   def update
     @save_lot.assign_attributes(save_lot_params)
 
     if turbo_frame_request?
       if save_with_moves
-        redirect_from_modal save_lot_path(@save_lot), notice: "Changes saved."
+        redirect_from_modal return_path, notice: "Changes saved."
       else
         popup = only_moves_needed? ? :move_out : (params[:popup].presence_in(CARD_POPUPS) || :edit)
         render popup, status: :unprocessable_content
@@ -81,6 +85,7 @@ class SaveLotsController < ApplicationController
 
     if save_with_moves
       @save_lot.units.vacant.destroy_all
+      @save_lot.photo&.destroy!
       redirect_from_modal save_lot_path(@save_lot), notice: "#{@save_lot.name} is back to its default."
     else
       render :confirm_reset, status: :unprocessable_content
@@ -101,6 +106,12 @@ class SaveLotsController < ApplicationController
   # Edit and Reset only exist as pop-ups, so typing their address opens the lot instead.
   def require_modal
     redirect_to @save_lot unless turbo_frame_request?
+  end
+
+  # The lot value can also be changed from the page of a household that lives here
+  def return_path
+    household = @save_lot.households.find_by(id: params[:household_id])
+    household ? household_path(household) : save_lot_path(@save_lot)
   end
 
   # If the new lot type leaves anyone without a home, this saves nothing

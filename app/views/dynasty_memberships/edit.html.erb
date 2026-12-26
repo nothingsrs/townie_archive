@@ -1,5 +1,6 @@
-<%= render "shared/modal", title: "Change role", subtitle: "#{@membership.sim.name} · #{@dynasty.name}" do %>
+<%= render "shared/modal", title: "Change role", subtitle: "#{@membership.sim.name}, #{@dynasty.name}" do %>
   <%= form_with model: @membership, url: dynasty_member_path(@dynasty, @membership.sim), class: "form" do |form| %>
+    <%= hidden_field_tag :from, params[:from], id: nil if params[:from].present? %>
     <% if @membership.errors.any? %>
       <ul role="alert" class="form-errors">
         <% @membership.errors.full_messages.each do |message| %>
@@ -17,6 +18,13 @@
     <div class="dialog-actions">
       <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
       <%= form.submit "Save role", class: "button button-primary" %>
+    </div>
+  <% end %>
+
+  <% unless @membership.role_in_database == "head" %>
+    <div class="dialog-remove">
+      <%= button_to "Remove from dynasty", dynasty_member_path(@dynasty, @membership.sim), method: :delete, params: { from: params[:from] }.compact, class: "button button-danger",
+            form: { data: { turbo_frame: "_top", turbo_confirm: "Remove #{@membership.sim.name} from #{@dynasty.name}?" } } %>
     </div>
   <% end %>
 <% end %>

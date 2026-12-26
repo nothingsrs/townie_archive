@@ -11,6 +11,38 @@ module SimsHelper
     sim.occupation || sim.career.name
   end
 
+  # "Education", with small letters after it for "Florist, Self-Employed" or a part-time job. A link to add one if there's none.
+  def career_fact(sim)
+    return add_basics_link(sim, "Add a career") unless sim.career
+
+    note = sim.occupation ? sim.career.name : sim.career.kind
+    safe_join([ career_name(sim), (tag.small(note) unless note == "Full-time") ].compact, " ")
+  end
+
+  def aspiration_fact(sim)
+    return add_basics_link(sim, "Add an aspiration") unless sim.aspiration
+
+    safe_join([ sim.aspiration.name, " ", tag.small(sim.aspiration.category) ])
+  end
+
+  # The most committed romance from their relationships, such as { "Husband" => a link }, or Single. Children don't have one.
+  def partner_fact(sim)
+    return {} if sim.young?
+
+    partner = sim.partner_relationship
+    return { "Relationship status" => "Single" } unless partner
+
+    { partner.label_for(sim) => link_to(partner.other_than(sim).name, partner.other_than(sim)) }
+  end
+
+  # The family's household has its own pop-up, so its row has its own link
+  def household_fact(sim)
+    label = sim.household ? "Change" : "Choose a household"
+    change = link_to(label, edit_sim_section_path(sim, "household"), class: sim.household ? "fact-link" : "fact-add", data: { turbo_frame: "modal" },
+                     aria: { label: "#{label.split.first} #{sim.first_name}'s household" })
+    sim.household ? safe_join([ link_to(sim.household.name, sim.household), " ", change ]) : change
+  end
+
   def age_options
     Sim.ages.keys.map { |age| [ age.humanize, age ] }
   end
@@ -60,10 +92,10 @@ module SimsHelper
   end
 
   # "Enrolled · Foxbury Institute"
-  # "Distinguished · With honors"
+  # "Distinguished, with honors"
   def degree_note(sim)
-    notes = [ ("Distinguished" if sim.distinguished?), ("With honors" if sim.honors?) ].compact
-    notes.join(" · ").presence
+    notes = [ ("distinguished" if sim.distinguished?), ("with honors" if sim.honors?) ].compact
+    notes.join(", ").upcase_first.presence
   end
 
   def career_option(career)
@@ -92,5 +124,11 @@ module SimsHelper
   def trait_groups(scope)
     groups = scope.order(:name).group_by(&:group)
     groups.sort_by { |name, _| [ CAS_GROUP_ORDER.index(name) || CAS_GROUP_ORDER.size, name ] }.to_h
+  end
+
+  private
+
+  def add_basics_link(sim, text)
+    link_to text, edit_sim_section_path(sim, "basics"), class: "fact-add", data: { turbo_frame: "modal" }
   end
 end

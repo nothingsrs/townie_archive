@@ -1,7 +1,11 @@
 module ModsHelper
   STATUSES = { "Installed" => "installed", "Not installed" => "missing" }.freeze
 
+  KIND_CHIPS = { "mod" => "chip-teal", "cc" => "chip-purple", "file" => "chip-pink" }.freeze
+
   def kind_name(mod) = Mod::KINDS[mod.kind]
+
+  def kind_chip(mod) = tag.span(kind_name(mod), class: "chip #{KIND_CHIPS[mod.kind]}")
 
   # "patreon.com/cottageclutter"
   def short_link(mod, length: 60)
@@ -16,10 +20,10 @@ module ModsHelper
   end
 
   def required_chip(required)
-    required ? tag.span("Required", class: "chip chip-purple") : tag.span("Optional", class: "chip")
+    required ? tag.span("Required", class: "chip chip-yellow") : tag.span("Optional", class: "chip")
   end
 
-  # What uses an entry in the open save, such as [ "Crick Cabana +1", "Lot" ]
+  # What uses an entry in the open save, such as [ "Crick Cabana +1", "Lot", the first lot ]
   def used_by(mod, game_save)
     return [ "General", "Whole game" ] if mod.mod_attachments.empty?
 
@@ -28,7 +32,7 @@ module ModsHelper
 
     first, *others = here.sort_by { |attachment| attachment.record.name.downcase }
     [ others.any? ? "#{first.record.name} +#{others.size}" : first.record.name,
-      here.map { |attachment| ModAttachment::KINDS[attachment.kind] }.uniq.to_sentence.capitalize ]
+      here.map { |attachment| ModAttachment::KINDS[attachment.kind] }.uniq.to_sentence.capitalize, first.record ]
   end
 
   # "Elder · Willow Fen" for a Sim, or the world for a household or lot
@@ -45,12 +49,12 @@ module ModsHelper
     options_for_select([ [ "General (whole game)", "general" ], *kinds ], selected)
   end
 
-  # Every Sim, household and lot in a save, grouped for a menu
+  # Every Sim, household and lot in a save that can use mods, grouped for a menu
   def record_options(game_save, selected)
     groups = {
       "Sims" => game_save.sims.by_name,
       "Households" => game_save.households.by_name,
-      "Lots" => game_save.save_lots.order(:name, :id).includes(lot: :world)
+      "Lots" => ModAttachment.records(game_save, "lot").order(:name, :id).includes(lot: :world)
     }
 
     grouped_options_for_select(

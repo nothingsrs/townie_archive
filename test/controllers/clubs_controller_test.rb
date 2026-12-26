@@ -35,7 +35,7 @@ class ClubsControllerTest < ActionDispatch::IntegrationTest
     get club_url(@club)
     assert_response :success
     assert_select "h3", "Odessa Hartwell"
-    assert_select ".chip", "Leader"
+    assert_select ".photo-note", "Club leader"
     assert_select "button", text: "Remove", count: 0
   end
 

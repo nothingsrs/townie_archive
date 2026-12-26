@@ -11,8 +11,8 @@
    end %>
 
 <% if rows.any? %>
-  <section class="card sort-out">
-    <h2>To sort out</h2>
+  <section class="sort-out torn-paper">
+    <h2>To sort out!!</h2>
     <ul class="row-list">
       <% rows.each do |kind, count, warning| %>
         <% one, many, path = labels[kind] %>

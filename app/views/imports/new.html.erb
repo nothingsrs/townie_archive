@@ -4,7 +4,7 @@
   <%= form_with url: import_path, multipart: true, class: "form form-wide", data: { controller: "file-drop" } do |form| %>
     <%= render "imports/problems", problems: [ @problem ].compact %>
 
-    <div class="import-template">
+    <div class="torn-paper import-template">
       <h3>Start with the template</h3>
       <p>Fill it in or paste your columns into it, and they'll match automatically.</p>
       <div>
@@ -14,10 +14,9 @@
     </div>
 
     <div class="drop-area">
-      <span class="drop-icon" aria-hidden="true">↑</span>
-      <label for="import-file" data-file-drop-target="name">Drop a .csv or .xlsx file here</label>
-      <small id="file-hint">Up to <%= number_with_delimiter(Import::MAX_ROWS) %> rows. Use one row for each Sim, household or pet.</small>
+      <label for="import-file" data-file-drop-target="name">Drop your spreadsheet here</label>
       <span class="button button-secondary" aria-hidden="true">Choose a file</span>
+      <small id="file-hint">.csv or .xlsx, up to <%= number_with_delimiter(Import::MAX_ROWS) %> rows. Use one row for each Sim, household or pet.</small>
       <%= file_field_tag :file, id: "import-file", accept: ".xlsx,.csv", required: true, aria: { describedby: "file-hint" },
             data: { file_drop_target: "input", action: "file-drop#show" } %>
     </div>

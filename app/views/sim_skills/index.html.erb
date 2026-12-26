@@ -1,4 +1,4 @@
-<%= render "shared/modal", title: "All skills", subtitle: "#{@sim.name_in_database} · #{@sim_skills.size} skills" do %>
+<%= render "shared/modal", title: "All skills", subtitle: "#{@sim.name_in_database}, #{@sim_skills.size} skills" do %>
   <ul class="skill-rows">
     <%= render partial: "sims/skill_row", collection: @sim_skills, as: :sim_skill %>
   </ul>

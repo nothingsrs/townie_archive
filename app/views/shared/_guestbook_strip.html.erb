@@ -1,0 +1,10 @@
+<%# The way into the guestbook, at the bottom of the landing page and the dashboard %>
+<section class="torn-paper paper-pink guestbook-strip" aria-label="Guestbook">
+  <%= image_tag "stickers/heart.webp", alt: "", width: 34, height: 36 %>
+  <p>
+    <%= link_to "Sign my guestbook", new_guestbook_note_path, data: { turbo_frame: ("modal" if authenticated?) } %>
+    or
+    <%= link_to "read what others wrote", guestbook_notes_path %>
+  </p>
+  <%= image_tag "stickers/heart.webp", alt: "", width: 34, height: 36 %>
+</section>

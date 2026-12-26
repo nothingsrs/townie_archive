@@ -1,10 +1,4 @@
-<%= form_with url: households_path, method: :get, class: "filters filters-5",
-      data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: "household-list", turbo_action: "advance" } do |form| %>
-  <div class="field filter-search">
-    <%= form.label :q, "Search by name" %>
-    <%= form.search_field :q, value: filters[:q], placeholder: "e.g. Willow Fen", autocomplete: "off" %>
-  </div>
-
+<%= render layout: "shared/find_card", locals: { title: "Find a household", search: "Search households", path: households_path, frame: "household-list", filters: filters, columns: 5 } do |form| %>
   <div class="field">
     <%= form.label :world, "World" %>
     <%= form.select :world, options_for_select(World.order(:name).pluck(:name, :id), filters[:world].to_i), include_blank: "All" %>
@@ -29,6 +23,4 @@
     <%= form.label :home, "Lot" %>
     <%= form.select :home, options_for_select([ [ "On a lot", "yes" ], [ "Townie", "no" ] ], filters[:home]), include_blank: "Any" %>
   </div>
-
-  <%= link_to "Clear filters", households_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
 <% end %>

@@ -1,0 +1,70 @@
+<% saved = @photo.persisted? %>
+<%= render "shared/modal", title: saved ? "Change the photo of #{@record.name}" : "Add a photo of #{@record.name}", subtitle: nil, style: "photo-dialog" do %>
+  <%= form_with scope: :photo, url: photo_path(photo_address(@record)), method: :patch, class: "form",
+        data: { controller: "photo", photo_url_value: rails_direct_uploads_path, action: "submit->photo#save" } do |form| %>
+    <ul role="alert" class="form-errors" data-photo-target="problem" <%= "hidden" unless @problem %>><li><%= @problem %></li></ul>
+
+    <div class="photo-fields">
+      <div class="photo-side">
+        <figure class="polaroid photo-preview">
+          <span class="tape tape-left"></span>
+          <span class="tape tape-right"></span>
+          <div class="photo-preview-picture" data-photo-target="preview"
+               data-action="pointerdown->photo#grab pointermove->photo#drag pointerup->photo#drop pointercancel->photo#drop">
+            <% if saved %>
+              <%= record_photo @record, :image %>
+            <% else %>
+              <span>no photo yet</span>
+            <% end %>
+          </div>
+          <figcaption data-photo-target="words" data-blank="your words go here"><%= @photo.caption.presence || "your words go here" %></figcaption>
+        </figure>
+
+        <%# Only the direction the frame crops is shown, once there's a picture. Dragging the picture does the same. %>
+        <div class="photo-focus" data-photo-target="focus" hidden>
+          <label data-photo-target="across"><span>Move left or right</span>
+            <%= form.range_field :focus_x, value: @photo.focus_x, in: 0..100, data: { photo_target: "x", action: "input->photo#place" } %></label>
+          <label data-photo-target="down"><span>Move up or down</span>
+            <%= form.range_field :focus_y, value: @photo.focus_y, in: 0..100, data: { photo_target: "y", action: "input->photo#place" } %></label>
+          <small>Or drag the photo to choose which part shows.</small>
+        </div>
+      </div>
+
+      <div>
+        <div class="drop-area">
+          <label for="photo-file">Drop a <%= "new " if saved %>screenshot here</label>
+          <span class="button button-yellow" aria-hidden="true">Choose a file</span>
+          <small id="photo-hint">JPG or PNG, up to 40 MB. We shrink it for you.</small>
+          <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint"
+                 data-photo-target="file" data-action="photo#choose">
+        </div>
+
+        <div class="field">
+          <%= form.label :caption, "Write on the photo (optional)" %>
+          <%= form.text_field :caption, value: @photo.caption, maxlength: Photo::MAX_CAPTION, autocomplete: "off", placeholder: "e.g. in the garden, as usual",
+                data: { photo_target: "caption", action: "input->photo#write" } %>
+        </div>
+      </div>
+    </div>
+
+    <%= form.hidden_field :image, value: nil, data: { photo_target: "image" } %>
+    <%= form.hidden_field :small, value: nil, data: { photo_target: "small" } %>
+
+    <section class="torn-paper paper-sky">
+      <h3>Where are my screenshots?</h3>
+      <p>Press C in the game to take one. They save in Documents &gt; Electronic Arts &gt; The Sims 4 &gt; Screenshots.</p>
+    </section>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Save photo", class: "button button-primary", data: { photo_target: "submit" } %>
+    </div>
+  <% end %>
+
+  <% if saved %>
+    <div class="dialog-remove">
+      <%= button_to "Remove photo", photo_path(photo_address(@record)), method: :delete, class: "button button-danger",
+            form: { data: { turbo_confirm: "Remove the photo of #{@record.name}? This can't be undone." } } %>
+    </div>
+  <% end %>
+<% end %>

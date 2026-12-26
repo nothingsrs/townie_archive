@@ -1,4 +1,4 @@
-<%= render "shared/modal", title: "Edit unit", subtitle: "#{@unit.name_in_database} · #{@save_lot.name}" do %>
+<%= render "shared/modal", title: "Edit unit", subtitle: "#{@unit.name_in_database}, #{@save_lot.name}" do %>
   <%= render "units/form", unit: @unit, save_lot: @save_lot %>
 
   <div class="dialog-remove">

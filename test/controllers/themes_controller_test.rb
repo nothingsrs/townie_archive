@@ -28,6 +28,6 @@ class ThemesControllerTest < ActionDispatch::IntegrationTest
 
   test "the sidebar has a button for each mode" do
     get root_url
-    assert_select ".account-row button[name=theme]", 2
+    assert_select ".appearance-card button[name=theme]", 2
   end
 end

@@ -10,6 +10,6 @@ class WorldsController < ApplicationController
 
   def show
     @world = World.find(params[:id])
-    @save_lots = Current.user.open_save.lots_in(@world).includes(:households, :units).to_a
+    @save_lots = Current.user.open_save.lots_in(@world).includes(:units, households: :sims).to_a
   end
 end

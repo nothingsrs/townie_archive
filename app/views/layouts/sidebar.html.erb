@@ -1,32 +1,39 @@
 <% content_for :body do %>
-  <div class="app-shell">
-    <%= render "shared/sidebar" %>
+  <div class="page-table">
+    <%= render "shared/banner" %>
 
-    <main class="app-main">
-      <header class="page-header<%= " page-header-bare" if content_for?(:own_heading) %>">
-        <button type="button" class="menu-button" popovertarget="sidebar" aria-label="Open menu">☰</button>
+    <%# Only on tablets and phones, where the left column is behind the Menu button %>
+    <div class="top-bar">
+      <button type="button" class="menu-button" popovertarget="sidebar">
+        <span class="menu-lines" aria-hidden="true"></span> Menu
+      </button>
+      <%= render "shared/search_link", label: "Search" %>
+      <button type="button" class="top-bar-link" popovertarget="add-menu">Add entry</button>
+    </div>
+
+    <div class="app-shell">
+      <%= render "shared/sidebar" %>
+
+      <main class="app-main">
         <% unless content_for?(:own_heading) %>
-          <h1><%= yield :title %></h1>
+          <header class="page-header"><%= page_title content_for(:title) %></header>
         <% end %>
-        <%= render "shared/search_link" %>
-      </header>
 
-      <div class="save-bar">
-        <%= render "shared/save_name" %>
-        <button type="button" class="text-button" popovertarget="save-menu">Manage saves</button>
-      </div>
+        <%= yield :heading %>
 
-      <%= render "shared/confirm_email" unless Current.user.email_confirmed? %>
-      <%= tag.p alert, role: "alert", class: "form-errors" if alert %>
-      <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+        <%= render "shared/confirm_email" unless Current.user.email_confirmed? %>
+        <%= tag.p alert, role: "alert", class: "form-errors" if alert %>
+        <%= render "shared/notice" if notice %>
 
-      <%= yield %>
+        <%= yield %>
+      </main>
+    </div>
 
-      <%= render "shared/footer" %>
-    </main>
+    <%= render "shared/footer" %>
   </div>
 
   <%= render "shared/save_menu" %>
+  <%= render "shared/add_menu" %>
   <%= turbo_frame_tag "modal" %>
 <% end %>
 

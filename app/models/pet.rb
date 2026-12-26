@@ -1,4 +1,6 @@
 class Pet < ApplicationRecord
+  include HasPhoto
+
   belongs_to :household
 
   enum :species,

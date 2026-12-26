@@ -1,0 +1,15 @@
+<%# The top of a page: a taped-up picture, the name, then whatever the block adds, such as tags.
+    "color" is the paper behind the picture. %>
+<header class="record-heading">
+  <figure class="polaroid record-photo">
+    <span class="tape tape-left"></span>
+    <span class="tape tape-right"></span>
+    <div class="record-picture paper-<%= color %>"><%= picture %></div>
+    <figcaption><%= caption %></figcaption>
+  </figure>
+
+  <div class="record-title">
+    <%= page_title name %>
+    <%= yield %>
+  </div>
+</header>

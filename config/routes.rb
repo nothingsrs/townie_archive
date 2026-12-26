@@ -21,6 +21,7 @@ Rails.application.routes.draw do
     resource :copy, only: %i[new create], controller: "game_save_copies"
     resource :deletion, only: %i[new create], controller: "game_save_deletions"
     resource :export, only: :show, controller: "game_save_exports"
+    resource :photos, only: :show, controller: "photo_downloads"
   end
   resource :import, only: %i[new create edit update show] do
     get :paste
@@ -33,8 +34,9 @@ Rails.application.routes.draw do
   resources :worlds, only: %i[index show]
   resources :save_lots, path: "lots", only: %i[show edit update] do
     member do
+      get :basics
       get :owner
-      get :build
+      get :value
       get :occupant
       patch :move_in
       get :notes
@@ -52,6 +54,7 @@ Rails.application.routes.draw do
 
   resources :sims do
     get :confirm_destroy, on: :member
+    get :random, on: :member
     resources :clubs, only: %i[new create], controller: "sim_clubs"
     resource :dynasty, only: %i[new create], controller: "sim_dynasties"
     resources :sections, only: %i[edit update], controller: "sim_sections"
@@ -76,7 +79,8 @@ Rails.application.routes.draw do
   resources :dynasties do
     get :confirm_destroy, on: :member
     resources :members, only: %i[new create edit update destroy], controller: "dynasty_memberships"
-    resource :head, only: %i[edit update], controller: "dynasty_heads"
+    resource :head, only: %i[edit update], controller: "dynasty_heads", defaults: { role: "head" }
+    resource :heir, only: %i[edit update], controller: "dynasty_heads", defaults: { role: "heir" }
     resource :standing, only: %i[edit update], controller: "dynasty_standings"
     resources :values, only: %i[edit update], controller: "dynasty_values"
     resources :relationships, only: %i[new create destroy], controller: "dynasty_relationships"
@@ -94,6 +98,14 @@ Rails.application.routes.draw do
 
   resource :search, only: :show
 
+  # The photo on a Sim's, household's, lot's, club's, dynasty's or pet's page
+  get "photos/:kind/:record_id/edit", to: "photos#edit", as: :edit_photo
+  patch "photos/:kind/:record_id", to: "photos#update", as: :photo
+  delete "photos/:kind/:record_id", to: "photos#destroy"
+
+  # Takes the place of Rails' own upload address, which doesn't ask anyone to sign in
+  post "rails/active_storage/direct_uploads", to: "photo_uploads#create"
+
   resource :account, only: %i[show update destroy] do
     get :confirm_destroy
     resource :email, only: %i[edit update], controller: "account_emails"
@@ -109,12 +121,17 @@ Rails.application.routes.draw do
 
   resource :feedback, only: %i[new create]
 
-  resource :theme, only: :update
+  resources :guestbook_notes, path: "guestbook", only: %i[index new create destroy]
+
+  resource :theme, only: :update                              # light or dark, kept on this device
+  resource :look, only: %i[edit update], controller: "looks" # colors, background and title letters, kept with the account
 
   get "stats", to: "stats#show"
 
   get "stats/feedback", to: "feedback_reviews#index", as: :feedback_reviews
   patch "stats/feedback/:id", to: "feedback_reviews#update", as: :feedback_review
+
+  resources :guestbook_reviews, path: "stats/guestbook", only: %i[index update destroy]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

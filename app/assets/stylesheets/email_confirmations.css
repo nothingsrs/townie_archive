@@ -1,16 +1,11 @@
 /* The reminder at the top of every page until a player confirms their email */
 .confirm-email {
-  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--space-4);
-  background: var(--accent-teal-bg);
-  border-radius: var(--radius-control);
-  color: var(--accent-teal-text);
 }
 
 .confirm-email p { min-width: 0; overflow-wrap: anywhere; }
 .confirm-email div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-.confirm-email .text-link { color: inherit; text-decoration: underline; }

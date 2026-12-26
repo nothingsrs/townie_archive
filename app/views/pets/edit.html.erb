@@ -1,4 +1,4 @@
-<%= render "shared/modal", title: "Edit pet", subtitle: "#{@pet.name_in_database} · #{@household.name}" do %>
+<%= render "shared/modal", title: "Edit pet", subtitle: "#{@pet.name_in_database}, #{@household.name}" do %>
   <%= render "pets/form", pet: @pet, household: @household %>
 
   <div class="dialog-remove">

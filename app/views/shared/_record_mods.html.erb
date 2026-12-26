@@ -11,16 +11,16 @@
   </div>
 
   <% if attachments.any? %>
-    <ul class="row-list row-list-wide">
+    <ul class="row-list row-list-wide striped">
       <% attachments.each do |attachment| %>
         <% mod = attachment.mod %>
         <li>
           <div>
             <strong><%= link_to mod.name, mod %></strong>
-            <small><%= [ mod.category, mod.source ].compact.join(" · ") %></small>
+            <small><%= [ mod.category, ("from #{mod.source}" if mod.source) ].compact.join(", ") %></small>
           </div>
-          <% unless mod.installed? %><span class="chip chip-yellow">Not installed</span><% end %>
-          <span class="chip"><%= kind_name(mod) %></span>
+          <% unless mod.installed? %><span class="chip">Not installed</span><% end %>
+          <%= kind_chip mod %>
           <% if mod.url %>
             <%= link_to "Open ↗", mod.url, class: "text-link", target: "_blank", rel: "noopener noreferrer", aria: { label: "Open the link for #{mod.name}" } %>
           <% end %>

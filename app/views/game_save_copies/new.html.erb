@@ -16,9 +16,9 @@
     <fieldset class="copy-parts">
       <legend>What to copy</legend>
       <% copy_options(@original).each do |part, name, note| %>
-        <div class="status-row">
+        <div class="checkbox">
+          <%= check_box_tag "parts[]", part, @copy.part?(part), id: "part-#{part}" %>
           <label for="part-<%= part %>"><strong><%= name %></strong> <small><%= note %></small></label>
-          <%= check_box_tag "parts[]", part, @copy.part?(part), id: "part-#{part}", class: "switch-box" %>
         </div>
       <% end %>
     </fieldset>

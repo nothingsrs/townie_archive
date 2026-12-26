@@ -25,9 +25,10 @@ class ModAttachment < ApplicationRecord
 
   def self.key_for(record) = "#{kind_of(record)}-#{record.id}"
 
-  # All the records of one kind in a save
+  # All the records of one kind in a save. Lots the game doesn't let you edit can't use anything, so they're left out.
   def self.records(game_save, kind)
-    { "sim" => game_save.sims, "household" => game_save.households, "lot" => game_save.save_lots }.fetch(kind)
+    lots = game_save.save_lots.where(lot: Lot.where(editable: true))
+    { "sim" => game_save.sims, "household" => game_save.households, "lot" => lots }.fetch(kind)
   end
 
   # Turns "sim-12" back into a record, if it's in the save

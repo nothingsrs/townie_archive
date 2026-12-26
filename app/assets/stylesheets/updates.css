@@ -1,9 +1,8 @@
 /* The Updates page, and the Ko-fi button wherever it's used */
-.update-entry { display: grid; gap: var(--space-1); }
-.update-entry + .update-entry { padding-top: var(--space-3); border-top: 1px solid var(--border-default); }
-.update-entry h3 { margin: 0; }
-.update-entry p { margin: 0; }
+.card.updates-card { padding-bottom: 0; gap: 0; }
+.update-entry { margin: 0 calc(var(--card-space) * -1); padding: 12px 16px 14px; display: grid; gap: 2px; }
+.update-entry:nth-child(odd) { background: var(--surface-field-raised); }
+.update-entry h3 { font-size: 1.25rem; }
 
-.kofi-row { text-align: center; }
 .kofi-button { display: inline-flex; align-items: center; gap: var(--space-2); }
 .kofi-button img { display: block; }

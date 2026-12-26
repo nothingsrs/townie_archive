@@ -1,8 +1,7 @@
-<div class="stat">
-  <dt><i style="background: var(--accent-<%= color %>)"></i><%= name %></dt>
-  <dd>Level <%= level %></dd>
-  <dd class="stat-note">of <%= Dynasty::LEVELS.last %> levels</dd>
-  <dd class="level-bar" aria-hidden="true">
-    <% Dynasty::LEVELS.each do |step| %><i <% if step <= level %>style="background: var(--accent-<%= color %>)"<% end %>></i><% end %>
+<div class="level">
+  <dt><%= name %></dt>
+  <dd>Level <%= level %> of <%= Dynasty::LEVELS.last %></dd>
+  <dd class="level-ticks" aria-hidden="true">
+    <% Dynasty::LEVELS.each do |step| %><i class="step-mark <%= "step-mark-done" if step <= level %>"></i><% end %>
   </dd>
 </div>

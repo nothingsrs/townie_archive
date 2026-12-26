@@ -1,0 +1,8 @@
+<%# The top of the pages only you can see. The number is what's waiting for you. %>
+<% content_for :title, "Behind the scenes" %>
+<p class="text-muted">Only you can see these pages.</p>
+<nav class="joined-tabs private-tabs" aria-label="Behind the scenes">
+  <% private_tabs.each do |name, path| %>
+    <%= link_to name, path, aria: { current: ("page" if current_page?(path)) } %>
+  <% end %>
+</nav>

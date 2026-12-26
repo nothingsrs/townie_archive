@@ -1,4 +1,5 @@
 class Sim < ApplicationRecord
+  include HasPhoto
 
   OCCULTS = [
     "Alien", "Fairy", "Ghost", "Imaginary Friend", "Mermaid",
@@ -201,7 +202,7 @@ class Sim < ApplicationRecord
 
   # Both sides of every relationship, grouped as on the card: { "family" => [...], "friendship" => [...], "romance" => [...] }
   def relationships_by_kind
-    rows = Relationship.involving(self).includes(:relationship_type, :sim, :other_sim).to_a
+    rows = Relationship.involving(self).includes(:relationship_type, sim: Photo::SMALL, other_sim: Photo::SMALL).to_a
     RelationshipType::KINDS.index_with do |kind|
       rows.select { |row| row.kind == kind }.sort_by { |row| [ row.type_for(self).position, row.other_than(self).name.to_s ] }
     end
@@ -247,6 +248,17 @@ class Sim < ApplicationRecord
 
   def age_plural
     { "child" => "children" }.fetch(age) { age.humanize.downcase.pluralize }
+  end
+
+  # Who comes before and after this Sim, for the links at the bottom of their page. It goes round in a circle:
+  # everyone in their household, or the whole save for a Sim who lives alone. Nothing for the only Sim in a save.
+  def webring
+    housemates = household ? household.sims.by_name.to_a : []
+    ring = housemates.many? ? housemates : game_save.sims.by_name.select(:id, :first_name, :last_name).to_a
+    return unless ring.many?
+
+    place = ring.index { |sim| sim.id == id }
+    { name: (housemates.many? ? household : game_save).name, previous: ring[place - 1], next: ring[(place + 1) % ring.size] }
   end
 
   def grown_up? = age.in?(GROWN_UP)

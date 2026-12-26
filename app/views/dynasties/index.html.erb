@@ -3,53 +3,38 @@
 
 <header class="title-row">
   <div>
-    <h1>Dynasties</h1>
+    <%= page_title "Dynasties" %>
     <p class="text-muted">Browse the dynasties in <%= Current.user.open_save.name %>, their standing and what they stand for.</p>
   </div>
   <%= link_to "Add dynasty", new_dynasty_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
 </header>
 
 <% if @dynasties.none? %>
-  <section class="card">
-    <div class="empty-state">
-      <strong>No dynasties yet</strong>
-      <p>Add your first dynasty, then choose its head, heir and members.</p>
-      <%= link_to "Add dynasty", new_dynasty_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
-    </div>
-  </section>
+  <%= render "shared/first_entry", title: "Dynasty directory", picture: "dynasties", nothing: "No dynasties yet",
+        hint: "Add your first dynasty, then choose its head, heir and members." do %>
+    <%= link_to "Add dynasty", new_dynasty_path, class: "button button-primary", data: { turbo_frame: "modal" } %>
+  <% end %>
 <% else %>
   <%= render "dynasties/stats", dynasties: @dynasties %>
+  <%= render "dynasties/filters", filters: @filters %>
 
-  <section id="list" class="card">
-    <h2>Dynasty directory</h2>
-    <%= render "dynasties/filters", filters: @filters %>
-
-    <%= turbo_frame_tag "dynasty-list", target: "_top" do %>
-      <% if @results.any? %>
-        <table class="household-table">
-          <thead>
-            <tr>
-              <th scope="col">Dynasty</th>
-              <th scope="col">Head</th>
-              <th scope="col">Members</th>
-              <th scope="col">Prestige</th>
-              <th scope="col">Unity</th>
-              <th scope="col">Ideals</th>
-              <th scope="col"><span class="sr-only">Details</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <%= render partial: "dynasties/row", collection: @results, as: :dynasty %>
-          </tbody>
-        </table>
-      <% else %>
-        <div class="empty-state">
-          <strong>No matching dynasties</strong>
-          <p>Clear the filters to see more dynasties.</p>
-        </div>
-      <% end %>
-
-      <%= render "shared/list_footer", noun: "dynasty", path: ->(page) { dynasties_path(@filters.merge(page: page)) } %>
-    <% end %>
-  </section>
+  <%= render "shared/list_card", frame: "dynasty-list", title: "Dynasty directory", noun: "dynasty",
+        path: ->(page) { dynasties_path(@filters.merge(page: page)) }, clear_path: dynasties_path,
+        nothing: "No matching dynasties", hint: "Clear the filters to see more dynasties." do %>
+    <table class="list-table dynasty-list">
+      <thead>
+        <tr>
+          <th scope="col">Dynasty</th>
+          <th scope="col">Head and heir</th>
+          <th scope="col">Members</th>
+          <th scope="col">Prestige</th>
+          <th scope="col">Unity</th>
+          <th scope="col">Ideals</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "dynasties/row", collection: @results, as: :dynasty %>
+      </tbody>
+    </table>
+  <% end %>
 <% end %>

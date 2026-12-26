@@ -1,0 +1,26 @@
+<%# Pages anyone can open. Signed-in players keep the left column, and visitors get a Sign in button. %>
+<% if authenticated? %>
+  <%= render template: "layouts/sidebar" %>
+<% else %>
+  <% content_for :body do %>
+    <div class="page-table">
+      <%= render "shared/banner" %>
+
+      <main class="info-page">
+        <header class="title-row">
+          <%= page_title content_for(:title) %>
+          <%= link_to "Sign in", new_session_path, class: "button button-secondary" %>
+        </header>
+
+        <%= yield :heading %>
+        <%= render "shared/notice" if notice %>
+
+        <%= yield %>
+      </main>
+
+      <%= render "shared/footer" %>
+    </div>
+  <% end %>
+
+  <%= render template: "layouts/application" %>
+<% end %>

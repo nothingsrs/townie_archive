@@ -2,16 +2,16 @@
 <% missing = mods.not_installed.ids %>
 <% missing_required = missing.count { |id| required_ids.include?(id) } %>
 
-<dl class="stat-grid stat-grid-6">
-  <%= stat_card "Total entries", kinds.values.sum, color: "green", note: "In your library" %>
-  <% [ [ "cc", "CC", "pink", "Custom content" ], [ "mod", "Mods", "purple", "Script and gameplay mods" ],
-       [ "file", "Files", "blue", "Tray files and presets" ] ].each do |kind, label, color, note| %>
-    <%= stat_card label, kinds.fetch(kind, 0), color: color, note: note,
+<dl class="scraps scraps-6">
+  <%= scrap "Entries", kinds.values.sum, paper: "pink", note: "in your library" %>
+  <% [ [ "cc", "CC", "yellow", "custom content" ], [ "mod", "Mods", "sky", "change how it plays" ],
+       [ "file", "Files", "lilac", "tray files and presets" ] ].each do |kind, label, paper, note| %>
+    <%= scrap label, kinds.fetch(kind, 0), paper: paper, note: note,
           path: (mods_path(kind: kind, anchor: "list") if kinds.key?(kind)) %>
   <% end %>
-  <%= stat_card "Not installed", missing.size, color: "yellow",
-        note: missing_required.zero? ? "None are required" : "#{missing_required} required in this save",
+  <%= scrap "Not installed", missing.size, paper: "light-pink",
+        note: missing_required.zero? ? "none are required" : "#{missing_required} required in this save",
         path: (mods_path(status: "missing", anchor: "list") if missing.any?) %>
-  <%= stat_card "Required", required_ids.size, color: "teal", note: "In #{Current.user.open_save.name}",
+  <%= scrap "Required", required_ids.size, paper: "mint", note: "in this save",
         path: (mods_path(importance: "required", anchor: "list") if required_ids.any?) %>
 </dl>

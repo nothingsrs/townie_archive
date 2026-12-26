@@ -1,21 +1,31 @@
+<% membership = sim.dynasty_membership %>
+<% club, *other_clubs = sim.clubs.sort_by { |joined| joined.name.downcase } %>
 <tr>
   <th scope="row">
-    <%= sim.name %>
-    <% if sim.pronouns %><small class="cell-note"><%= sim.pronouns %></small><% end %>
+    <div class="cell-photo">
+      <%= mini_photo(sim) %>
+      <div>
+        <%= link_to sim.name, sim %>
+        <% if sim.pronouns %><small><%= sim.pronouns %></small><% end %>
+      </div>
+    </div>
   </th>
   <td><%= sim.age.humanize %></td>
   <td><%= sim.life_state %></td>
-  <td class="cell-home">
-    <strong><%= sim.household&.name || "No household" %></strong>
+  <td class="cell-wide">
+    <%= sim.household ? link_to(sim.household.name, sim.household) : tag.span("No household", class: "text-muted") %>
     <small><%= sim.household&.save_lot&.world&.name || "No world" %></small>
   </td>
-  <td class="cell-home">
-    <strong><%= sim_dynasty_label(sim) %></strong>
-    <small><%= sim_clubs_label(sim) %></small>
+  <td class="cell-wide">
+    <% if membership %>
+      <span><%= link_to membership.dynasty.name, membership.dynasty %><%= ", #{membership.role.humanize.downcase}" unless membership.role_member? %></span>
+    <% else %>
+      <span class="text-muted">No dynasty</span>
+    <% end %>
+    <small><%= club ? safe_join([ link_to(club.name, club), (" +#{other_clubs.size}" if other_clubs.any?) ]) : "No clubs" %></small>
   </td>
-  <td data-label="Relationship"><%= local_assigns[:statuses]&.dig(sim.id) || sim.relationship_status %></td>
-  <td><%= career_name(sim) %></td>
-  <td class="cell-details">
-    <%= link_to "Profile", sim, class: "jump-link", aria: { label: "Profile for #{sim.name}" } %>
+  <td class="cell-wide">
+    <span><%= local_assigns[:statuses]&.dig(sim.id) || sim.relationship_status %></span>
+    <small><%= career_name(sim) %></small>
   </td>
 </tr>

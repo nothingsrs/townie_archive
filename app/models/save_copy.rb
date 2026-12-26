@@ -32,6 +32,7 @@ class SaveCopy
       copy_clubs if part?("clubs")
       copy_dynasties if part?("dynasties")
       copy_mods if part?("mods")
+      copy_photos
       true
     end
   end
@@ -61,7 +62,7 @@ class SaveCopy
       { game_save_id: game_save.id, save_lot_id: @lots[household.save_lot_id], unit_id: @units[household.unit_id] }
     end
 
-    copy(Pet.where(household_id: households.keys)) { |pet| { household_id: households[pet.household_id] } }
+    @pets = copy(Pet.where(household_id: households.keys)) { |pet| { household_id: households[pet.household_id] } }
     households
   end
 
@@ -90,7 +91,7 @@ class SaveCopy
   end
 
   def copy_clubs
-    clubs = copy(Club.where(game_save_id: original.id)) do |club|
+    @clubs = clubs = copy(Club.where(game_save_id: original.id)) do |club|
       { game_save_id: game_save.id, leader_id: @sims[club.leader_id], hangout_lot_id: @lots[club.hangout_lot_id] }
     end
 
@@ -104,7 +105,7 @@ class SaveCopy
   end
 
   def copy_dynasties
-    dynasties = copy(Dynasty.where(game_save_id: original.id)) { { game_save_id: game_save.id } }
+    @dynasties = dynasties = copy(Dynasty.where(game_save_id: original.id)) { { game_save_id: game_save.id } }
 
     copy(DynastyMembership.where(dynasty_id: dynasties.keys, sim_id: @sims.keys)) do |membership|
       { dynasty_id: dynasties[membership.dynasty_id], sim_id: @sims[membership.sim_id] }
@@ -130,6 +131,20 @@ class SaveCopy
 
   # Writes rows straight to the database. The originals were already checked when they were saved, and
   # this skips the steps that normally follow a save, such as a home changing its lot type.
+  # Both saves share the picture's file. It's only deleted once neither of them uses it.
+  def copy_photos
+    copies = { "Sim" => @sims, "Household" => @households, "SaveLot" => @lots,
+               "Pet" => @pets, "Club" => @clubs, "Dynasty" => @dynasties }
+
+    original.photos.includes(image_attachment: :blob, small_attachment: :blob).find_each do |photo|
+      record_id = copies[photo.record_type]&.dig(photo.record_id)
+      next unless record_id
+
+      game_save.photos.create!(record_type: photo.record_type, record_id: record_id, caption: photo.caption, focus_x: photo.focus_x, focus_y: photo.focus_y,
+                               image: photo.image.blob, small: photo.small.blob)
+    end
+  end
+
   def copy(records)
     records.order(:id).each_with_object({}) do |record, ids|
       row = record.attributes.except("id", "updated_at").merge(yield(record).stringify_keys)

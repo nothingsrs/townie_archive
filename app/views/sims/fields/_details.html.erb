@@ -1,0 +1,15 @@
+<div class="form-row form-row-3">
+  <div class="field">
+    <%= form.label :pronouns, "Pronouns (optional)" %>
+    <%= form.text_field :pronouns, maxlength: 100, list: "pronoun-suggestions", autocomplete: "off", placeholder: "Choose or type your own" %>
+    <datalist id="pronoun-suggestions"><%= options_for_select(Sim::PRONOUNS) %></datalist>
+  </div>
+  <div class="field">
+    <%= form.label :age, "Age" %>
+    <%= form.select :age, age_options, {}, data: { age_options_target: "age", action: "age-options#update" } %>
+  </div>
+  <div class="field">
+    <%= form.label :life_state, "Life state" %>
+    <%= form.select :life_state, life_state_options(sim.life_state) %>
+  </div>
+</div>

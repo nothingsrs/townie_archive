@@ -1,9 +1,7 @@
 <%# Rows are [ label, bar size, text shown on the right ]. more is an optional "Show all" link. %>
 <section class="card">
-  <div>
-    <h3><%= title %></h3>
-    <p class="text-muted text-small"><%= note %></p>
-  </div>
+  <h3><%= title %></h3>
+  <p class="text-muted text-small"><%= note %></p>
 
   <% if rows.any? %>
     <%= render "home/bars", rows: rows, largest: local_assigns[:largest], color: color %>

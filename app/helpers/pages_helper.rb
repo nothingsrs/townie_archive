@@ -1,7 +1,7 @@
 module PagesHelper
   # Every page in this group, for the footer
   def info_pages
-    { "About" => about_path, "Help" => help_path, "Updates" => updates_path, "Terms" => terms_path, "Privacy" => privacy_path }
+    { "About" => about_path, "Updates" => updates_path, "Help" => help_path, "Terms" => terms_path, "Privacy" => privacy_path }
   end
 
   def maker_link

@@ -14,6 +14,20 @@ class LandingTest < ActionDispatch::IntegrationTest
     assert_select ".app-shell", 0 # no sidebar
   end
 
+  test "has a sign-in form of its own, and the latest updates" do
+    get root_url
+    assert_select "form[action='#{session_path}'] input[name=password]", 1
+    assert_select "form[action='/auth/discord'][method=post] button", "Sign in with Discord"
+    assert_select ".whats-new p", LandingHelper::WHATS_NEW.size
+  end
+
+  test "the new! sticker comes off after a month" do
+    travel_to(LandingHelper::WHATS_NEW.first.first + 5.days) { get root_url }
+    assert_select ".new-sticker", 1
+    travel_to(LandingHelper::WHATS_NEW.first.first + 40.days) { get root_url }
+    assert_select ".new-sticker", 0
+  end
+
   test "signed-in players still get their dashboard" do
     sign_in_as users(:one)
     get root_url

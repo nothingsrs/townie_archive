@@ -4,7 +4,7 @@
 
 <%= render "shared/modal", title: "Delete #{@dynasty.name}?", subtitle: @dynasty.game_save.name do %>
   <p>
-    This removes the dynasty<%= " and its #{losses.to_sentence}" if losses.any? %>.
+    This removes the dynasty<%= ", its photo" if @dynasty.photo %><%= " and its #{losses.to_sentence}" if losses.any? %>.
     Its Sims stay in your save. This can't be undone.
   </p>
 

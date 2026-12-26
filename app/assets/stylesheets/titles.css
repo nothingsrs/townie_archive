@@ -1,0 +1,12 @@
+/* Sizes for page titles. How the letters look is in looks.css, because it's part of the theme. */
+.cutout.page-title { font-size: 2.18rem; }
+.record-title .cutout.page-title { font-size: 2.75rem; }
+
+@media (max-width: 799px) {
+  .record-title .cutout.page-title { font-size: 2.25rem; }
+}
+
+@media (max-width: 599px) {
+  .cutout.page-title { font-size: 1.72rem; }
+  .record-title .cutout.page-title { font-size: 2.1rem; }
+}

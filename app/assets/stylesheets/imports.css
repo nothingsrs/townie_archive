@@ -1,66 +1,72 @@
 /* Import from a spreadsheet */
-.steps { margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; }
-.steps li { display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); font-size: var(--size-small); font-weight: var(--weight-bold); }
-.steps li > span:first-child { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--border-default); border-radius: 50%; }
-.steps .done > span:first-child { background: var(--accent-green-bg); border-color: var(--accent-green-text); color: var(--accent-green-text); }
-.steps [aria-current] { color: var(--text-primary); }
-.steps [aria-current] > span:first-child { background: var(--accent-green); border-color: transparent; color: #1f3d2b; }
+.steps { margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) 16px; list-style: none; }
+.steps li { display: flex; align-items: center; gap: 7px; font-size: var(--size-small); }
+.steps [aria-current] { font-weight: var(--weight-bold); }
+.step-number { flex: none; min-width: 24px; padding: 1px 7px 2px; background: var(--surface-card); border: 2px solid var(--border-strong); font-size: var(--size-caption); font-weight: var(--weight-bold); text-align: center; }
+.steps .done .step-number { background: var(--mint); color: var(--ink); }
+.steps [aria-current] .step-number { background: var(--pink); color: var(--ink); }
 
-.import-template { padding: var(--space-4); display: grid; gap: var(--space-2); background: var(--accent-green-bg); border-radius: 14px; font-size: var(--size-small); }
-.import-template h3 { font-size: var(--size-body); font-weight: var(--weight-bold); }
-.import-template div { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.import-template { display: grid; gap: var(--space-2); font-size: var(--size-small); }
+.import-template h3, .drop-area label { color: var(--handwriting-on-paper); font-family: var(--font-hand); font-size: 1.625rem; font-weight: var(--weight-regular); line-height: 1.1; }
+.import-template div { padding-bottom: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 
 /* The invisible file box sits on top, so the whole area can be clicked or dropped on */
-.drop-area { position: relative; padding: var(--space-6) var(--space-4); display: grid; justify-items: center; gap: var(--space-2); background: var(--surface-field); border: 1px dashed var(--border-strong); border-radius: 14px; text-align: center; }
-.drop-area label { font-weight: var(--weight-bold); overflow-wrap: anywhere; }
+.drop-area { position: relative; padding: var(--space-6) var(--space-4); display: grid; justify-items: center; gap: var(--space-2); border: 2px dashed var(--border-strong); text-align: center; }
+.drop-area label { color: var(--handwriting); overflow-wrap: anywhere; }
 .drop-area small { color: var(--text-muted); }
 .drop-area input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .drop-area:hover { background: var(--surface-field-raised); }
 .drop-area:focus-within { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
-.drop-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--accent-teal-bg); border-radius: 50%; color: var(--accent-teal-text); font-weight: var(--weight-bold); }
 
-.segments { min-width: 0; margin: 0; padding: 0; border: 0; }
-.segments legend { margin-bottom: var(--space-2); font-size: var(--size-small); }
-.segments label { display: inline-block; cursor: pointer; }
+/* One choice out of a few, in boxes that share their borders */
+.segments { min-width: 0; margin: 0; padding: 0 2px 0 0; display: flex; border: 0; }
+.segments legend { margin-bottom: 6px; padding: 0; font-size: var(--size-small); font-weight: var(--weight-bold); }
+.segments label { position: relative; margin-right: -2px; display: flex; cursor: pointer; }
+.dialog .segments label { flex: 1; }
 .segments input { position: absolute; opacity: 0; }
-.segments span { padding: 8px 16px; display: block; background: var(--surface-track); border: 1px solid transparent; border-radius: var(--radius-control); color: var(--text-muted); font-weight: var(--weight-bold); }
-.segments input:checked + span { background: var(--surface-card); border-color: var(--border-strong); color: var(--text-primary); }
-.segments input:focus-visible + span { outline: 2px solid var(--accent-green-text); outline-offset: 2px; }
+.segments span { width: 100%; padding: 7px 15px 8px; display: grid; place-items: center; background: var(--surface-card); border: 2px solid var(--border-strong); color: var(--link); font-size: var(--size-small); text-align: center; text-decoration: underline; }
+.segments input:checked + span { background: var(--yellow); color: var(--ink); font-weight: var(--weight-bold); text-decoration: none; }
+.segments input:focus-visible + span { position: relative; z-index: 1; outline: 3px solid var(--link); outline-offset: 2px; }
 .field .paste-cells { font-size: var(--size-small); white-space: pre; overflow-x: auto; }
 
-.import-tab { padding: 0 var(--space-4); border: 1px solid var(--border-default); border-radius: 14px; }
-.import-tab summary { padding: var(--space-3) 0; cursor: pointer; }
-.import-tab small { color: var(--text-muted); }
-.column-match { padding: var(--space-3) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: var(--space-3); border-top: 1px solid var(--border-default); }
+/* Each tab of the spreadsheet opens to show its columns */
+.import-tab { background: var(--surface-card); border: 2px solid var(--border-strong); }
+.import-tab + .import-tab { margin-top: -8px; }
+.import-tab summary { padding: 8px 12px; cursor: pointer; }
+.import-tab[open] summary { background: var(--yellow); border-bottom: 2px solid var(--border-strong); color: var(--ink); }
+.import-tab summary:focus-visible { outline-offset: -4px; }
+.import-tab[open] summary:focus-visible { outline-color: var(--blue); }
+.import-tab small { color: var(--text-muted); font-size: var(--size-caption); }
+.import-tab[open] summary small { color: inherit; }
+.column-match { padding: 8px 12px; display: grid; grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1.2fr); align-items: center; gap: 12px; }
+.column-match:nth-child(odd) { background: var(--surface-field-raised); }
 .column-match label { overflow-wrap: anywhere; }
 .column-match small { display: block; }
-.column-match select, .fix-form select, .fix-form input[type="text"] { width: 100%; min-height: 40px; padding: 8px 12px; background: var(--surface-field); border: 1px solid var(--border-field); border-radius: var(--radius-control); color: var(--text-primary); }
+.column-match select { grid-column: -2 / -1; }
+.goes-to { color: var(--link); font-family: var(--font-hand); font-size: 1.1875rem; line-height: 1.1; }
+.column-match select, .fix-form select, .fix-form input[type="text"] { width: 100%; min-height: 40px; padding: 8px 32px 8px 11px; background-color: var(--surface-field); border: 1.5px solid var(--border-field); border-radius: 0; color: var(--text-primary); }
 
-.backup-tabs { min-width: 0; margin: 0; padding: var(--space-3) var(--space-4); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); border: 1px solid var(--border-default); border-radius: 14px; }
+.backup-tabs { min-width: 0; margin: 0; padding: var(--space-3) var(--space-4); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); background: var(--surface-card); border: 2px solid var(--border-strong); }
 .backup-tabs legend { padding: 0 6px; font-weight: var(--weight-bold); }
 .backup-tabs small { grid-column: 1 / -1; color: var(--text-muted); }
 
-.import-totals { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
-.import-totals div { padding: var(--space-3); display: flex; flex-direction: column-reverse; justify-content: flex-end; background: var(--surface-field); border: 1px solid var(--border-default); border-radius: 14px; }
-.import-totals dt { color: var(--text-muted); font-size: var(--size-small); }
-.import-totals dd { margin: 0; font-size: var(--size-card-title); font-weight: var(--weight-bold); }
-
+/* What to check before importing */
 .import-problems { display: grid; gap: var(--space-2); }
-.import-problems h3 { font-size: var(--size-body); font-weight: var(--weight-bold); }
-.import-problems ul { max-height: 320px; margin: 0; padding: 0 var(--space-4); overflow-y: auto; background: var(--accent-yellow-bg); border-radius: 14px; list-style: none; }
-.import-problems li { padding: var(--space-3) 0; overflow-wrap: anywhere; }
-.import-problems li + li { border-top: 1px solid var(--border-default); }
-.import-problems small { display: block; }
+.import-problems h3 { font-size: var(--size-card-title); }
+.import-problems ul { max-height: 320px; padding: 0; overflow-y: auto; background: var(--surface-card); border: 2px solid var(--border-strong); list-style: none; }
+.import-problems li { padding: 8px 12px; overflow-wrap: anywhere; }
+.import-problems li:nth-child(even) { background: var(--surface-field-raised); }
+.import-problems small { display: block; color: var(--text-muted); font-size: var(--size-caption); }
 .import-problems summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); cursor: pointer; list-style: none; }
 .import-problems summary::-webkit-details-marker { display: none; }
-.import-problems summary .button { flex: none; }
+.import-problems summary:focus-visible { outline-offset: -2px; }
+.fix-link { flex: none; color: var(--link); font-size: var(--size-small); font-weight: var(--weight-bold); text-decoration: underline; }
 .fix-form { padding-top: var(--space-3); display: flex; gap: var(--space-2); }
 .fix-form .button { flex: none; width: auto; }
 .fixes-made { display: flex; align-items: center; gap: var(--space-3); font-size: var(--size-small); }
 
 @media (max-width: 599px) {
-  .import-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .column-match { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .goes-to { display: none; }
+  .segments span { padding-inline: 10px; }
 }
-
-/* On the account page */
-.data-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }

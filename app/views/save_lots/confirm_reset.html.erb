@@ -1,7 +1,7 @@
 <%= render "shared/modal", title: "Reset #{@save_lot.name_in_database} to default?", subtitle: lot_location(@save_lot) do %>
   <%= form_with url: reset_save_lot_path(@save_lot), method: :patch, class: "form#{" form-wide" if @moving.any?}" do |form| %>
     <p>
-      This restores its original name, lot type and build status, and clears its value and notes.
+      This restores its original name, lot type and build status, and clears its <%= "photo, " if @save_lot.photo %>value and notes.
       <% if @save_lot.units.any? %>
         Its owner and empty units are removed too.
       <% elsif @save_lot.owner_id_in_database %>

@@ -1,12 +1,9 @@
 <% content_for :title, "Account" %>
 <% content_for :own_heading, "yes" %>
 
-<header class="title-row">
-  <div>
-    <h1>Account</h1>
-    <p class="text-muted">Manage your profile, password and preferences.</p>
-  </div>
-  <%= button_to "Sign out", session_path, method: :delete, class: "button button-secondary" %>
+<header>
+  <%= page_title "Account" %>
+  <p class="text-muted">Manage your profile, saves and data.</p>
 </header>
 
 <div class="card-row">
@@ -20,37 +17,70 @@
           <%= form.label :name, "Display name" %>
           <div class="field-with-button">
             <%= form.text_field :name, required: true, maxlength: 50, autocomplete: "nickname", aria: { describedby: "name-hint" } %>
-            <%= form.submit "Save", class: "button button-secondary" %>
+            <%= form.submit "Save", class: "button button-primary" %>
           </div>
           <small id="name-hint">Your real name or a nickname. Only you can see it.</small>
         </div>
       <% end %>
 
-      <div class="status-row account-email">
+      <div class="setting-row">
         <div>
           <strong>Email</strong>
-          <small><%= @user.email_address %> · <%= @user.email_confirmed? ? "Confirmed" : "Not confirmed yet" %></small>
+          <p><%= @user.email_address %></p>
+          <small><%= @user.email_confirmed? ? "Confirmed" : "Not confirmed yet" %></small>
         </div>
-        <%= link_to "Change email", edit_account_email_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
+        <%= link_to "Change email", edit_account_email_path, class: "text-link", data: { turbo_frame: "modal" } %>
       </div>
     </section>
 
     <section class="card">
       <div class="card-heading">
         <h2>Your saves</h2>
-        <%= link_to "Manage saves", game_saves_path, class: "text-link" %>
+        <%= link_to "New blank save", new_game_save_path, class: "text-link", data: { turbo_frame: "modal" } %>
       </div>
-      <ul class="row-list">
-        <% @user.game_saves.order(:created_at).each do |game_save| %>
-          <li>
-            <div>
-              <strong><%= game_save.name %></strong>
-              <small><%= [ ("Started in #{season_name(game_save.starting_season)}" if game_save.starting_season.present?), pluralize(game_save.sims.count, "Sim") ].compact.join(" · ") %></small>
-            </div>
-            <% if game_save == Current.user.open_save %><span class="chip chip-green">Current</span><% end %>
-          </li>
-        <% end %>
-      </ul>
+      <%= render "game_saves/rows", game_saves: @user.game_saves.order(:created_at) %>
+    </section>
+
+    <section class="card">
+      <h2>Preferences</h2>
+      <div class="setting-row">
+        <div>
+          <strong>Theme</strong>
+          <small><%= SiteLook::LOOKS.map { |part, choices| choices[@user[part]] }.join(", ") %></small>
+        </div>
+        <%= link_to "Change theme", edit_look_path, class: "text-link", data: { turbo_frame: "modal" } %>
+      </div>
+
+      <%= form_with url: theme_path, method: :patch, class: "pref-section",
+            data: { controller: "theme autosubmit", action: "change->autosubmit#submit submit->theme#apply" } do %>
+        <fieldset class="segments" aria-describedby="theme-hint">
+          <legend>Light or dark</legend>
+          <% ThemesHelper::THEMES.each do |theme, label| %>
+            <label><%= radio_button_tag :theme, theme, current_theme == theme %> <span><%= label %></span></label>
+          <% end %>
+        </fieldset>
+        <small id="theme-hint">Saved on this device only.</small>
+      <% end %>
+
+      <%= form_with model: @user, url: account_path, method: :patch, class: "pref-section",
+            data: { controller: "autosubmit", action: "change->autosubmit#submit" } do |form| %>
+        <div class="checkbox">
+          <%= form.check_box :say_autumn, aria: { describedby: "season-hint" } %>
+          <%= form.label :say_autumn, "Say “Autumn” instead of “Fall”" %>
+        </div>
+        <small id="season-hint">Changes the word wherever a save's season is shown.</small>
+      <% end %>
+
+      <% dismissed = DismissedWarning.where(user: @user).count %>
+      <% if dismissed.positive? %>
+        <div class="setting-row dismissed-warnings">
+          <div>
+            <strong>Warnings</strong>
+            <small>You've dismissed <%= pluralize(dismissed, "warning") %>.</small>
+          </div>
+          <%= button_to "Show again", dismissed_warnings_path, method: :delete, class: "text-link" %>
+        </div>
+      <% end %>
     </section>
   </div>
 
@@ -72,72 +102,38 @@
       <h2>Linked logins</h2>
       <% Identity::PROVIDERS.each do |provider, provider_name| %>
         <% login = @user.login_for(provider) %>
-        <div class="status-row">
+        <div class="setting-row">
           <div>
             <strong><%= provider_name %></strong>
             <small><%= login ? "Linked. You can sign in with #{provider_name}." : "Not linked" %></small>
+            <% if login && !@user.password_set? %><small>Set a password to unlink it.</small><% end %>
           </div>
           <% if login && @user.password_set? %>
-            <%= button_to "Unlink", account_login_path(provider), method: :delete, class: "button button-secondary" %>
-          <% elsif login %>
-            <small class="text-muted">Set a password to unlink</small>
-          <% else %>
-            <%= button_to "Link #{provider_name}", "/auth/#{provider}", method: :post, class: "button button-secondary", form: { data: { turbo: false } } %>
+            <%= button_to "Unlink", account_login_path(provider), method: :delete, class: "text-link", aria: { label: "Unlink #{provider_name}" } %>
+          <% elsif !login %>
+            <%= button_to "Link", "/auth/#{provider}", method: :post, class: "text-link", aria: { label: "Link #{provider_name}" }, form: { data: { turbo: false } } %>
           <% end %>
-        </div>
-      <% end %>
-    </section>
-
-    <section class="card">
-      <h2>Preferences</h2>
-      <%= form_with url: theme_path, method: :patch, class: "pref-section",
-            data: { controller: "theme autosubmit", action: "change->autosubmit#submit submit->theme#apply" } do %>
-        <fieldset class="segments" aria-describedby="theme-hint">
-          <legend><h3>Appearance</h3></legend>
-          <% ThemesHelper::THEMES.each do |theme, label| %>
-            <label><%= radio_button_tag :theme, theme, current_theme == theme %> <span><%= label %></span></label>
-          <% end %>
-        </fieldset>
-        <small id="theme-hint">System follows your device. This is saved on this device only.</small>
-      <% end %>
-
-      <%= form_with model: @user, url: account_path, method: :patch, class: "pref-section",
-            data: { controller: "autosubmit", action: "change->autosubmit#submit" } do |form| %>
-        <h3>Seasons</h3>
-        <div class="checkbox">
-          <%= form.check_box :say_autumn, aria: { describedby: "season-hint" } %>
-          <%= form.label :say_autumn, "Say “Autumn” instead of “Fall”" %>
-        </div>
-        <small id="season-hint">Changes the word wherever a save's season is shown, such as “Started in Fall”.</small>
-      <% end %>
-
-      <% dismissed = DismissedWarning.where(user: @user).count %>
-      <% if dismissed.positive? %>
-        <div class="pref-section">
-          <h3>Warnings</h3>
-          <div class="status-row dismissed-warnings">
-            <small>You've dismissed <%= pluralize(dismissed, "warning") %>.</small>
-            <%= button_to "Show again", dismissed_warnings_path, method: :delete, class: "text-link" %>
-          </div>
         </div>
       <% end %>
     </section>
 
     <section class="card">
       <h2>Your data</h2>
-      <p class="text-muted text-small">
-        Export everything in <%= Current.user.open_save.name %> as a spreadsheet, or import one. For another save, go to Manage saves.
+      <p class="text-small">
+        Export everything in <%= Current.user.open_save.name %> as a spreadsheet, or import one into it.
+        Photos can't go in a spreadsheet, so they download on their own.
       </p>
       <div class="data-buttons">
         <%= link_to "Export (.xlsx)", game_save_export_path(Current.user.open_save), class: "button button-secondary", data: { turbo: false } %>
         <%= link_to "Import", new_import_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
       </div>
+      <%= render "shared/photo_download", game_save: Current.user.open_save if Current.user.open_save.photos.any? %>
     </section>
 
-    <section class="card card-danger">
+    <section class="torn-paper paper-light-pink delete-paper">
       <h2>Delete account</h2>
-      <p class="text-muted text-small">Permanently deletes your account and every save in it. This can't be undone.</p>
-      <div><%= link_to "Delete account", confirm_destroy_account_path, class: "button button-danger", data: { turbo_frame: "modal" } %></div>
+      <p>Deletes your account and every save in it. This can't be undone.</p>
+      <%= link_to "Delete account", confirm_destroy_account_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
     </section>
   </div>
 </div>

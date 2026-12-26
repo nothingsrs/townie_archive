@@ -24,7 +24,7 @@ class CareersAndActivitiesTest < ActionDispatch::IntegrationTest
     assert_empty @mira.misfits
 
     follow_redirect!
-    assert_select ".stat", /After-school activity\s+Chess Team Member/
+    assert_select ".facts div", /After-school activity\s*Chess Team Member/
     assert_select ".size-warning", text: /doesn't allow/, count: 0
   end
 
@@ -45,7 +45,7 @@ class CareersAndActivitiesTest < ActionDispatch::IntegrationTest
   end
 
   test "the form says which ages can take each choice, and lists activities on their own" do
-    get edit_sim_section_url(@mira, "career"), headers: { "Turbo-Frame" => "modal" }
+    get edit_sim_section_url(@mira, "basics"), headers: { "Turbo-Frame" => "modal" }
     assert_select "select[name='sim[career_id]'] option[value='#{careers(:barista).id}'][data-ages='teen young_adult adult elder']"
     assert_select "select[name='sim[career_id]'] option[value='#{careers(:drama_club).id}']", 0
     assert_select "select[name='sim[school_activity_id]'] option[value='#{careers(:drama_club).id}'][data-ages='child teen']"

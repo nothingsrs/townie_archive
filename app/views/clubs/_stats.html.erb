@@ -6,14 +6,14 @@
 <% biggest = sizes.select { |_, size| size == largest }.keys %>
 <% biggest_club = clubs.find(biggest.first) if biggest.one? %>
 
-<dl class="stat-grid">
-  <%= stat_card "Clubs", total, color: "green", note: "In this save" %>
-  <%= stat_card "Memberships", memberships, color: "pink",
-        note: "About #{pluralize(memberships.fdiv(total).round, "member")} per club" %>
-  <%= stat_card "Sims in a club", sims_in_clubs, color: "purple",
+<dl class="scraps scraps-5">
+  <%= scrap "Clubs", total, paper: "lilac", note: "in this save" %>
+  <%= scrap "Memberships", memberships, paper: "pink", note: "across all clubs" %>
+  <%= scrap "Sims in a club", sims_in_clubs, paper: "yellow",
         note: "#{share(sims_in_clubs, Current.user.open_save.sims.count)} of all Sims",
         path: (sims_path(club: "any", anchor: "list") if sims_in_clubs.positive?) %>
-  <%= stat_card "Largest club", largest, color: "teal",
-        note: biggest_club&.name || (largest.zero? ? "No members yet" : "#{biggest.size} clubs tie"),
+  <%= scrap "Average size", memberships.fdiv(total).round, paper: "sky", note: "members per club" %>
+  <%= scrap "Largest club", largest, paper: "mint",
+        note: biggest_club&.name || (largest.zero? ? "no members yet" : "#{biggest.size} clubs tie"),
         path: (biggest_club || clubs_path(sort: "largest", anchor: "list") if largest.positive?) %>
 </dl>

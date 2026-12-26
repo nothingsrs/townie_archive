@@ -5,7 +5,7 @@ module KofiHelper
     return unless kofi_url
 
     logo = Rails.application.assets.load_path.find("kofi/kofi-cup.png")
-    link_to kofi_url, class: "button button-secondary kofi-button", target: "_blank", rel: "noopener" do
+    link_to kofi_url, class: "button button-yellow kofi-button", target: "_blank", rel: "noopener" do
       safe_join([ (image_tag("kofi/kofi-cup.png", alt: "", width: 22, height: 22) if logo), label ].compact)
     end
   end

@@ -1,6 +1,8 @@
-<%= render "shared/modal", title: "Choose head", subtitle: @dynasty.name do %>
+<% current = @dynasty.public_send(@role) %>
+
+<%= render "shared/modal", title: "Choose #{@role}", subtitle: @dynasty.name do %>
   <% if @members.any? || @others.any? %>
-    <%= form_with url: dynasty_head_path(@dynasty), method: :patch, class: "form" do |form| %>
+    <%= form_with url: (@role == "heir" ? dynasty_heir_path(@dynasty) : dynasty_head_path(@dynasty)), method: :patch, class: "form" do |form| %>
       <% row = ->(sim) { [ sim.id, sim.name, [ sim_summary(sim), sim.household&.name ].compact.join(" · ") ] } %>
       <% if @members.any? %>
         <%= render "shared/checkbox_list", legend: "Members", field: "sim_id", single: true, rows: @members.map(&row) %>
@@ -9,12 +11,12 @@
         <%= render "shared/checkbox_list", legend: "Sims without a dynasty", field: "sim_id", single: true, rows: @others.map(&row) %>
       <% end %>
       <p class="dialog-hint">
-        A Sim without a dynasty joins this one as its head.<%= " #{@dynasty.head.name} stays in the dynasty as a member." if @dynasty.head %>
+        A Sim without a dynasty joins this one as its <%= @role %>.<%= " #{current.name} stays in the dynasty as a member." if current %>
       </p>
 
       <div class="dialog-actions">
         <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
-        <%= form.submit "Make head", class: "button button-primary" %>
+        <%= form.submit "Make #{@role}", class: "button button-primary" %>
       </div>
     <% end %>
   <% else %>

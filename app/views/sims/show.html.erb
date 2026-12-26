@@ -1,40 +1,32 @@
 <% content_for :title, @sim.name %>
 <% content_for :own_heading, "yes" %>
 <% household = @sim.household %>
+<% home = household&.save_lot %>
+<% notes_path = edit_sim_section_path(@sim, "notes") %>
 
-<div>
-  <%= link_to "← Sims", sims_path, class: "jump-link" %>
+<div class="record-top">
+  <%= render "shared/crumbs", trail: [ [ "Sims", sims_path ] ], name: @sim.name %>
+  <div class="record-actions">
+    <%= link_to "Edit", edit_sim_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    <%= link_to "Delete", confirm_destroy_sim_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+  </div>
 </div>
 
-<header class="hero lot-hero">
-  <span class="identity-tile identity-tile-pink" aria-hidden="true"><%= initials(@sim.name) %></span>
-
-  <div class="lot-heading">
+<%= render "shared/record_heading", name: @sim.name, color: photo_color(@sim), picture: record_photo(@sim, :image) || initials_picture(@sim),
+      caption: photo_caption(@sim, home ? "at home in #{home.world.name}" : "no home yet") do %>
+  <% if @sim.notes.present? %>
+    <section class="torn-paper about-paper">
+      <h2 class="sr-only">Notes</h2>
+      <p class="notes"><%= @sim.notes %></p>
+      <%= link_to "Change", notes_path, class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change notes" } %>
+    </section>
+  <% else %>
     <p class="chips">
-      <span class="chip"><%= @sim.age.humanize %></span>
+      <span class="chip chip-yellow"><%= @sim.age.humanize %></span>
       <span class="chip chip-teal"><%= @sim.life_state %></span>
     </p>
-    <h1><%= @sim.name %></h1>
-
-    <dl class="key-details">
-      <div><dt>Pronouns</dt><dd><%= @sim.pronouns || "—" %></dd></div>
-      <% unless @sim.young? %>
-        <%# From the Relationships card: the most committed romance, or Single %>
-        <% if (partner = @sim.partner_relationship) %>
-          <div><dt><%= partner.label_for(@sim) %></dt><dd><%= link_to partner.other_than(@sim).name, partner.other_than(@sim) %></dd></div>
-        <% else %>
-          <div><dt>Relationship status</dt><dd>Single</dd></div>
-        <% end %>
-      <% end %>
-      <div><dt>Household</dt><dd><%= household ? link_to(household.name, household) : "—" %></dd></div>
-    </dl>
-  </div>
-
-  <div class="hero-actions">
-    <%= link_to "Edit", edit_sim_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-    <%= link_to "Delete", confirm_destroy_sim_path(@sim), class: "button button-danger", data: { turbo_frame: "modal" } %>
-  </div>
-</header>
+  <% end %>
+<% end %>
 
 <% if household %>
   <%= render "households/size_warning", household: household %>
@@ -57,236 +49,49 @@
 <% if (relationship_warnings = @sim.relationship_warnings).any? %>
   <%= dismissible_warning :relationship_fit, @sim, situation: Relationship.involving(@sim).order(:id).pluck(:id, :relationship_type_id) do %>
     <strong><%= relationship_warnings.join(" ") %></strong>
-    It still saves, for players with mods. Change the relationship from the card, or dismiss this if you use a mod.
+    It still saves, for players with mods. Change the relationship under Relationships, or dismiss this if you use a mod.
   <% end %>
 <% end %>
 
 <% if @sim.misfits.any? %>
   <%= dismissible_warning :age_fit, @sim, situation: [ @sim.age, @sim.career_id, @sim.school_activity_id ] do %>
     <strong><%= @sim.misfits.map { |choice| misfit_sentence(@sim, choice) }.join(" ") %></strong>
-    The game doesn't allow this without mods. Change the age with Edit or the choice with Change, or dismiss this if you use a mod.
+    The game doesn't allow this without mods. Change the age or the choice on The basics card, or dismiss this if you use a mod.
   <% end %>
 <% end %>
 
-<div class="card-row">
-  <section class="card">
-    <div class="card-heading">
-      <h2>Career and aspiration</h2>
-      <%= link_to "Change", edit_sim_section_path(@sim, "career"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change career and aspiration" } %>
-    </div>
-    <dl class="stat-grid stat-grid-2 stat-grid-stack">
-      <div class="stat">
-        <dt><i style="background: var(--accent-teal)"></i>Career track</dt>
-        <dd><%= career_name(@sim) %></dd>
-        <% if @sim.career %>
-          <dd class="stat-note"><%= @sim.occupation ? @sim.career.name : @sim.career.kind %></dd>
-        <% end %>
+<div class="lot-columns">
+  <div class="lot-column">
+    <section class="card">
+      <div class="card-heading">
+        <h2>The basics</h2>
+        <%= link_to "Change", edit_sim_section_path(@sim, "basics"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change the basics" } %>
       </div>
-      <div class="stat">
-        <dt><i style="background: var(--accent-pink)"></i>Aspiration</dt>
-        <dd><%= @sim.aspiration&.name || "Not set" %></dd>
-        <% if @sim.aspiration %><dd class="stat-note"><%= @sim.aspiration.category %></dd><% end %>
-      </div>
-      <% if @sim.child? || @sim.teen? %>
-        <div class="stat">
-          <dt><i style="background: var(--accent-purple)"></i>After-school activity</dt>
-          <dd><%= @sim.school_activity&.name || "None" %></dd>
-        </div>
-      <% end %>
-    </dl>
-  </section>
-
-  <section class="card">
-    <div class="card-heading">
-      <h2>Household</h2>
-      <% if household %>
-        <%= link_to "Change", edit_sim_section_path(@sim, "household"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change household" } %>
-      <% end %>
-    </div>
-    <% if household %>
-      <div class="home-summary">
-        <h3><%= household.name %></h3>
-        <p class="text-muted"><%= household.save_lot&.world&.name || "No world" %> · <%= member_summary(household) %></p>
-        <%= link_to "View household", household, class: "button button-primary" %>
-      </div>
-    <% else %>
-      <div class="empty-state">
-        <strong>No household</strong>
-        <p>Add <%= @sim.first_name %> to a household, or start a new one.</p>
-        <%= link_to "Choose household", edit_sim_section_path(@sim, "household"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      </div>
-    <% end %>
-  </section>
-</div>
-
-<%# Infants have no skills in the game, so their Traits card has the row to itself %>
-<div class="<%= "card-row" unless @sim.age == "infant" %>">
-  <% unless @sim.age == "infant" %>
-    <%= render "sims/skills_card", sim: @sim %>
-  <% end %>
-  <section class="card">
-    <div class="card-heading">
-      <h2>Traits</h2>
-      <% if @sim.traits.any? %>
-        <%= link_to "Change", edit_sim_section_path(@sim, "traits"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change traits" } %>
-      <% end %>
-    </div>
-    <% if @sim.traits.any? %>
-      <% [ [ "Personality/CAS · #{@sim.cas_traits.size} of #{@sim.cas_limit}", @sim.cas_traits, "chip-teal" ],
-           [ "Reward and other traits", @sim.earned_traits, "chip-yellow" ] ].each do |heading, traits, tone| %>
-        <% next if traits.empty? %>
-        <div class="trait-list">
-          <h3><%= heading %></h3>
-          <ul class="chip-row">
-            <% traits.each do |trait| %><li class="chip <%= tone %>"><%= trait.name %></li><% end %>
-          </ul>
-        </div>
-      <% end %>
-    <% else %>
-      <div class="empty-state">
-        <strong>No traits yet</strong>
-        <p>Choose <%= @sim.first_name %>'s Personality/CAS traits, and any they've earned.</p>
-        <%= link_to "Choose traits", edit_sim_section_path(@sim, "traits"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      </div>
-    <% end %>
-  </section>
-</div>
-
-<%= render "sims/relationships_card", sim: @sim %>
-
-<% if @sim.grown_up? %>
-  <section class="card">
-    <div class="card-heading">
-      <h2>University</h2>
-      <%= link_to "Change", edit_sim_section_path(@sim, "university"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change university" } %>
-    </div>
-    <dl class="stat-grid">
-      <div class="stat">
-        <dt><i style="background: var(--accent-blue)"></i>Status</dt>
-        <dd><%= @sim.university_status.humanize %></dd>
-      </div>
-      <div class="stat">
-        <dt><i style="background: var(--accent-teal)"></i>School</dt>
-        <dd><%= @sim.university_name || "Not set" %></dd>
-      </div>
-      <div class="stat">
-        <dt><i style="background: var(--accent-pink)"></i>Degree</dt>
-        <dd><%= @sim.degree&.name || "Not set" %></dd>
-        <% if (note = degree_note(@sim)) %><dd class="stat-note"><%= note %></dd><% end %>
-      </div>
-      <div class="stat">
-        <dt><i style="background: var(--accent-purple)"></i>University activity</dt>
-        <dd><%= @sim.school_activity&.kind == "University activity" ? @sim.school_activity.name : "None" %></dd>
-        <% unless @sim.university_enrolled? %><dd class="stat-note">Only while enrolled</dd><% end %>
-      </div>
-    </dl>
-  </section>
-<% end %>
-
-<% clubs = @sim.clubs.sorted("name").includes(:club_memberships) %>
-<% membership = @sim.dynasty_membership %>
-<div class="card-row">
-  <section class="card">
-    <div class="card-heading">
-      <h2>Clubs</h2>
-      <% if clubs.any? %>
-        <%= link_to "Add to clubs", new_sim_club_path(@sim), class: "text-link", data: { turbo_frame: "modal" } %>
-      <% end %>
-    </div>
-
-    <% if clubs.any? %>
-      <ul class="row-list">
-        <% clubs.each do |club| %>
-          <li>
-            <div>
-              <strong><%= link_to club.name, club %></strong>
-              <small><%= pluralize(club.club_memberships.size, "member") %></small>
-            </div>
-            <% if club.leader_id == @sim.id %>
-              <span class="chip chip-purple">Leader</span>
-            <% else %>
-              <span class="chip chip-green">Member</span>
-            <% end %>
-          </li>
-        <% end %>
-      </ul>
-    <% else %>
-      <div class="empty-state">
-        <strong>No clubs yet</strong>
-        <p>Add the clubs <%= @sim.first_name %> belongs to.</p>
-        <%= link_to "Add to clubs", new_sim_club_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      </div>
-    <% end %>
-  </section>
-
-  <section class="card">
-    <h2>Dynasty</h2>
-    <% if membership %>
-      <div class="home-summary">
-        <h3><%= membership.dynasty.name %></h3>
-        <p class="text-muted"><%= dynasty_summary(membership.dynasty) %></p>
-        <%= role_chip(membership) %>
-        <%= link_to "View dynasty", membership.dynasty, class: "button button-primary" %>
-      </div>
-    <% else %>
-      <div class="empty-state">
-        <strong>No dynasty</strong>
-        <p>A Sim can be in one dynasty at a time.</p>
-        <%= link_to "Add to dynasty", new_sim_dynasty_path(@sim), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      </div>
-    <% end %>
-  </section>
-</div>
-
-<% businesses = @sim.small_businesses.by_name.includes(save_lot: { lot: :world }) %>
-<section class="card">
-  <div class="card-heading">
-    <h2>Small businesses</h2>
-    <% if businesses.any? %>
-      <%= link_to "Add business", new_small_business_path(owner: @sim.id), class: "text-link", data: { turbo_frame: "modal" } %>
-    <% end %>
+      <%= facts "Age" => @sim.age.humanize,
+            "Life state" => @sim.life_state,
+            "Pronouns" => @sim.pronouns || "—",
+            **partner_fact(@sim),
+            "Household" => household_fact(@sim),
+            "Lives in" => (link_to(home.world.name, home.world) if home),
+            "Career" => career_fact(@sim),
+            "Aspiration" => aspiration_fact(@sim),
+            "After-school activity" => (@sim.school_activity&.name || "None" if @sim.child? || @sim.teen?) %>
+    </section>
   </div>
 
-  <% if businesses.any? %>
-    <% businesses.select(&:home_not_allowed?).each do |business| %>
-      <%= dismissible_warning :home_business, business, situation: [ business.lot.id, business.lot.lot_type_id ] do %>
-        <strong><%= business.name %> can't run from <%= business.lot.name %>.</strong> The game doesn't allow home businesses on <%= business.lot.lot_type.name %> lots. Move the business to a separate lot, or move <%= @sim.first_name %> to another home.
-      <% end %>
-    <% end %>
-    <ul class="row-list row-list-wide">
-      <% businesses.each do |business| %>
-        <li>
-          <div>
-            <strong><%= business.name %></strong>
-            <small><%= [ business.kind, business_place(business) ].compact.join(" · ") %></small>
-          </div>
-          <span class="chip <%= business.location_home? ? "chip-green" : "chip-teal" %>"><%= business.location_home? ? "Home lot" : "Separate lot" %></span>
-          <% if business.lot %>
-            <%= link_to "View lot", business.lot, class: "text-link", aria: { label: "View #{business.lot.name}" } %>
-          <% end %>
-          <%= link_to "Edit", edit_small_business_path(business), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Edit #{business.name}" } %>
-        </li>
-      <% end %>
-    </ul>
-  <% else %>
-    <div class="empty-state">
-      <strong>No small businesses</strong>
-      <p>Add a business <%= @sim.first_name %> runs from home or on a separate lot.</p>
-      <%= link_to "Add business", new_small_business_path(owner: @sim.id), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-    </div>
-  <% end %>
-</section>
+  <div class="lot-column">
+    <%# Infants have no skills in the game %>
+    <%= render "sims/skills_card", sim: @sim unless @sim.infant? %>
+    <%= render "sims/traits_paper", sim: @sim %>
+  </div>
+</div>
+
+<%= render "sims/relationships", sim: @sim %>
+
+<%= render "sims/groups", sim: @sim %>
 
 <%= render "shared/record_mods", record: @sim %>
 
-<section class="card">
-  <div class="card-heading">
-    <h2>Notes</h2>
-    <%= link_to "Edit notes", edit_sim_section_path(@sim, "notes"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Edit notes" } %>
-  </div>
-  <% if @sim.notes.present? %>
-    <p class="notes"><%= @sim.notes %></p>
-  <% else %>
-    <p class="text-muted">No notes yet.</p>
-  <% end %>
-</section>
+<%= render "shared/record_notes", notes: nil, path: notes_path if @sim.notes.blank? %>
+
+<%= render "sims/webring", sim: @sim %>

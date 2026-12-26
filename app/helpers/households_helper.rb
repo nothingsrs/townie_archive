@@ -41,6 +41,10 @@ module HouseholdsHelper
     Household::TYPES.fetch(household.household_type, "No Sims yet")
   end
 
+  TYPE_CHIPS = { "single" => "chip-yellow", "small" => "chip-green", "large" => "chip-pink", "roommates" => "chip-purple" }.freeze
+
+  def household_type_chip(household) = TYPE_CHIPS[household.household_type]
+
   def species_options
     Pet.species.keys.map { |species| [ species.humanize, species ] }
   end

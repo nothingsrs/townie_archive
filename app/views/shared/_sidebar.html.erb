@@ -1,58 +1,64 @@
-<aside id="sidebar" class="sidebar" popover>
-  <div class="sidebar-brand">
-    <div class="brand">
-      <%= render "shared/logo", size: 32 %>
-      <span class="sidebar-label"><%= Site::NAME %></span>
-    </div>
-    <p class="sidebar-label text-muted text-small"><%= Site::TAGLINE %></p>
+<%# The left column. On tablets and phones it's a panel that the Menu button opens. %>
+<aside id="sidebar" class="sidebar" popover aria-label="Menu">
+  <div class="menu-close">
+    <button type="button" class="menu-button" popovertarget="sidebar" popovertargetaction="hide">
+      <span aria-hidden="true">✕</span> Close
+    </button>
   </div>
 
   <%= render "shared/search_link", shortcut: true %>
 
-  <nav class="sidebar-nav" aria-label="Main">
-    <% nav_items.each do |label, color, path| %>
-      <%= nav_link label, color, path %>
-    <% end %>
-
-    <hr>
-    <%= nav_link "Mods & CC", "blue", mods_path %>
-
-    <p class="sidebar-heading">Resources</p>
-    <a href="https://sims.fandom.com" class="nav-link" target="_blank" rel="noopener" title="Sims Wiki (opens in a new tab)">
-      <span class="nav-icon" style="background: #7bc4a0"></span>
-      <span class="sidebar-label">Sims Wiki ↗</span>
-    </a>
-    <%= nav_link "Help", "yellow", help_path %>
-    <%= link_to new_feedback_path, class: "nav-link", title: "Send feedback", data: { turbo_frame: "modal" } do %>
-      <span class="nav-icon" style="background: var(--accent-pink)"></span>
-      <span class="sidebar-label">Send feedback</span>
-    <% end %>
-    <% if kofi_url %>
-      <a href="<%= kofi_url %>" class="nav-link" target="_blank" rel="noopener" title="Support on Ko-fi (opens in a new tab)">
-        <span class="nav-icon" style="background: var(--accent-orange)"></span>
-        <span class="sidebar-label">Support on Ko-fi ↗</span>
-      </a>
+  <nav class="side-box side-menu sidebar-nav" aria-label="Main">
+    <p class="side-title">Menu</p>
+    <% nav_items.each do |label, picture, path| %>
+      <%= nav_link label, picture, path %>
     <% end %>
   </nav>
 
-  <button type="button" class="save-card" popovertarget="save-menu">
-    <span class="sidebar-heading">Current save</span>
-    <strong><%= Current.user.open_save.name %></strong>
-    <% if Current.user.open_save.starting_season.present? %>
-      <span class="save-card-season">Started in <%= season_name(Current.user.open_save.starting_season) %></span>
-    <% end %>
-    <span class="text-button">Manage saves</span>
-  </button>
-
-  <div class="account-row">
-    <span class="avatar" aria-hidden="true"><%= Current.user.name.first.upcase %></span>
-    <div>
-      <strong class="sidebar-label"><%= Current.user.name %></strong>
-      <div class="account-links">
-        <%= link_to "Settings", account_path, class: "plain-button", aria: { label: "Account settings", current: ("page" if current_page?(account_path)) } %>
-        <%= button_to "Sign out", session_path, method: :delete, class: "plain-button" %>
-      </div>
+  <section class="side-box save-card" aria-label="Current save">
+    <p class="side-title">Current save</p>
+    <div class="side-body">
+      <strong><%= Current.user.open_save.name %></strong>
+      <% if Current.user.open_save.starting_season.present? %>
+        <span class="save-card-season">Started in <%= season_name(Current.user.open_save.starting_season) %></span>
+      <% else %>
+        <span class="save-card-season">No starting season</span>
+      <% end %>
+      <button type="button" class="text-button" popovertarget="save-menu">Manage saves</button>
     </div>
-    <%= render "shared/theme_button" %>
-  </div>
+  </section>
+
+  <section class="side-box account-row" aria-label="You">
+    <p class="side-title">You</p>
+    <div class="side-body">
+      <p>Signed in as <strong><%= Current.user.name %></strong></p>
+      <%= link_to "Account settings", account_path, aria: { current: ("page" if current_page?(account_path)) } %>
+      <%= link_to "Behind the scenes", stats_path if Current.user.admin? %>
+      <%= button_to "Sign out", session_path, method: :delete, class: "text-button" %>
+    </div>
+  </section>
+
+  <section class="side-box appearance-card" aria-label="Appearance">
+    <p class="side-title">Appearance</p>
+    <div class="side-body">
+      <%= link_to "Change theme", edit_look_path, data: { turbo_frame: "modal" } %>
+      <%= render "shared/theme_button" %>
+    </div>
+  </section>
+
+  <nav class="side-box sidebar-nav" aria-label="Links">
+    <p class="side-title">Links</p>
+    <div class="side-body">
+      <a href="https://sims.fandom.com" target="_blank" rel="noopener" title="Opens in a new tab">Sims Wiki</a>
+      <% if kofi_url %>
+        <a href="<%= kofi_url %>" target="_blank" rel="noopener" title="Opens in a new tab">Support on Ko-fi</a>
+      <% end %>
+      <%= link_to "Guestbook", guestbook_notes_path, aria: { current: ("page" if current_page?(guestbook_notes_path)) } %>
+      <%= link_to "Updates", updates_path %>
+      <%= link_to "Help", help_path %>
+      <%= link_to "Send feedback", new_feedback_path, data: { turbo_frame: "modal" } %>
+    </div>
+  </nav>
+
+  <%= render "shared/site_buttons" if current_page?(root_path) %>
 </aside>

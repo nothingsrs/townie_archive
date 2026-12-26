@@ -11,7 +11,7 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
 
   test "a locked lot has no build status or value" do
     get save_lot_url(@locked)
-    assert_select "h2", "About this lot"
+    assert_select "h2", "Look, but no building"
     assert_select "dt", text: "Lot value", count: 0
   end
 
@@ -57,8 +57,8 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a", text: "Edit", count: 0
   end
 
-  test "shows the edit form in a pop-up" do
-    get edit_save_lot_url(@lot), headers: MODAL
+  test "the basics pop-up changes the lot type" do
+    get basics_save_lot_url(@lot), headers: MODAL
 
     assert_response :success
     assert_select "dialog optgroup[label=Housing] option", "Residential"
@@ -72,20 +72,25 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "Fen Cottage", "Gym", 48_000 ], [ @lot.reload.name, @lot.lot_type.name, @lot.value ]
   end
 
-  test "the edit pop-up keeps to the name and lot type, and the cards change the rest" do
+  test "the edit pop-up keeps to the name, and the cards change the rest" do
     get edit_save_lot_url(@lot), headers: MODAL
+    assert_select "dialog input[name='save_lot[name]']"
+    assert_select "dialog select[name='save_lot[lot_type_id]']", 0
     assert_select "dialog select[name='save_lot[build_status]']", 0
     assert_select "dialog textarea[name='save_lot[notes]']", 0
 
     get save_lot_url(@lot)
-    assert_select ".card:has(h2:contains('Build and value')) a[href='#{build_save_lot_path(@lot)}']", "Change"
-    assert_select ".card:has(h2:contains('Notes')) a[href='#{notes_save_lot_path(@lot)}']", "Edit notes"
+    assert_select ".card:has(h2:contains('The basics')) a[href='#{basics_save_lot_path(@lot)}']", "Change"
+    assert_select ".money a[href='#{value_save_lot_path(@lot)}']", "Add"
+    assert_select ".record-notes a[href='#{notes_save_lot_path(@lot)}']", "Write a note"
+    assert_select ".build-choices input[type=radio]", 3
+    assert_select ".build-choices input[checked][value=not_started]", 1
 
-    get build_save_lot_url(@lot), headers: MODAL
-    assert_select "dialog select[name='save_lot[build_status]']"
-    patch save_lot_url(@lot), headers: MODAL, as: :turbo_stream, params: { popup: "build", save_lot: { build_status: "completed", value: "52000" } }
+    get value_save_lot_url(@lot), headers: MODAL
+    assert_select "dialog input[name='save_lot[value]']"
+    patch save_lot_url(@lot), headers: MODAL, as: :turbo_stream, params: { popup: "value", save_lot: { value: "52000" } }
     assert_select "turbo-stream[action=redirect]"
-    assert_equal [ "completed", 52_000 ], [ @lot.reload.build_status, @lot.value ]
+    assert_equal 52_000, @lot.reload.value
 
     get notes_save_lot_url(@lot), headers: MODAL
     patch save_lot_url(@lot), headers: MODAL, as: :turbo_stream, params: { popup: "notes", save_lot: { notes: "Beach shack" } }
@@ -93,16 +98,17 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "a card pop-up stays open with its own fields when something can't be saved" do
-    patch save_lot_url(@lot), headers: MODAL, params: { popup: "build", save_lot: { value: "-5" } }
+    patch save_lot_url(@lot), headers: MODAL, params: { popup: "value", save_lot: { value: "-5" } }
     assert_response :unprocessable_content
-    assert_select "dialog h2", "Change build and value"
+    assert_select "dialog h2", "Change lot value"
   end
 
   test "a locked lot's cards can't be changed" do
-    get build_save_lot_url(@locked), headers: MODAL
+    get value_save_lot_url(@locked), headers: MODAL
     assert_redirected_to save_lot_url(@locked)
     get save_lot_url(@locked)
-    assert_select "a", text: "Edit notes", count: 0
+    assert_select ".record-actions, .money, .card a[data-turbo-frame=modal], .record-notes a", 0
+    assert_select ".app-main h2", text: "Mods & CC", count: 0
   end
 
   test "keeps the pop-up open when the name is missing" do
@@ -234,7 +240,7 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
     assert_equal home, pip.reload.save_lot
 
     get save_lot_url(home)
-    assert_select ".card:has(h2:contains('Occupying household')) a[href='#{occupant_save_lot_path(home)}']", "Change"
+    assert_select ".card:has(h2:contains('Who lives here')) a[href='#{occupant_save_lot_path(home)}']", "Change"
   end
 
   test "changing who lives on a lot moves the old household out, and Move out leaves it empty" do
@@ -248,5 +254,54 @@ class SaveLotsControllerTest < ActionDispatch::IntegrationTest
 
     patch move_in_save_lot_url(home), params: { move_out: "1" }
     assert_nil second.reload.save_lot
+  end
+
+  test "a home shows who lives there, and offers a business to run from it" do
+    get save_lot_url(@lot)
+    assert_select ".empty-state strong", text: "No small business here yet", count: 0
+
+    households(:willow_fen).update!(home_choice: "lot-#{@lot.id}")
+    get save_lot_url(@lot)
+    assert_select ".hand-line", "Odessa, with Clover"
+    assert_select ".empty-state strong", "No small business here yet"
+  end
+
+  test "changing the lot value from a household's page goes back to the household" do
+    household = households(:willow_fen)
+    household.update!(home_choice: "lot-#{@lot.id}")
+    get value_save_lot_url(@lot, household_id: household.id), headers: MODAL
+    assert_select "input[type=hidden][name=household_id][value='#{household.id}']"
+
+    patch save_lot_url(@lot), headers: MODAL, params: { popup: "value", household_id: household.id, save_lot: { value: "9000" } }
+    assert_redirected_to household_url(household)
+    assert_equal 9_000, @lot.reload.value
+  end
+
+  test "an apartment can't change lot type, but goes back to being one with Reset" do
+    apartment = LotType.create!(name: "Apartment", category: "Housing", residential: true)
+    @lot.lot.update!(lot_type: apartment)
+    @lot.update_columns(lot_type_id: apartment.id)
+
+    get save_lot_url(@lot)
+    assert_select "a[href='#{basics_save_lot_path(@lot)}']", 0
+    get basics_save_lot_url(@lot), headers: MODAL
+    assert_redirected_to save_lot_url(@lot)
+    patch save_lot_url(@lot), headers: MODAL, params: { popup: "basics", save_lot: { lot_type_id: lot_types(:gym).id } }
+    assert_response :unprocessable_content
+    assert_equal apartment, @lot.reload.lot_type
+
+    @lot.update_columns(lot_type_id: lot_types(:gym).id)
+    patch reset_save_lot_url(@lot)
+    assert_equal apartment, @lot.reload.lot_type
+  end
+
+  test "an ordinary lot can't become an apartment" do
+    apartment = LotType.create!(name: "Apartment", category: "Housing", residential: true)
+    get basics_save_lot_url(@lot), headers: MODAL
+    assert_select "dialog option", text: "Apartment", count: 0
+
+    patch save_lot_url(@lot), headers: MODAL, params: { popup: "basics", save_lot: { lot_type_id: apartment.id } }
+    assert_response :unprocessable_content
+    assert_equal lot_types(:residential), @lot.reload.lot_type
   end
 end

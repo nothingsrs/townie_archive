@@ -1,0 +1,40 @@
+<%= render "shared/modal", title: "Sign the guestbook", subtitle: nil do %>
+  <%= form_with model: @note, url: guestbook_notes_path, class: "form" do |form| %>
+    <% if @note.errors.any? %>
+      <ul role="alert" class="form-errors">
+        <% @note.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+      </ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :message, "Your note" %>
+      <%= form.text_area :message, rows: 4, required: true, autofocus: true, maxlength: GuestbookNote::MAX_LENGTH,
+            placeholder: "Say hi, or tell us about your save.", aria: { describedby: "note-hint" } %>
+      <small id="note-hint">Up to <%= GuestbookNote::MAX_LENGTH %> characters. No links.</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :name, "Name to show" %>
+      <%= form.text_field :name, required: true, maxlength: 50, autocomplete: "nickname", aria: { describedby: "name-hint" } %>
+      <small id="name-hint">Everyone can see this, so use a nickname if you'd rather.</small>
+    </div>
+
+    <fieldset class="paper-choices">
+      <legend>Paper color</legend>
+      <% GuestbookNote::COLORS.each do |color, name| %>
+        <label>
+          <%= form.radio_button :color, color, class: "sr-only" %>
+          <span class="paper-choice paper-<%= color %>" aria-hidden="true"></span>
+          <span class="sr-only"><%= name %></span>
+        </label>
+      <% end %>
+    </fieldset>
+
+    <p class="dialog-hint">It shows once it's been approved.</p>
+
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
+      <%= form.submit "Sign it", class: "button button-primary", data: { turbo_submits_with: "Signing…" } %>
+    </div>
+  <% end %>
+<% end %>

@@ -20,7 +20,7 @@ Rails.application.configure do
 
   # Store uploaded files on the local file system (see config/storage.yml for options).
   # Nothing in the app uploads files yet. Render's disk is wiped on each deploy, so uploads would need cloud storage.
-  config.active_storage.service = :local
+  config.active_storage.service = ENV["R2_BUCKET"].present? ? :r2 : :local
 
   # Render handles HTTPS in front of the app, so every request arrives over SSL.
   config.assume_ssl = true

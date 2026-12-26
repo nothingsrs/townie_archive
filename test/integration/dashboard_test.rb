@@ -13,6 +13,16 @@ class DashboardPageTest < ActionDispatch::IntegrationTest
     assert_select "#worlds-lots h3", "Residential lots by type"
   end
 
+  test "is headed by the save's name, with a search that opens in the pop-up" do
+    get root_url
+    assert_select "h1", "Oakmere Legacy"
+    assert_select "form.dashboard-search[action='#{search_path}'][data-turbo-frame=modal] input[type=search][name=q]", 1
+
+    get search_url, params: { q: "odessa" }, headers: { "Turbo-Frame" => "modal" }
+    assert_select "dialog input[type=search][value=odessa]", 1
+    assert_select "dialog a.search-result", minimum: 1
+  end
+
   test "lists what to sort out, until it's done or dismissed" do
     get root_url
     assert_select ".sort-out strong", "1 Sim doesn't have a household"
@@ -45,7 +55,7 @@ class DashboardPageTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_response :success
-    assert_select ".welcome h2", "Let's get Oakmere Legacy started"
+    assert_select ".welcome h2", "Let's get Oakmere Legacy started!"
     assert_select ".steps-done", "1 of 4 done"
     assert_select "#population", 0
   end

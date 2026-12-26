@@ -19,13 +19,18 @@
           <p class="sr-only" role="status"><%= pluralize(@search.groups.sum { |group| group.records.size }, "result") %></p>
           <% @search.groups.each do |group| %>
             <section>
-              <h3 class="sidebar-heading"><%= search_heading(group.kind) %></h3>
-              <% group.records.each do |record| %>
-                <%= link_to search_destination(record), class: "search-result" do %>
-                  <strong><%= record.name %></strong>
-                  <small><%= search_note(record) %></small>
+              <h3><%= search_heading(group.kind) %></h3>
+              <div class="search-group">
+                <% group.records.each do |record| %>
+                  <%= link_to search_destination(record), class: "search-result" do %>
+                    <%= mini_photo(record) if record.is_a?(Sim) %>
+                    <span>
+                      <strong><%= record.name %></strong>
+                      <small><%= search_note(record) %></small>
+                    </span>
+                  <% end %>
                 <% end %>
-              <% end %>
+              </div>
               <% more = search_more_path(group.kind, @search.words) if group.more %>
               <% if more %>
                 <%= link_to "See all", more, class: "text-link search-more", aria: { label: "See all matching #{search_heading(group.kind)}" } %>

@@ -10,7 +10,7 @@ class SimsController < ApplicationController
     @sims = Current.user.open_save.sims
     @filters = params.slice(*FILTERS).permit(*FILTERS)
     @results = paginate(@sims.matching(@filters).by_name)
-               .includes(:career, :clubs, dynasty_membership: :dynasty, household: { save_lot: { lot: :world } })
+               .with_photos.includes(:career, :clubs, dynasty_membership: :dynasty, household: { save_lot: { lot: :world } })
   end
 
   def show
@@ -45,6 +45,11 @@ class SimsController < ApplicationController
     else
       render :edit, status: :unprocessable_content
     end
+  end
+
+  # Somebody else in the same save, for the Random Sim link
+  def random
+    redirect_to @sim.game_save.sims.where.not(id: @sim.id).order(Arel.sql("RANDOM()")).first || @sim
   end
 
   def confirm_destroy

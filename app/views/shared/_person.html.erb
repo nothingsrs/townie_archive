@@ -1,0 +1,9 @@
+<%# One Sim in a card, such as a club's leader %>
+<div class="person">
+  <span class="snapshot"><%= sim_picture(sim) %></span>
+  <div>
+    <h3><%= link_to sim.name, sim %></h3>
+    <p><%= sim_note(sim) %></p>
+    <% if sim.household %><p><%= link_to sim.household.name, sim.household %></p><% end %>
+  </div>
+</div>

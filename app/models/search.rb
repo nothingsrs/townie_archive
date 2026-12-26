@@ -19,7 +19,7 @@ class Search
     return [] unless ready?
 
     @groups ||= [
-      group(:sims, @game_save.sims.matching(q: words).includes(:household), "CONCAT_WS(' ', sims.first_name, sims.last_name)"),
+      group(:sims, @game_save.sims.matching(q: words).with_photos.includes(:household), "CONCAT_WS(' ', sims.first_name, sims.last_name)"),
       group(:households, @game_save.households.matching(q: words).includes(:sims, :pets, save_lot: { lot: :world }), "households.name"),
       group(:lots, named(@game_save.save_lots).includes(:lot_type, lot: :world), "save_lots.name"),
       group(:clubs, @game_save.clubs.matching(q: words).includes(:club_memberships), "clubs.name"),

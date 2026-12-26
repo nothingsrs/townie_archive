@@ -1,0 +1,19 @@
+<%# Traits on torn paper: the Personality/CAS ones the game limits by age, then everything they've earned %>
+<section class="torn-paper traits-paper">
+  <div class="paper-heading">
+    <h2>Traits</h2>
+    <%= link_to sim.traits.any? ? "Change" : "Choose traits", edit_sim_section_path(sim, "traits"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change traits" } %>
+  </div>
+  <% if sim.traits.any? %>
+    <% if sim.cas_traits.any? %>
+      <h3>Personality/CAS</h3>
+      <p><%= sim.cas_traits.map(&:name).join(", ") %> <small>(<%= sim.cas_traits.size %> of <%= sim.cas_limit %>)</small></p>
+    <% end %>
+    <% if sim.earned_traits.any? %>
+      <h3>Reward and other traits</h3>
+      <p><%= sim.earned_traits.map(&:name).join(", ") %></p>
+    <% end %>
+  <% else %>
+    <p>What is <%= sim.first_name %> like? Choose their Personality/CAS traits, and any they've earned.</p>
+  <% end %>
+</section>

@@ -1,5 +1,5 @@
-<%# The Discord button on the sign-in and sign-up pages. It has to be a real form post, not a Turbo visit. %>
-<%= button_to "/auth/discord", method: :post, class: "button button-discord", form: { class: "social-login", data: { turbo: false } } do %>
+<%# The Discord button under the sign-in and sign-up forms. It has to be a real form post, not a Turbo visit. %>
+<p class="auth-or">or</p>
+<%= button_to "/auth/discord", method: :post, class: "button button-secondary", form: { class: "social-login", data: { turbo: false } } do %>
   Continue with Discord
 <% end %>
-<p class="auth-divider"><span>or</span></p>

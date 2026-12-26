@@ -1,4 +1,5 @@
-<% venues = venue_options(business) %>
+<%# On a lot's page, "place" is that lot, and the form doesn't ask where the business is %>
+<% venues = venue_options(business) unless place %>
 
 <%= form_with model: business, class: "form form-wide" do |form| %>
   <% if business.errors.any? %>
@@ -10,6 +11,7 @@
   <% end %>
 
   <%= hidden_field_tag :from, params[:from], id: nil if params[:from].present? %>
+  <%= hidden_field_tag :lot, place.id, id: nil if place %>
 
   <div class="field">
     <%= form.label :name, "Business name" %>
@@ -19,7 +21,7 @@
   <div class="form-row">
     <div class="field">
       <%= form.label :owner_id, "Owner" %>
-      <%= form.select :owner_id, business.game_save.sims.by_name.map { |sim| [ sim.name, sim.id ] },
+      <%= form.select :owner_id, owners.map { |sim| [ sim.name, sim.id ] },
             { include_blank: "Choose a Sim" }, required: true %>
     </div>
     <div class="field">
@@ -28,21 +30,27 @@
     </div>
   </div>
 
-  <div class="field">
-    <%= form.label :location, "Location" %>
-    <%= form.select :location, [ [ "On their home lot", "home" ], [ "On a separate lot", "separate" ] ], {}, aria: { describedby: "location-hint" } %>
-    <small id="location-hint">A home business moves with its owner. If their home is a Residential lot, its type changes to Small Business Residential.</small>
-  </div>
-
-  <div class="field business-lot">
-    <%= form.label :save_lot_id, "Lot" %>
-    <% if venues.present? %>
-      <%= form.select :save_lot_id, venues, { include_blank: "No lot yet" }, aria: { describedby: "venue-hint" } %>
-      <small id="venue-hint">Only small business venues without a business are listed.</small>
-    <% else %>
-      <p class="dialog-hint">There are no free small business venues. Change a lot's type to Small Business Venue first, or save this without a lot for now.</p>
+  <% if place %>
+    <% if place.lot_type&.name == "Residential" %>
+      <p class="dialog-hint">Adding a business changes <%= place.name %>'s lot type to Small Business Residential, like it does in the game.</p>
     <% end %>
-  </div>
+  <% else %>
+    <div class="field">
+      <%= form.label :location, "Location" %>
+      <%= form.select :location, [ [ "On their home lot", "home" ], [ "On a separate lot", "separate" ] ], {}, aria: { describedby: "location-hint" } %>
+      <small id="location-hint">A home business moves with its owner. If their home is a Residential lot, its type changes to Small Business Residential.</small>
+    </div>
+
+    <div class="field business-lot">
+      <%= form.label :save_lot_id, "Lot" %>
+      <% if venues.present? %>
+        <%= form.select :save_lot_id, venues, { include_blank: "No lot yet" }, aria: { describedby: "venue-hint" } %>
+        <small id="venue-hint">Only small business venues without a business are listed.</small>
+      <% else %>
+        <p class="dialog-hint">There are no free small business venues. Change a lot's type to Small Business Venue first, or save this without a lot for now.</p>
+      <% end %>
+    </div>
+  <% end %>
 
   <div class="dialog-actions">
     <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>

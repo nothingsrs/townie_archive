@@ -3,13 +3,7 @@
 <% club = %w[any none].include?(filters[:club]) ? filters[:club] : filters[:club].to_i %>
 <% dynasty = %w[any none].include?(filters[:dynasty]) ? filters[:dynasty] : filters[:dynasty].to_i %>
 
-<%= form_with url: sims_path, method: :get, class: "filters filters-6",
-      data: { controller: "autosubmit", action: "change->autosubmit#submit", turbo_frame: "sim-list", turbo_action: "advance" } do |form| %>
-  <div class="field filter-search">
-    <%= form.label :q, "Search by name" %>
-    <%= form.search_field :q, value: filters[:q], placeholder: "e.g. Odessa Hartwell", autocomplete: "off" %>
-  </div>
-
+<%= render layout: "shared/find_card", locals: { title: "Find a Sim", search: "Search by name", path: sims_path, frame: "sim-list", filters: filters, columns: 3 } do |form| %>
   <div class="field">
     <%= form.label :age, "Age" %>
     <%= form.select :age, options_for_select(age_options, filters[:age]), include_blank: "All" %>
@@ -60,6 +54,4 @@
           options_for_select(Current.user.open_save.clubs.sorted("name").pluck(:name, :id), club),
           include_blank: "Any" %>
   </div>
-
-  <%= link_to "Clear filters", sims_path, class: "button button-secondary", data: { turbo_frame: "_top" } %>
 <% end %>

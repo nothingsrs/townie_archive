@@ -15,7 +15,7 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
     assert_select "tbody th", 1
     assert_select ".stat-note", "50% of all Sims"
     assert_select ".stat-note", "Hartwell Legacy"
-    assert_select ".stat-note", "Of 1 dynasty"
+    assert_select ".stat-note", "of 1 dynasty"
 
     get dynasties_url, params: { q: "marlowe", sort: "largest" }
     assert_select ".empty-state strong", "No matching dynasties"
@@ -35,13 +35,13 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
 
   test "shows a dynasty, and the head has no Remove button" do
     get dynasty_url(@dynasty)
-    assert_select "dd a", "Odessa Hartwell"
-    assert_select ".stat dd", "Level 6"
+    assert_select "h3 a", "Odessa Hartwell"
+    assert_select ".level dd", "Level 6 of 10"
     assert_select ".chip", "Caring"
     assert_select ".empty-state strong", "No alliances"
-    assert_select ".key-details dd", "1"
-    assert_select ".key-details dd", "2"
-    assert_select ".row-list .chip", "Head"
+    assert_select ".chip", "1 member"
+    assert_select ".chip", "Generation 2"
+    assert_select ".photo-note", "Dynasty head"
     assert_select "button", text: "Remove", count: 0
   end
 
@@ -150,6 +150,7 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
 
     get edit_dynasty_member_url(@dynasty, @mira), headers: MODAL
     assert_select "option[selected]", "Member"
+    assert_select "button", "Remove from dynasty"
     patch dynasty_member_url(@dynasty, @mira), params: { dynasty_membership: { role: "heir" } }
     assert_equal @mira, @dynasty.reload.heir
 
@@ -170,7 +171,9 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
 
   test "a Sim's page shows their dynasty, or lets them join one" do
     get sim_url(@odessa)
-    assert_select "h3", "Hartwell Legacy"
+    assert_select ".row-list a", "Hartwell Legacy"
+    patch dynasty_member_url(@dynasty, @odessa), params: { from: "sim", dynasty_membership: { role: "head" } }
+    assert_redirected_to sim_url(@odessa)
     get sim_url(@mira)
     assert_select ".empty-state strong", "No dynasty"
 
@@ -183,8 +186,8 @@ class DynastiesControllerTest < ActionDispatch::IntegrationTest
 
   test "the Sim list shows and filters by dynasty" do
     get sims_url
-    assert_select "td strong", "Hartwell Legacy · Head"
-    assert_select "td strong", "No dynasty"
+    assert_select "td span", "Hartwell Legacy, head"
+    assert_select "td span", "No dynasty"
 
     { "any" => "Odessa Hartwell", "none" => "Mira", @dynasty.id => "Odessa Hartwell" }.each do |dynasty, name|
       get sims_url, params: { dynasty: dynasty }

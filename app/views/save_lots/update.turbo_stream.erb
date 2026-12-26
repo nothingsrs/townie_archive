@@ -1,3 +1,3 @@
 <%= turbo_stream.replace "world-stats", partial: "worlds/stats",
-      locals: { world: @world, save_lots: @save_lot.game_save.lots_in(@world).includes(:households, :units).to_a } %>
+      locals: { world: @world, save_lots: @save_lot.game_save.lots_in(@world).includes(:units, households: :sims).to_a } %>
 <%= turbo_stream.update "lot-message", "#{@save_lot.name} is now #{@save_lot.build_status.humanize.downcase}." %>

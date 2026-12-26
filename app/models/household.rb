@@ -1,4 +1,5 @@
 class Household < ApplicationRecord
+  include HasPhoto
 
   MAX_FUNDS = 999_999_999
   MAX_GENERATION = 999
@@ -16,7 +17,7 @@ class Household < ApplicationRecord
   belongs_to :game_save
   belongs_to :save_lot, optional: true # none means no home, such as a townie
   belongs_to :unit, optional: true     # only when the lot is a rental
-  has_many :pets, -> { order(:created_at) }, dependent: :delete_all
+  has_many :pets, -> { order(:created_at) }, dependent: :destroy
   has_many :sims, -> { order(:created_at, :id) }, dependent: :nullify
 
   scope :by_name, -> { order(arel_table[:name].lower, :id) }

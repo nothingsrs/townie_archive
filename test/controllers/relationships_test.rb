@@ -12,7 +12,7 @@ class RelationshipsTest < ActionDispatch::IntegrationTest
 
   test "a Sim with no relationships gets an empty state" do
     get sim_url(@odessa)
-    assert_select ".relationships-card .empty-state a", "Add relationship"
+    assert_select ".relationships .empty-state a", "Add relationship"
   end
 
   test "step one lists the other Sims in the save" do
@@ -32,18 +32,30 @@ class RelationshipsTest < ActionDispatch::IntegrationTest
     assert_redirected_to sim_url(@odessa)
 
     get sim_url(@odessa)
-    assert_select ".relationship-column", /Romance.*Alden Hartwell.*Husband/m
+    assert_select ".relationship-group", /Romance.*Alden Hartwell.*Husband/m
     get sim_url(@alden)
-    assert_select ".relationship-column", /Romance.*Odessa Hartwell.*Wife/m
+    assert_select ".relationship-group", /Romance.*Odessa Hartwell.*Wife/m
   end
 
   test "Sims without she or he pronouns get the plain label" do
     Relationship.create!(sim: @odessa, other_sim: @mira, relationship_type: relationship_types(:child))
     get sim_url(@odessa)
-    assert_select ".relationship-row .chip", "Child"
-    assert_select ".relationship-row a[aria-label='Change relationship with Mira']", "Change"
+    assert_select ".relationships .photo-note", "Child"
+    assert_select ".relationships a[aria-label='Change relationship with Mira']", "Change"
     get sim_url(@mira)
-    assert_select ".relationship-row .chip", "Mother"
+    assert_select ".relationships .photo-note", "Mother"
+  end
+
+  test "each kind opens and closes, and keeps everyone past four behind a link" do
+    6.times do |number|
+      friend = Sim.create!(game_save: @odessa.game_save, first_name: "Friend #{number}", age: "elder")
+      Relationship.create!(sim: @odessa, other_sim: friend, relationship_type: relationship_types(:best_friend))
+    end
+    get sim_url(@odessa)
+    assert_select "details.relationship-group[open] > summary span", "6"
+    assert_select ".relationship-group > .photos .photo", 4
+    assert_select ".more-photos:not([open]) .photo", 2
+    assert_select ".more-photos .when-closed", "Show 2 more"
   end
 
   test "a pair has one relationship of each kind" do
@@ -89,7 +101,7 @@ class RelationshipsTest < ActionDispatch::IntegrationTest
     patch sim_relationship_url(@mira, relationship), params: { relationship_type_id: relationship_types(:grandparent).id }
     assert_redirected_to sim_url(@mira)
     get sim_url(@odessa)
-    assert_select ".relationship-row .chip", "Grandchild"
+    assert_select ".relationships .photo-note", "Grandchild"
 
     patch sim_relationship_url(@mira, relationship), headers: MODAL, params: { relationship_type_id: relationship_types(:friend).id }
     assert_response :unprocessable_content

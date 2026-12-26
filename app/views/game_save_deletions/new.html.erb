@@ -13,8 +13,9 @@
       Your Mods &amp; CC library stays. This can't be undone.
     </p>
     <p>
-      Want to keep a copy? <%= link_to "Export it first", game_save_export_path(@game_save), data: { turbo: false } %>.
+      Want to keep a copy? <%= link_to "Export it first", game_save_export_path(@game_save), data: { turbo: false } %>.<%= " Its photos download on their own." if @game_save.photos.any? %>
     </p>
+    <%= render "shared/photo_download", game_save: @game_save if @game_save.photos.any? %>
 
     <%= form_with url: game_save_deletion_path(@game_save), class: "form" do |form| %>
       <% if @problem %>

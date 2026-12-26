@@ -6,6 +6,14 @@ module SmallBusinessesHelper
     business.location_home? ? "No home yet" : "No lot yet"
   end
 
+  # "Boutique, Crick Cabana, Willow Creek" with a link to the lot, or "Boutique, no home yet"
+  def business_note(business)
+    place = business.lot ? link_to(business_place(business), business.lot) : business_place(business)
+    return place unless business.kind
+
+    safe_join([ business.kind, business.lot ? place : place.downcase_first ], ", ")
+  end
+
   # Free venues, grouped by world
   def venue_options(business)
     venues = business.game_save.save_lots.free_venues_for(business).includes(lot: %i[world neighbourhood])

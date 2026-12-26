@@ -1,0 +1,10 @@
+<%# What a list shows before anything has been added. The buttons go in the block. %>
+<section class="card list-card">
+  <h2><%= title %></h2>
+  <div class="empty-state list-empty">
+    <%= image_tag "nav/#{picture}.png", alt: "", width: 84, height: 84 %>
+    <strong><%= nothing %></strong>
+    <p><%= hint %></p>
+    <p class="empty-buttons"><%= yield %></p>
+  </div>
+</section>

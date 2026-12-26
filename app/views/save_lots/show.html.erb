@@ -1,178 +1,103 @@
 <% content_for :title, @save_lot.name %>
 <% content_for :own_heading, "yes" %>
 
-<% rental = @save_lot.lot_type&.rental? %>
-<% ownable = @save_lot.lot_type&.ownable? %>
-<% owner = @save_lot.current_owner %>
-<% venue = @save_lot.lot_type&.venue? %>
-<% business = @save_lot.small_business if venue %>
-<% place = @save_lot.neighbourhood&.name || "Hidden lots" %>
+<% type = @save_lot.lot_type %>
+<% editable = @save_lot.editable? %>
+<% place = @save_lot.neighbourhood&.name || "Hidden lot" %>
+<% occupant = @save_lot.household unless type&.ownable? || type&.venue? %>
+<% home_businesses = type&.allows_home_business? ? @save_lot.home_businesses.includes(:owner).to_a : [] %>
 
-<div>
-  <%= link_to "← #{@world.name}", world_path(@world, anchor: place.parameterize), class: "jump-link" %>
-</div>
-
-<header class="hero lot-hero">
-  <span class="identity-tile" aria-hidden="true"><%= initials(@save_lot.name) %></span>
-
-  <div class="lot-heading">
-    <p class="chips">
-      <span class="chip"><%= @save_lot.lot_type&.name || "No lot type" %></span>
-      <% if rental %>
-        <span class="chip chip-green"><%= occupancy(@save_lot) %></span>
-      <% elsif @save_lot.household %>
-        <span class="chip chip-green">Occupied</span>
-      <% end %>
-      <% unless @save_lot.editable? %><span class="chip">Can't be edited</span><% end %>
-    </p>
-    <h1><%= @save_lot.name %></h1>
-
-    <dl class="key-details">
-      <div><dt>Neighborhood</dt><dd><%= @save_lot.neighbourhood&.name || "Hidden lot" %></dd></div>
-      <div><dt>Size</dt><dd><%= @save_lot.size || "—" %></dd></div>
-      <% if @save_lot.household %>
-        <div><dt>Household</dt><dd><%= link_to @save_lot.household.name, @save_lot.household %></dd></div>
-      <% end %>
-      <% if owner %>
-        <div><dt>Owner</dt><dd><%= link_to owner.name, owner %></dd></div>
-      <% end %>
-      <% if business %>
-        <div><dt>Business owner</dt><dd><%= link_to business.owner.name, business.owner %></dd></div>
-      <% end %>
-      <% if @save_lot.name != @save_lot.lot.name %>
-        <div><dt>Original name</dt><dd><%= @save_lot.lot.name %></dd></div>
-      <% end %>
-    </dl>
-  </div>
-
-  <% if @save_lot.editable? %>
-    <div class="hero-actions">
+<div class="record-top">
+  <%= render "shared/crumbs", name: @save_lot.name,
+        trail: [ [ "Worlds & Lots", worlds_path ], [ @world.name, world_path(@world, anchor: (@save_lot.neighbourhood ? place : "Hidden lots").parameterize) ] ] %>
+  <% if editable %>
+    <div class="record-actions">
       <%= link_to "Edit", edit_save_lot_path(@save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
       <%= link_to "Reset to default", confirm_reset_save_lot_path(@save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
     </div>
-  <% end %>
-</header>
-
-<div class="card-row">
-  <section class="card">
-    <% if @save_lot.editable? %>
-      <div class="card-heading">
-        <h2>Build and value</h2>
-        <%= link_to "Change", build_save_lot_path(@save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change build status and lot value" } %>
-      </div>
-
-      <dl class="stat-grid stat-grid-2">
-        <div class="stat"><dt><i style="background: var(--accent-yellow)"></i>Build status</dt><dd><%= @save_lot.build_status.humanize %></dd></div>
-        <div class="stat"><dt><i style="background: var(--accent-teal)"></i>Lot value</dt><dd><%= @save_lot.value ? simoleons(@save_lot.value) : "Not set" %></dd></div>
-      </dl>
-
-      <% reached = SaveLot.build_statuses.keys.index(@save_lot.build_status) %>
-      <div class="build-steps build-steps-<%= @save_lot.build_status.dasherize %>" aria-hidden="true">
-        <% SaveLot.build_statuses.each_key.with_index do |status, index| %>
-          <span class="<%= "reached" if index <= reached %>"><%= status.humanize %></span>
-        <% end %>
-      </div>
-    <% else %>
-      <h2>About this lot</h2>
-      <p class="text-muted">The game doesn't let you edit this lot, so there's no build status or value to track.</p>
-    <% end %>
-  </section>
-
-  <section class="card">
-    <% occupant = @save_lot.household unless ownable || venue %>
-    <div class="card-heading">
-      <h2><%= ownable ? "Owner" : (venue ? "Small business" : "Occupying household") %></h2>
-      <% if @save_lot.editable? %>
-        <% if owner %>
-          <%= link_to "Change", owner_save_lot_path(@save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change owner" } %>
-        <% elsif business %>
-          <%= link_to "Change", edit_small_business_path(business, from: "lot"), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change business" } %>
-        <% elsif occupant %>
-          <%= link_to "Change", occupant_save_lot_path(@save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change household" } %>
-        <% end %>
-      <% end %>
+  <% elsif @save_lot.photo && Photo.on? %>
+    <div class="record-actions">
+      <%= link_to "Change photo", edit_photo_path(photo_address(@save_lot)), class: "button button-secondary", data: { turbo_frame: "modal" } %>
     </div>
-    <% if owner %>
-      <div class="home-summary">
-        <h3><%= owner.name %></h3>
-        <p class="text-muted"><%= @save_lot.owner ? "Owner of this #{rental ? "rental" : "business"}" : "Default rental owner for this save" %></p>
-        <%= link_to "View household", owner, class: "button button-primary" %>
-      </div>
-    <% elsif ownable %>
-      <div class="empty-state">
-        <strong>No owner</strong>
-        <p><%= rental ? "Choose one here, or set a default owner for every rental in Edit save." : "Choose the household that owns this business." %></p>
-        <% if @save_lot.editable? %>
-          <%= link_to "Choose owner", owner_save_lot_path(@save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-        <% end %>
-      </div>
-    <% elsif business %>
-      <div class="home-summary">
-        <h3><%= business.name %></h3>
-        <p class="text-muted"><%= [ business.kind, "Owned by #{business.owner.name}" ].compact.join(" · ") %></p>
-        <%= link_to "View owner", business.owner, class: "button button-primary" %>
-      </div>
-    <% elsif venue %>
-      <div class="empty-state">
-        <strong>No small business</strong>
-        <p>Add the business a Sim runs here. To move one here, edit it from its owner's page.</p>
-        <%= link_to "Add business", new_small_business_path(lot: @save_lot.id, from: "lot"), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      </div>
-    <% elsif occupant %>
-      <div class="home-summary">
-        <h3><%= occupant.name %></h3>
-        <p class="text-muted">Living at <%= @save_lot.name %></p>
-        <%= link_to "View household", occupant, class: "button button-primary" %>
-      </div>
-    <% elsif @save_lot.lot_type&.home? %>
-      <div class="empty-state">
-        <strong>Nobody lives here yet</strong>
-        <p>Move in a household you already have, or create a new one.</p>
-        <% if @save_lot.editable? %>
-          <%= link_to "Add household", occupant_save_lot_path(@save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
-        <% end %>
-      </div>
-    <% else %>
-      <div class="empty-state">
-        <strong>Not a residential lot</strong>
-        <p>Only residential lots can be occupied by a household.</p>
-      </div>
-    <% end %>
-  </section>
+  <% end %>
 </div>
 
-<%= render "units/list", save_lot: @save_lot if rental %>
+<%= render "shared/record_heading", name: @save_lot.name, color: "sky",
+      caption: photo_caption(@save_lot, @save_lot.neighbourhood ? "in #{place}" : "a hidden lot"),
+      picture: record_photo(@save_lot, :image) || image_tag("worlds/newcrest.webp", alt: "", width: 520, height: 400) do %>
+  <p class="chips">
+    <span class="chip chip-green"><%= type&.name || "No lot type" %></span>
+    <% if type&.rental? %>
+      <span class="chip chip-yellow"><%= occupancy(@save_lot) %></span>
+    <% elsif @save_lot.household %>
+      <span class="chip chip-yellow">Occupied</span>
+    <% end %>
+    <% unless editable %><span class="chip">Can't be edited</span><% end %>
+    <% if @save_lot.size %><span class="chip chip-teal"><%= @save_lot.size %></span><% end %>
+  </p>
+<% end %>
 
-<% home_businesses = @save_lot.home_businesses.includes(:owner) %>
-<% if @save_lot.lot_type&.allows_home_business? && home_businesses.any? %>
-  <section class="card">
-    <h2>Run from home</h2>
-    <ul class="row-list">
-      <% home_businesses.each do |home_business| %>
-        <li>
-          <div>
-            <strong><%= home_business.name %></strong>
-            <small><%= [ home_business.kind, "Owned by #{home_business.owner.name}" ].compact.join(" · ") %></small>
-          </div>
-          <%= link_to "View owner", home_business.owner, class: "text-link", aria: { label: "View #{home_business.owner.name}" } %>
-        </li>
-      <% end %>
-    </ul>
+<% unless editable %>
+  <section class="torn-paper paper-sky">
+    <h2>Look, but no building</h2>
+    <p>The game doesn't let you edit this lot, so there's no build status or value to track. It still counts toward <%= @world.name %>'s lots.</p>
   </section>
 <% end %>
 
-<%= render "shared/record_mods", record: @save_lot %>
+<div class="<%= "lot-columns" if editable %>">
+  <div class="lot-column">
+    <section class="card">
+      <div class="card-heading">
+        <h2>The basics</h2>
+        <% if @save_lot.fixed_type? %>
+          <span>Always an apartment</span>
+        <% elsif editable %>
+          <%= link_to "Change", basics_save_lot_path(@save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change lot type" } %>
+        <% end %>
+      </div>
+      <%= facts "World" => link_to(@world.name, @world),
+            "Neighborhood" => place,
+            "Lot type" => type&.name || "Not set",
+            "Size" => @save_lot.size || "—",
+            "Household" => (link_to(occupant.name, occupant) if occupant),
+            "Original name" => (@save_lot.lot.name if @save_lot.name != @save_lot.lot.name) %>
+    </section>
 
-<section class="card">
-  <div class="card-heading">
-    <h2>Notes</h2>
-    <% if @save_lot.editable? %>
-      <%= link_to "Edit notes", notes_save_lot_path(@save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Edit notes" } %>
+    <% if editable %>
+      <div class="money paper-mint">
+        <dl><dt>Lot value</dt><dd class="<%= "money-blank" unless @save_lot.value %>" style="<%= fit_to(simoleons(@save_lot.value)) if @save_lot.value %>"><%= @save_lot.value ? simoleons(@save_lot.value) : "not added yet" %></dd></dl>
+        <%= link_to @save_lot.value ? "Change" : "Add", value_save_lot_path(@save_lot), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Change lot value" } %>
+      </div>
     <% end %>
   </div>
-  <% if @save_lot.notes.present? %>
-    <p class="notes"><%= @save_lot.notes %></p>
-  <% else %>
-    <p class="text-muted">No notes yet.</p>
+
+  <% if editable %>
+    <div class="lot-column">
+      <section class="card">
+        <div class="card-heading"><h2>Build status</h2><span>Saves as you tick</span></div>
+        <%= form_with model: @save_lot, data: { controller: "autosubmit" } do |form| %>
+          <fieldset class="build-choices">
+            <legend class="sr-only">Build status</legend>
+            <% build_status_options.each do |name, status| %>
+              <div class="checkbox">
+                <%= form.radio_button :build_status, status, data: { action: "autosubmit#submit" } %>
+                <%= form.label :build_status, name, value: status %>
+              </div>
+            <% end %>
+          </fieldset>
+        <% end %>
+        <p id="lot-message" class="sr-only" role="status"></p>
+      </section>
+
+      <%= render "save_lots/people", save_lot: @save_lot, occupant: occupant, home_businesses: home_businesses %>
+    </div>
   <% end %>
-</section>
+</div>
+
+<% if type&.rental? %><%= render "units/list", save_lot: @save_lot %><% end %>
+
+<%= render "shared/record_mods", record: @save_lot if editable %>
+
+<% if editable || @save_lot.notes.present? %>
+  <%= render "shared/record_notes", notes: @save_lot.notes, path: (notes_save_lot_path(@save_lot) if editable) %>
+<% end %>

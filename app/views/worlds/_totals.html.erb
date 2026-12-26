@@ -5,10 +5,10 @@
 <% units = Unit.where(save_lot: lots.rentals) %>
 <% valued = lots.where.not(value: nil).count %>
 
-<dl class="stat-grid">
-  <%= stat_card "Builds completed", lots.completed.count, color: "green", note: "Of #{buildable} you can build on" %>
-  <%= stat_card "Occupied homes", occupied, color: "yellow", note: "Of #{pluralize(homes, "residential lot")}" %>
-  <%= stat_card "Vacant rental units", units.vacant.count, color: "pink",
-        note: units.none? ? "No units yet" : "Of #{pluralize(units.count, "unit")}" %>
-  <%= stat_card "Total lot value", short_simoleons(lots.sum(:value)), color: "teal", note: "From #{pluralize(valued, "lot")} with a value" %>
+<dl class="scraps">
+  <%= scrap "Builds completed", lots.completed.count, paper: "mint", note: "of #{buildable} you can build on" %>
+  <%= scrap "Occupied homes", occupied, paper: "yellow", note: "of #{pluralize(homes, "residential lot")}" %>
+  <%= scrap "Vacant rental units", units.vacant.count, paper: "light-pink",
+        note: units.none? ? "no units yet" : "of #{pluralize(units.count, "unit")}" %>
+  <%= scrap "Total lot value", short_simoleons(lots.sum(:value)), paper: "sky", note: "from #{pluralize(valued, "lot")} with a value" %>
 </dl>

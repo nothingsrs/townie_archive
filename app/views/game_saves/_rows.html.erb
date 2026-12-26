@@ -1,0 +1,19 @@
+<%# Every save, with what you can do to it. On the Account page, and under Manage saves. %>
+<ul class="row-list row-list-wide striped save-rows">
+  <% game_saves.each do |game_save| %>
+    <li>
+      <div>
+        <strong><%= game_save.name %></strong>
+        <small><%= save_note(game_save) %></small>
+      </div>
+      <% if game_save == Current.user.open_save %>
+        <span class="chip chip-green">Current</span>
+      <% else %>
+        <%= button_to "Switch", switch_game_save_path(game_save), method: :patch, class: "text-link", aria: { label: "Switch to #{game_save.name}" } %>
+      <% end %>
+      <%= link_to "Edit", edit_game_save_path(game_save), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Edit #{game_save.name}" } %>
+      <%= link_to "Duplicate", new_game_save_copy_path(game_save), class: "text-link", data: { turbo_frame: "modal" }, aria: { label: "Duplicate #{game_save.name}" } %>
+      <%= link_to "Export", game_save_export_path(game_save), class: "text-link", data: { turbo: false }, aria: { label: "Export #{game_save.name}" } %>
+    </li>
+  <% end %>
+</ul>

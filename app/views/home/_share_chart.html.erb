@@ -1,0 +1,23 @@
+<%# One row for each group: its name, a colored bar, how many, and its share of the total %>
+<% largest = rows.map(&:last).max %>
+<section class="card">
+  <div class="card-heading">
+    <h3><%= title %></h3>
+    <%= link_to "View Sims", sims_path, class: "text-link" %>
+  </div>
+
+  <ul class="legend">
+    <% rows.each_with_index do |(label, count), index| %>
+      <li>
+        <span><%= label %></span>
+        <div class="bar" aria-hidden="true">
+          <% if count.positive? %><i style="width: <%= bar_width(count, largest) %>; background-color: <%= colors[index] ? "var(--accent-#{colors[index]})" : "var(--surface-track)" %>"></i><% end %>
+        </div>
+        <strong><%= count %></strong>
+        <small><%= share(count, total) %></small>
+      </li>
+    <% end %>
+  </ul>
+
+  <p class="chart-total"><span><%= pluralize(total, "Sim") %> in this save</span> <%= local_assigns[:more] %></p>
+</section>

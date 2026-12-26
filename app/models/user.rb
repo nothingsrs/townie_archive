@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   include EmailConfirmation
+  include SiteLook
   has_secure_password
 
   has_many :sessions, dependent: :destroy
@@ -7,6 +8,7 @@ class User < ApplicationRecord
   has_many :game_saves, dependent: :destroy
   has_many :mods, dependent: :destroy
   has_many :feedbacks, dependent: :delete_all
+  has_many :guestbook_notes, dependent: :delete_all
 
   belongs_to :current_game_save, class_name: "GameSave", optional: true
 

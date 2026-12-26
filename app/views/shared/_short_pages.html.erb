@@ -1,0 +1,8 @@
+<%# "34 notes, page 1 of 4", with links to the pages on either side. Needs the Pagination concern. %>
+<% if @page_count > 1 %>
+  <nav class="short-pages" aria-label="Pages">
+    <span class="text-muted"><%= pluralize(@match_count, noun) %>, page <%= @page %> of <%= @page_count %></span>
+    <%= link_to "Previous", path.call(@page - 1), rel: "prev" if @page > 1 %>
+    <%= link_to "Next", path.call(@page + 1), rel: "next" if @page < @page_count %>
+  </nav>
+<% end %>
