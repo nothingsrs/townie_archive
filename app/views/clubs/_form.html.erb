@@ -33,6 +33,8 @@
     </div>
   <% end %>
 
+  <%= render "shared/photo_row", record: club unless club.new_record? %>
+
   <div class="dialog-actions">
     <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
     <%= form.submit club.new_record? ? "Add club" : "Save changes", class: "button button-primary" %>

@@ -23,7 +23,7 @@
               <div class="search-group">
                 <% group.records.each do |record| %>
                   <%= link_to search_destination(record), class: "search-result" do %>
-                    <%= initials_photo(record) if record.is_a?(Sim) %>
+                    <%= mini_photo(record) if record.is_a?(Sim) %>
                     <span>
                       <strong><%= record.name %></strong>
                       <small><%= search_note(record) %></small>

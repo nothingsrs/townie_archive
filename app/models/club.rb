@@ -1,4 +1,6 @@
 class Club < ApplicationRecord
+  include HasPhoto
+
   GAME_LIMIT = 8 # Mods can raise this, so going over only shows a warning
   MEMBER_COUNT = "(SELECT COUNT(*) FROM club_memberships WHERE club_memberships.club_id = clubs.id)".freeze
 

@@ -1,5 +1,7 @@
 # One save's copy of a lot, which the player can change.
 class SaveLot < ApplicationRecord
+  include HasPhoto
+
   MAX_VALUE = 999_999_999
 
   belongs_to :game_save

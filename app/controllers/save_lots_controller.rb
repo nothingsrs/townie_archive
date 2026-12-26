@@ -85,6 +85,7 @@ class SaveLotsController < ApplicationController
 
     if save_with_moves
       @save_lot.units.vacant.destroy_all
+      @save_lot.photo&.destroy!
       redirect_from_modal save_lot_path(@save_lot), notice: "#{@save_lot.name} is back to its default."
     else
       render :confirm_reset, status: :unprocessable_content

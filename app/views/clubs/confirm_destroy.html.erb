@@ -1,7 +1,7 @@
 <%= render "shared/modal", title: "Delete #{@club.name}?", subtitle: @club.game_save.name do %>
   <p>
     This removes the club<%= " and its #{pluralize(@club.club_memberships.size, "membership")}" if @club.club_memberships.any? %>.
-    Its requirements and activities go too.
+    Its <%= "photo, " if @club.photo %>requirements and activities go too.
     Its Sims stay in your save. This can't be undone.
   </p>
 

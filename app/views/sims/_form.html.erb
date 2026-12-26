@@ -26,6 +26,8 @@
     <%= render "sims/fields/notes", form: form, sim: sim %>
   <% end %>
 
+  <%= render "shared/photo_row", record: sim unless adding %>
+
   <div class="dialog-actions<%= " dialog-footer" if adding %>">
     <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
     <%= form.submit sim.new_record? ? "Add Sim" : "Save changes", class: "button button-primary" %>

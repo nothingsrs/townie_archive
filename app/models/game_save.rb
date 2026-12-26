@@ -1,6 +1,7 @@
 class GameSave < ApplicationRecord
   DEFAULT_NAME = "New save"
 
+  has_many :photos, dependent: :destroy # first, so the files go too
   has_many :small_businesses, dependent: :delete_all
   has_many :households, dependent: :destroy
   has_many :sims, dependent: :destroy

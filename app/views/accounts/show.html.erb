@@ -113,6 +113,7 @@
       <h2>Your data</h2>
       <p class="text-small">
         Export everything in <%= Current.user.open_save.name %> as a spreadsheet, or import one into it.
+        Photos can't go in a spreadsheet, so exports leave them out.
       </p>
       <div class="data-buttons">
         <%= link_to "Export (.xlsx)", game_save_export_path(Current.user.open_save), class: "button button-secondary", data: { turbo: false } %>

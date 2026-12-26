@@ -15,8 +15,8 @@
   </div>
 </div>
 
-<%= render "shared/record_heading", name: @sim.name, letters: true, color: photo_color(@sim), picture: initials_picture(@sim),
-      caption: home ? "at home in #{home.world.name}" : "no home yet" do %>
+<%= render "shared/record_heading", name: @sim.name, letters: true, color: photo_color(@sim), picture: record_photo(@sim, :image) || initials_picture(@sim),
+      caption: photo_caption(@sim, home ? "at home in #{home.world.name}" : "no home yet") do %>
   <% if @sim.notes.present? %>
     <section class="torn-paper about-paper">
       <h2 class="sr-only">Notes</h2>

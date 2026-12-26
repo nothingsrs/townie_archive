@@ -13,16 +13,19 @@ module RecordsHelper
     tag.span cutout_letters(initials(record.name).presence || "?"), class: "initials-picture paper-#{color}", aria: { hidden: true }
   end
 
-  # Up to three of a group's Sims as overlapping snapshots, or the group's own initials if it's empty
+  # A group's own photo. Until it has one, up to three of its Sims as overlapping snapshots, or its initials if it's empty.
   def group_picture(group, sims)
+    return record_photo(group, :image) if group.photo
     return initials_picture(group) if sims.empty?
 
     tag.span class: "snapshots", aria: { hidden: true } do
-      safe_join(sims.first(3).map { |sim| tag.span(initials_picture(sim), class: "snapshot") })
+      safe_join(sims.first(3).map { |sim| tag.span(sim_picture(sim), class: "snapshot") })
     end
   end
 
   def pet_picture(pet)
+    return record_photo(pet) if pet.photo
+
     picture = PET_PICTURES[pet.species]
     picture ? image_tag(picture, alt: "", width: 316, height: 316, class: "pet-picture") : initials_picture(pet)
   end

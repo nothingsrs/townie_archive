@@ -10,8 +10,9 @@
   </div>
 </div>
 
-<%= render "shared/record_heading", name: @dynasty.name, color: "yellow", caption: head ? "headed by #{head.first_name}" : "looking for a head",
-      picture: safe_join([ image_tag("stickers/crown.webp", alt: "", width: 360, height: 291, class: "crown"), group_picture(@dynasty, @memberships.map(&:sim)) ]) do %>
+<%= render "shared/record_heading", name: @dynasty.name, color: "yellow",
+      caption: photo_caption(@dynasty, head ? "headed by #{head.first_name}" : "looking for a head"),
+      picture: record_photo(@dynasty, :image) || safe_join([ image_tag("stickers/crown.webp", alt: "", width: 360, height: 291, class: "crown"), group_picture(@dynasty, @memberships.map(&:sim)) ]) do %>
   <p class="chips">
     <span class="chip chip-pink">Generation <%= @dynasty.generation %></span>
     <span class="chip chip-yellow"><%= pluralize(@memberships.size, "member") %></span>

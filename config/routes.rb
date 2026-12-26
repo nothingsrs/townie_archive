@@ -99,6 +99,14 @@ Rails.application.routes.draw do
 
   resource :search, only: :show
 
+  # The photo on a Sim's, household's, lot's, club's, dynasty's or pet's page
+  get "photos/:kind/:record_id/edit", to: "photos#edit", as: :edit_photo
+  patch "photos/:kind/:record_id", to: "photos#update", as: :photo
+  delete "photos/:kind/:record_id", to: "photos#destroy"
+
+  # Takes the place of Rails' own upload address, which doesn't ask anyone to sign in
+  post "rails/active_storage/direct_uploads", to: "photo_uploads#create"
+
   resource :account, only: %i[show update destroy] do
     get :confirm_destroy
     resource :email, only: %i[edit update], controller: "account_emails"

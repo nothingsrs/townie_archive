@@ -12,7 +12,7 @@
 </div>
 
 <%= render "shared/record_heading", name: @club.name, color: "lilac", picture: group_picture(@club, @members),
-      caption: leader ? "led by #{leader.first_name}" : "looking for a leader" do %>
+      caption: photo_caption(@club, leader ? "led by #{leader.first_name}" : "looking for a leader") do %>
   <p class="chips">
     <%= joining_chip(@club) %>
     <span class="chip chip-yellow"><%= pluralize(@members.size, "member") %></span>
@@ -79,7 +79,7 @@
     <% if @club.hangout_lot %>
       <% residents = @club.member_homes[@club.hangout_lot_id] %>
       <div class="person">
-        <%= image_tag "worlds/newcrest.webp", alt: "", width: 104, height: 80 %>
+        <%= lot_picture @club.hangout_lot %>
         <div>
           <h3><%= link_to @club.hangout_lot.name, @club.hangout_lot %></h3>
           <p><%= residents ? "#{residents.map(&:name).to_sentence}'s home" : @club.hangout_lot.lot_type&.name || "No lot type" %> in <%= @club.hangout_lot.world.name %></p>

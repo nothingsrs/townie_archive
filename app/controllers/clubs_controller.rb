@@ -14,7 +14,7 @@ class ClubsController < ApplicationController
 
   def show
     # The leader first, then everyone else by name
-    @members = @club.sims.by_name.includes(:household, :career).partition { |sim| sim.id == @club.leader_id }.flatten
+    @members = @club.sims.by_name.with_photos.includes(:household, :career).partition { |sim| sim.id == @club.leader_id }.flatten
   end
 
   def new

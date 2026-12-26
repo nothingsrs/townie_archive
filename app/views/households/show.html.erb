@@ -1,6 +1,6 @@
 <% content_for :title, @household.name %>
 <% content_for :own_heading, "yes" %>
-<% home, sims, pets = @household.save_lot, @household.sims.to_a, @household.pets.to_a %>
+<% home, sims, pets = @household.save_lot, @household.sims.with_photos.to_a, @household.pets.with_photos.to_a %>
 
 <%# The look's attributes also change the background behind the whole page. See looks.css. %>
 <%= tag.div class: "look-page look", data: look_data(@household) do %>
@@ -14,7 +14,8 @@
 </div>
 
 <%= render "shared/record_heading", name: @household.name, letters: true, color: photo_color(@household),
-      picture: group_picture(@household, sims), caption: home ? "at home in #{home.world.name}" : "no home yet" do %>
+      picture: group_picture(@household, sims),
+      caption: photo_caption(@household, home ? "at home in #{home.world.name}" : "no home yet") do %>
   <p class="chips">
     <span class="chip <%= household_type_chip(@household) %>"><%= household_type_name(@household) %></span>
     <span class="chip chip-teal">Generation <%= @household.generation %></span>
@@ -58,7 +59,7 @@
     </div>
     <% if home %>
       <div class="person">
-        <%= image_tag "worlds/newcrest.webp", alt: "", width: 104, height: 80 %>
+        <%= lot_picture home %>
         <div>
           <h3><%= link_to home_name(@household), home %></h3>
           <p><%= home.neighbourhood&.name || "Hidden lot" %>, <%= link_to home.world.name, home.world %></p>

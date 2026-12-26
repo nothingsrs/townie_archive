@@ -1,4 +1,6 @@
 class Dynasty < ApplicationRecord
+  include HasPhoto
+
   MAX_GENERATION = 999
   LEVELS = (1..10) # for prestige and unity
   MAX_CHOICES = 3  # for ideals, and for skills

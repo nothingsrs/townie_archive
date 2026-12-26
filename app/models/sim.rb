@@ -1,5 +1,6 @@
 class Sim < ApplicationRecord
   include PageLook
+  include HasPhoto
 
   OCCULTS = [
     "Alien", "Fairy", "Ghost", "Imaginary Friend", "Mermaid",
@@ -202,7 +203,7 @@ class Sim < ApplicationRecord
 
   # Both sides of every relationship, grouped as on the card: { "family" => [...], "friendship" => [...], "romance" => [...] }
   def relationships_by_kind
-    rows = Relationship.involving(self).includes(:relationship_type, :sim, :other_sim).to_a
+    rows = Relationship.involving(self).includes(:relationship_type, sim: Photo::SMALL, other_sim: Photo::SMALL).to_a
     RelationshipType::KINDS.index_with do |kind|
       rows.select { |row| row.kind == kind }.sort_by { |row| [ row.type_for(self).position, row.other_than(self).name.to_s ] }
     end

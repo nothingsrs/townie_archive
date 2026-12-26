@@ -38,6 +38,8 @@
     </div>
   <% end %>
 
+  <%= render "shared/photo_row", record: dynasty unless dynasty.new_record? %>
+
   <div class="dialog-actions">
     <button type="button" class="button button-secondary" data-action="dialog#close">Cancel</button>
     <%= form.submit dynasty.new_record? ? "Add dynasty" : "Save changes", class: "button button-primary" %>

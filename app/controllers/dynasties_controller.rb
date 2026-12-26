@@ -15,7 +15,7 @@ class DynastiesController < ApplicationController
   def show
     # The head and heir first, and outcasts last
     roles = DynastyMembership.roles.keys
-    @memberships = @dynasty.dynasty_memberships.includes(sim: :household)
+    @memberships = @dynasty.dynasty_memberships.includes(sim: [ :household, Photo::SMALL ])
                            .sort_by { |membership| [ roles.index(membership.role), membership.sim.name.downcase ] }
   end
 

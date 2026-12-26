@@ -1,0 +1,27 @@
+/* Players' own photos. Every frame crops to fit, from the middle. */
+.photo-picture { width: 100%; aspect-ratio: 1; display: block; object-fit: cover; }
+.polaroid .photo-picture { height: auto; }
+.record-picture > .photo-picture { max-width: none; height: 100%; aspect-ratio: auto; position: absolute; inset: 0; }
+.mini-photo .photo-picture { height: 100%; }
+.person > .photo-picture { width: 104px; height: 80px; border: 1.5px solid var(--border-strong); }
+.record-photo figcaption .button { padding: 6px 14px; font-family: var(--font-body); font-size: var(--size-small); line-height: 1.4; }
+
+/* The photo in an Edit pop-up */
+.photo-row { display: flex; align-items: center; gap: var(--space-4); }
+.photo-row .snapshot { flex: none; width: 92px; rotate: -2deg; }
+
+/* The photo pop-up */
+.dialog.photo-dialog { width: min(680px, 100%); }
+.form-errors[hidden] { display: none; }
+.photo-fields { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; gap: 28px; }
+.photo-fields > div { display: grid; gap: var(--space-4); }
+.photo-preview { margin: 14px 0 0 10px; rotate: 1.2deg; }
+.photo-preview .tape { width: 72px; }
+.photo-preview-picture { aspect-ratio: 1; display: grid; place-items: center; background: var(--mint); color: var(--ink); font-family: var(--font-hand); font-size: 1.375rem; }
+.photo-preview figcaption { font-size: 1.25rem; overflow-wrap: anywhere; text-align: center; }
+.photo-dialog .torn-paper h3 { color: var(--blue); font-family: var(--font-hand); font-size: 1.5rem; font-weight: var(--weight-regular); line-height: 1.1; }
+
+@media (max-width: 599px) {
+  .photo-fields { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .photo-preview { width: min(210px, 100%); margin: 14px auto 0; }
+}

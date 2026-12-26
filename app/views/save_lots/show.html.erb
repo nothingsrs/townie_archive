@@ -15,12 +15,16 @@
       <%= link_to "Edit", edit_save_lot_path(@save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
       <%= link_to "Reset to default", confirm_reset_save_lot_path(@save_lot), class: "button button-secondary", data: { turbo_frame: "modal" } %>
     </div>
+  <% elsif @save_lot.photo && Photo.on? %>
+    <div class="record-actions">
+      <%= link_to "Change photo", edit_photo_path(photo_address(@save_lot)), class: "button button-secondary", data: { turbo_frame: "modal" } %>
+    </div>
   <% end %>
 </div>
 
 <%= render "shared/record_heading", name: @save_lot.name, color: "sky",
-      caption: @save_lot.neighbourhood ? "in #{place}" : "a hidden lot",
-      picture: image_tag("worlds/newcrest.webp", alt: "", width: 520, height: 400) do %>
+      caption: photo_caption(@save_lot, @save_lot.neighbourhood ? "in #{place}" : "a hidden lot"),
+      picture: record_photo(@save_lot, :image) || image_tag("worlds/newcrest.webp", alt: "", width: 520, height: 400) do %>
   <p class="chips">
     <span class="chip chip-green"><%= type&.name || "No lot type" %></span>
     <% if type&.rental? %>

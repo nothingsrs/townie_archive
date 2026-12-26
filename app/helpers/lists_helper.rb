@@ -14,8 +14,10 @@ module ListsHelper
     near.each_with_object([]) { |number, list| list << nil if list.any? && number > list.last + 1; list << number }
   end
 
-  # A Sim's initials as a small photo, until they have a real one. The color stays the same for each Sim.
-  def initials_photo(sim)
+  # A Sim's small photo, or their initials until they have one. The color stays the same for each Sim.
+  def mini_photo(sim)
+    return tag.span(record_photo(sim), class: "mini-photo") if sim.photo
+
     letters = initials(sim.name).presence || "?"
     tag.span class: "mini-photo paper-#{photo_color(sim)}", aria: { hidden: true } do
       tag.span cutout_letters(letters), class: "mini-photo-picture"

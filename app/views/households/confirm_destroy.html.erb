@@ -1,6 +1,6 @@
 <%= render "shared/modal", title: "Delete #{@household.name}?", subtitle: @household.game_save.name do %>
   <p>
-    This removes the household<%= ", its #{pet_count(@household)}" if @household.pets.any? %> and its notes.
+    This removes the household<%= ", its photo" if @household.photo %><%= ", its #{pet_count(@household)}" if @household.pets.any? %> and its notes.
     <% if @household.sims.any? %>Its <%= pluralize(@household.sims.size, "Sim") %> will stay in your save without a household.<% end %>
     <% if @household.save_lot %><%= home_name(@household) %> stays, with nobody living there.<% end %>
     <% if @household.owned_lots.any? %>The lots it owns stay too, without this owner.<% end %>
