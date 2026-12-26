@@ -19,9 +19,11 @@
           <header class="page-header"><%= cutout_heading content_for(:title) %></header>
         <% end %>
 
+        <%= yield :heading %>
+
         <%= render "shared/confirm_email" unless Current.user.email_confirmed? %>
         <%= tag.p alert, role: "alert", class: "form-errors" if alert %>
-        <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+        <%= render "shared/notice" if notice %>
 
         <%= yield %>
       </main>

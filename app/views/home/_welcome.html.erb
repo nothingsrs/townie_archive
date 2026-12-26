@@ -1,0 +1,29 @@
+<%# What a brand new save shows instead of charts %>
+<section class="welcome torn-paper">
+  <h2>Let's get <%= game_save.name %> started!</h2>
+  <p>
+    Add things one at a time, in whichever order you like, or
+    <%= link_to "import from a spreadsheet", new_import_path, data: { turbo_frame: "modal" } %> you already use.
+  </p>
+
+  <div class="welcome-cards">
+    <div class="polaroid">
+      <span class="polaroid-picture paper-light-pink"><%= image_tag "nav/sims.png", alt: "", width: 76, height: 76 %></span>
+      <h3>Add a Sim</h3>
+      <p>Start with one Sim and build outwards.</p>
+      <%= link_to "Add a Sim", new_sim_path, class: "button button-yellow", data: { turbo_frame: "modal" } %>
+    </div>
+    <div class="polaroid">
+      <span class="polaroid-picture paper-mint"><%= image_tag "nav/households.png", alt: "", width: 76, height: 76 %></span>
+      <h3>Add a household</h3>
+      <p>Group Sims and pets and track their funds.</p>
+      <%= link_to "Add a household", new_household_path, class: "button button-yellow", data: { turbo_frame: "modal" } %>
+    </div>
+    <div class="polaroid">
+      <span class="polaroid-picture paper-sky"><%= image_tag "nav/worlds.png", alt: "", width: 76, height: 76 %></span>
+      <h3>Explore the worlds</h3>
+      <p>Rename lots and track your builds.</p>
+      <%= link_to "Browse worlds", worlds_path, class: "button button-yellow" %>
+    </div>
+  </div>
+</section>

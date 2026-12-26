@@ -44,7 +44,7 @@ class DashboardCardsTest < ActionDispatch::IntegrationTest
 
   test "rentals get their own row of numbers" do
     get root_url
-    assert_select ".stat dt", { text: "Units", count: 0 }
+    assert_select ".stat dt", { text: "Rental units", count: 0 }
 
     lot = save_lots(:crick_cabana)
     lot.update!(lot_type: lot_types(:rental))
@@ -53,7 +53,7 @@ class DashboardCardsTest < ActionDispatch::IntegrationTest
     households(:willow_fen).update!(home_choice: "unit-#{occupied.id}")
     get root_url
 
-    assert_select ".stat", /Units\s*2\s*Across 1 rental/
+    assert_select ".stat", /Rental units\s*2\s*across 1 rental/
     assert_select ".stat", /Occupied units\s*1/
     assert_select ".stat", /Vacant units\s*1/
   end

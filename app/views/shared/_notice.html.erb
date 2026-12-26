@@ -1,0 +1,3 @@
+<%# The green message after something is saved. It clears itself after a few seconds, and doesn't come back with the Back button. %>
+<%= tag.p notice, role: "status", class: "form-notice",
+      data: { controller: "notice", turbo_temporary: true, action: "mouseenter->notice#wait mouseleave->notice#start" } %>

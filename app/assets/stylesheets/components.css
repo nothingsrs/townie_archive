@@ -1,35 +1,7 @@
 /* Reusable pieces */
 
-/* Brand */
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-size: var(--size-heading); }
-
 .text-muted { color: var(--text-muted); }
 .text-small { font-size: var(--size-small); }
-
-/* Sign in, Create account and password pages */
-.auth-page {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--space-8) var(--space-5);
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 440px;
-  margin-block: auto;
-  padding: var(--space-6);
-  display: grid;
-  gap: var(--space-4);
-  background: var(--surface-card);
-  border: 2px solid var(--border-strong);
-  box-shadow: var(--shadow-popup);
-}
-
-.auth-switch { text-align: center; color: var(--text-muted); font-size: var(--size-small); }
-.auth-switch a { font-weight: var(--weight-bold); }
-.auth-page .page-footer { max-width: 440px; margin-top: var(--space-8); border: 2px solid var(--border-strong); }
 
 /* Forms */
 .form { display: grid; gap: var(--space-4); }
@@ -121,6 +93,8 @@ ul.form-errors { padding-left: var(--space-8); }
 
 .button-primary { background: var(--pink); color: var(--ink); }
 .button-primary:hover { background: #ff77a5; }
+.button-yellow { background: var(--yellow); color: var(--ink); }
+.button-yellow:hover { background: #ffeb85; }
 
 /* Page footer */
 .page-footer {
@@ -136,13 +110,12 @@ ul.form-errors { padding-left: var(--space-8); }
 .page-footer a { color: var(--yellow); }
 .page-footer :focus-visible { outline-color: var(--yellow); }
 
-.forgot-link { justify-self: end; font-size: var(--size-small); }
+.forgot-link { justify-self: start; font-size: var(--size-small); }
 
 .save-row { display: flex; align-items: center; gap: var(--space-3); }
 .save-row > :first-child { flex: 1; }
 
 /* Phones */
 @media (max-width: 480px) {
-  .auth-card { padding: var(--space-5); }
   .field :is(input, select, textarea) { font-size: 1rem; } /* stops iPhones zooming in on focus */
 }

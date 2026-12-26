@@ -8,14 +8,14 @@ class Dashboard
   BREAKDOWNS = {
     "life-states" => [ "Sims by life state", :sims_by_life_state, "life states", "green" ],
     "traits" => [ "Most common traits", :sims_by_trait, "traits", "pink" ],
-    "skills" => [ "Most-learned skills", :sims_by_skill, "skills", "blue" ],
+    "skills" => [ "Most-learned skills", :sims_by_skill, "skills", "green" ],
     "ideals" => [ "Dynasties by ideal", :dynasties_by_ideal, "ideals", "purple" ],
-    "careers" => [ "Sims by career track", :sims_by_career, "career tracks", "teal" ],
+    "careers" => [ "Sims by career", :sims_by_career, "career tracks", "teal" ],
     "degrees" => [ "Students by degree", :sims_by_degree, "degrees", "blue" ],
     "community-lot-types" => [ "Community lots by type", :community_lots_by_type, "lot types", "purple" ],
     "residential-lot-types" => [ "Residential lots by type", :residential_lots_by_type, "lot types", "green" ],
-    "builds" => [ "Builds completed per world", :builds_by_world, "worlds", "green" ],
-    "lot-values" => [ "Average lot value per world", :average_value_by_world, "worlds", "teal" ]
+    "builds" => [ "Builds completed per world", :builds_by_world, "worlds", "teal" ],
+    "lot-values" => [ "Average lot value per world", :average_value_by_world, "worlds", "yellow" ]
   }.freeze
 
   WEALTH_BRACKETS = {

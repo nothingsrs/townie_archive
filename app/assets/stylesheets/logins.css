@@ -1,9 +1,23 @@
-/* Continue with Discord, and the "or" line below it */
+/* Sign in, Create account and password pages */
+.auth-page { padding: 36px var(--space-6) 40px; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 400px); align-items: center; justify-content: space-evenly; gap: var(--space-6); }
+.auth-side { min-width: 0; }
+.townie-photo { rotate: 1.4deg; }
+
+.under-form { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.under-form span { color: var(--handwriting); font-family: var(--font-hand); font-size: 1.375rem; line-height: 1.1; }
+.under-form a { font-weight: var(--weight-bold); }
+
+.auth-card .form-errors ul { padding-left: var(--space-5); }
+.auth-card .button { width: calc(100% - 3px); }
+.auth-or { font-family: var(--font-hand); font-size: 1.25rem; line-height: 1; text-align: center; }
 .social-login { margin: 0; }
-.social-login .button { width: 100%; }
 
-.button-discord { background: #5865f2; border-color: #5865f2; color: #fff; }
-.button-discord:hover, .button-discord:focus-visible { background: #4752c4; border-color: #4752c4; color: #fff; }
+.top-bar-note { min-height: 48px; padding: 8px 14px; justify-content: space-between; color: #fff; font-weight: var(--weight-bold); }
+.top-bar-note a { color: var(--yellow); }
 
-.auth-divider { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--text-muted); font-size: var(--size-small); }
-.auth-divider::before, .auth-divider::after { content: ""; flex: 1; border-top: 1px solid var(--border-default); }
+@media (max-width: 799px) {
+  .auth-page { padding: var(--space-4) 10px var(--space-5); grid-template-columns: minmax(0, 440px); justify-content: center; }
+  .auth-page .townie-photo { width: 78%; margin-inline: auto; }
+  .auth-page:has(.auth-card .checkbox) .townie-photo { display: none; } /* long forms start straight away */
+  .under-form { justify-content: center; }
+}

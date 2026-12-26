@@ -1,0 +1,22 @@
+<%# The page around every sign-in form: a photo of townies on the left, the form on the right.
+    Put the line under the form in content_for :under_form. %>
+<div class="page-table">
+  <%= render "shared/banner" %>
+  <p class="top-bar top-bar-note">Free, with no ads</p>
+
+  <main class="auth-page">
+    <%= render "shared/townie_photo", caption: caption %>
+
+    <div class="auth-side">
+      <section class="card auth-card">
+        <h1><%= title %></h1>
+        <%= tag.p alert, role: "alert", class: "form-errors" if alert %>
+        <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+        <%= yield %>
+      </section>
+      <p class="under-form"><%= content_for :under_form %></p>
+    </div>
+  </main>
+
+  <%= render "shared/footer" %>
+</div>

@@ -59,6 +59,17 @@ button.text-link { padding: 0; background: none; border: 0; text-decoration: und
 .row-list .text-link { flex: none; }
 .row-list strong a { color: inherit; }
 
+/* Rows that fill the card, with every other one shaded */
+.striped { margin: 0 calc(var(--card-space) * -1) calc(var(--card-space) * -1); }
+.card > :is(h2, h3, .card-heading):first-child + .striped { margin-top: calc(var(--space-3) * -1); }
+.striped li { padding: 8px var(--card-space); }
+.striped li:nth-child(odd) { background: var(--surface-field-raised); }
+.row-list.striped li + li { border-top: 0; }
+.striped strong a { color: var(--link); }
+
+.ranked { counter-reset: place; }
+.ranked li::before { content: counter(place) "."; counter-increment: place; font-weight: var(--weight-bold); }
+
 .lot-occupancy { display: block; color: var(--accent-green-text); font-size: var(--size-caption); }
 .stat-grid.stat-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .stat-grid.stat-grid-6 { grid-template-columns: repeat(3, 1fr); }

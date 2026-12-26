@@ -33,7 +33,7 @@
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) 8px; font-size: var(--size-small); }
 .footer-links a + a { margin-left: 8px; }
 .footer-links a:not(:last-child) { position: relative; }
-.footer-links a:not(:last-child)::after { content: "|"; position: absolute; right: -11px; color: #fff; }
+.footer-links a:not(:last-child)::after { content: "|"; position: absolute; right: -10px; color: #fff; }
 
 @media (max-width: 480px) {
   .card.info-text { padding: var(--space-5); }

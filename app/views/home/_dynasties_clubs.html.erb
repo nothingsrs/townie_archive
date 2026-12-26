@@ -4,7 +4,7 @@
 <% shown = dashboard.dynasties_by_ideal %>
 
 <section id="dynasties-clubs" class="section">
-  <header class="section-heading"><h2>Dynasties &amp; clubs</h2><span>The largest first</span></header>
+  <header class="section-heading"><h2>Dynasties &amp; clubs</h2><span>the largest first</span></header>
 
   <div class="chart-grid chart-grid-3">
     <section class="card">
@@ -13,7 +13,7 @@
         <%= link_to "View all", dynasties_path, class: "text-link", aria: { label: "View all dynasties" } %>
       </div>
       <% if dynasties.any? %>
-        <ul class="row-list">
+        <ul class="row-list striped">
           <% dynasties.each do |dynasty| %>
             <li>
               <div>
@@ -34,13 +34,13 @@
           rows: shown, color: "purple", empty: "Choose a dynasty's ideals to see them here.",
           more: show_all_link(dashboard, "ideals") %>
 
-    <section class="card">
+    <section class="card card-inverse">
       <div class="card-heading">
         <h3>Clubs</h3>
         <%= link_to "View all", clubs_path, class: "text-link", aria: { label: "View all clubs" } %>
       </div>
       <% if clubs.any? %>
-        <ul class="row-list">
+        <ul class="row-list striped">
           <% clubs.each do |club| %>
             <li>
               <div><strong><%= link_to club.name, club %></strong></div>

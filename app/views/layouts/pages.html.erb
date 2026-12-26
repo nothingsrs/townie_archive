@@ -11,7 +11,7 @@
         <% end %>
       </header>
 
-      <%= tag.p notice, role: "status", class: "form-notice" if notice %>
+      <%= render "shared/notice" if notice %>
 
       <main class="card info-text">
         <%= yield %>

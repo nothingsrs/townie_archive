@@ -22,6 +22,12 @@ class PageFrameTest < ActionDispatch::IntegrationTest
     assert_select ".nav-link[aria-current=true]", "Clubs"
   end
 
+  test "the message after saving clears itself" do
+    patch account_url, params: { user: { name: "Juniper" } }
+    follow_redirect!
+    assert_select ".form-notice[role=status][data-controller=notice]", 1
+  end
+
   test "the information pages have the banner too" do
     get help_url
     assert_select "a.site-banner", 1

@@ -37,7 +37,7 @@
 .card h2 { font-size: var(--size-card-title); }
 
 /* Whichever heading comes first in a card becomes its title bar */
-.card > :is(h2, h3, .card-heading):first-child {
+.card > :is(h1, h2, h3, .card-heading):first-child {
   margin: calc(var(--card-space) * -1) calc(var(--card-space) * -1) 0;
   padding: 5px 10px 6px;
   background: var(--bar);

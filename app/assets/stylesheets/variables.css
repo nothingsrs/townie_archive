@@ -47,6 +47,7 @@
   --text-on-accent: #1a1a1a;
   --link: light-dark(#0a3fa8, #9be0f2);
   --handwriting: light-dark(#b0124f, #ffb0cb);
+  --handwriting-on-paper: #b0124f; /* on colored paper, which stays light in dark mode */
 
   /* Accents: base for fills, -text for readable text, -bg for backgrounds with -text or normal text on them */
   --accent-green: #8fe3b0;
@@ -74,6 +75,8 @@
   --accent-orange: #ffc78a;
   --accent-orange-text: light-dark(#7f3a05, #ffc78a);
   --accent-orange-bg: light-dark(#ffe5c9, #4a3118);
+
+  --accent-rose: #ffb0cb;
 
   --accent-blue: #5c8df0;
   --accent-blue-text: light-dark(#0a3fa8, #a9c4ff);

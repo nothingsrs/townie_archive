@@ -21,6 +21,8 @@
       <strong><%= Current.user.open_save.name %></strong>
       <% if Current.user.open_save.starting_season.present? %>
         <span class="save-card-season">Started in <%= season_name(Current.user.open_save.starting_season) %></span>
+      <% else %>
+        <span class="save-card-season">No starting season</span>
       <% end %>
       <button type="button" class="text-button" popovertarget="save-menu">Manage saves</button>
     </div>

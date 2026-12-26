@@ -1,52 +1,30 @@
+<% game_save = @dashboard.game_save %>
 <% content_for :title, "Dashboard" %>
 <% content_for :own_heading, "yes" %>
-<% game_save = @dashboard.game_save %>
-
-<header class="title-row">
-  <div>
-    <%= cutout_heading "Dashboard" %>
+<% content_for :heading do %>
+  <header>
+    <%= cutout_heading game_save.name %>
     <p class="text-muted">
-      <% if @dashboard.blank? %>
-        <%= game_save.name %> is a blank save. Add your first entries and your stats will appear here.
-      <% else %>
-        Everything in <%= game_save.name %> at a glance.
-      <% end %>
+      <%= @dashboard.blank? ? "This save is blank. Add your first entries and your stats will appear here." : "Everything in #{game_save.name} at a glance." %>
     </p>
-  </div>
-  <button type="button" class="button button-primary" popovertarget="add-menu">Add entry</button>
-</header>
+  </header>
+
+  <% unless @dashboard.blank? %>
+    <%# Opens the search pop-up with what you typed. Tablets and phones have Search and Add entry at the top instead. %>
+    <%= form_with url: search_path, method: :get, class: "dashboard-search", data: { turbo_frame: "modal" } do |form| %>
+      <%= form.label :q, "Search this save", class: "sr-only", for: "dashboard-search" %>
+      <%= form.search_field :q, id: "dashboard-search", autocomplete: "off", maxlength: 100, placeholder: "Search Sims, lots, clubs…" %>
+      <%= form.button "Search", type: "submit", name: nil, class: "button button-secondary" %>
+      <button type="button" class="button button-primary" popovertarget="add-menu">Add entry</button>
+    <% end %>
+  <% end %>
+<% end %>
 
 <% if @dashboard.blank? %>
-  <section class="hero welcome">
-    <h2>Let's get <%= game_save.name %> started</h2>
-    <p>
-      Add things one at a time, in whichever order you like, or
-      <%= link_to "import from a spreadsheet", new_import_path, data: { turbo_frame: "modal" } %> you already use.
-    </p>
-
-    <div class="welcome-cards">
-      <div class="card">
-        <span class="welcome-icon" style="background: var(--accent-pink-bg)"></span>
-        <h3>Add a Sim</h3>
-        <p class="text-muted">Start with one Sim and build outwards.</p>
-        <%= link_to "Add a Sim", new_sim_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      </div>
-      <div class="card">
-        <span class="welcome-icon" style="background: var(--accent-yellow-bg)"></span>
-        <h3>Add a household</h3>
-        <p class="text-muted">Group Sims and pets and track their funds.</p>
-        <%= link_to "Add a household", new_household_path, class: "button button-secondary", data: { turbo_frame: "modal" } %>
-      </div>
-      <div class="card">
-        <span class="welcome-icon" style="background: var(--accent-teal-bg)"></span>
-        <h3>Explore the worlds</h3>
-        <p class="text-muted">Rename lots and track your builds.</p>
-        <%= link_to "Browse worlds", worlds_path, class: "button button-secondary" %>
-      </div>
-    </div>
-  </section>
+  <%= render "home/welcome", game_save: game_save %>
 <% else %>
   <nav class="jump-links dashboard-jumps" aria-label="Dashboard sections" data-controller="jump-links">
+    <strong aria-hidden="true">Jump to:</strong>
     <% DashboardHelper::DASHBOARD_SECTIONS.each do |id, label| %>
       <a href="#<%= id %>" class="jump-link" data-jump-links-target="link"><%= label %></a>
     <% end %>

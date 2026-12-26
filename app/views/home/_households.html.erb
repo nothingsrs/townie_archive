@@ -2,7 +2,7 @@
 <% richest = dashboard.richest_households.to_a %>
 
 <section id="households" class="section">
-  <header class="section-heading"><h2>Households</h2><span>Types and wealth</span></header>
+  <header class="section-heading"><h2>Households</h2><span>types and wealth</span></header>
 
   <% if dashboard.household_count.zero? %>
     <div class="card">
@@ -25,14 +25,14 @@
           <%= link_to "View all", households_path, class: "text-link" %>
         </div>
         <% if richest.any? %>
-          <ul class="row-list">
+          <ol class="row-list striped ranked">
             <% richest.each do |household| %>
               <li>
                 <div><strong><%= link_to household.name, household %></strong></div>
-                <strong class="text-muted"><%= short_simoleons(household.funds) %></strong>
+                <strong><%= short_simoleons(household.funds) %></strong>
               </li>
             <% end %>
-          </ul>
+          </ol>
         <% else %>
           <p class="chart-empty">Add funds to a household to see it here.</p>
         <% end %>

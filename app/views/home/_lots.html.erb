@@ -4,41 +4,25 @@
 <% unoccupied = dashboard.unoccupied_count %>
 
 <section id="worlds-lots" class="section">
-  <header class="section-heading"><h2>Worlds & lots</h2><span>Lot inventory and progress</span></header>
+  <header class="section-heading"><h2>Worlds &amp; lots</h2><span>homes, builds and rentals</span></header>
 
-  <dl class="stat-grid">
-    <div class="stat">
-      <dt><i style="background: var(--accent-green)"></i>Residential lots</dt>
-      <dd><%= residential %></dd>
-      <dd class="stat-note"><%= share(residential, dashboard.lot_count) %> of all lots</dd>
-    </div>
-    <div class="stat">
-      <dt><i style="background: var(--accent-purple)"></i>Community lots</dt>
-      <dd><%= community %></dd>
-      <dd class="stat-note"><%= share(community, dashboard.lot_count) %> of all lots</dd>
-    </div>
-    <div class="stat">
-      <dt><i style="background: var(--accent-yellow)"></i>Occupied lots</dt>
-      <dd><%= occupied %></dd>
-      <dd class="stat-note"><%= share(occupied, residential) %> of residential lots</dd>
-    </div>
-    <div class="stat">
-      <dt><i style="background: var(--border-strong)"></i>Unoccupied lots</dt>
-      <dd><%= unoccupied %></dd>
-      <dd class="stat-note"><%= share(unoccupied, residential) %> of residential lots</dd>
-    </div>
+  <dl class="scraps">
+    <%= scrap "Residential", residential, paper: "mint", note: "#{share(residential, dashboard.lot_count)} of all lots" %>
+    <%= scrap "Community", community, paper: "lilac", note: "#{share(community, dashboard.lot_count)} of all lots" %>
+    <%= scrap "Occupied", occupied, paper: "yellow", note: "#{share(occupied, residential)} of homes" %>
+    <%= scrap "Empty", unoccupied, paper: "sky", note: "#{share(unoccupied, residential)} of homes" %>
   </dl>
 
   <% rentals = dashboard.rental_count %>
   <% if rentals.positive? %>
     <% units, occupied_units = dashboard.unit_count, dashboard.occupied_unit_count %>
     <% default_owner = dashboard.game_save.default_rental_owner %>
-    <dl class="stat-grid">
-      <%= stat_card "Units", units, color: "teal", note: "Across #{pluralize(rentals, "rental")}" %>
-      <%= stat_card "Occupied units", occupied_units, color: "yellow", note: "#{share(occupied_units, units)} of units" %>
-      <%= stat_card "Vacant units", units - occupied_units, color: "orange", note: "#{share(units - occupied_units, units)} of units" %>
-      <%= stat_card "Rentals without an owner", dashboard.ownerless_rental_count, color: "purple",
-            note: default_owner ? "Using the default, #{default_owner.name}" : "No default owner set" %>
+    <dl class="scraps">
+      <%= scrap "Rental units", units, paper: "light-pink", note: "across #{pluralize(rentals, "rental")}" %>
+      <%= scrap "Occupied units", occupied_units, paper: "yellow", note: "#{share(occupied_units, units)} of units" %>
+      <%= scrap "Vacant units", units - occupied_units, paper: "sky", note: "#{share(units - occupied_units, units)} of units" %>
+      <%= scrap "No owner", dashboard.ownerless_rental_count, paper: "mint",
+            note: default_owner ? "default: #{default_owner.name}" : "no default owner set" %>
     </dl>
   <% end %>
 
@@ -49,11 +33,11 @@
     <%= render "home/bar_list", title: "Residential lots by type", note: pluralize(residential, "residential lot"),
           rows: dashboard.residential_lots_by_type, color: "green", empty: "No residential lots.",
           more: show_all_link(dashboard, "residential-lot-types") %>
-    <%= render "home/bar_list", title: "Builds completed per world", note: "Completed builds out of the lots you can build on",
+    <%= render "home/bar_list", title: "Builds completed per world", note: "Out of the lots you can build on",
           rows: bar_rows("builds", dashboard.builds_by_world),
-          largest: 1, color: "green", empty: "Mark a lot as Completed to see its world here.", more: show_all_link(dashboard, "builds") %>
-    <%= render "home/bar_list", title: "Average lot value per world", note: "Only counts lots with a value",
+          largest: 1, color: "teal", empty: "Mark a lot as Completed to see its world here.", more: show_all_link(dashboard, "builds") %>
+    <%= render "home/bar_list", title: "Average lot value per world", note: "Only lots with a value",
           rows: bar_rows("lot-values", dashboard.average_value_by_world),
-          color: "teal", empty: "Give a lot a value to see its world here.", more: show_all_link(dashboard, "lot-values") %>
+          color: "yellow", empty: "Give a lot a value to see its world here.", more: show_all_link(dashboard, "lot-values") %>
   </div>
 </section>
